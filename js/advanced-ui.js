@@ -1,9 +1,11 @@
 import {esc,icon} from './view.js';
+import {LATER_DEFAULTS,LATER_IDS,laterForm,laterCalculate} from './blocks8to13-ui.js';
 import {dcOhm,dcResistors,dcNodes,dcMeshes,dcEquivalent} from './electric3.js';
 import {motorElectrical,motorStart,motorPower,motorEquilibrium,motorQuadratic} from './motors4.js';
 import {leverRule,phaseDiagram,steelEutectoid,cooling,DIAGRAM_DEFAULT} from './phases5.js';
 import {tttChart,tttHold,treatmentGuide,timeLog,SAMPLE_TTT} from './heat6.js';
 export const ADVANCED_DEFAULTS={
+ ...LATER_DEFAULTS,
  'ohm3':{unknown:'I',U:'24',I:'3',R:'8',time:'60'},
  'resistencias3':{mode:'serie',values:'10; 20; 30',U:'24'},
  'nudos3':{circuit:'R 1 0 10\nR 2 0 5\nR 1 2 20\nI 0 1 2'},
@@ -51,7 +53,7 @@ export function advancedForm(id,f){
  case 'estancia6':return form(multiline('table','Isotermas TTT: temperatura °C;inicio s;fin s',f.table)+field('temperature','Temperatura de permanencia (°C)',f.temperature)+field('time','Tiempo de permanencia (s)',f.time),'Se interpola en el dominio tabulado. No se asignan porcentajes transformados sin cinética adicional.');
  case 'tratamientos6':return form(field('type','Tratamiento a estudiar',f.type,{choices:[['recocido','Recocido'],['normalizado','Normalizado'],['temple','Temple'],['revenido','Revenido']]})+field('temperature','Temperatura propuesta (°C)',f.temperature)+field('time','Tiempo propuesto (s)',f.time),'Ficha descriptiva y condiciones. No predice composición, dureza o porcentaje de fases.');
  case 'tiempo6':return form(field('mode','Operación',f.mode,{choices:[['tiempo','Tiempo → coordenada log₁₀'],['log','Coordenada log₁₀ → tiempo']]})+(f.mode==='tiempo'?field('time','Tiempo t (s)',f.time):field('log','Coordenada log₁₀(t/1s)',f.log)),'Conversión numérica reversible del eje temporal de diagramas TTT.');
- default:throw Error('Herramienta no implementada.');
+ default:if(LATER_IDS.includes(id))return laterForm(id,f);throw Error('Herramienta no implementada.');
  }
 }
 const handlers={
@@ -60,4 +62,4 @@ const handlers={
  palanca5:leverRule,diagrama5:phaseDiagram,hierro5:steelEutectoid,enfriamiento5:cooling,
  ttt6:tttChart,estancia6:tttHold,tratamientos6:treatmentGuide,tiempo6:timeLog
 };
-export const calculateAdvanced=(id,f,digits)=>handlers[id](f,digits);
+export const calculateAdvanced=(id,f,digits)=>LATER_IDS.includes(id)?laterCalculate(id,f,digits):handlers[id](f,digits);

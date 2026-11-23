@@ -6,12 +6,12 @@ export const BLOCKS = [
   {id:5, group:'Materiales', icon:'layers', title:'Diagramas de equilibrio de fases', source:'Volumen I · págs. 119–168', description:'Aleaciones, regla de la palanca y diagramas hierro-carbono.', ready:true},
   {id:6, group:'Materiales', icon:'thermometer', title:'Tratamientos térmicos', source:'Volumen I · págs. 169–178', description:'Curvas TTT, estructuras, enfriamiento y tratamientos.', ready:true},
   {id:7, group:'Mecánica y energía', icon:'settings', title:'Transmisión de movimiento', source:'Volumen II · págs. 11–50', description:'Poleas, ruedas de fricción, engranajes, relaciones de transmisión y potencia.', ready:true},
-  {id:8, group:'Sistemas tecnológicos', icon:'droplets', title:'Neumática e hidráulica', source:'Volumen II · págs. 51–90', description:'Presión, caudal, cilindros, válvulas y secuencias.'},
-  {id:9, group:'Materiales', icon:'activity', title:'Ensayos y propiedades mecánicas', source:'Volumen II · págs. 91–112', description:'Tracción, dureza, flexión y deformación de materiales.'},
-  {id:10, group:'Electricidad', icon:'house', title:'Instalaciones eléctricas en viviendas', source:'Volumen II · págs. 113–124', description:'Potencia, consumo, conductores y protecciones.'},
-  {id:11, group:'Sistemas tecnológicos', icon:'workflow', title:'Sistemas automáticos y de control', source:'Volumen II · págs. 125–155', description:'Bloques, funciones de transferencia, errores y estabilidad.'},
-  {id:12, group:'Mecánica y energía', icon:'flame', title:'Máquinas térmicas', source:'Volumen II · págs. 156–194', description:'Ciclos, motores, refrigeración y balances energéticos.'},
-  {id:13, group:'Electricidad', icon:'waves', title:'Circuitos y motores de corriente alterna', source:'Volumen II · desde pág. 195', description:'Fasores, impedancias, potencia, trifásica y motores asíncronos.'}
+  {id:8, group:'Sistemas tecnológicos', icon:'droplets', title:'Neumática e hidráulica', source:'Volumen II · págs. 51–90', description:'Presión, caudal, cilindros, válvulas y secuencias.', ready:true},
+  {id:9, group:'Materiales', icon:'activity', title:'Ensayos y propiedades mecánicas', source:'Volumen II · págs. 91–112', description:'Tracción, dureza, flexión y deformación de materiales.', ready:true},
+  {id:10, group:'Electricidad', icon:'house', title:'Instalaciones eléctricas en viviendas', source:'Volumen II · págs. 113–124', description:'Potencia, consumo, conductores y protecciones.', ready:true},
+  {id:11, group:'Sistemas tecnológicos', icon:'workflow', title:'Sistemas automáticos y de control', source:'Volumen II · págs. 125–155', description:'Bloques, funciones de transferencia, errores y estabilidad.', ready:true},
+  {id:12, group:'Mecánica y energía', icon:'flame', title:'Máquinas térmicas', source:'Volumen II · págs. 156–194', description:'Ciclos, motores, refrigeración y balances energéticos.', ready:true},
+  {id:13, group:'Electricidad', icon:'waves', title:'Circuitos y motores de corriente alterna', source:'Volumen II · desde pág. 195', description:'Fasores, impedancias, potencia, trifásica y motores asíncronos.', ready:true}
 ];
 
 export const TOOLS = [
@@ -48,7 +48,33 @@ export const TOOLS = [
   {id:'poleas',block:7, area:'Poleas y ruedas de fricción', name:'Poleas y ruedas de fricción', subtitle:'Diámetros, velocidades y sentidos de giro', key:'TC-07-01/02', tags:'polea correa cruzada abierta rueda velocidad diámetro'},
   {id:'engranajes',block:7, area:'Engranajes y reductores', name:'Engranajes simples', subtitle:'Número de dientes, rpm y sentido de giro', key:'TC-07-03', tags:'engranaje dientes piñón relación transmisión'},
   {id:'trenes',block:7, area:'Engranajes y reductores', name:'Trenes de engranajes', subtitle:'Etapas compuestas y relación total', key:'TC-07-04/11', tags:'tren compuesto engranajes relación global'},
-  {id:'potencia',block:7, area:'Potencia, par y velocidad', name:'Potencia, par y velocidad', subtitle:'Despejes y conversiones de unidades', key:'TC-07-10', tags:'potencia par motor rendimiento velocidad rpm newton metro vatios'}
+  {id:'potencia',block:7, area:'Potencia, par y velocidad', name:'Potencia, par y velocidad', subtitle:'Despejes y conversiones de unidades', key:'TC-07-10', tags:'potencia par motor rendimiento velocidad rpm newton metro vatios'},
+  {id:'gas8',block:8,area:'Gases y presión',name:'Transformación de gases ideales',subtitle:'Presiones absolutas, temperatura y volumen',key:'TC-08-01/02',tags:'presion gas Boyle Charles manometrica absoluta'},
+  {id:'cilindro8',block:8,area:'Cilindros',name:'Cilindros neumáticos e hidráulicos',subtitle:'Fuerzas, áreas y volúmenes de avance y retroceso',key:'TC-08-04/05/06',tags:'piston embolo fuerza retroceso rendimiento muelle'},
+  {id:'caudal8',block:8,area:'Caudal y potencia',name:'Caudal, velocidad y potencia de fluido',subtitle:'Q, velocidad media y potencia de presión',key:'TC-08-03/07',tags:'caudal pascal potencia hidraulica'},
+  {id:'valvulas8',block:8,area:'Lógica neumática',name:'Válvulas OR y AND',subtitle:'Tabla de verdad de selectora y simultaneidad',key:'TC-08-09/10',tags:'valvula or and esquema neumática'},
+  {id:'secuencia8',block:8,area:'Secuenciación',name:'Diagrama espacio-fase',subtitle:'Secuencias A+ A− B+ B− y estados',key:'TC-08-11/12',tags:'secuencia diagrama espacio fase cilindros'},
+  {id:'traccion9',block:9,area:'Ensayo de tracción',name:'Tracción y ley de Hooke',subtitle:'Tensión, deformación y alargamiento elástico',key:'TC-09-01/02',tags:'traccion Young tension deformacion'},
+  {id:'dimension9',block:9,area:'Dimensionamiento',name:'Diámetro mínimo de una barra',subtitle:'Tensión admisible y alargamiento máximo',key:'TC-09-03/04',tags:'diametro seccion dimension alargamiento'},
+  {id:'dureza9',block:9,area:'Ensayos de dureza',name:'Brinell, Vickers y Charpy',subtitle:'Dureza y resiliencia con unidades declaradas',key:'TC-09-06/07/08',tags:'brinell vickers charpy dureza resiliencia'},
+  {id:'curva9',block:9,area:'Curvas',name:'Curva tensión-deformación',subtitle:'Gráfica y pendiente elástica inicial',key:'TC-09-09',tags:'curva diagrama modulo joven esfuerzo'},
+  {id:'consumo10',block:10,area:'Consumo eléctrico',name:'Potencia, corriente y consumo',subtitle:'Carga monofásica y energía en kWh',key:'TC-10-01/02',tags:'consumo electricidad potencia kwh factura'},
+  {id:'caida10',block:10,area:'Conductores',name:'Caída de tensión monofásica',subtitle:'Resistencia y caída resistiva ida y vuelta',key:'TC-10-03',tags:'conductor caida tension cable longitud'},
+  {id:'seccion10',block:10,area:'Conductores',name:'Sección teórica por caída',subtitle:'Cálculo docente de sección mínima',key:'TC-10-04',tags:'cables seccion tensión porcentaje'},
+  {id:'interruptores10',block:10,area:'Esquemas docentes',name:'Interruptores y conmutadores',subtitle:'Estados lógicos de alumbrado',key:'TC-10-06/07',tags:'interruptores conmutada alumbrado vivienda'},
+  {id:'bloques11',block:11,area:'Reducción de diagramas',name:'Bloques en serie y paralelo',subtitle:'Ganancias equivalentes estáticas',key:'TC-11-01/05',tags:'bloques serie paralelo control automatico'},
+  {id:'lazo11',block:11,area:'Realimentación',name:'Realimentación positiva y negativa',subtitle:'Ganancia de lazo cerrado',key:'TC-11-02/03',tags:'lazo transferencia realimentación'},
+  {id:'routh11',block:11,area:'Estabilidad',name:'Criterio de Routh-Hurwitz',subtitle:'Polinomios de segundo y tercer grado',key:'TC-11-06/07',tags:'routh estabilidad polinomios control'},
+  {id:'error11',block:11,area:'Error estacionario',name:'Error ante escalón',subtitle:'Lazo negativo estático de tipo cero',key:'TC-11-08',tags:'error permanente estacionario escalon'},
+  {id:'primera12',block:12,area:'Termodinámica',name:'Primer principio',subtitle:'Calor, trabajo y energía interna',key:'TC-12-01',tags:'primer principio calor trabajo energia'},
+  {id:'carnot12',block:12,area:'Motores ideales',name:'Carnot, rendimiento y COP',subtitle:'Límites reversibles de motor y frigorífico',key:'TC-12-02/07',tags:'carnot rendimiento termodinámica'},
+  {id:'frigorifica12',block:12,area:'Refrigeración',name:'Máquina frigorífica y COP',subtitle:'Balance entre los dos focos y trabajo',key:'TC-12-08/09',tags:'frigorifica bomba calor refrigeración cop'},
+  {id:'motor12',block:12,area:'Motores térmicos',name:'Cilindrada y potencia de motor',subtitle:'Motor de 2 o 4 tiempos con presión media',key:'TC-12-04/05',tags:'motor diesel otto cilindrada par rendimiento'},
+  {id:'onda13',block:13,area:'Señales alternas',name:'Senoide, eficaz y valor máximo',subtitle:'Frecuencia, periodo, fase y valor instantáneo',key:'TC-13-01/02',tags:'senoide onda eficaz periodo alterna'},
+  {id:'rlc13',block:13,area:'Impedancias',name:'Circuito RLC en serie',subtitle:'Reactancias, corriente, P, Q y S',key:'TC-13-03/04/05',tags:'resistencia inductancia condensador fasores reactiva'},
+  {id:'trifasica13',block:13,area:'Sistemas trifásicos',name:'Trifásica equilibrada',subtitle:'Estrella, triángulo y potencia total',key:'TC-13-07/08',tags:'trifasica linea fase equilibrada'},
+  {id:'asincrono13',block:13,area:'Motores de CA',name:'Motor asíncrono',subtitle:'Velocidad síncrona, deslizamiento y par',key:'TC-13-10/11',tags:'rotor estator sincrono deslizamiento motor'},
+  {id:'transformador13',block:13,area:'Transformadores',name:'Transformador ideal',subtitle:'Relación de espiras, tensión y potencia',key:'TC-13-12',tags:'transformador vueltas tension corriente'},
 ];
 
 export const SECTIONS = {
@@ -107,6 +133,45 @@ export const SECTIONS = {
     {title:'3. Trenes compuestos', text:'En etapas engranadas independientes, las relaciones se multiplican. En un mismo eje las ruedas tienen igual velocidad angular. Cada contacto exterior invierte el sentido de giro.', formula:'nₛ = nₑ · ∏(Zmotriz/Zconducida)', notes:'Esta fórmula simplificada no se aplica a trenes epicicloidales: estos requieren la fórmula de Willis y condiciones adicionales.'},
     {title:'4. Potencia y par', text:'La potencia mecánica de un eje giratorio es el producto del par motor por su velocidad angular. Se puede despejar cualquiera de las tres magnitudes.', formula:'P = M · ω = (2π·n·M)/60', notes:'P se expresa en W, M en N·m y n en revoluciones por minuto. Esta relación no incorpora pérdidas por sí sola.'},
     {title:'5. Rendimiento', text:'El rendimiento es la relación entre potencia útil y potencia suministrada, para un mismo intervalo de tiempo.', formula:'η = Pútil/Pentrada', notes:'En sistemas pasivos η debe estar entre 0 y 1. No se introduce rendimiento por defecto en las relaciones de velocidad.'}
+  ],
+  8: [
+    {title:'Presiones y leyes de gases',text:'La presión absoluta se obtiene sumando presión manométrica y presión ambiental. Para una masa fija de gas ideal es válida la ley combinada con temperaturas absolutas.',formula:'p_abs = p_man + p_atm; pV/T = constante',notes:'No introducir presión manométrica ni temperatura Celsius en ecuaciones de gases.'},
+    {title:'Caudal y potencia de fluido',text:'El caudal volumétrico es volumen por unidad de tiempo. Para un fluido incompresible la potencia de presión es el producto de diferencia de presión y caudal.',formula:'Q = V/t = A·v; P_fluido=Δp·Q',notes:'En neumática compresible no confundir pQ con toda la potencia de compresión.'},
+    {title:'Actuadores de doble efecto',text:'El área de avance es la del pistón y el área de retorno es la anular descontando el vástago. La fuerza útil depende de ambas presiones, carga y pérdidas.',formula:'A_p=πD²/4; A_a=π(D²−d²)/4; F≈η(p₁A_p−p₂A_a−F_muelle)',notes:'El rendimiento es un parámetro de modelo y las fuerzas negativas indican empuje insuficiente.'},
+    {title:'Válvulas y mando',text:'Una selectora OR da señal cuando actúa cualquiera de dos entradas; la válvula AND exige ambas. Las distribuidoras tienen vías, posiciones y accionamientos específicos.',formula:'OR=A+B; AND=A·B',notes:'Lógica ideal de señales, no distribución física de presiones ni retardos.'},
+    {title:'Secuencias y diagramas espacio-fase',text:'La secuencia A+, B+, B−, A− representa extensión y retracción de dos actuadores. Los diagramas documentan estados al concluir cada fase.',formula:'Estado(k+1)=acción_k(Estado(k))',notes:'Las transiciones reales dependen de sensores, condiciones iniciales y mandos no simulados.'},
+  ],
+  9: [
+    {title:'Esfuerzo y deformación',text:'La tensión de ingeniería relaciona la fuerza axial con el área inicial; la deformación unitaria es el alargamiento relativo.',formula:'σ=F/A₀; ε=ΔL/L₀',notes:'Trabajar con área inicial y no confundir esfuerzo con fuerza.'},
+    {title:'Ley de Hooke',text:'El módulo de Young es la pendiente esfuerzo-deformación solo en un régimen elástico lineal.',formula:'E=σ/ε; ΔL=F·L/(A·E)',notes:'No extrapolar Hooke a deformación plástica o rotura.'},
+    {title:'Dimensionamiento de barras',text:'La sección de una barra puede limitarse tanto por tensión admisible como por alargamiento tolerado.',formula:'A_mín=máx(F/σ_adm, FL/(EΔL_máx))',notes:'El material, seguridad y tipo de carga deben estar justificados.'},
+    {title:'Dureza y resiliencia',text:'Los ensayos Brinell y Vickers relacionan la carga con una geometría de huella; Charpy utiliza energía absorbida por sección en la entalla.',formula:'HBW≈0,102·2F/[πD(D−√(D²−d²))]; HV≈0,1891F/d²',notes:'Las escalas dependen de ensayo normalizado, geometría y carga. No son equivalentes por simple regla de tres.'},
+    {title:'Curvas de tracción',text:'El diagrama de tensión-deformación muestra pendiente inicial, límite elástico y fenómenos plásticos que requieren modelos diferentes.',formula:'E≈Δσ/Δε',notes:'La pendiente de dos puntos solo representa Young si ambos pertenecen a la zona elástica.'},
+  ],
+  10: [
+    {title:'Consumo y potencia en viviendas',text:'En cargas monofásicas sinusoidales equilibradas en régimen estacionario, la potencia activa depende de la tensión eficaz, la corriente y el factor de potencia.',formula:'P=UI cosφ; E=P·t',notes:'La intensidad de diseño puede diferir de P/(U cosφ) por cargas, arranques o armónicos.'},
+    {title:'Conductores y caída de tensión',text:'En una línea monofásica resistiva se suman los conductores de ida y retorno. La resistividad depende de material y temperatura.',formula:'R≈2ρL/S; ΔU≈I·R',notes:'Modelo docente de resistencia pura, sin reactancia ni calentamiento del conductor.'},
+    {title:'Estimación de sección',text:'Una caída máxima en porcentaje se convierte a voltios y permite deducir una sección teórica resistiva mínima.',formula:'S≥2ρLI/ΔU_máx',notes:'NO equivale a dimensionamiento válido: verificar REBT, intensidades admisibles y protecciones.'},
+    {title:'Esquemas y mando',text:'Los interruptores de alumbrado pueden estudiarse con circuitos lógicos de estado; una instalación real requiere planos, aislamiento y dispositivos de protección.',formula:'L=A (simple); L=A⊕B (conmutación didáctica)',notes:'La aplicación no enseña a realizar conexiones físicas a tensión de red.'},
+  ],
+  11: [
+    {title:'Bloques y transferencias',text:'En serie se multiplican funciones de transferencia; en paralelo se suman transferencias de ramas compatibles.',formula:'G_serie=G₁G₂; G_paralelo=G₁+G₂',notes:'Para funciones de s, las cancelaciones de polos/ceros requieren analizar modos ocultos.'},
+    {title:'Realimentación',text:'Un sistema con retorno H y signo negativo tiene función cerrada G/(1+GH); un signo positivo cambia el denominador.',formula:'T=G/(1+GH), negativa; T=G/(1−GH), positiva',notes:'No basta calcular la ganancia estática para demostrar estabilidad dinámica.'},
+    {title:'Estabilidad por Routh-Hurwitz',text:'La primera columna de la tabla de Routh permite estudiar estabilidad asintótica de polinomios característicos, fuera de casos singulares que necesitan un procedimiento especial.',formula:'a s³+b s²+c s+d: primera columna a, b, (bc−ad)/b, d',notes:'Los coeficientes nulos y filas completas de ceros se diagnostican, no se inventan resultados.'},
+    {title:'Error estacionario',text:'En un lazo de tipo cero con escalón y realimentación negativa estable, el error estático relativo viene de la ganancia de lazo.',formula:'e_ss/r=1/(1+KH)',notes:'El resultado supone estabilidad y no sirve sin cambios para sistemas con integradores o rampas.'},
+  ],
+  12: [
+    {title:'Primer principio',text:'Para un sistema cerrado con trabajo hecho por el sistema positivo, el cambio de energía interna es el calor recibido menos el trabajo efectuado.',formula:'ΔU=Q−W',notes:'No confundir esta convención de signos con W positivo cuando lo realiza el exterior.'},
+    {title:'Máquinas térmicas reversibles',text:'Carnot limita el rendimiento de motor y los coeficientes de operación de frigorífico/bomba entre dos temperaturas absolutas.',formula:'η_C=1−T_f/T_c; COP_frío=T_f/(T_c−T_f)',notes:'Usar kelvin y separar rendimiento térmico de COP, que puede ser mayor que uno.'},
+    {title:'Refrigeración',text:'El trabajo recibido por el compresor más el calor absorbido del foco frío es igual al calor rechazado al foco caliente.',formula:'Q_c=Q_f+W; COP_frío=Q_f/W',notes:'No confundir COP frigorífico y COP de bomba de calor.'},
+    {title:'Motor alternativo de 2 y 4 tiempos',text:'La cilindrada es suma de las secciones de los cilindros por la carrera. En cuatro tiempos hay un ciclo útil cada dos vueltas por cilindro.',formula:'V_d=NπD²L/4; P≈p_media·V_d·ciclos/s',notes:'Presión media indicada y presión media efectiva al freno no son intercambiables; evitar contar pérdidas dos veces.'},
+  ],
+  13: [
+    {title:'Señales sinusoidales',text:'Tensiones alternas sinusoidales se caracterizan por valor máximo, eficaz, frecuencia, periodo y fase inicial.',formula:'V_ef=V_máx/√2; v(t)=V_máx sen(2πft+φ₀)',notes:'La media algebraica de una senoide completa es cero; la media de la señal rectificada no lo es.'},
+    {title:'Circuito RLC serie',text:'Las reactancias inductiva y capacitiva son opuestas y generan ángulo entre corriente y tensión. El módulo de impedancia determina la intensidad.',formula:'Z=R+j(ωL−1/ωC); I=U/|Z|',notes:'Un componente ausente no equivale a tener valor físico cero conectado en serie.'},
+    {title:'Potencias en CA',text:'La potencia activa corresponde a la componente en fase. La potencia reactiva toma signo positivo en cargas inductivas y negativo en capacitivas.',formula:'P=UI cosφ; Q=UI senφ; S=UI',notes:'P, Q y S tienen unidades W, var y VA respectivamente.'},
+    {title:'Trifásica equilibrada',text:'Para carga equilibrada, el enlace entre valores de línea y fase depende de estrella o triángulo.',formula:'P₃φ=√3 U_L I_L cosφ',notes:'No aplicar ecuaciones equilibradas a una red desequilibrada.'},
+    {title:'Motor asíncrono',text:'La velocidad síncrona viene dada por frecuencia y número de polos, mientras el rotor gira algo más despacio en modo motor.',formula:'n_s=120 f/polos; s=(n_s−n_rotor)/n_s',notes:'El denominador es n_s (no la velocidad del rotor); diferenciar régimen motor y generador.'},
   ]
 };
 

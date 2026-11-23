@@ -2,6 +2,18 @@ import {bcd,sevenSegments,multiplexer,arithmetic,compareBinary,rsLatch,flipFlop,
 import {minimizeBoolean,truthTable,gateValue} from './logic.js';
 import {EXAMPLES,compileNetwork,evaluateNetwork} from './network.js';
 export const TYPES=[
+ {id:'gas8',title:'Ley combinada de los gases',block:8},
+ {id:'valvulas8',title:'Lógica de válvulas neumáticas',block:8},
+ {id:'traccion9',title:'Ensayo elástico de tracción',block:9},
+ {id:'dimension9',title:'Diámetro mínimo de barras',block:9},
+ {id:'consumo10',title:'Consumo eléctrico doméstico',block:10},
+ {id:'caida10',title:'Caída de tensión monofásica',block:10},
+ {id:'lazo11',title:'Ganancia de lazo cerrado',block:11},
+ {id:'routh11',title:'Estabilidad de Routh',block:11},
+ {id:'primera12',title:'Primer principio de Termodinámica',block:12},
+ {id:'carnot12',title:'Rendimiento de Carnot',block:12},
+ {id:'onda13',title:'Valor eficaz y amplitud',block:13},
+ {id:'asincrono13',title:'Deslizamiento de motor asíncrono',block:13},
  {id:'ohm3',title:'Ley de Ohm',block:3},
  {id:'resistencias3',title:'Resistencias equivalentes',block:3},
  {id:'mallas3',title:'Dos mallas de corriente continua',block:3},
@@ -157,6 +169,54 @@ export function newExercise(type,seed){
  if(type==='trenes'){
    const n1=pick([900,1200,1800]),a=pick([15,20,30]),x=pick([2,3]),b=a*x,c=pick([12,20]),y=pick([2,3]),d=c*y,ans=n1/(x*y);
    Object.assign(ex,{prompt:`Un tren compuesto ideal tiene dos etapas ${a}/${b} y ${c}/${d} (dientes motrices/conducidos). Si la entrada gira a ${n1} rpm, calcula la velocidad de salida.`,answer:ans,answerType:'number',unit:'rpm',steps:['Las relaciones de cada etapa se multiplican.',`nₛ=${n1}×(${a}/${b})×(${c}/${d})=${ans} rpm.`,'En dos engranes exteriores el sentido final coincide con el de entrada.']});
+ }
+ if(type==='gas8'){
+   const P1=pick([2,4,8]),V1=pick([5,10,15]),P2=pick([1,2,4]),ans=P1*V1/P2;
+   Object.assign(ex,{prompt:`Gas ideal a temperatura constante: p₁(abs)=${P1} bar y V₁=${V1} L. Si p₂(abs)=${P2} bar, calcula V₂ en litros.`,answer:ans,answerType:'number',unit:'L',steps:['Ley de Boyle: p₁V₁=p₂V₂.',`V₂=${P1}·${V1}/${P2}=${ans} L.`]});
+ }
+ if(type==='valvulas8'){
+   const A=integer(0,1),B=integer(0,1),mode=pick(['OR','AND']),ans=mode==='OR'?A|B:A&B;
+   Object.assign(ex,{prompt:`Válvula neumática lógica ${mode} con A=${A} y B=${B}. ¿Sale señal 0 o 1?`,answer:String(ans),answerType:'text',unit:'bit',steps:[mode==='OR'?'OR: basta cualquiera de las entradas activas.':'AND: se requieren ambas entradas activas.',`Salida = ${ans}.`]});
+ }
+ if(type==='traccion9'){
+   const F=pick([1000,2000,5000]),A=pick([50,100,200]),L=pick([100,300,500]),E=pick([200000,210000]),ans=F*L/(A*E);
+   Object.assign(ex,{prompt:`Barra elástica axial: F=${F} N, A₀=${A} mm², longitud ${L} mm, E=${E} MPa. Calcula el alargamiento en mm.`,answer:ans,answerType:'number',unit:'mm',steps:['Se supone comportamiento elástico lineal.',`ΔL=F·L/(A·E)=${F}·${L}/(${A}·${E})=${ans} mm.`]});
+ }
+ if(type==='dimension9'){
+   const F=pick([10000,20000,40000]),limit=pick([100,200]),ans=Math.sqrt(4*F/(Math.PI*limit));
+   Object.assign(ex,{prompt:`Una barra circular admite σ=${limit} MPa y soporta F=${F} N. Ignora el alargamiento. ¿Cuál es el diámetro mínimo en mm?`,answer:ans,answerType:'number',unit:'mm',tolerance:0.03,steps:['A_mín=F/σ_adm y A=πd²/4.',`d=√(4·${F}/(π·${limit}))=${ans} mm.`]});
+ }
+ if(type==='consumo10'){
+   const P=pick([500,1000,1500]),h=pick([2,4,6]),days=pick([10,20,30]),ans=P*h*days/1000;
+   Object.assign(ex,{prompt:`Un equipo consume ${P} W durante ${h} h/día, ${days} días. ¿Cuántos kWh consume?`,answer:ans,answerType:'number',unit:'kWh',steps:['E=P·t, con potencia en kW.',`E=${P}/1000·${h}·${days}=${ans} kWh.`]});
+ }
+ if(type==='caida10'){
+   const L=pick([10,20,30]),I=pick([5,10,20]),S=pick([2.5,4,6]),rho=.017,ans=2*rho*L*I/S;
+   Object.assign(ex,{prompt:`Línea monofásica resistiva: longitud solo ida ${L} m, I=${I} A, S=${S} mm², ρ=${rho} Ω·mm²/m. Calcula ΔU aproximada en voltios.`,answer:ans,answerType:'number',unit:'V',steps:['La corriente circula por ida y retorno.',`ΔU=2ρLI/S=2·${rho}·${L}·${I}/${S}=${ans} V.`]});
+ }
+ if(type==='lazo11'){
+   const G=pick([2,3,4]),H=pick([.1,.2,.25]),ans=G/(1+G*H);
+   Object.assign(ex,{prompt:`Ganancia directa G=${G}, retorno H=${H}, realimentación negativa. Calcula la ganancia del lazo cerrado.`,answer:ans,answerType:'number',unit:'ganancia',steps:['Para un sumador con realimentación negativa T=G/(1+GH).',`T=${G}/(1+${G}·${H})=${ans}.`,'El resultado no basta para demostrar estabilidad dinámica.']});
+ }
+ if(type==='routh11'){
+   const a=2,b=pick([3,5,7]),c=pick([3,6]),d=pick([1,2,3]),ans=b*c>a*d?'ESTABLE':'NO ESTABLE';
+   Object.assign(ex,{prompt:`Para p(s)=${a}s³+${b}s²+${c}s+${d}, indica ESTABLE o NO ESTABLE según Routh (sin casos singulares).`,answer:ans,answerType:'text',unit:'clasificación',steps:['La primera columna es [a,b,(bc−ad)/b,d].',`bc−ad=${b}·${c}−${a}·${d}=${b*c-a*d}.`,`Resultado ${ans}.`]});
+ }
+ if(type==='primera12'){
+   const Q=pick([100,500,1000]),W=pick([-100,50,200]),ans=Q-W;
+   Object.assign(ex,{prompt:`Sistema cerrado: recibe calor Q=${Q} J y realiza trabajo firmado W=${W} J (positivo si sale del sistema). Calcula ΔU en J.`,answer:ans,answerType:'number',unit:'J',steps:['Primer principio: ΔU=Q−W.',`ΔU=${Q}−(${W})=${ans} J.`]});
+ }
+ if(type==='carnot12'){
+   const Th=pick([400,500,600]),Tc=pick([200,250,300]),ans=100*(1-Tc/Th);
+   Object.assign(ex,{prompt:`Máquina térmica reversible entre ${Th} K y ${Tc} K. ¿Cuál es el rendimiento máximo en %?`,answer:ans,answerType:'number',unit:'%',steps:['η_C=1−Tfría/Tcaliente.',`η=100·(1−${Tc}/${Th})=${ans} %.`]});
+ }
+ if(type==='onda13'){
+   const Vrms=pick([120,230,240]),ans=Vrms*Math.SQRT2;
+   Object.assign(ex,{prompt:`Una tensión senoidal tiene valor eficaz ${Vrms} V. Calcula el valor máximo (pico) en V.`,answer:ans,answerType:'number',unit:'V',tolerance:.03,steps:['V_ef=V_máx/√2.',`V_máx=${Vrms}·√2=${ans} V.`]});
+ }
+ if(type==='asincrono13'){
+   const poles=pick([2,4,6]),f=50,ns=120*f/poles,nr=ns*pick([.9,.95,.98]),ans=100*(ns-nr)/ns;
+   Object.assign(ex,{prompt:`Motor asíncrono a ${f} Hz con ${poles} polos y velocidad de rotor ${nr} rpm. Calcula el deslizamiento en %.`,answer:ans,answerType:'number',unit:'%',steps:[`n_s=120·${f}/${poles}=${ns} rpm.`,`s=100·(${ns}−${nr})/${ns}=${ans} %.`]});
  }
  return ex;
 }
