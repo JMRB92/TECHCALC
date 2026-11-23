@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {DEFAULTS,calculate,renderCalculatorForm,renderResult} from '../js/calculators.js';
+import {TOOLS} from '../js/catalog.js';
+test('Todas las herramientas activas calculan con entradas por defecto y explican pasos',()=>{for(const tool of TOOLS){const r=calculate(tool.id,{...DEFAULTS[tool.id]},3);assert.ok(r.value,tool.id);assert.ok(r.formula,tool.id);assert.ok(r.steps.length>=2,tool.id);assert.match(renderResult(r),/Guardar en historial/);assert.match(renderCalculatorForm(tool.id,DEFAULTS[tool.id]),/Calcular y explicar/);}});
+test('Función booleana compara y detecta equivalencia',()=>{const r=calculate('boolean',{...DEFAULTS.boolean,mode:'comparar'});assert.equal(r.value,'Equivalentes');});
+test('Editor guiado de dos puertas y condiciones industriales',()=>{const a=calculate('gates',{...DEFAULTS.gates,mode:'editor',gate1:'Y',gate2:'O',A:'1',B:'0',C:'1'});assert.equal(a.value,'1');assert.match(a.extra,/Circuito combinacional/);const b=calculate('gates',{...DEFAULTS.gates,mode:'condiciones',rule:'y_no',A:'1',B:'1'});assert.equal(b.value,'0');});
+test('Síntesis NAND/NOR y flancos',()=>{const r=calculate('gates',{...DEFAULTS.gates,mode:'universales'});assert.match(r.value,/Equivalencia/);const s=calculate('gates',{...DEFAULTS.gates,mode:'senal'});assert.match(s.value,/2 asc/);});
+test('Rendimiento, despeje inverso y nombres en castellano',()=>{const r=calculate('potencia',{...DEFAULTS.potencia,mode:'rendimiento',effUnknown:'efficiency'});assert.equal(r.value,'0,8');assert.match(r.formula,/η/);});
+test('Las entradas erróneas de herramientas lanzan mensajes específicos',()=>{assert.throws(()=>calculate('karnaugh',{...DEFAULTS.karnaugh,ones:'1,1'}),/repetidos/);assert.throws(()=>calculate('poleas',{...DEFAULTS.poleas,D1:'0'}),/mayor que cero/);assert.throws(()=>calculate('bases',{...DEFAULTS.bases,number:'G'}),/válido|dígito/i);});

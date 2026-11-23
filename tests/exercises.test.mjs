@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {TYPES,newExercise,checkAnswer} from '../js/exercises.js';
+test('Todos los tipos generan soluciones verificables y reproducibles',()=>{for(const type of TYPES){for(let seed=1;seed<50;seed++){const a=newExercise(type.id,seed),b=newExercise(type.id,seed);assert.deepEqual(a,b);const answer=a.answerType==='number'?String(a.answer):a.answer;const r=checkAnswer(a,answer);assert.equal(r.correct,true,`${type.id} ${seed}: ${r.reason}`);assert.ok(a.steps.length>=2);}}});
+test('Entrada incorrecta y casos límites de autocorrección',()=>{const ex=newExercise('poleas',22);assert.equal(checkAnswer(ex,'nada').valid,false);assert.equal(checkAnswer(ex,ex.answer+100).correct,false);assert.equal(checkAnswer(newExercise('puertas',32),'').valid,false);});
