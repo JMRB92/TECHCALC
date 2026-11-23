@@ -2,6 +2,18 @@ import {bcd,sevenSegments,multiplexer,arithmetic,compareBinary,rsLatch,flipFlop,
 import {minimizeBoolean,truthTable,gateValue} from './logic.js';
 import {EXAMPLES,compileNetwork,evaluateNetwork} from './network.js';
 export const TYPES=[
+ {id:'ohm3',title:'Ley de Ohm',block:3},
+ {id:'resistencias3',title:'Resistencias equivalentes',block:3},
+ {id:'mallas3',title:'Dos mallas de corriente continua',block:3},
+ {id:'motorcc4',title:'Fuerza contraelectromotriz',block:4},
+ {id:'arranque4',title:'Arranque de motores CC',block:4},
+ {id:'rendimiento4',title:'Rendimiento de un motor CC',block:4},
+ {id:'palanca5',title:'Regla de la palanca',block:5},
+ {id:'diagrama5',title:'Interpolación de diagramas',block:5},
+ {id:'hierro5',title:'Microconstituyentes en un acero',block:5},
+ {id:'tiempo6',title:'Logaritmos de tiempo TTT',block:6},
+ {id:'estancia6',title:'Permanencia isotérmica TTT',block:6},
+ {id:'tratamientos6',title:'Identificar tratamientos térmicos',block:6},
  {id:'bcd2',title:'Códigos BCD y siete segmentos',block:2},
  {id:'mux2',title:'Multiplexores de dos y cuatro canales',block:2},
  {id:'suma2',title:'Sumas y restas binarias',block:2},
@@ -23,6 +35,54 @@ export function newExercise(type,seed){
  if(!TYPES.some(t=>t.id===type))throw Error('Tipo de ejercicio desconocido.');
  const r=generator(seed);const pick=(a)=>a[Math.floor(r()*a.length)];const integer=(min,max)=>Math.floor(r()*(max-min+1))+min;
  let ex={id:`${type}-${seed}`,kind:type,seed,source:'Ejercicio original de TECHCALC · datos variables',tolerance:0.005};
+ if(type==='ohm3'){
+   const R=pick([4,6,8,10,12]),I=integer(1,10),U=R*I;
+   Object.assign(ex,{prompt:`Un resistor de ${R} Ω está conectado a ${U} V de corriente continua. Calcula la intensidad en amperios.`,answer:I,answerType:'number',unit:'A',steps:[`Ley de Ohm: I=U/R.`,`Sustituir: ${U}/${R}.`,`I=${I} A.`]});
+ }
+ if(type==='resistencias3'){
+   const R1=pick([10,15,20,30]),R2=pick([10,20,30,40]),mode=pick(['serie','paralelo']),ans=mode==='serie'?R1+R2:R1*R2/(R1+R2);
+   Object.assign(ex,{prompt:`Dos resistencias de ${R1} Ω y ${R2} Ω están conectadas en ${mode}. Calcula la resistencia equivalente en Ω.`,answer:ans,answerType:'number',unit:'Ω',steps:[mode==='serie'?'En serie se suman las resistencias.':'En paralelo se suman sus inversas.',mode==='serie'?`R_eq=${R1}+${R2}=${ans} Ω.`:`R_eq=${R1}·${R2}/(${R1}+${R2})=${ans} Ω.`]});
+ }
+ if(type==='mallas3'){
+   const R1=10,R2=10,Rc=5,E1=pick([20,40]),E2=pick([0,10]),D=(R1+Rc)*(R2+Rc)-Rc**2,ans=(E1*(R2+Rc)+Rc*E2)/D;
+   Object.assign(ex,{prompt:`Dos mallas horarias: R1=${R1} Ω, R2=${R2} Ω, resistencia común Rc=${Rc} Ω, fuentes firmadas E1=${E1} V, E2=${E2} V. Calcula I1 (A).`,answer:ans,answerType:'number',unit:'A',steps:[`Primera malla: ${R1+Rc}·I1−${Rc}·I2=${E1}.`,`Segunda: −${Rc}·I1+${R2+Rc}·I2=${E2}.`,`Por Cramer, I1=(${E1}·${R2+Rc}+${Rc}·${E2})/${D}=${ans} A.`]});
+ }
+ if(type==='motorcc4'){
+   const U=pick([120,230]),I=pick([10,20]),Ra=pick([.3,.5,.6]),drop=2,E=U-I*Ra-drop;
+   Object.assign(ex,{prompt:`Motor CC serie, corriente inducido=${I} A, resistencia total del circuito del inducido ${Ra} Ω, tensión U=${U} V y caída de escobillas ${drop} V. Calcula la f.c.e.m. E.`,answer:E,answerType:'number',unit:'V',steps:[`E = U − I_a·R − U_esc.`,`E=${U}−${I}·${Ra}−${drop}=${E} V.`]});
+ }
+ if(type==='arranque4'){
+   const U=pick([100,120,200,240]),Ri=pick([.2,.4,.5]),maxI=pick([20,40,50]),ans=Math.max(0,U/maxI-Ri);
+   Object.assign(ex,{prompt:`Motor CC en reposo con U=${U} V, resistencia interna ${Ri} Ω y corriente máxima admisible ${maxI} A (sin caída de escobillas). ¿Qué resistencia externa mínima exige el modelo?`,answer:ans,answerType:'number',unit:'Ω',steps:['En arranque E≈0.','Rtotal≥U/Imax.',`Rext=max(0, ${U}/${maxI}−${Ri})=${ans} Ω.`]});
+ }
+ if(type==='rendimiento4'){
+   const U=pick([120,220,230]),I=pick([10,15,20]),eta=pick([.6,.7,.8]),Pout=U*I*eta;
+   Object.assign(ex,{prompt:`Un motor CC absorbe U=${U} V e I=${I} A. Entrega al eje ${Pout} W. ¿Cuál es su rendimiento en %?`,answer:100*eta,answerType:'number',unit:'%',steps:[`Pabs=${U}·${I}=${U*I} W.`,`η=Pútil/Pabs=${Pout}/${U*I}=${eta}.`,`Rendimiento=${100*eta} %.`]});
+ }
+ if(type==='palanca5'){
+   const Ca=pick([10,20]),Cb=pick([60,80]),Co=pick([30,40,50]),fa=(Cb-Co)/(Cb-Ca),ans=fa*100;
+   Object.assign(ex,{prompt:`Aleación bifásica en equilibrio: Cα=${Ca} %, Cβ=${Cb} %, composición global C₀=${Co} %. Calcula el porcentaje en masa de fase α.`,answer:ans,answerType:'number',unit:'%',steps:['La regla de la palanca emplea el segmento opuesto.',`fα=(${Cb}−${Co})/(${Cb}−${Ca})=${fa}.`,`Porcentaje fase α=${ans} %.`]});
+ }
+ if(type==='diagrama5'){
+   const x=pick([10,30,50,70,90]),table=[[0,1200],[20,1170],[40,1115],[60,1045],[80,945],[100,835]],i=Math.floor(x/20),ans=table[i][1]+(table[i+1][1]-table[i][1])*(x-table[i][0])/(table[i+1][0]-table[i][0]);
+   Object.assign(ex,{prompt:`Según la tabla del problema 4 del Volumen I (valores de línea líquidus), T_L(${table[i][0]} % A)=${table[i][1]} °C y T_L(${table[i+1][0]} % A)=${table[i+1][1]} °C. Interpola linealmente T_L a ${x} % A.`,answer:ans,answerType:'number',unit:'°C',steps:['Interpolación lineal entre las composiciones tabuladas.',`T_L=${table[i][1]}+(${table[i+1][1]}−${table[i][1]})·(${x}−${table[i][0]})/${table[i+1][0]-table[i][0]}=${ans} °C.`]});
+ }
+ if(type==='hierro5'){
+   const Ce=.76,Ca=.022,C=pick([.2065,.391,.5755]),ans=100*(C-Ca)/(Ce-Ca);
+   Object.assign(ex,{prompt:`Acero hipoeutectoide (modelo Fe−Fe₃C, equilibrio próximo al eutectoide): Cα=${Ca} %, Ce=${Ce} %, C0=${C} %. Calcula % en masa de perlita.`,answer:ans,answerType:'number',unit:'%',steps:['En el modelo hipoeutectoide, el porcentaje de perlita se obtiene por la regla de la palanca.',`f_perlita=(${C}−${Ca})/(${Ce}−${Ca}).`,`% perlita=${ans} %.`]});
+ }
+ if(type==='tiempo6'){
+   const power=pick([1,2,3,4]),t=10**power;
+   Object.assign(ex,{prompt:`En el eje temporal de un TTT, ¿qué valor tiene x=log₁₀(t/1s) para t=${t} s?`,answer:power,answerType:'number',unit:'log₁₀(s)',steps:[`x=log₁₀(${t})=${power}.`,'Se utiliza el tiempo en segundos y solo t>0.']});
+ }
+ if(type==='estancia6'){
+   const t=pick([2,100,1000]);const ans=t<8?'ANTES':t<800?'ENTRE':'DESPUÉS';
+   Object.assign(ex,{prompt:`TTT didáctico a 600 °C: transformación comienza a 8 s y termina a 800 s. Permanencia isotérmica ${t} s. Responde ANTES, ENTRE o DESPUÉS según el tiempo tabulado.`,answer:ans,answerType:'text',unit:'estado',steps:[`Comparar t=${t} s con inicio=8 s y fin=800 s.`,`Resultado=${ans}.`,'No se puede obtener el porcentaje transformado solo con ambos límites.']});
+ }
+ if(type==='tratamientos6'){
+   const pair=pick([['TEMPLE','austenización y enfriamiento rápido'],['REVENIDO','calentamiento controlado del acero previamente templado'],['RECOCIDO','calentamiento apropiado con enfriamiento generalmente lento'],['NORMALIZADO','calentamiento adecuado y enfriamiento al aire']]);
+   Object.assign(ex,{prompt:`Identifica el tratamiento asociado al procedimiento general «${pair[1]}». Escribe TEMPLE, REVENIDO, RECOCIDO o NORMALIZADO.`,answer:pair[0],answerType:'text',unit:'tratamiento',steps:[`La definición didáctica corresponde a ${pair[0]}.`,'La microestructura concreta depende de la aleación y de los parámetros térmicos.']});
+ }
  if(type==='bcd2'){
    const digit=integer(0,9),mode=pick(['bcd','segmentos']),variant=pick(['libro','convencional']);
    if(mode==='bcd')Object.assign(ex,{prompt:`Convierte el dígito decimal ${digit} a BCD 8421. Escribe cuatro bits.`,answer:bcd(digit),answerType:'text',unit:'BCD',steps:[`Dígito ${digit}; pesos 8, 4, 2 y 1.`,`BCD=${bcd(digit)}.`]});

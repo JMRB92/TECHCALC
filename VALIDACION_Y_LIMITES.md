@@ -1,44 +1,35 @@
-# TECHCALC v1.03 — Informe de validación
+# Informe técnico de validación — TECHCALC v1.07
 
-## 1. Pruebas realizadas
+**Fecha:** 23 de noviembre de 2026.
 
-**48 grupos automáticos correctos; 0 fallos** con `node --test tests/*.test.mjs`.
+## 1. Pruebas de unidad y matemáticas
 
-Incluyen los 35 grupos de la v1.02 y 13 grupos nuevos que revisan:
+- 48 grupos heredados de la v1.03, incluyendo lógica, circuitos combinacionales, binarios, redes, Karnaugh, transmisión mecánica e interfaz.
+- 5 grupos para el Bloque 3: ley de Ohm, resistencias, nudos, dos mallas, conversiones y errores.
+- 5 grupos para el Bloque 4: excitaciones, arranque, potencia de eje, equilibrio/par motor y ecuación del problema 13.
+- 4 grupos para el Bloque 5: regla de palanca, interpolación de un diagrama de volumen I, microconstituyentes Fe–C y curva temporal.
+- 4 grupos para el Bloque 6: tabla TTT, clasificación isotérmica, guía de tratamientos y logaritmos.
+- 4 grupos de ejercicios nuevos (12 familias, 120 semillas por familia): **1.440 ejercicios generados y autocorregidos**, deterministas.
 
-- BCD 8421 y decodificador: diez dígitos válidos; códigos no válidos rechazados.
-- Diez patrones exactos de siete segmentos del volumen I, incluyendo las variantes de 6 y 9 y la inversión de polaridad.
-- Multiplexores de 2 y 4 canales con todas las combinaciones y selectores; demultiplexores.
-- Semisumador, sumador completo, semirrestador y restador completo de un bit.
-- **Suma y resta exhaustiva de hasta cuatro bits** (con/sin acarreo y préstamo de entrada) cotejadas con aritmética entera, incluida condición de desbordamiento.
-- Comparadores, biestables RS NOR/NAND, JK/D/T y flancos de reloj.
-- Cronogramas de flancos, conservación y recuperación de estados RS prohibidos.
-- Contadores módulo N y registros de desplazamiento.
-- Inicialización y renderizado de todas las calculadoras existentes.
-- **Siete familias de ejercicios del Bloque 2**, 80 semillas por familia con autocorrección.
+**Total: 70 grupos ejecutados y 70 correctos, 0 fallos.** El recuento de casos generados no es equivalente a una auditoría científica de 1.440 problemas originales.
 
-**Prueba gráfica en Chromium:** interfaz cargada en memoria, sin servidor, a 1440 px (escritorio) y 390 px (móvil). Comprobados cálculo de BCD, cambio de RS NOR a NAND, condición prohibida, cronogramas, aritmética, historial, generación de ejercicios y ausencia de desplazamiento horizontal de página.
+## 2. Prueba de interfaz Chromium
 
-## 2. Restricciones de entorno / pendientes en equipo real
+Se abrieron los módulos ES desde un documento con import-map incrustado en memoria, para evitar las restricciones de navegación local de este entorno, con Chromium real a 390 px y 1440 px.
 
-- El navegador disponible en el entorno bloquea visitas a URL locales (`ERR_BLOCKED_BY_ADMINISTRATOR`). Se utilizó la versión embebida en memoria para las pruebas visuales, no un sitio desplegado.
-- **No** se ha validado la publicación final en GitHub Pages ni los caminos relativos en ese dominio.
-- **No** se ha validado la instalación, actualización y funcionamiento sin red de la PWA en Android/iOS.
-- **No** se ha inspeccionado un PDF final creado mediante el diálogo del sistema; solo el procedimiento de impresión diseñado.
-- **No** se ha realizado auditoría integral de accesibilidad con lector de pantalla.
-- Persistencia de historial/favoritos con almacenamiento del dominio real pendiente de comprobar.
-- No hay simulación de hardware a nivel físico; cronogramas, contadores y biestables son modelos discretos académicos.
+Se comprobaron 18 herramientas nuevas con sus valores iniciales, envío de formulario y procedimiento; cambios de tipo de excitación en motor CC; detección de red de nudos singular; SVG de TTT; orden de los 13 bloques en las páginas Inicio, Bloques, Calculadoras y selector rápido; grupos de ejercicios por número; acordeones accesibles mediante `<details>`; diálogo `window.print()` y presencia del gráfico en el documento de impresión. No se observaron errores de JavaScript ni desbordamientos horizontales de la página.
 
-## 3. Alcance documental
+Las comprobaciones de navegador en memoria **no equivalen** a desplegar en GitHub Pages y navegar en producción.
 
-El bloque está basado en las familias de problemas de *Problemas de Tecnología Industrial*, volumen I, páginas 47–66, con la auditoría de sus 12 problemas combinacionales y 4 secuenciales. Los ejemplos utilizados en pruebas son independientes o provienen de las tablas verificadas. **No** se afirma una comprobación exhaustiva de cada circuito, cronograma o transitorio físico de las fuentes históricas.
+## 3. Limitaciones explícitas
 
-Especial atención a:
+- **Bloque 3:** nudos R/I/V a tierra y dos mallas definidas; no hay editor topológico general de SPICE, superposición de fuentes dependientes ni fuentes ideales arbitrarias entre nodos. Thévenin admite parámetros ya conocidos.
+- **Bloque 4:** excitación según ramas, régimen, arranque ideal y curva lineal de par. No existe simulación térmica, saturación magnética, motores compound arbitrarios ni simulación gráfica no lineal de todos los problemas originales.
+- **Bloque 5:** diagramas tabulados e interpolación lineal, no lectura inteligente de cualquier imagen. El acero Fe–C es modelo simplificado de equilibrio, no predice tratamiento industrial.
+- **Bloque 6:** TTT isotérmico; no predice CCT, dureza, cinética ni fracciones en tiempos intermedios sin curva de transformación completa. La tabla inicial es de ejemplo, no una transcripción de las tablas originales.
+- La fuente documental global contiene problemas todavía pendientes de comprobación exhaustiva, porque se había acordado aplazar esa auditoría.
+- No se ha verificado en el entorno la instalación PWA offline en dispositivo, la persistencia real tras actualizaciones en GitHub Pages ni el PDF final generado por Chrome/Firefox/Android. Todo ello forma parte de las pruebas de usuario.
 
-1. RS de la página 61: el esquema y la tabla emplean convenciones distintas; la app las separa.
-2. Siete segmentos de la página 51: el 6 sin segmento a y el 9 sin segmento d son patrones del libro; puede escogerse el convencional.
-3. Códigos BCD inválidos, entradas no seleccionadas en MUX y estados indiferentes de Karnaugh son situaciones conceptualmente diferentes.
+## 4. Criterio de publicación
 
-## 4. Criterio de uso
-
-Esta versión se puede usar como **piloto didáctico** para comprobar los módulos implementados. No debe presentarse como simulador temporal de hardware electrónico real ni como aplicación completa de los trece bloques.
+La versión es apta para un **piloto educativo**, con los modelos delimitados y la validación automatizada descrita. No debe presentarse como solución universal de todos los problemas de Tecnología Industrial ni como instrumento de certificación técnica.

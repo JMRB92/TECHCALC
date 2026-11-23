@@ -6,7 +6,7 @@ import {TYPES,newExercise,checkAnswer} from '../js/exercises.js';
 import {bit,bcd,encoder,decoder,sevenSegments,BOOK_SEGMENTS,STANDARD_SEGMENTS,multiplexer,demultiplexer,halfAdder,fullAdder,halfSubtractor,fullSubtractor,arithmetic,compareBinary,rsLatch,flipFlop,simulateWave,counter,shiftRegister,binary} from '../js/digital2.js';
 const book=['1111110','0110000','1101101','1111001','0110011','1011011','0011111','1110000','1111111','1110011'];
 test('El catálogo tiene 13 bloques y 7 herramientas reales del bloque 2 con teoría',()=>{
- assert.equal(BLOCKS.length,13);assert.equal(TOOLS.filter(t=>t.block===2).length,7);assert.equal(TOOLS.length,16);assert.ok(SECTIONS[2].length>=9);
+ assert.equal(BLOCKS.length,13);assert.equal(TOOLS.filter(t=>t.block===2).length,7);assert.ok(TOOLS.length>=16);assert.ok(SECTIONS[2].length>=9);
 });
 test('BCD y codificador 10→4 para todas las entradas originales',()=>{
  for(let n=0;n<=9;n++){assert.equal(bcd(n),binary(n,4));assert.equal(encoder(n).code,bcd(n));assert.equal(decoder(bcd(n)).digit,n);assert.equal(decoder(bcd(n)).outputs.reduce((a,b)=>a+b,0),1);}

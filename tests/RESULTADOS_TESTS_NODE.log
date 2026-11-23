@@ -1,0 +1,430 @@
+TAP version 13
+# Subtest: Bloque 3: ley de Ohm en los tres despejes y energía
+ok 1 - Bloque 3: ley de Ohm en los tres despejes y energía
+  ---
+  duration_ms: 28.614748
+  type: 'test'
+  ...
+# Subtest: Bloque 3: serie, paralelo, distribución y balance
+ok 2 - Bloque 3: serie, paralelo, distribución y balance
+  ---
+  duration_ms: 1.603652
+  type: 'test'
+  ...
+# Subtest: Bloque 3: nodos reales y matrices singulares
+ok 3 - Bloque 3: nodos reales y matrices singulares
+  ---
+  duration_ms: 3.328145
+  type: 'test'
+  ...
+# Subtest: Bloque 3: mallas y transformaciones
+ok 4 - Bloque 3: mallas y transformaciones
+  ---
+  duration_ms: 1.274628
+  type: 'test'
+  ...
+# Subtest: Bloque 3: errores físicos y numéricos
+ok 5 - Bloque 3: errores físicos y numéricos
+  ---
+  duration_ms: 0.70208
+  type: 'test'
+  ...
+# Subtest: Bloque 4: motor derivación distingue corriente de línea y de inducido
+ok 6 - Bloque 4: motor derivación distingue corriente de línea y de inducido
+  ---
+  duration_ms: 26.230868
+  type: 'test'
+  ...
+# Subtest: Bloque 4: motor serie e independiente
+ok 7 - Bloque 4: motor serie e independiente
+  ---
+  duration_ms: 2.919943
+  type: 'test'
+  ...
+# Subtest: Bloque 4: reóstato y potencia útil
+ok 8 - Bloque 4: reóstato y potencia útil
+  ---
+  duration_ms: 1.287767
+  type: 'test'
+  ...
+# Subtest: Bloque 4: estabilidad y autoarranque independientes
+ok 9 - Bloque 4: estabilidad y autoarranque independientes
+  ---
+  duration_ms: 0.703815
+  type: 'test'
+  ...
+# Subtest: Bloque 4: ecuación cuadrática del problema 13, sin redondeo prematuro
+ok 10 - Bloque 4: ecuación cuadrática del problema 13, sin redondeo prematuro
+  ---
+  duration_ms: 0.938523
+  type: 'test'
+  ...
+# Subtest: Bloque 5: regla de palanca conserva masa y composición
+ok 11 - Bloque 5: regla de palanca conserva masa y composición
+  ---
+  duration_ms: 19.964407
+  type: 'test'
+  ...
+# Subtest: Bloque 5: interpolación tabulada del volumen I problema 4
+ok 12 - Bloque 5: interpolación tabulada del volumen I problema 4
+  ---
+  duration_ms: 1.923427
+  type: 'test'
+  ...
+# Subtest: Bloque 5: separación microconstituyentes y fases ferrita/cementita
+ok 13 - Bloque 5: separación microconstituyentes y fases ferrita/cementita
+  ---
+  duration_ms: 0.514341
+  type: 'test'
+  ...
+# Subtest: Bloque 5: curva por tramos y mesetas declaradas
+ok 14 - Bloque 5: curva por tramos y mesetas declaradas
+  ---
+  duration_ms: 0.524083
+  type: 'test'
+  ...
+# Subtest: Bloque 6: TTT ejes logarítmicos con tiempos iniciales positivos
+ok 15 - Bloque 6: TTT ejes logarítmicos con tiempos iniciales positivos
+  ---
+  duration_ms: 3.064228
+  type: 'test'
+  ...
+# Subtest: Bloque 6: permanencia antes, entre y después del fin tabulado
+ok 16 - Bloque 6: permanencia antes, entre y después del fin tabulado
+  ---
+  duration_ms: 0.898101
+  type: 'test'
+  ...
+# Subtest: Bloque 6: guías sin predecir porcentajes microestructurales
+ok 17 - Bloque 6: guías sin predecir porcentajes microestructurales
+  ---
+  duration_ms: 0.435302
+  type: 'test'
+  ...
+# Subtest: Bloque 6: tiempo ↔ logaritmo decimal
+ok 18 - Bloque 6: tiempo ↔ logaritmo decimal
+  ---
+  duration_ms: 19.60534
+  type: 'test'
+  ...
+# Subtest: Todas las herramientas activas calculan con entradas por defecto y explican pasos
+ok 19 - Todas las herramientas activas calculan con entradas por defecto y explican pasos
+  ---
+  duration_ms: 78.815938
+  type: 'test'
+  ...
+# Subtest: Función booleana compara y detecta equivalencia
+ok 20 - Función booleana compara y detecta equivalencia
+  ---
+  duration_ms: 1.405446
+  type: 'test'
+  ...
+# Subtest: Editor guiado de dos puertas y condiciones industriales
+ok 21 - Editor guiado de dos puertas y condiciones industriales
+  ---
+  duration_ms: 1.272846
+  type: 'test'
+  ...
+# Subtest: Síntesis NAND/NOR y flancos
+ok 22 - Síntesis NAND/NOR y flancos
+  ---
+  duration_ms: 2.18241
+  type: 'test'
+  ...
+# Subtest: Rendimiento, despeje inverso y nombres en castellano
+ok 23 - Rendimiento, despeje inverso y nombres en castellano
+  ---
+  duration_ms: 0.83477
+  type: 'test'
+  ...
+# Subtest: Las entradas erróneas de herramientas lanzan mensajes específicos
+ok 24 - Las entradas erróneas de herramientas lanzan mensajes específicos
+  ---
+  duration_ms: 1.176748
+  type: 'test'
+  ...
+# Subtest: El catálogo tiene 13 bloques y 7 herramientas reales del bloque 2 con teoría
+ok 25 - El catálogo tiene 13 bloques y 7 herramientas reales del bloque 2 con teoría
+  ---
+  duration_ms: 1.93345
+  type: 'test'
+  ...
+# Subtest: BCD y codificador 10→4 para todas las entradas originales
+ok 26 - BCD y codificador 10→4 para todas las entradas originales
+  ---
+  duration_ms: 3.24564
+  type: 'test'
+  ...
+# Subtest: Los diez patrones a–g del volumen I, incluida la variante del 6 y el 9
+ok 27 - Los diez patrones a–g del volumen I, incluida la variante del 6 y el 9
+  ---
+  duration_ms: 2.23746
+  type: 'test'
+  ...
+# Subtest: Multiplexores 2→1 y 4→1 y demultiplexores en todos los selectores
+ok 28 - Multiplexores 2→1 y 4→1 y demultiplexores en todos los selectores
+  ---
+  duration_ms: 5.090493
+  type: 'test'
+  ...
+# Subtest: Semisumadores, sumadores completos, semirrestadores y restadores completos
+ok 29 - Semisumadores, sumadores completos, semirrestadores y restadores completos
+  ---
+  duration_ms: 1.03787
+  type: 'test'
+  ...
+# Subtest: Aritmética sin signo exhaustiva hasta cuatro bits: resultados, acarreos y préstamos
+ok 30 - Aritmética sin signo exhaustiva hasta cuatro bits: resultados, acarreos y préstamos
+  ---
+  duration_ms: 19.363713
+  type: 'test'
+  ...
+# Subtest: Comparadores de un bit y de 1 a 8 bits sin signo
+ok 31 - Comparadores de un bit y de 1 a 8 bits sin signo
+  ---
+  duration_ms: 1.127426
+  type: 'test'
+  ...
+# Subtest: RS NOR activo alto y RS NAND activo bajo en cada combinación
+ok 32 - RS NOR activo alto y RS NAND activo bajo en cada combinación
+  ---
+  duration_ms: 0.647738
+  type: 'test'
+  ...
+# Subtest: Biestables D, T y JK, flancos y memoria
+ok 33 - Biestables D, T y JK, flancos y memoria
+  ---
+  duration_ms: 1.06259
+  type: 'test'
+  ...
+# Subtest: Cronogramas discretos: D en flancos y RS con estado prohibido y recuperación
+ok 34 - Cronogramas discretos: D en flancos y RS con estado prohibido y recuperación
+  ---
+  duration_ms: 2.421174
+  type: 'test'
+  ...
+# Subtest: Contadores módulo 2–256, recuperación al superar el módulo, registros desplazados
+ok 35 - Contadores módulo 2–256, recuperación al superar el módulo, registros desplazados
+  ---
+  duration_ms: 1.24812
+  type: 'test'
+  ...
+# Subtest: Integración completa del Bloque 2: formularios, cálculos, soluciones y advertencias
+ok 36 - Integración completa del Bloque 2: formularios, cálculos, soluciones y advertencias
+  ---
+  duration_ms: 7.792229
+  type: 'test'
+  ...
+# Subtest: Generación determinista, autocorrección y dificultad de los ejercicios del bloque 2
+ok 37 - Generación determinista, autocorrección y dificultad de los ejercicios del bloque 2
+  ---
+  duration_ms: 37.765053
+  type: 'test'
+  ...
+# Subtest: Todos los tipos generan soluciones verificables y reproducibles
+ok 38 - Todos los tipos generan soluciones verificables y reproducibles
+  ---
+  duration_ms: 91.648328
+  type: 'test'
+  ...
+# Subtest: Entrada incorrecta y casos límites de autocorrección
+ok 39 - Entrada incorrecta y casos límites de autocorrección
+  ---
+  duration_ms: 0.489684
+  type: 'test'
+  ...
+# Subtest: La aplicación arranca, navega y presenta cálculos en castellano sin errores de renderizado
+ok 40 - La aplicación arranca, navega y presenta cálculos en castellano sin errores de renderizado
+  ---
+  duration_ms: 72.118636
+  type: 'test'
+  ...
+# Subtest: Tabla OR y formas canónicas del ejercicio original
+ok 41 - Tabla OR y formas canónicas del ejercicio original
+  ---
+  duration_ms: 6.709669
+  type: 'test'
+  ...
+# Subtest: Tabla XOR y negación posfija
+ok 42 - Tabla XOR y negación posfija
+  ---
+  duration_ms: 1.693475
+  type: 'test'
+  ...
+# Subtest: Prioridad, concatenación, paréntesis y De Morgan
+ok 43 - Prioridad, concatenación, paréntesis y De Morgan
+  ---
+  duration_ms: 1.080062
+  type: 'test'
+  ...
+# Subtest: Ninguna expresión se ejecuta como JavaScript
+ok 44 - Ninguna expresión se ejecuta como JavaScript
+  ---
+  duration_ms: 0.574515
+  type: 'test'
+  ...
+# Subtest: Mapas Gray con todos los minterminos una sola vez
+ok 45 - Mapas Gray con todos los minterminos una sola vez
+  ---
+  duration_ms: 1.088178
+  type: 'test'
+  ...
+# Subtest: Karnaugh ejemplo Σm(1,3,5,7) simplifica a C
+ok 46 - Karnaugh ejemplo Σm(1,3,5,7) simplifica a C
+  ---
+  duration_ms: 1.592273
+  type: 'test'
+  ...
+# Subtest: Karnaugh constantes y estados indiferentes
+ok 47 - Karnaugh constantes y estados indiferentes
+  ---
+  duration_ms: 0.886752
+  type: 'test'
+  ...
+# Subtest: Minimización conserva todos los estados definidos en 4 variables
+ok 48 - Minimización conserva todos los estados definidos en 4 variables
+  ---
+  duration_ms: 145.563558
+  type: 'test'
+  ...
+# Subtest: Puertas universales y conteo de flancos
+ok 49 - Puertas universales y conteo de flancos
+  ---
+  duration_ms: 1.12788
+  type: 'test'
+  ...
+# Subtest: Conversor de bases: entero, cero, negativo y grandes
+ok 50 - Conversor de bases: entero, cero, negativo y grandes
+  ---
+  duration_ms: 4.657152
+  type: 'test'
+  ...
+# Subtest: Dígitos ilegales de base
+ok 51 - Dígitos ilegales de base
+  ---
+  duration_ms: 1.088307
+  type: 'test'
+  ...
+# Subtest: Poleas con despejes inversos y unidades
+ok 52 - Poleas con despejes inversos y unidades
+  ---
+  duration_ms: 1.34276
+  type: 'test'
+  ...
+# Subtest: Conversión de velocidades rad/s y mm-cm-m
+ok 53 - Conversión de velocidades rad/s y mm-cm-m
+  ---
+  duration_ms: 0.380506
+  type: 'test'
+  ...
+# Subtest: Engranajes: n₂ y número de dientes entero
+ok 54 - Engranajes: n₂ y número de dientes entero
+  ---
+  duration_ms: 1.143107
+  type: 'test'
+  ...
+# Subtest: Tren compuesto, relación y sentido
+ok 55 - Tren compuesto, relación y sentido
+  ---
+  duration_ms: 0.978838
+  type: 'test'
+  ...
+# Subtest: Par, potencia y rendimiento
+ok 56 - Par, potencia y rendimiento
+  ---
+  duration_ms: 1.269408
+  type: 'test'
+  ...
+# Subtest: Errores físicos: entradas nulas, negativas y unidades incompatibles
+ok 57 - Errores físicos: entradas nulas, negativas y unidades incompatibles
+  ---
+  duration_ms: 0.895193
+  type: 'test'
+  ...
+# Subtest: Red NAND: su salida equivale a A·B + C en todas las entradas
+ok 58 - Red NAND: su salida equivale a A·B + C en todas las entradas
+  ---
+  duration_ms: 23.303341
+  type: 'test'
+  ...
+# Subtest: Red NOR: su salida equivale a (A+B)·C
+ok 59 - Red NOR: su salida equivale a (A+B)·C
+  ---
+  duration_ms: 2.490194
+  type: 'test'
+  ...
+# Subtest: Circuitos combinacionales admiten ramificaciones y cuatro variables
+ok 60 - Circuitos combinacionales admiten ramificaciones y cuatro variables
+  ---
+  duration_ms: 1.051764
+  type: 'test'
+  ...
+# Subtest: NO admite una sola entrada y se admiten constantes sin variables
+ok 61 - NO admite una sola entrada y se admiten constantes sin variables
+  ---
+  duration_ms: 0.179488
+  type: 'test'
+  ...
+# Subtest: Bloquear ciclos, referencias futuras y circuitos sin conexión real a F
+ok 62 - Bloquear ciclos, referencias futuras y circuitos sin conexión real a F
+  ---
+  duration_ms: 1.848914
+  type: 'test'
+  ...
+# Subtest: El validador rechaza más de doce puertas intermedias
+ok 63 - El validador rechaza más de doce puertas intermedias
+  ---
+  duration_ms: 0.227137
+  type: 'test'
+  ...
+# Subtest: El SVG es estructural y no incluye código HTML sin sanear
+ok 64 - El SVG es estructural y no incluye código HTML sin sanear
+  ---
+  duration_ms: 1.192558
+  type: 'test'
+  ...
+# Subtest: Formulario y resultado de la nueva calculadora son accesibles en castellano
+ok 65 - Formulario y resultado de la nueva calculadora son accesibles en castellano
+  ---
+  duration_ms: 2.684576
+  type: 'test'
+  ...
+# Subtest: Los ejercicios de redes son reproducibles y se autocorrigen
+ok 66 - Los ejercicios de redes son reproducibles y se autocorrigen
+  ---
+  duration_ms: 10.044121
+  type: 'test'
+  ...
+# Subtest: Bloque 3: ejercicios variables reproducibles y autocorrección
+ok 67 - Bloque 3: ejercicios variables reproducibles y autocorrección
+  ---
+  duration_ms: 54.650194
+  type: 'test'
+  ...
+# Subtest: Bloque 4: ejercicios variables reproducibles y autocorrección
+ok 68 - Bloque 4: ejercicios variables reproducibles y autocorrección
+  ---
+  duration_ms: 21.61971
+  type: 'test'
+  ...
+# Subtest: Bloque 5: ejercicios variables reproducibles y autocorrección
+ok 69 - Bloque 5: ejercicios variables reproducibles y autocorrección
+  ---
+  duration_ms: 20.042374
+  type: 'test'
+  ...
+# Subtest: Bloque 6: ejercicios variables reproducibles y autocorrección
+ok 70 - Bloque 6: ejercicios variables reproducibles y autocorrección
+  ---
+  duration_ms: 9.29755
+  type: 'test'
+  ...
+1..70
+# tests 70
+# suites 0
+# pass 70
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 794.320658

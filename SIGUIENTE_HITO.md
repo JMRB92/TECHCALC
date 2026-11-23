@@ -1,7 +1,8 @@
-# Siguiente hito — TECHCALC v1.04
+# Siguiente hito tras v1.07
 
-El Bloque 2 tiene una implementación educativa funcional con siete herramientas y pruebas matemáticas. El siguiente paso es realizar las pruebas prácticas indicadas en `GUIA_PRUEBAS_USUARIO.md`, especialmente en una URL real de GitHub Pages, antes de dar por validadas PWA/impresión/persistencia.
+1. Publicar v1.07 sustituyendo la v1.03. Realizar las 25 pruebas de la guía y reportar problemas, si aparecen.
+2. Revisar PWA offline y «Guardar como PDF» en el dominio publicado.
+3. Reanudar la auditoría pendiente de los ejercicios originales de los bloques 3–6, sobre todo curvas de motor, fases complejas y TTT verdaderos, incorporando únicamente los modelos verificables.
+4. Añadir los bloques 8–13 por módulos, con pruebas matemáticas y de interfaz para cada incremento.
 
-La siguiente ampliación de contenido debe abordar el **Bloque 3: circuitos de corriente continua**, comenzando por asociaciones de resistencias, ley de Ohm, nudos y mallas, y balances de potencia. Mantener separados los modelos ideales y los esquemas físicos. Incorporar ejercicios originales previamente contrastados.
-
-La auditoría completa de documentos del usuario permanece en segundo plano y no bloquea el desarrollo modular.
+No añadir prestaciones que aparenten resolver problemas de ingeniería fuera del dominio de las fórmulas realmente implementadas.

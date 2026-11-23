@@ -1,1 +1,1 @@
-{"name":"techcalc","version":"1.0.3","type":"module","private":true,"description":"Calculadoras educativas de Tecnología de Bachillerato","scripts":{"test":"node --test tests/*.test.mjs"}}
+{"name":"techcalc","version":"1.0.07","type":"module","private":true,"description":"Calculadoras educativas de Tecnología de Bachillerato","scripts":{"test":"node --test tests/*.test.mjs"}}

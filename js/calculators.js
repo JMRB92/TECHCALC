@@ -1,3 +1,4 @@
+import {ADVANCED_IDS,ADVANCED_DEFAULTS,advancedForm,calculateAdvanced} from './advanced-ui.js';
 import {DIGITAL_DEFAULTS,digitalForm,calculateDigital,IDS as DIGITAL_IDS} from './digital2-ui.js';
 import {esc,icon} from './view.js';
 import {convertBase,solvePulleys,solveGears,solveTrain,solveTorque,solveEfficiency,fmt} from './math.js';
@@ -6,6 +7,7 @@ import {EXAMPLES,compileNetwork,evaluateNetwork,tableNetwork,networkSvg} from '.
 
 export const DEFAULTS={
  ...DIGITAL_DEFAULTS,
+ ...ADVANCED_DEFAULTS,
  bases:{number:'173',from:'10',to:'2'},
  redes:{script:EXAMPLES.nand,A:'1',B:'0',C:'1',D:'0'},
  boolean:{mode:'tabla',expression:'A(B+C)',other:'A·B + A·C'},
@@ -25,6 +27,7 @@ const formTemplate=(contents,info='')=>`<form id="calculator-form" novalidate>${
 const speedUnit=(f,name)=>({choices:['rpm','rad/s'],value:f[name+'Unit']});
 const diamUnit=(f,name)=>({choices:['mm','cm','m'],value:f[name+'Unit']});
 export function renderCalculatorForm(id,f){
+ if(ADVANCED_IDS.includes(id))return advancedForm(id,f);
  if(DIGITAL_IDS.includes(id))return digitalForm(id,f);
  if(id==='bases')return formTemplate(field('Número entero', 'number',f.number,{hint:'Se admiten dígitos 0–9 y A–F y signo negativo.'})+field('Base de origen','from',f.from,{choices:[2,8,10,16,3,4,5,6,7,9,11,12,13,14,15].map(x=>[x,`Base ${x}`])})+field('Base de destino','to',f.to,{choices:[2,8,10,16,3,4,5,6,7,9,11,12,13,14,15].map(x=>[x,`Base ${x}`])}),'La conversión es exacta porque se realizan operaciones enteras; no hay redondeos.');
  if(id==='boolean')return formTemplate(field('Herramienta','mode',f.mode,{choices:[['tabla','Tabla de verdad y formas canónicas'],['comparar','Comparar dos funciones']]})+field('Expresión lógica F','expression',f.expression,{hint:'Ejemplos: A(B+C), !A + B, A^B, A\'·B. Y=·, O=+, NO=!.'})+(f.mode==='comparar'?field('Segunda expresión G','other',f.other):''),'Prioridad: NO → Y → XOR → O. La multiplicación implícita A(B+C) se interpreta como A·(B+C).');
@@ -66,6 +69,7 @@ function transmissionDiagram(gear=false,mode='abierta'){
 }
 
 export function calculate(id,f,digits=3){
+ if(ADVANCED_IDS.includes(id))return calculateAdvanced(id,f,digits);
  if(DIGITAL_IDS.includes(id))return calculateDigital(id,f,digits);
  if(id==='bases'){
    const out=convertBase(f.number,f.from,f.to);const text=`${f.number} (base ${f.from}) = ${out.value} (base ${f.to})`;const digits=String(f.number).replace(/^-/, '').toUpperCase();const expansion=digits.length<=12?digits.split('').map((c,i)=>`${parseInt(c,16)}×${f.from}^${digits.length-1-i}`).join(' + '):'expansión posicional de todos los dígitos';
