@@ -14,8 +14,19 @@ export const data = {
     const strings=v=>v.every(x=>typeof x==='string'&&x.length<100);
     if(!strings(obj.favoritos)||!strings(obj.recientes))throw new Error('La copia contiene identificadores incorrectos.');
     if(!obj.historial.every(x=>x&&typeof x.tool==='string'&&x.form&&typeof x.form==='object'&&!Array.isArray(x.form)))throw new Error('Historial incorrecto.');
-    data.setFavorites(obj.favoritos);data.setHistory(obj.historial.slice(0,100));data.setRecent(obj.recientes.slice(0,8));
-    const digits=Number(obj.ajustes?.digits);data.setSettings({digits:Number.isInteger(digits)&&digits>=0&&digits<=8?digits:3});
+    const digits=Number(obj.ajustes?.digits);
+    const updates=[['favorites',obj.favoritos],['history',obj.historial.slice(0,100)],['recent',obj.recientes.slice(0,8)],['settings',{digits:Number.isInteger(digits)&&digits>=0&&digits<=8?digits:3}]];
+    const old=updates.map(([key])=>[key,read(key,null)]);
+    for (const [key,value] of updates){
+      if(!write(key,value)){
+        for(const [oldKey,oldValue] of old)try{
+          if(oldValue===null)localStorage.removeItem(PREFIX+oldKey);
+          else write(oldKey,oldValue);
+        }catch{}
+        throw Error('No se pudo restaurar la copia: almacenamiento bloqueado o sin espacio. Conserva el archivo de seguridad.');
+      }
+    }
+    return true;
   }
 };
 export function downloadFile(name, content, type='application/json'){const blob=new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}

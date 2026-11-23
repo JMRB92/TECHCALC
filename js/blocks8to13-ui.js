@@ -1,3 +1,4 @@
+import {formatFinal} from './presentation.js';
 import {esc,icon} from './view.js';
 import {NEW_CALCULATORS} from './blocks8to13.js';
 export const LATER_DEFAULTS={
@@ -68,7 +69,7 @@ export function laterCalculate(id,f,digits){
  const result=NEW_CALCULATORS[id](f);
  if(typeof result.raw==='number'&&Number.isFinite(result.raw)){
   const places=Number.isInteger(digits)?Math.max(0,Math.min(8,digits)):4;
-  result.value=new Intl.NumberFormat('es-ES',{maximumFractionDigits:places}).format(result.raw);
+  result.value=formatFinal(result.raw,places);
  }
  return result;
 }

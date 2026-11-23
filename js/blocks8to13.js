@@ -8,7 +8,7 @@ const percent=(f,k)=>number(f[k],k,{min:0,max:100});
 const rate=(f,k)=>number(f[k],k,{min:0,max:1});
 const validInt=(f,k,{min=0,max=100}={})=>{const x=number(f[k],k,{min,max});if(!Number.isInteger(x))throw Error(`${k} debe ser un número entero.`);return x;};
 const fmt=(v,d=5)=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:d}).format(v);
-const done=(val,unit,formula,steps,opts={})=>out(val,unit,formula,steps,{digits:opts.digits??4,extra:opts.extra??'',warning:opts.warning??'',raw:val});
+const done=(val,unit,formula,steps,opts={})=>({...out(val,unit,formula,steps,{digits:opts.digits??4,extra:opts.extra??'',warning:opts.warning??'',raw:val}),validity:opts.validity||'valid'});
 const clamp01=x=>Math.max(0,Math.min(1,x));
 
 // BLOQUE 8
@@ -77,7 +77,7 @@ export function tensile(f){
   `σ=${fmt(F)} N / ${fmt(A)} mm² = ${fmt(sigma)} MPa.`,
   `ε=σ/E=${fmt(sigma)}/${fmt(E)}=${fmt(epsilon,9)}.`,
   `ΔL=ε·${fmt(L)} mm=${fmt(delta)} mm.`],
- {extra:tabular(['Magnitud','Resultado'],[['Tensión',`${fmt(sigma)} MPa`],['Deformación',fmt(epsilon,9)],['Alargamiento',`${fmt(delta)} mm`],['Límite elástico',`${fmt(limit)} MPa`]]),warning:sigma>limit?'La tensión supera el límite elástico indicado. El cálculo de Hooke deja de ser válido.':'Modelo de tracción uniaxial elástica lineal. No predice estricción ni rotura.'});
+ {validity:sigma>limit?'invalid':'valid',extra:tabular(['Magnitud','Resultado'],[['Tensión',`${fmt(sigma)} MPa`],['Deformación',fmt(epsilon,9)],['Alargamiento',`${fmt(delta)} mm`],['Límite elástico',`${fmt(limit)} MPa`]]),warning:sigma>limit?'La tensión supera el límite elástico indicado. El cálculo de Hooke deja de ser válido.':'Modelo de tracción uniaxial elástica lineal. No predice estricción ni rotura.'});
 }
 export function dimension(f){
  const F=p(f,'F')*1000,L=p(f,'L'),E=p(f,'E')*1000,dmax=p(f,'delta'),allow=p(f,'stress');
@@ -95,12 +95,13 @@ export function hardness(f){
    `Energía absorbida=${fmt(energy)} J; sección en entalla=${fmt(section)} cm².`,
    `Resiliencia = ${fmt(energy)}/${fmt(section)}=${fmt(energy/section)} J/cm².`],{warning:'Resiliencia Charpy: depende de geometría de probeta, entalla y temperatura. No es una propiedad universal sin referencia de ensayo.'});
  }
- const F=p(f,'F'),D=p(f,'D'),d=p(f,'d');
+ const F=p(f,'F'),d=p(f,'d');
  if(mode==='vickers'){
   return done(.1891*F/(d*d),'HV (aprox.)','HV = 0,1891·F(N)/d²(mm²)',[
     `F=${fmt(F)} N; diagonal media d=${fmt(d)} mm.`,
     `HV≈0,1891·${fmt(F)}/${fmt(d*d)}=${fmt(.1891*F/d**2)}.`],{warning:'Coeficiente normalizado aproximado para Vickers con F en N; confirmar norma, carga de ensayo y diagonal media.'});
  }
+ const D=p(f,'D');
  if(d>=D)throw Error('La huella Brinell debe ser menor que el diámetro de la bola.');
  const BH=.102*2*F/(PI*D*(D-Math.sqrt(D*D-d*d)));
  return done(BH,'HBW (aprox.)','HBW ≈ 0,102·2F/[πD(D−√(D²−d²))]',[

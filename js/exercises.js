@@ -220,12 +220,12 @@ export function newExercise(type,seed){
  }
  return ex;
 }
-export function checkAnswer(ex,text){
+export function checkAnswer(ex,text,{reveal=false}={}){
  if(ex.answerType==='number'){
    const value=Number(String(text??'').trim().replace(',','.'));if(!Number.isFinite(value)||String(text??'').trim()==='')return {valid:false,reason:'Introduce una respuesta numérica válida.'};
    const tolerance=Math.max(Number(ex.tolerance)||.005,Math.abs(ex.answer)*0.0001);
-   return {valid:true,correct:Math.abs(value-ex.answer)<=tolerance,reason:`Resultado de referencia: ${new Intl.NumberFormat('es-ES',{maximumFractionDigits:4}).format(ex.answer)} ${ex.unit}. Tolerancia: ±${tolerance.toFixed(3)}.`};
+   return {valid:true,correct:Math.abs(value-ex.answer)<=tolerance,reason:(Math.abs(value-ex.answer)<=tolerance||reveal)?`Resultado de referencia: ${new Intl.NumberFormat('es-ES',{maximumFractionDigits:4}).format(ex.answer)} ${ex.unit}. Tolerancia: ±${tolerance.toFixed(3)}.`:'Todavía no coincide. Comprueba las unidades, el despeje y el redondeo; tienes otra oportunidad.'};
  }
  const clean=s=>String(s??'').trim().toUpperCase().replace(/\s+/g,'');if(!clean(text))return {valid:false,reason:'Escribe una respuesta.'};
- return {valid:true,correct:clean(text)===clean(ex.answer),reason:`Respuesta correcta: ${ex.answer}.`};
+ return {valid:true,correct:clean(text)===clean(ex.answer),reason:(clean(text)===clean(ex.answer)||reveal)?`Respuesta de referencia: ${ex.answer}.`:'La respuesta no coincide. Comprueba el estado o la lógica y vuelve a intentarlo.'};
 }

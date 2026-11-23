@@ -1,60 +1,34 @@
-# TECHCALC v1.13 — Tecnología de Bachillerato
+# TECHCALC v1.14 — Tecnología de Bachillerato
 
-Aplicación educativa web íntegramente en castellano. **13 bloques con herramientas operativas** y un catálogo de **60 calculadoras/herramientas**, de las que 26 son nuevas respecto de v1.07. Las fórmulas se muestran con procedimiento y validaciones. Sin registro ni base de datos; favoritos e historial locales.
+Aplicación web educativa gratuita, sin cuentas ni servidor y **íntegramente en castellano**, diseñada para ordenadores y móviles. Mantiene los 13 bloques originales de los dos volúmenes de *Problemas de Tecnología Industrial* y 60 herramientas de cálculo implementadas.
 
-## Versión y contenido
+## Empezar a utilizarla
 
-- Bloques 1, 2 y 7: lógica básica, combinacional/secuencial y transmisión de movimiento; se conservan de v1.07.
-- Bloque 3: circuitos de corriente continua; bloque 4: motores de CC; bloque 5: diagramas de fases; bloque 6: tratamientos térmicos; se conservan de v1.07.
-- **Bloque 8**: leyes de gases, cilindros, caudal/potencia, válvulas OR/AND y secuencias espacio-fase.
-- **Bloque 9**: tracción elástica, dimensionamiento, Brinell/Vickers/Charpy y curvas σ–ε.
-- **Bloque 10**: consumo, caída de tensión, sección teórica y lógica de conmutación.
-- **Bloque 11**: bloques, realimentación, Routh (grados 2–3) y error estacionario de escalón.
-- **Bloque 12**: primer principio, Carnot, máquina frigorífica y motor 2/4 tiempos.
-- **Bloque 13**: senoide, RLC serie, trifásica equilibrada, motor asíncrono y transformador ideal.
-
-El estado de los bloques está **ordenado del 1 al 13** en Inicio, Bloques, Calculadoras, selector rápido, búsqueda, favoritos, historial y optgroups de ejercicios. Los menús de bloques son desplegables.
-
-Las 60 herramientas no abarcan necesariamente todas las variantes de los 127 procedimientos identificados en la planificación. Cada modelo indica sus hipótesis y límites. Hay 12 tipos nuevos de ejercicios variables autocorregibles y se conservan los anteriores.
+1. Abre **Inicio** y describe el problema en la búsqueda: «fuerza de un cilindro», «caída de tensión», «Karnaugh», etc.
+2. También puedes ir a **Bloques**, desplegar uno de los bloques 1–13 y elegir **Teoría, Formulario, Calculadoras o Ejercicios**.
+3. En **Teoría** encontrarás método, temario desplegable, glosario, tabla de magnitudes y unidades, ejemplo guiado, errores frecuentes, preguntas y fuentes.
+4. En una calculadora selecciona los datos conocidos y, cuando exista, la incógnita; pulsa **Calcular y explicar**. Lee condiciones y advertencias antes de utilizar el resultado.
+5. Para practicar abre **Practicar** desde el bloque: en modo Practicar tienes una pista antes de revelar la solución; modo Aprender muestra la explicación.
+6. **Guardados** reúne favoritos e historial. Ajustes permite cambiar tema, precisión visible y exportar/restaurar datos en JSON.
 
 ## Publicación en GitHub Pages
 
-1. Extrae el ZIP completo. Copia su contenido (no una carpeta contenedora) a la raíz del repositorio.
-2. Confirma que `index.html`, `manifest.webmanifest`, `sw.js`, `js/`, `css/`, `assets/` están en la raíz.
-3. En **Settings → Pages** selecciona rama `main` y carpeta `/ (root)`.
-4. Abre la dirección HTTPS del sitio. Tras actualizar desde v1.07, recarga; si el navegador conserva la versión anterior, cierra todas las pestañas del sitio y vuelve a abrirlo o borra la caché del sitio sin eliminar deliberadamente el almacenamiento si quieres conservar tu historial.
+1. Descarga `TECHCALC_v1.14_GitHub_Pages.zip` y descomprímelo.
+2. Copia **el contenido**, no la carpeta contenedora, a la raíz del repositorio. Deben estar `index.html`, `sw.js`, `manifest.webmanifest`, `js/`, `css/` y `assets/` en la raíz.
+3. En Settings → Pages publica `main` y `/ (root)` (o la rama que uses). Abre la URL con HTTPS.
+4. Si vienes de v1.13, reemplaza todos los archivos, recarga y verifica que la nueva interfaz muestra **«¿Qué necesitas resolver?»**. Si se conserva la versión anterior, cierra la pestaña, vuelve a abrir y fuerza la actualización de la caché en el navegador.
+5. **Antes de actualizar, exporta tus datos** desde Ajustes → Copia de seguridad para prevenir pérdidas ante errores locales o limpieza del sitio.
 
-Para servir localmente:
+Para trabajar localmente puedes usar `python3 -m http.server 8080` desde la carpeta descomprimida y abrir `http://localhost:8080`.
 
-```sh
-python3 -m http.server 8080
-```
+## Impresión y PDF
 
-Abrir `http://localhost:8080/`. Para las pruebas automáticas con Node.js:
+En un resultado válido pulsa **Imprimir / Guardar como PDF** y elige «Guardar como PDF» en el diálogo del navegador. No existe generación de PDF mediante servidor. Los resultados fuera del dominio del modelo no pueden exportarse como soluciones válidas.
 
-```sh
-node --test tests/*.test.mjs
-```
+## Pruebas
 
-## Cómo funciona
+Ejecuta `node --test tests/*.test.mjs` desde la raíz. Se superaron **256 pruebas automatizadas**, y se comprobaron 60 calculadoras y 13 apartados teóricos en Chromium a 390 y 1440 px. La comprobación en tu GitHub Pages sigue pendiente para PWA, caché y generación final de PDF.
 
-- Cada bloque dispone de pestañas **Teoría, Formulario, Calculadoras y Ejercicios**.
-- Las calculadoras presentan datos, fórmula, procedimiento, resultados y advertencias; algunas aportan tablas y diagramas SVG.
-- Los ejercicios son generados con datos variables y autocorregidos localmente.
-- Las funciones **Guardar en historial**, **Favoritos**, **Copiar**, **Exportar respaldo JSON** y **Imprimir → Guardar como PDF** se mantienen.
-- PWA con caché de recursos básicos cuando el navegador admite Service Workers.
-- El motor utiliza números sin redondeo intermedio. Los decimales finales configurados afectan a los resultados mostrados.
+## Referencias y límite de uso
 
-## Límites esenciales
-
-- Instalaciones eléctricas: los cálculos de conductores son **didácticos**, no certificaciones; no sustituyen el REBT ni la intervención profesional.
-- Gases: se usan temperaturas en kelvin y presiones absolutas.
-- Cilindros: las fuerzas estáticas y el consumo de aire requieren suposiciones de carga, presión y rendimiento explícitas.
-- Tracción y dureza: no simular deformación plástica mediante Hooke ni presentar dureza calculada como ensayo certificado.
-- Routh: órdenes 2 y 3 regulares; casos singulares requieren métodos adicionales.
-- Termodinámica: en primer principio W es positivo si lo efectúa el sistema; Carnot aporta límites ideales.
-- CA: RLC **serie ideal**, trifásica **equilibrada**, asíncrono **en modo motor**, sin armónicos/desequilibrios ni motores con curvas reales.
-
-**Fuentes:** se ha utilizado el temario de los dos volúmenes de *Problemas de Tecnología Industrial* aportados por el usuario y las fichas de auditoría. Los ejemplos y enunciados generados de TECHCALC son nuevos y no reproducen literalmente los libros.
-
-Consulta `VALIDACION_Y_LIMITES.md` y `GUIA_PRUEBAS_v1.13.md` para los resultados y pruebas manuales.
+Los textos didácticos son síntesis originales basadas en material aportado; no son transcripciones. El expediente de auditoría `AUDITORIA_DE_CONTENIDO_v1.14.md` distingue cobertura implementada, referencias verificadas y brechas pendientes. TECHCALC no sustituye un dimensionamiento profesional ni una comprobación normativa.

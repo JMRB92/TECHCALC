@@ -1,3 +1,4 @@
+import {formatFinal} from './presentation.js';
 import {esc} from './view.js';
 export function number(value,label,{min=-Infinity,max=Infinity,strict=false}={}){
   const raw=String(value??'').trim();if(!raw)throw Error(`Introduce ${label}.`);
@@ -16,7 +17,7 @@ export function numList(text,label,{min=1,max=32,positiveOnly=true}={}){
 export function tabular(head,rows){return `<div class="table-wrap"><table class="result-table"><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
 export function out(value,unit,formula,steps,{extra='',warning='',digits=3,raw=value}={}){
  if(typeof value==='number'&&!Number.isFinite(value))throw Error('El cálculo no produce un resultado finito. Revisa los datos.');
- return {value:typeof value==='number'?new Intl.NumberFormat('es-ES',{maximumFractionDigits:digits}).format(value):String(value),unit,formula,steps:steps.map(String),extra,warning,raw};
+ return {value:typeof value==='number'?formatFinal(value,digits):String(value),unit,formula,steps:steps.map(String),extra,warning,raw};
 }
 export function svgLine(series, {xlabel='Tiempo (s)',ylabel='Temperatura (°C)',logX=false,title='Gráfica didáctica'}={}){
  // Input series consists entirely of model-computed numerical pairs. Numeric escaping below is for defensive rendering.

@@ -7,7 +7,7 @@ test('La aplicación arranca, navega y presenta cálculos en castellano sin erro
  globalThis.location={hash:'#inicio',protocol:'file:'};
  const win={listeners:{},addEventListener(name,fn){this.listeners[name]=fn;},scrollTo(){},confirm(){return true;},print(){}};globalThis.window=win;
  await import('../js/app.js');
- assert.match(root.innerHTML,/La tecnología se comprende resolviendo/);
+ assert.match(root.innerHTML,/¿Qué necesitas resolver?/);
  location.hash='#bloques';win.listeners.hashchange();assert.match(root.innerHTML,/Diagramas de equilibrio/);assert.match(root.innerHTML,/corriente alterna/i);
  location.hash='#herramienta/bases';win.listeners.hashchange();assert.match(root.innerHTML,/Número entero/);
  handlers.submit({target:{id:'calculator-form'},preventDefault(){}});assert.match(root.innerHTML,/10101101/);assert.match(root.innerHTML,/Procedimiento paso a paso/);
