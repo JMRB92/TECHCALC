@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-const root=new URL('../auditoria_AA/',import.meta.url);
+const root=new URL('../auditorias/datos/auditoria_AA/',import.meta.url);
 const text=name=>readFileSync(new URL(name,root),'utf8').replace(/^\uFEFF/,'');
 test('AA todas las 153 referencias tienen hoja PDF y página impresa compatibles',()=>{
  const lines=text('LOCALIZACION_153_REFERENCIAS_AA.csv').trim().split(/\r?\n/);

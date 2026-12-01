@@ -1,0 +1,1043 @@
+{
+  "proceso": "TECHCALC consolidación documental 2026-12-01",
+  "archivos_pdf_fusionados": 31,
+  "archivos_registros_archivados": 58,
+  "archivos_raiz_retenidos_por_pruebas": [
+    "SHA256_ARCHIVOS.txt"
+  ],
+  "carpetas_auditoria_reubicadas": [
+    "auditoria_AA",
+    "auditoria_AC",
+    "auditoria_AD",
+    "auditoria_I",
+    "auditoria_J",
+    "auditoria_K",
+    "auditoria_L",
+    "auditoria_M",
+    "auditoria_N",
+    "auditoria_O",
+    "auditoria_P",
+    "auditoria_Q",
+    "auditoria_R",
+    "auditoria_S",
+    "auditoria_T"
+  ],
+  "referencias_codigo_actualizadas": [
+    "tests/increment-L-evidence.test.mjs",
+    "tests/increment-J-audit.test.mjs",
+    "tests/increment-O-science.test.mjs",
+    "tests/increment-I-audit.test.mjs",
+    "tests/increment-P-evidence.test.mjs",
+    "tests/increment-AA-metadata.test.mjs",
+    "tests/increment-M-evidence.test.mjs",
+    "tests/increment-Q-science.test.mjs",
+    "tests/increment-S-family-solutions.test.mjs",
+    "tests/increment-R-originals.test.mjs",
+    "tests/increment-Q-source-rights.test.mjs",
+    "tests/increment-N-science.test.mjs",
+    "tests/increment-K-independence.test.mjs"
+  ],
+  "archivos_de_origen": [
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_AA.pdf",
+      "bytes": 3154,
+      "sha256": "006f9f2bd6739e9b0f56fdfddc498ec2007d51a13098bba925dd4980445a20f8"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_AB.pdf",
+      "bytes": 24625,
+      "sha256": "9ec4f967a9fa507bcf48c4609368627db7c8a83615cc2c5f9e9c859ca802ec6e"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_AC.pdf",
+      "bytes": 44805,
+      "sha256": "87dac257113e1bbb08f36cadadbb5a88da4e979885a63056adf6c47352b8a69b"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_AD.pdf",
+      "bytes": 45715,
+      "sha256": "0b2498bb3eb05701a2ab7969731e2e7137beaeefaafc5ed8e67be35b2e40195a"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_AE.pdf",
+      "bytes": 45785,
+      "sha256": "a6d409303184a58055273fb3bce9fbc7ca061af5fbf482577633bfcad247fb38"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_E.pdf",
+      "bytes": 95749,
+      "sha256": "77767c71ffa0db6e520f9156654236c2d98f5f6208ad568dfdc2859fd116de5c"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_F.pdf",
+      "bytes": 53660,
+      "sha256": "a63272a2d156d163fc5741a8e91a078780472ccd05217bdaf18bed8153c40dbd"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_G.pdf",
+      "bytes": 53505,
+      "sha256": "58e37f905ac937efd073b46ac856e3df833687755a2510f4edb288ff1fe30c29"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_H.pdf",
+      "bytes": 43517,
+      "sha256": "05bbe53b63363332bf9963bdbe7958eaaca35a3d35e5ee434d946ab3ee329a79"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_I.pdf",
+      "bytes": 35487,
+      "sha256": "708dd61a4ce76efa2e3e5c950a741183718eb9f2470dee4dc77d6d47cef30c9d"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_J.pdf",
+      "bytes": 33174,
+      "sha256": "22457463f2e8ed3cc9ef16e49308458e61690fc0decd25bada2a6ee36264a15e"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_K.pdf",
+      "bytes": 77751,
+      "sha256": "f3a8c87f07caddca2f6d14a6ead962892d511811373b75e171e9825e57b26ea9"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_L.pdf",
+      "bytes": 72596,
+      "sha256": "cbe04272e751755f3de6b87933a2e4f3b5fd4fc4d6c2b7236469ef957dea6c18"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_M.pdf",
+      "bytes": 73304,
+      "sha256": "1c8468174fce7632f5a2c1544166c3991a5fec299edcc7f8becc35c1c2c6cc43"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_N.pdf",
+      "bytes": 51178,
+      "sha256": "d0b31e1a2ccdd13e0efc0bacaa679fc3d3aadc87ca98f72890d05babf10f47ef"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_O.pdf",
+      "bytes": 50039,
+      "sha256": "500d2051ed8347e9b40f8a6333dda0ca4d79fc552bc3e3d2fbfe611060593233"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_P.pdf",
+      "bytes": 52184,
+      "sha256": "a3080b54c99b303ea1810351e17d503cfe91286f669fa9ddc6f713ee7020dddf"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_Q.pdf",
+      "bytes": 52250,
+      "sha256": "2d12ecc372643c0cb65f4dbbb358fe8baccbbcb38f73f9c4e4502d5768a2aa85"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_R.pdf",
+      "bytes": 52122,
+      "sha256": "4d2d43182a1b3a19749bd61dc3dba844b281c283f1850db9dace350f7ce03208"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_S.pdf",
+      "bytes": 49617,
+      "sha256": "6faf416337aab35ba85250969c1c00cec216b04d9de1956a50e4fed596ccf270"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_T.pdf",
+      "bytes": 71579,
+      "sha256": "de48a86cb73b911859d75851de35689db0d39ff01cbc8ac3ec8d7f548266a440"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_U.pdf",
+      "bytes": 45361,
+      "sha256": "0dbebcd415d22a360b6cea14fe6ba8dc793f3fc793ada1dc69eb31ec2dfb7d41"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_V.pdf",
+      "bytes": 45666,
+      "sha256": "043e0cbf20d29f0480440bfe0ed70ecfaea114ebdf84eca29bbb582ab7fc7830"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_W.pdf",
+      "bytes": 45381,
+      "sha256": "34e632bdba87c93ade29ecc8f7f50b5ec57a5407e79009d13e53de402c3f5ebb"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_X.pdf",
+      "bytes": 21492,
+      "sha256": "2666ec3618e4314ebbaf4ff2014578a8580993680dbfd08c3f53e5fc4f7e70b2"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_Y.pdf",
+      "bytes": 45137,
+      "sha256": "07123f55252013bfc4b2cdfaed8bcd1179bee607d298f878c585046c98c4c950"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_INCREMENTO_Z.pdf",
+      "bytes": 45042,
+      "sha256": "9ef1a22084bb47e4a56e71f37f2ee6b46bfa1f94598c583ee0e85cbcde396ceb"
+    },
+    {
+      "ruta": "INFORME_AUDITORIA_v1.14.pdf",
+      "bytes": 77262,
+      "sha256": "ab2baa94a2ad335cf30c2d44a1b6082feac6fb68c70d5bd1c2d6d5ebb5af6fea"
+    },
+    {
+      "ruta": "INFORME_CIERRE_CIENTIFICO_B1_B2.pdf",
+      "bytes": 70869,
+      "sha256": "06712aac958407bb1adf18fbe228f10551fe5bca227493a3844db300b58900dd"
+    },
+    {
+      "ruta": "INFORME_CIERRE_CIENTIFICO_B3_B13.pdf",
+      "bytes": 45419,
+      "sha256": "a36af626ebb7fb3f160da2915bda8b179dab33eebab12609b68753e73844e3e5"
+    },
+    {
+      "ruta": "INFORME_CIERRE_CONSOLIDADO.pdf",
+      "bytes": 46280,
+      "sha256": "90a5e258ff7db37ec13f751b3fc3961e17da5c6212cba379a41cf6dd0d0bd5ee"
+    },
+    {
+      "ruta": "auditoria_AA/PROCEDENCIA_68_EJEMPLOS_AA.csv",
+      "bytes": 26461,
+      "sha256": "d750f8a350cc96d6b17c938a8dbf84b5cf21b8578022bbe248e2e0a299b628c5"
+    },
+    {
+      "ruta": "auditoria_AA/LOCALIZACION_153_REFERENCIAS_AA.csv",
+      "bytes": 14139,
+      "sha256": "852a74ecdbde8f33f1fb25878d718a3af78580703de92df46cf52e04c93f8326"
+    },
+    {
+      "ruta": "auditoria_AA/RESUMEN_AA.json",
+      "bytes": 546,
+      "sha256": "4d825a873ca80f527d8a14f2e80858b94ac445602d0ca74f36db0ec15ac83a3f"
+    },
+    {
+      "ruta": "auditoria_AA/ORACULOS_FISICOS_14_AA.json",
+      "bytes": 1025,
+      "sha256": "f76678f2be01249587fa44b8f6a9353b080307d1bd9a608d350eab78ad9d988d"
+    },
+    {
+      "ruta": "auditoria_AC/ORACULOS_Y_FUENTES_AC.json",
+      "bytes": 1814,
+      "sha256": "b350b182871627529f12d5da15e3474ee178cf66ca2e2bf4fe2ebb808a44fdfc"
+    },
+    {
+      "ruta": "auditoria_AC/CHROMIUM_AC.json",
+      "bytes": 429,
+      "sha256": "80681bba88de36b64966fcdb108bc7d1aabf678089dd17b2cd4bcb86b5c31004"
+    },
+    {
+      "ruta": "auditoria_AC/REGRESION_AC.log",
+      "bytes": 441517,
+      "sha256": "aa42316a25408b58901e6bbab60d36e9fc59030233028d662d04f8c407b0b3f0"
+    },
+    {
+      "ruta": "auditoria_AD/NAVEGADOR_AD.json",
+      "bytes": 373,
+      "sha256": "5256aa896768b03bafc587b5e6d5044bfd81901ed7dc5bf29489297e6326f6d4"
+    },
+    {
+      "ruta": "auditoria_AD/CONSERVACION_572_AC_AD.json",
+      "bytes": 603,
+      "sha256": "933a9ece26e5d00e8886988e99dcbc52db3c4293b1439c6dd940216485f1134e"
+    },
+    {
+      "ruta": "auditoria_AD/CONTRASTE_41_TIPOS_AD.json",
+      "bytes": 16282,
+      "sha256": "7057ff41ff8b445cfc26a55f56cb423b5e7a1e1c19f040a6985d412c7f950138"
+    },
+    {
+      "ruta": "auditoria_AD/CONTRASTE_41_TIPOS_AD.csv",
+      "bytes": 8214,
+      "sha256": "177b76be1c18adb6d85f124ad452e578d5eace043548461ec30ce10ddea676d3"
+    },
+    {
+      "ruta": "auditoria_I/AUDITORIA_216_HOJAS_I.csv",
+      "bytes": 25454,
+      "sha256": "d0753419514371fc9edcb92e0731ba6cb5cca28f19ced1b4e0d377e7d7b288d4"
+    },
+    {
+      "ruta": "auditoria_I/TRAZABILIDAD_192_TIPOS_I.csv",
+      "bytes": 34243,
+      "sha256": "5ab46e4d0456783207d531c1206eb4a246fd5397fcc02e561e096dc07845fd81"
+    },
+    {
+      "ruta": "auditoria_I/RESUMEN_CORPUS_PROFUNDO_I.json",
+      "bytes": 272,
+      "sha256": "8bda47f5b310e979eba9674c1a5e2afea5dac4697f8805dd9ad3b9c6715c5d08"
+    },
+    {
+      "ruta": "auditoria_I/AUDITORIA_TECNICA_492_I.csv",
+      "bytes": 251205,
+      "sha256": "ef25e68e428a446859a392a601ea40474dda0b6dc364f33df36510433cc0fb12"
+    },
+    {
+      "ruta": "auditoria_I/GRUPOS_DUPLICADOS_EXACTOS_I.csv",
+      "bytes": 33881,
+      "sha256": "c4628d723ef538e850cbdba15f9f589b28e7cf7690f11b91001123a533a4858e"
+    },
+    {
+      "ruta": "auditoria_I/tipos192.json",
+      "bytes": 36931,
+      "sha256": "8c4f6fb086e5a2bdbe53917d640bf4be62891faeb4e333b4105e59d52ed018c3"
+    },
+    {
+      "ruta": "auditoria_I/INVENTARIO_492_ENTRADAS_I.csv",
+      "bytes": 198823,
+      "sha256": "10c4ba99892389ae3727bc8631430145dd4ccc5bf40983b8d7eb1dd4aa3bd81e"
+    },
+    {
+      "ruta": "auditoria_I/teoria68.json",
+      "bytes": 47656,
+      "sha256": "bef545892a0226d857d8c5ed335cf58aef0fb011763fdbdc3a734a95d9b15c55"
+    },
+    {
+      "ruta": "auditoria_I/RESUMEN_INVENTARIO_I.json",
+      "bytes": 501,
+      "sha256": "adebe25d0f9ac548eb086ae0c2006af8597f14e7919ff4e28943495f94c3b239"
+    },
+    {
+      "ruta": "auditoria_I/TRAZABILIDAD_68_EJEMPLOS_I.csv",
+      "bytes": 46728,
+      "sha256": "16cc19eca18884ae1ac1244aeb3d582d653da6c1ead6067b7de5ea57f3d4fb69"
+    },
+    {
+      "ruta": "auditoria_J/GRUPOS_52_PROBLEMAS_J.csv",
+      "bytes": 8194,
+      "sha256": "560462129b89c6c412626321ad3f005202b244590829445f8cd9e12e7967d328"
+    },
+    {
+      "ruta": "auditoria_J/BIBLIOGRAFIA_BLOQUES_J.json",
+      "bytes": 3376,
+      "sha256": "3c02280fb69dc179389e2284a02b3c7fd20f031c5f2c88bf992f3bc9b28d3365"
+    },
+    {
+      "ruta": "auditoria_J/LECTURA_DIRIGIDA_PDF_DOC_J.csv",
+      "bytes": 14474,
+      "sha256": "298a37c4e01e7843e1d34a478396c23d669bcba6da8fb9258d64d42bc88c144c"
+    },
+    {
+      "ruta": "auditoria_J/AUDITORIA_ZIP_ANIDADOS_J.csv",
+      "bytes": 47122,
+      "sha256": "d61b542da9cb045858ccaaa5aa64d0a880926316fb7f597977c4d713824be942"
+    },
+    {
+      "ruta": "auditoria_J/MAPA_216_HOJAS_J.csv",
+      "bytes": 22831,
+      "sha256": "a6b3dead99c4e5a90dcc8b5885c3b58872a6e6dbabcc7a526107400d3c4c8b4e"
+    },
+    {
+      "ruta": "auditoria_J/TRAZABILIDAD_192_TIPOS_J.csv",
+      "bytes": 50585,
+      "sha256": "e888c99c380281ed6d53f77e470ecf5d99252dd377d26eab8f936c734563a671"
+    },
+    {
+      "ruta": "auditoria_J/COTEJO_MANUAL_13_BLOQUES_J.csv",
+      "bytes": 2906,
+      "sha256": "399451f376a9c1e49f195753f962d188c0e8eec8c5cfa804db9fe91e8e08db13"
+    },
+    {
+      "ruta": "auditoria_J/BIBLIOGRAFIA_68_EJEMPLOS_J.csv",
+      "bytes": 26336,
+      "sha256": "58d2a15c35cb0e75b0e3c18dd7cbeebbfa1c880219d276467959c03d82392a9e"
+    },
+    {
+      "ruta": "auditoria_J/RESUMEN_AUDITORIA_J.json",
+      "bytes": 789,
+      "sha256": "04bdf5d2f75c3cadb77099585c688ec29310f74f98a75246b2f714cc18d5f552"
+    },
+    {
+      "ruta": "auditoria_J/CASOS_INDEPENDIENTES_13_J.json",
+      "bytes": 1982,
+      "sha256": "3c83bb46a54c2738191a661b58595c8a4921f4e3c64ac9d7593de72c25d62898"
+    },
+    {
+      "ruta": "auditoria_K/GRUPOS_52_K.csv",
+      "bytes": 10942,
+      "sha256": "aa49474c676f4916e263e7740799e1bec35d536af74e341d82db1034d19e3194"
+    },
+    {
+      "ruta": "auditoria_K/BIBLIOGRAFIA_68_K.csv",
+      "bytes": 32573,
+      "sha256": "83c1a1dc75bfe2bf8088b5a20b8f1315e036a79e2629366f7e967fdda87728be"
+    },
+    {
+      "ruta": "auditoria_K/COTEJO_DATOS_SEMILLAS_K.csv",
+      "bytes": 586313,
+      "sha256": "8364f7ae25a30bf9ce88bb1f372b71dbbad17b5470f0cbd0ac1df81d98938bbd"
+    },
+    {
+      "ruta": "auditoria_K/COTEJO_INDEPENDIENTE_K.csv",
+      "bytes": 28764,
+      "sha256": "bcae4acb4c626027bde16fb60fc0637d4ab0ad576ed920f7b2e381473f803ad8"
+    },
+    {
+      "ruta": "auditoria_K/GENERADOS_39_ORACULOS_K.csv",
+      "bytes": 2343,
+      "sha256": "6ff60a759fba6836d5b42a3b4882d66843242ecb316e32287de57a7f598b4698"
+    },
+    {
+      "ruta": "auditoria_K/EJERCICIOS_192_VARIANTES_K.json",
+      "bytes": 855015,
+      "sha256": "04a3a2fd1d9f8b15b6517ebc9b1f976215218724253de6332536c6f554ae8b44"
+    },
+    {
+      "ruta": "auditoria_K/TRAZABILIDAD_192_K.csv",
+      "bytes": 54832,
+      "sha256": "5f494e2dc6adc72d3547cdce524993ac2d9a33fadff81920dda97793436e65be"
+    },
+    {
+      "ruta": "auditoria_K/GENERADOS_39_ORACULOS_K.json",
+      "bytes": 5758,
+      "sha256": "6cbe7bada0dbf60cbcfc0ce701a7ac6262402a4c9587c6abdc86bf4d5cbaa8a8"
+    },
+    {
+      "ruta": "auditoria_K/RESUMEN_AUDITORIA_K.json",
+      "bytes": 863,
+      "sha256": "717b97f6a53f1e0ced36a1f8e1eaaec7621c68291edcd2aa59e6aa45a658afa4"
+    },
+    {
+      "ruta": "auditoria_K/ORACULOS_INDEPENDIENTES_K.json",
+      "bytes": 37185,
+      "sha256": "396158d373f6c731149ea31b8102037cf2b759328c5ea74ce7a9360d1e622769"
+    },
+    {
+      "ruta": "auditoria_K/RESUMEN_CORPUS_K.json",
+      "bytes": 237,
+      "sha256": "10ce704e54b302fc24ea3350982a0575a770a47bb0a6dded6c2a2f0973439079"
+    },
+    {
+      "ruta": "auditoria_K/LECTURA_AMPLIADA_CORPUS_K.csv",
+      "bytes": 9302,
+      "sha256": "3bc7429840496a207959d4d7ec1d238a0c170e7da5868424f08be16c69f68d3f"
+    },
+    {
+      "ruta": "auditoria_L/LECTURA_HISTORICA_ADICIONAL_L.csv",
+      "bytes": 11685,
+      "sha256": "7f90ac55262cbb69a10ef3b497420a97a969bdf9c267984d48fe754d9d213979"
+    },
+    {
+      "ruta": "auditoria_L/TIPOS_192_L.csv",
+      "bytes": 81721,
+      "sha256": "5c180950676d9248615b9e555da1e2f0c44d9d5e1c8632d2ecb2bcacdaa70028"
+    },
+    {
+      "ruta": "auditoria_L/PAGINAS_216_L.csv",
+      "bytes": 36866,
+      "sha256": "ecca64575d958a88e601d16839fcbffe1e25c5a63d6ba5997e6bd34a76db021e"
+    },
+    {
+      "ruta": "auditoria_L/FAMILIAS_52_L.csv",
+      "bytes": 21897,
+      "sha256": "7f043c516f3d53ef06d022321b7bc5d5251d132d673492bfb14f55567ec2b431"
+    },
+    {
+      "ruta": "auditoria_L/BIBLIOGRAFIA_68_L.csv",
+      "bytes": 36926,
+      "sha256": "c506e5dbe30178c5e5c6e3dfc8a122d14a1dc6e5e1f5695c60f380edbeba69a4"
+    },
+    {
+      "ruta": "auditoria_L/RESUMEN_AUDITORIA_L.json",
+      "bytes": 466,
+      "sha256": "3827179342b2e83af4130c86d709d52cb988456127522f73eb542db98b22e43d"
+    },
+    {
+      "ruta": "auditoria_M/HOJAS_COTEJADAS_M.csv",
+      "bytes": 9957,
+      "sha256": "4471e22ed20c37fb0095ad3cb482f9da29fbe8eea1b7b431776be0d668925fe9"
+    },
+    {
+      "ruta": "auditoria_M/INTEGRIDAD_492_M.csv",
+      "bytes": 66692,
+      "sha256": "545e3e6649d6df5037ca2219e9286e215c5f34fa20e5db92d827e2048e9b69a6"
+    },
+    {
+      "ruta": "auditoria_M/ORACULOS_M.json",
+      "bytes": 1190,
+      "sha256": "c0761b5684d538e2952fdd9d0b3f8723e767e4fbcd091198ccbc3675ce10a082"
+    },
+    {
+      "ruta": "auditoria_M/BIBLIOGRAFIA_68_M.csv",
+      "bytes": 50215,
+      "sha256": "1d59ace2ab6a21c5dcc36f29f2627043f6996361229814f15ac0aad81afafb8a"
+    },
+    {
+      "ruta": "auditoria_M/FAMILIAS_52_M.csv",
+      "bytes": 20989,
+      "sha256": "618ff6a61ddfac5d94db4057016de504b1e92d38faff7a47fa68f5d6de3049ca"
+    },
+    {
+      "ruta": "auditoria_M/TIPOS_192_M.csv",
+      "bytes": 85060,
+      "sha256": "c57c11980d1a80b1774b5186abf63828dd9467d547f7e562c3cd0e3f44f22ed1"
+    },
+    {
+      "ruta": "auditoria_M/LECTURA_CORPUS_12_M.csv",
+      "bytes": 3780,
+      "sha256": "2aedb05c699d6d7359683a05dc114971118072786f01ecfd0b3042fe52668ae1"
+    },
+    {
+      "ruta": "auditoria_M/RESUMEN_M.json",
+      "bytes": 488,
+      "sha256": "61f8fd0028cc8bca0b1d103fdeec37e57c0e5ef43017b569918716a64ff3915b"
+    },
+    {
+      "ruta": "auditoria_N/TIPOS_192_TRAZABILIDAD_N.csv",
+      "bytes": 171873,
+      "sha256": "b52e5a4b010b68ba307eee448c860b9d09883fdf40f95bb3d27258cb6f94ef86"
+    },
+    {
+      "ruta": "auditoria_N/HISTORICO_492_N.csv",
+      "bytes": 92836,
+      "sha256": "d8f5320447845f50fd6404a045af796d269176032eadb04826959793e9e20f0c"
+    },
+    {
+      "ruta": "auditoria_N/FAMILIAS_52_N.csv",
+      "bytes": 27515,
+      "sha256": "bbe769dfa0bfb9f47e0eaa96d4833ad496290be446633bc12103c18a2f77e662"
+    },
+    {
+      "ruta": "auditoria_N/DISCREPANCIAS_CIENTIFICAS_N.csv",
+      "bytes": 2056,
+      "sha256": "e1f7b61d79b646dbfc4918862d7ba54dd3a9640daf64adbe1b5e41238cde7e58"
+    },
+    {
+      "ruta": "auditoria_N/RESUMEN_N.json",
+      "bytes": 875,
+      "sha256": "dec2b4013cce6e902b082a1209a52d58cfe3d1d1c1cbb4906a7078b52bdd4bb3"
+    },
+    {
+      "ruta": "auditoria_N/BIBLIOGRAFIA_68_N.csv",
+      "bytes": 64916,
+      "sha256": "8ea326569203bff945bb77ff873ac0a9ee258486612fffdd68ddfeea3acea253"
+    },
+    {
+      "ruta": "auditoria_N/LIBROS_ORIGINALES_N.json",
+      "bytes": 412,
+      "sha256": "ad952bbaba250cd5528de51acf0fcb912b8749dded8a0249f8fef8af48aa6251"
+    },
+    {
+      "ruta": "auditoria_N/HOJAS_216_INTEGRIDAD_N.csv",
+      "bytes": 23178,
+      "sha256": "e2b2cda68fcedf804ed978ad7095554606414d58bddb83525efe9f7379c92ac5"
+    },
+    {
+      "ruta": "auditoria_N/SEMILLAS0_192_N.json",
+      "bytes": 138926,
+      "sha256": "f3d02711bfb6d1e17279f55fb65d628fe792d1ff982fb2d305939fc4c1c91c5c"
+    },
+    {
+      "ruta": "auditoria_O/PRIORITARIOS_14_COTEJO_O.csv",
+      "bytes": 9765,
+      "sha256": "4b501876498f3f8152a62a86d986dc9730184c13f742f5547076e48f95eecf2b"
+    },
+    {
+      "ruta": "auditoria_O/TIPOS_192_TRAZABILIDAD_O.csv",
+      "bytes": 196750,
+      "sha256": "ddf80ada20b6e8452ae4425d5eb2e012840980836db86a14a8bcefa77e2bd2f4"
+    },
+    {
+      "ruta": "auditoria_O/BIBLIOGRAFIA_68_O.csv",
+      "bytes": 73091,
+      "sha256": "6fb71394b26daf6ad96f9199b9328185710541618aee7e0525e008aa0b0f69e6"
+    },
+    {
+      "ruta": "auditoria_O/HISTORICO_492_INTEGRIDAD_O.csv",
+      "bytes": 104102,
+      "sha256": "561c976bf183408daad83fae73dbefca1007f3b7288d161fb4903e95f787faa1"
+    },
+    {
+      "ruta": "auditoria_O/HOJAS_216_REVISION_O.csv",
+      "bytes": 22918,
+      "sha256": "acde04564a385992b966018afe47695fc888d6c0b6154c1dcc05e90a1b4512cf"
+    },
+    {
+      "ruta": "auditoria_O/DISCREPANCIAS_O.csv",
+      "bytes": 2707,
+      "sha256": "f105cab737d9acf9773f1d6df4ed2eeaf4217d328964574f6ef6a32fd3d617ef"
+    },
+    {
+      "ruta": "auditoria_O/FAMILIAS_52_O.csv",
+      "bytes": 29309,
+      "sha256": "1f9b4c041901f9fbaffaf15460852d1391032df74df081b841a219a421f6d06b"
+    },
+    {
+      "ruta": "auditoria_O/RESUMEN_O.json",
+      "bytes": 643,
+      "sha256": "485b61e521b3ee565b8a99d8b1e20738e0751c8a6b998b81ce158d5107e7161b"
+    },
+    {
+      "ruta": "auditoria_P/COTEJO_DIRECTO_30_TIPOS_P.csv",
+      "bytes": 16171,
+      "sha256": "a4ddd4659cfd4ef36e3f7bf29865a9ef8ce84b2a51d55a6789b2cedb9c24415b"
+    },
+    {
+      "ruta": "auditoria_P/TRAZABILIDAD_192_P.csv",
+      "bytes": 220588,
+      "sha256": "582d0f739f2535b0316825023c5a5e244db8e23888b64e133b774b86b7dd8f20"
+    },
+    {
+      "ruta": "auditoria_P/HOJAS_216_ESTADO_P.csv",
+      "bytes": 31329,
+      "sha256": "1cc809f7f7dd3c0b4e8832a6653b75d0221f120f48ec62fea7f07b25ead5a3e5"
+    },
+    {
+      "ruta": "auditoria_P/RESUMEN_P.json",
+      "bytes": 679,
+      "sha256": "9f9f80d284af8fe7767020e69cbbbe5792d669b14018ecc9e953107ecec4fe3b"
+    },
+    {
+      "ruta": "auditoria_P/BIBLIOGRAFIA_68_P.csv",
+      "bytes": 85085,
+      "sha256": "8b339a0e82e79ecf4b6232a7b70e73ed391e7e1100e1f7199de094ba454666d4"
+    },
+    {
+      "ruta": "auditoria_P/HISTORICO_492_LICENCIAS_P.csv",
+      "bytes": 170103,
+      "sha256": "024d96b1777928311b42d8277c6b297e7be4b968658b298bddd6a441cab2f0e4"
+    },
+    {
+      "ruta": "auditoria_Q/RESUMEN_AUDITORIA_Q.json",
+      "bytes": 688,
+      "sha256": "d672a3d887f920505131b0520b52b40a58b9374b28f4e691b4195f613a1f605f"
+    },
+    {
+      "ruta": "auditoria_Q/COTEJO_CIENTIFICO_66_TIPOS_Q.csv",
+      "bytes": 27863,
+      "sha256": "8c3ad4d0c64b7da17ae4bc620555dd6628265a272f4c2cc236198f395bede94e"
+    },
+    {
+      "ruta": "auditoria_Q/MAPA_216_HOJAS_Q.csv",
+      "bytes": 39311,
+      "sha256": "0292d806b1373c4c7bd936ed64c8e6bb7212d999960e58d6872ed105954767dc"
+    },
+    {
+      "ruta": "auditoria_Q/PRESERVACION_ARCHIVOS_P_A_Q.csv",
+      "bytes": 74957,
+      "sha256": "2e4197e4f5eef0bd3db295dcd69127a10ef5a909445e986202073981329b835a"
+    },
+    {
+      "ruta": "auditoria_Q/BIBLIOGRAFIA_68_ESTADO_Q.csv",
+      "bytes": 90914,
+      "sha256": "d1c477a442ff628f75570e10c63816a51b71c8efc158182e4df98738531319ce"
+    },
+    {
+      "ruta": "auditoria_Q/ORACULOS_INDEPENDIENTES_66_Q.json",
+      "bytes": 10983,
+      "sha256": "95b5f9d794a8ed7209b0d5eeade47cf219f2ad9a3bfc703f0c22cd1d2d7df14a"
+    },
+    {
+      "ruta": "auditoria_Q/build_q_audit.py",
+      "bytes": 13030,
+      "sha256": "aa9bc9768d2a77c534b2feab222fd3ff2f8abb47b200665bbc238a0b72c90b08"
+    },
+    {
+      "ruta": "auditoria_Q/HISTORICO_492_SHA_Y_DERECHOS_Q.csv",
+      "bytes": 145786,
+      "sha256": "48f7a52e5a0553161739055c576ca92c93dd45a237785f37879d56a5fc9c8f41"
+    },
+    {
+      "ruta": "auditoria_Q/ESTADO_192_Q.csv",
+      "bytes": 44438,
+      "sha256": "b83aa852f3b825038fa2f548d4bdfa320d39fa8bc77fc4bdc4e45c682840fa6a"
+    },
+    {
+      "ruta": "auditoria_R/RESUMEN_AUDITORIA_R.json",
+      "bytes": 675,
+      "sha256": "bbbf2889aae4666331bfe52002dede581afcc70377b58267c2675f92223b3a01"
+    },
+    {
+      "ruta": "auditoria_R/INSTRUCCIONES_REPRODUCIR_R.md",
+      "bytes": 883,
+      "sha256": "160106336744bda9d13a0e20d28e2fbb4ae32298c33fd1a823cea1724bef2c5f"
+    },
+    {
+      "ruta": "auditoria_R/ESTADO_192_R.csv",
+      "bytes": 61660,
+      "sha256": "0a6c01f796b45ed65aa3baa203ba3694715250527ecca4fe2d9d2b65076ded71"
+    },
+    {
+      "ruta": "auditoria_R/CONSERVACION_413_Q_A_R.json",
+      "bytes": 1149,
+      "sha256": "39b84d96f1f3f9adcd59056e337ba7c6ecaefb06b1c11d1157da9b91ee0ba2f3"
+    },
+    {
+      "ruta": "auditoria_R/COTEJOS_INDEPENDIENTES_35_R.csv",
+      "bytes": 19646,
+      "sha256": "d935564223fc8aa1b55793d0c064f83add1b28c7f341009dc46fec461e3a2f82"
+    },
+    {
+      "ruta": "auditoria_R/ORACULOS_35_R.json",
+      "bytes": 32545,
+      "sha256": "153889ca71d84bc4295f61e0886424f508b5c7cb9b00f750d8f93a7d2af64919"
+    },
+    {
+      "ruta": "auditoria_R/recalcular_oraculos_R.py",
+      "bytes": 6841,
+      "sha256": "f0f4cb61dcf8cf42223e476644c6a84272460b6b8f59c12d90469ad4927ee166"
+    },
+    {
+      "ruta": "auditoria_R/INTEGRIDAD_492_R.csv",
+      "bytes": 89660,
+      "sha256": "e73cebb1c05c2e83eba96b653ab8c818241055ef23559694f693fe33500b7f0f"
+    },
+    {
+      "ruta": "auditoria_R/MAPA_216_R.csv",
+      "bytes": 51397,
+      "sha256": "9c2af20f2e02d6757dd3bc761d3ef03ec0785afb76faf0d2c02e749d29494975"
+    },
+    {
+      "ruta": "auditoria_R/BIBLIOGRAFIA_68_R.csv",
+      "bytes": 98409,
+      "sha256": "daa0c54f696915a38d2f9a58d694cbb374b8191ef4a56b7b2e9124378ee52fa0"
+    },
+    {
+      "ruta": "auditoria_S/ESTADO_FAMILIAS_4_S.csv",
+      "bytes": 1533,
+      "sha256": "06a97bc1094bbfeefcc16ce22db003a8be8433e191d2bd3f66630c2fa134db05"
+    },
+    {
+      "ruta": "auditoria_S/DISCREPANCIAS_MODELO_S.csv",
+      "bytes": 919,
+      "sha256": "1dff18c15df61c27107f08612b667a535cad24737ac9a4b314869adf71cf7561"
+    },
+    {
+      "ruta": "auditoria_S/NAVEGADOR_S.json",
+      "bytes": 503,
+      "sha256": "4acb07a503d5913845d5ff7e632249acfa6de88e5e1e405c0392bb6cd81da9b8"
+    },
+    {
+      "ruta": "auditoria_S/RESUMEN_AUDITORIA_S.json",
+      "bytes": 871,
+      "sha256": "49b18e4eebb69313df59414f1516ddf05f0469e02f3f7f96b1aa4a40baf7a724"
+    },
+    {
+      "ruta": "auditoria_S/CONSERVACION_432_R_A_S.json",
+      "bytes": 1070,
+      "sha256": "dc9853bc48f961622f524378880f642403d04efb2b31ff71394be0740ad8fe57"
+    },
+    {
+      "ruta": "auditoria_S/recalcular_oraculos_S.py",
+      "bytes": 2263,
+      "sha256": "719da70a0f2a897560d813e3eb52d243836657c2af2c9d1bae4f8427837612d0"
+    },
+    {
+      "ruta": "auditoria_S/COTEJO_SUBAPARTADOS_37_S.csv",
+      "bytes": 5839,
+      "sha256": "e827b005db405e8fef91664ce321cfacf49e3ad1d0067f2839589a32a1554d11"
+    },
+    {
+      "ruta": "auditoria_S/SOLUCIONES_COMPLETAS_4_FAMILIAS_S.json",
+      "bytes": 17177,
+      "sha256": "eea255ed863e2b32d52339f0bbdc76b7082041a7a057e817eb0a216b1898c52f"
+    },
+    {
+      "ruta": "auditoria_S/REGRESION_TRABAJO_S.log",
+      "bytes": 359879,
+      "sha256": "d966e0e8192527bca5822aa40cd55dcd8564efcbdb7230792429fbdc3d674cb9"
+    },
+    {
+      "ruta": "auditoria_T/BALANCE_T.json",
+      "bytes": 1274,
+      "sha256": "96369996bef948b13d9136b2b9ccfd10bfe02b93fc65d5739a63fe61dbf307be"
+    },
+    {
+      "ruta": "auditoria_T/MODELOS_MATERIALES_T.csv",
+      "bytes": 1747,
+      "sha256": "3eaebcda4e7e8f06e03131c0dfffcdadc3f1da81872a9a55e0044b4b4ab659d0"
+    },
+    {
+      "ruta": "auditoria_T/RESULTADOS_NODE_T.log",
+      "bytes": 366278,
+      "sha256": "1322228e691fd7ef834536d07f6f7ec755500df7ce208946fb478bfda04f1957"
+    },
+    {
+      "ruta": "COTEJO_CIENTIFICO_B1_B2.csv",
+      "bytes": 1239,
+      "sha256": "064e7459c31d6e9898a3769321ffb40f1fbe6f89e39e0a83aab015e0e211eaba"
+    },
+    {
+      "ruta": "COTEJO_CIENTIFICO_B7_B9.csv",
+      "bytes": 3778,
+      "sha256": "18439ab170c842d842ecff6052e59439f080ea0113c0e3374c3cae56ad9bc2b1"
+    },
+    {
+      "ruta": "COTEJO_CIENTIFICO_CC_CONSOLIDADO.csv",
+      "bytes": 1550,
+      "sha256": "30eaa7c9fec208e380303079b32ab7c071c801f98183310137c1c522dad00f58"
+    },
+    {
+      "ruta": "INTEGRIDAD_CIERRE_CIENTIFICO_B1_B2.csv",
+      "bytes": 62690,
+      "sha256": "ab61c7addf0ee471577af624f8d494491aac6f09405eb6be60e6b1603c651cd7"
+    },
+    {
+      "ruta": "INTEGRIDAD_CIERRE_CIENTIFICO_B3_B13.csv",
+      "bytes": 67525,
+      "sha256": "e087121a3161d96e9c02d3b4de07871337a1fb5e314070f380d98bfc81bb5b2d"
+    },
+    {
+      "ruta": "INTEGRIDAD_CIERRE_ENTREGA.csv",
+      "bytes": 122937,
+      "sha256": "1f86fdec4c95a1f9a010e936f53c5e7c0c4d44816b7fcfdebb3a48ed95a03676"
+    },
+    {
+      "ruta": "INTEGRIDAD_CIERRE_FOCALIZADO_B3_B13.csv",
+      "bytes": 106398,
+      "sha256": "f47233845509bf443499bc50ec23a9920390c445f07e7f69acceb57455271e45"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_AA.csv",
+      "bytes": 95241,
+      "sha256": "b8262dafe04024f4eadf3bec78ddaf56d1e85fa25bd86ce1473093bde1ca8612"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_AB.csv",
+      "bytes": 62589,
+      "sha256": "2b3cddcf2fee921f0bec5d2e32bb7f8d076523874b91d310800f2daa7b2bb7af"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_AC.csv",
+      "bytes": 62286,
+      "sha256": "2b7a668b95c602d4c532997196a5d51cb85f6a76372cdfb7be8b18d83919441a"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_AE.csv",
+      "bytes": 60229,
+      "sha256": "e3aea36c7e861589a62b006ad6122afe3a4b4894afd35fde0f8c7c2c9cfbaf2e"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_G.csv",
+      "bytes": 29059,
+      "sha256": "77dadfb9a0aec56edac2a6a263047c0419b5ff25af92f83b328ee547e8c17572"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_H.csv",
+      "bytes": 20667,
+      "sha256": "d1155f6930158a3c8f074e524b1db4dd23b6dd5681a680bb0898b265a6dd7a26"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_I.csv",
+      "bytes": 10396,
+      "sha256": "28fb9e971d5f4895bd0346ee86926d3592da0aec5e3b2bf1d027a347f357f577"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_J.csv",
+      "bytes": 10822,
+      "sha256": "2985711bcca44edc0a1e7947f37f2c9337d545b3d7e50269de66496daac3b5e8"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_K.csv",
+      "bytes": 11397,
+      "sha256": "ceeabf4ae4aa53c7fa009191f88e3664bd47bac620ab3a876198d9d6f60bf680"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_L.csv",
+      "bytes": 53457,
+      "sha256": "c2387c6564b1a61c945857a9cb1fb6d212db820d5967094063e9e1850cee4c35"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_M.csv",
+      "bytes": 11345,
+      "sha256": "31e5324b469416968269ead91de68dd73f2d0e2179211b5d5f2821fc4158923a"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_N.csv",
+      "bytes": 11668,
+      "sha256": "531b5080aabb9397dac691fa410dba84b4fccb0705ff85444495d3a90f306109"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_O.csv",
+      "bytes": 12148,
+      "sha256": "bcdaaa1104f954fc4c5a3aed01101d0cacbeddcbef9ded9f44325e9f00307728"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_P.csv",
+      "bytes": 15165,
+      "sha256": "06726116b348362709d9152e1b648f0cc6daf6dc3a1cba11e83f579ba8b7a50d"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_Q.csv",
+      "bytes": 11188,
+      "sha256": "5108b9b98f062f7e6194f35f0a944edc299df15344f80696f31d462d70a5097b"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_R.csv",
+      "bytes": 18399,
+      "sha256": "84b6e3cd19f70b95537ae684f2d4c530bb15af6c0a0dc431b777b943c2e4dc25"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_S.csv",
+      "bytes": 18867,
+      "sha256": "a54768e4ca627c85900dc8ca67ff231f7d4a313fb133ab6d0e9218ff206ed900"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_T.csv",
+      "bytes": 19265,
+      "sha256": "f2a8550a11e4ac1e5ff4bf42323fa65aaff0b710119c3b23e1534cf48dcebdb0"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_U.csv",
+      "bytes": 11915,
+      "sha256": "f15d5c2f4b9704d67b173f067d752c5ace4f50e70c56a1194be374e286b806b9"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_V.csv",
+      "bytes": 18492,
+      "sha256": "2038a0604b778cd6d2f4122b0ff21b2f87120b061f9e347ba90a3628ea484679"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_W.csv",
+      "bytes": 18702,
+      "sha256": "e4252504492f59ebe9b820d7b90f94eb89600829da93432412b5002746b58091"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_X.csv",
+      "bytes": 14432,
+      "sha256": "0574830fb926d5cc5599e09b43ff3d430d7ec85adeb8d66de98f154bbd7b7a13"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_Y.csv",
+      "bytes": 53670,
+      "sha256": "6067f517511c3270554d97ad76fcaa76cae410f7448bbe7afafc70d57d3ef13f"
+    },
+    {
+      "ruta": "INTEGRIDAD_CODIGO_Z.csv",
+      "bytes": 59329,
+      "sha256": "2020dcd321c36de90da39f3cbd43e93a94d8c6cc5368c91c481ef7836c17d7f3"
+    },
+    {
+      "ruta": "MANIFIESTO_BANCO_INCREMENTO_C.csv",
+      "bytes": 5003,
+      "sha256": "48ee98a6805316cf0869b8c7255f0858b916793ca1b220724ca3f0e31812b9b2"
+    },
+    {
+      "ruta": "MANIFIESTO_BANCO_INCREMENTO_D.csv",
+      "bytes": 9412,
+      "sha256": "6d14c41d32034abab0e613bf92de0d7dd455b1944c0982a7e7349bb52306153a"
+    },
+    {
+      "ruta": "MANIFIESTO_BANCO_INCREMENTO_E.csv",
+      "bytes": 6759,
+      "sha256": "bd52b38b207621f0265450cb22589277e0c44a8d070159983674639a818417d4"
+    },
+    {
+      "ruta": "MANIFIESTO_BANCO_INCREMENTO_F.csv",
+      "bytes": 12862,
+      "sha256": "e903a940f50984839eff5dddc243575b18cd82cbd5936d5efede1cfd0b35190a"
+    },
+    {
+      "ruta": "MANIFIESTO_CORRECCIONES_H.csv",
+      "bytes": 2167,
+      "sha256": "9ddc59de13219dc6c9f2d898555473e7917fd6919968138100c31db82a0cb3c2"
+    },
+    {
+      "ruta": "MANIFIESTO_CORRECCIONES_I.csv",
+      "bytes": 502,
+      "sha256": "4b85f334e260f915dea2bba7677939c08282377449d538901e479abef23507dd"
+    },
+    {
+      "ruta": "MANIFIESTO_FUENTES_G.csv",
+      "bytes": 3935,
+      "sha256": "b79a0be7b839cf96fb63b129e38ef6f01c4177576ba01addddb0ce1fb136d05d"
+    },
+    {
+      "ruta": "MANIFIESTO_FUENTES_H.csv",
+      "bytes": 4490,
+      "sha256": "c0873bd9aa4eb7f635890ebbe5f23e490a2c0d50668f64445bb7242167ed4ac0"
+    },
+    {
+      "ruta": "MANIFIESTO_FUENTES_I.csv",
+      "bytes": 4990,
+      "sha256": "25a3ed0284f35594b5936d35fc4d770517b0f894149424798708b772e796db0d"
+    },
+    {
+      "ruta": "MANIFIESTO_FUENTES_J.csv",
+      "bytes": 7494,
+      "sha256": "b7c5f8b7da18d161cc2e9d8b32d4f7b390b014b943b094e8b0b86ebdea185fa0"
+    },
+    {
+      "ruta": "MANIFIESTO_FUENTES_K.csv",
+      "bytes": 54832,
+      "sha256": "5f494e2dc6adc72d3547cdce524993ac2d9a33fadff81920dda97793436e65be"
+    },
+    {
+      "ruta": "RESULTADOS_PRUEBAS_AB.log",
+      "bytes": 432611,
+      "sha256": "156eaed5bf455c10bd5621cf791cfa8803c31184b75196a6a8167bc3b03fc811"
+    },
+    {
+      "ruta": "RESULTADOS_PRUEBAS_DESDE_ZIP_R.log",
+      "bytes": 344078,
+      "sha256": "e4bfc14d4b5d408139604be798b4a4962ad54e2721d08befd1c17d7fa600a480"
+    },
+    {
+      "ruta": "RESULTADOS_PRUEBAS_INCREMENTO_F.txt",
+      "bytes": 82031,
+      "sha256": "a819a29f976802a7b01799fb6178fa819a80d34b3c68203ba3a20f728a20b299"
+    },
+    {
+      "ruta": "RESULTADOS_PRUEBAS_INCREMENTO_G.txt",
+      "bytes": 91830,
+      "sha256": "37add6f7c730522f534675e5f41b6e173a7f776330f0f574e6af9ad2beef1274"
+    },
+    {
+      "ruta": "RESULTADOS_PRUEBAS_INCREMENTO_H.txt",
+      "bytes": 114087,
+      "sha256": "d2f670bff109bd9821ed6556856e385d360bda8a48997466826498a3e586c74b"
+    },
+    {
+      "ruta": "RESULTADOS_PRUEBAS_INCREMENTO_I.txt",
+      "bytes": 953,
+      "sha256": "41f43c6206df20cd216dbcdcc02c640ca9ec844c8ee9e6961f132926ae2b8097"
+    },
+    {
+      "ruta": "RESULTADOS_PRUEBAS_INCREMENTO_L.txt",
+      "bytes": 209613,
+      "sha256": "c07a6039df68c6df763dc50f921ae616170af8d4581befe49a0a573f9092a0a0"
+    },
+    {
+      "ruta": "RESULTADOS_PRUEBAS_INCREMENTO_N.txt",
+      "bytes": 308216,
+      "sha256": "5cb8ac0033a6677d4474a2cb7bf190212564322e0951f66480efcee5d0641566"
+    },
+    {
+      "ruta": "RESULTADOS_PRUEBAS_INCREMENTO_Q.txt",
+      "bytes": 491,
+      "sha256": "77aa8bda593b5eca232ced11253fcd3a40490370f5957559a87b5899ff330e14"
+    },
+    {
+      "ruta": "RESULTADOS_PRUEBAS_INCREMENTO_R.txt",
+      "bytes": 468,
+      "sha256": "c05a1ab3a291bd227f94ecedfe326d01308e5218da09ba67b32112437c3017ad"
+    },
+    {
+      "ruta": "RESULTADOS_PRUEBAS_NAVEGADOR_H.txt",
+      "bytes": 203,
+      "sha256": "08a96ecf5fee4a7b3b8aac086fb7b2c39a02f2676b071b8ff2460feb70fd0699"
+    },
+    {
+      "ruta": "RESULTADOS_PRUEBAS_v1.15.txt",
+      "bytes": 44287,
+      "sha256": "d9057d0c3ba144273fcf38b6f1d368254ad5afb9f9bccf8a2697f0a2af7091f1"
+    },
+    {
+      "ruta": "RESULTADOS_PRUEBAS_v1.15_B.txt",
+      "bytes": 45443,
+      "sha256": "d08bdb1e41c87042e143e5ca20307ca16d216ef0f7c18abcc995262bc576d4be"
+    },
+    {
+      "ruta": "RESULTADOS_TESTS_NODE.log",
+      "bytes": 9069,
+      "sha256": "b6cd0eb7c41c3574758272372f375e38610d99612371045ac8e7203b8196e17a"
+    },
+    {
+      "ruta": "RESULTADO_INCREMENTO_U.json",
+      "bytes": 836,
+      "sha256": "e5ce146b240ca006d504df9b883e6eb16ba49fca850d6f27d87a93631fc77538"
+    },
+    {
+      "ruta": "RESULTADO_PRUEBAS.txt",
+      "bytes": 1114,
+      "sha256": "3ef16be9296288a2010347be979bf9947a17d843dcc631bdba16b5a58dd9b921"
+    }
+  ],
+  "notas": "Los archivos individuales originales son recuperables en el historial Git. No certifica modelos ni PWA en dispositivos."
+}

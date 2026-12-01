@@ -4,7 +4,7 @@ import {readFileSync,existsSync} from 'node:fs';
 import {TYPES,newExercise,checkAnswer} from '../js/exercises.js';
 import {BLOCKS,TOOLS} from '../js/catalog.js';
 import {COTEJO_P,renderEvidenceP} from '../js/trazabilidad-p.js';
-const base=new URL('../auditoria_P/',import.meta.url);
+const base=new URL('../auditorias/datos/auditoria_P/',import.meta.url);
 const csv=(f)=>readFileSync(new URL(f,base),'utf-8').replace(/^\ufeff/,'');
 const summary=JSON.parse(csv('RESUMEN_P.json'));
 const close=(a,b)=>Math.abs(a-b)<1e-8*Math.max(1,Math.abs(b));

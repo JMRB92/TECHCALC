@@ -6,7 +6,7 @@ import {BLOCKS,TOOLS} from '../js/catalog.js';
 import {PROFUNDIZACION_G} from '../js/theory-g-data.js';
 import {COTEJO_M} from '../js/trazabilidad-m.js';
 import {EVIDENCIA_L,renderEvidenceL} from '../js/trazabilidad-l.js';
-const read=name=>readFileSync(new URL('../auditoria_M/'+name,import.meta.url),'utf8').replace(/^\ufeff/,'');
+const read=name=>readFileSync(new URL('../auditorias/datos/auditoria_M/'+name,import.meta.url),'utf8').replace(/^\ufeff/,'');
 const table=name=>read(name).trim().split(/\r?\n/);
 const oracle=JSON.parse(read('ORACULOS_M.json'));
 const summary=JSON.parse(read('RESUMEN_M.json'));
