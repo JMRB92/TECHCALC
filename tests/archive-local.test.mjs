@@ -24,7 +24,7 @@ test('Directorio ZIP completo: caracteres Unicode y formatos distintos',async()=
   {name:'++EJERCICIOS/Exámenes/Prueba.txt',text:'Soluciones'}, {name:'++EJERCICIOS/Anexo/Documento.doc',text:'Contenido Word',method:0}]);
  const files=await inspectZip(source);assert.equal(files.length,3);
  assert.deepEqual(files.map(x=>x.kind),['PDF','Otros','Word (.doc)']);
- assert.equal(files[0].group,'BLOQUE'===files[0].group?'BLOQUE':'Bloque 4');
+ assert.equal(files[0].group,'Bloque 4');
  for(const [i,expected] of ['F = m·a','Soluciones','Contenido Word'].entries()){
   const blob=await readArchiveEntry(source,files[i]);assert.equal(await blob.text(),expected);
  }
