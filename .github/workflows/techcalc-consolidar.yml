@@ -1,0 +1,58 @@
+name: TECHCALC — consolidación y regresión integral
+on:
+  push:
+    branches: [techcalc-consolidacion-auditoria-20261201]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  consolidar-y-verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar herramientas PDF y navegador
+        run: |
+          python -m pip install pymupdf playwright
+          sudo apt-get update -qq
+          sudo apt-get install -y chromium
+      - name: Unificar y reubicar documentación conservando hashes
+        run: python tools/consolidar_repositorio.py
+      - name: Pruebas automáticas de módulos
+        run: npm test
+      - name: Integración real Chromium — móvil y escritorio
+        run: |
+          python tests/browser_funcional_n.py
+          python tests/browser_incremento_y.py
+          python tests/browser_incremento_z.py
+          python tests/browser_cierre_logica_digital.py
+      - name: Verificar estructura y registrar consolidación sin publicar
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,fitz
+          p=Path("auditorias/MANIFIESTO_CONSOLIDACION.json")
+          assert p.exists()
+          d=json.loads(p.read_text())
+          assert d["archivos_pdf_fusionados"]>=25
+          assert fitz.open("auditorias/AUDITORIAS_HISTORICAS.pdf").page_count>25
+          assert len(list(Path("auditorias/datos").glob("auditoria_*")))>10
+          assert len(list(Path("js").glob("*.js")))==59
+          print("Verificación positiva:",d["archivos_pdf_fusionados"],"PDF fusionados")
+          PY
+      - name: Guardar los cambios solamente en la rama de trabajo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "docs: consolidar PDFs, registros y carpetas de auditoría con regresión"
+          git push origin HEAD:techcalc-consolidacion-auditoria-20261201
