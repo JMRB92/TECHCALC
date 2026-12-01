@@ -24,9 +24,9 @@ Baterías reproducibles `tests/oraculos-13-bloques-independientes.test.mjs` y `t
 
 ## Matriz histórica de contraste disponible
 
-Se ha localizado `TECHCALC_MATRIZ_ETAPA6.xlsx` (88 referencias de B5 a B13), que contiene referencias declaradas a páginas de ambos volúmenes, valores y tolerancias. Es **una matriz secundaria de trabajo, no el escaneo ni una edición autorizada de los libros**. En la nueva prueba se cotejan 14 tiempos logarítmicos B6, cuatro estados de válvulas OR del B8, 10 valores/fronteras de Routh B11 y balances geométricos B12; estos casos no se reclasifican como cotejos literales del original.
+Se ha localizado `TECHCALC_MATRIZ_ETAPA6.xlsx` (88 referencias de B5 a B13), que contiene referencias declaradas a páginas de ambos volúmenes, valores y tolerancias. Es **una matriz secundaria de trabajo, no el escaneo ni una edición autorizada de los libros**. En la nueva prueba se cotejan 10 interpolaciones y tres regiones de equilibrio B5, 14 tiempos logarítmicos B6, cuatro estados de válvulas OR del B8, 10 valores/fronteras de Routh B11 y balances geométricos B12; estos casos no se reclasifican como cotejos literales del original.
 
-La última ejecución focalizada de ambas baterías ha dado **19/19 pruebas aprobadas**, GitHub Actions 46745463017. La disponibilidad de esta matriz no permite declarar los 88 ejemplos comprobados ni cambiar el porcentaje maestro.
+La última ejecución focalizada de ambas baterías ha dado **20/20 pruebas aprobadas**, GitHub Actions 46745680402. La disponibilidad de esta matriz no permite declarar los 88 ejemplos comprobados ni cambiar el porcentaje maestro.
 
 ## Fuentes públicas identificadas y límites
 
