@@ -29,3 +29,14 @@ La carga de un ZIP es una acción local del usuario. **Los 328 MiB originales no
 - La persistencia del ZIP depende de la cuota de IndexedDB disponible en el dispositivo. Si falla, el ZIP se mantiene durante la sesión y el usuario debe conservar el archivo original.
 
 No altera los 13 bloques, 60 calculadoras, 192 tipos, claves de historial ni datos personales de TECHCALC.
+
+## Prueba real de los 492 archivos (sin reconstruir contenido)
+
+Se ejecutó directamente el módulo `js/archive-local.js` contra el ZIP original de 343.664.213 bytes utilizando `openAsBlob` (lectura perezosa sin copiar todo el ZIP a RAM):
+
+- `inspectZip`: **492/492 entradas** reconocidas, sin rutas ni métodos ZIP rechazados.
+- `readArchiveEntry`: **492/492 descompresiones y CRC32 correctos**; 396.011.912 bytes recuperados.
+- **Ambos libros originales**: SHA-256 del documento extraído coincide con el inventario; cobertura de bloques 1–6 y 7–13 respectivamente.
+- Las pruebas GitHub Actions en Chromium confirman la importación, persistencia IndexedDB, búsqueda, vista previa y conservación del historial para un ZIP real sintético de 4 archivos en móvil y escritorio. El acceso al servidor local de Chromium de este contenedor está bloqueado por la infraestructura, por lo que **no se atribuye una prueba de IndexedDB de 328 MiB en navegador real**; sigue dependiendo de cuota del dispositivo.
+
+Esto valida la lectura íntegra del ZIP y su integridad de transporte, **no** el contenido científico de cada página o los permisos de reutilización.
