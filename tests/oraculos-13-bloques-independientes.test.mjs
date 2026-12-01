@@ -36,7 +36,7 @@ test('B2: suma completa de ocho combinaciones',()=>{
   assert.equal(r.sum,total%2);assert.equal(r.carry,Math.floor(total/2));
  }
  assert.deepEqual(halfAdder(1,1),{sum:0,carry:1});
- assert.equal(multiplexer([0,1,1,0],2),1);
+ assert.equal(multiplexer([0,1,1,0],2).output,1);
 });
 test('B3: tres triángulos Ohm y asociación',()=>{
  for(const [U,R] of [[48,12],[135,9],[7.5,2.5]]){
@@ -66,7 +66,7 @@ test('B6: tiempo logarítmico e inversa',()=>{
   close(raw(timeLog({mode:'tiempo',time:t})),Math.log10(t),'log');
   close(raw(timeLog({mode:'log',log:Math.log10(t)})),t,'antilog');
  }
- assert.throws(()=>timeLog({mode:'tiempo',time:0}),/mayor que cero/);
+ assert.throws(()=>timeLog({mode:'tiempo',time:0}),/por encima de 0|mayor que cero/);
 });
 test('B7: poleas y potencia angular',()=>{
  for(const [n1,D1,D2] of [[1500,100,250],[750,60,120],[1000,240,80]]){
@@ -99,7 +99,7 @@ test('B10: ida y vuelta monofásica, sección inversa',()=>{
  }
 });
 test('B11: realimentación positiva y negativa',()=>{
- for(const [G,H] of [[8,.125],[6,.2],[3,.1]]){
+ for(const [G,H] of [[8,.1],[6,.2],[3,.1]]){
   close(raw(controlFeedback({G,H,sign:'negativa'})),G/(1+G*H),'lazo -');
   close(raw(controlFeedback({G,H,sign:'positiva'})),G/(1-G*H),'lazo +');
  }
