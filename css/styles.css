@@ -306,3 +306,17 @@ body[data-theme="oscuro"] :where(a,button,input,select,textarea,summary,[tabinde
 .evidencia-ad table{width:100%;table-layout:fixed;border-collapse:collapse;overflow-wrap:anywhere}
 .evidencia-ad th,.evidencia-ad td{border-bottom:1px solid var(--line);padding:.55rem;text-align:left;vertical-align:top}
 @media print{.evidencia-ad{background:#fff!important;color:#111!important}.evidencia-ad tr{break-inside:avoid}}
+
+/* Biblioteca local de documentos: espacio privado, accesible y adaptable. */
+.archive-library .archive-filters{display:grid;grid-template-columns:1fr;gap:8px;max-width:740px}
+.archive-library .archive-filters input,.archive-library .archive-filters select,
+.archive-library #archive-file{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--surface)}
+.archive-items{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+.archive-item{border:1px solid var(--line);background:var(--surface2);border-radius:10px;overflow:hidden}
+.archive-open{width:100%;padding:12px;border:0;text-align:left;background:transparent;color:var(--ink);display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere;cursor:pointer}
+.archive-open:hover,.archive-open:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;background:var(--surface3)}
+.archive-open span,.archive-open small{color:var(--muted)}
+.archive-pdf{width:100%;height:min(75vh,820px);border:1px solid var(--line);border-radius:8px}
+.archive-image{max-width:100%;height:auto;border-radius:8px}
+.archive-text{white-space:pre-wrap;overflow-wrap:anywhere;max-height:70vh;overflow:auto;background:var(--surface2);padding:12px;border:1px solid var(--line)}
+@media(max-width:600px){.archive-pdf{height:60vh}}
