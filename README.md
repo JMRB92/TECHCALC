@@ -2,6 +2,12 @@
 
 Aplicación gratuita y local de Tecnología de Bachillerato: **13 bloques, 60 calculadoras, 192 tipos de ejercicios**. No requiere cuenta y el historial de usuario permanece en su navegador mediante las claves `techcalc.v101.*`.
 
+## Biblioteca documental de los 492 archivos aportados
+
+La sección **Biblioteca** (ruta `#biblioteca`) permite seleccionar el ZIP original del usuario, consultar los **492 archivos** en local, buscar por nombres, carpetas, formatos o bloques sugeridos, abrir PDF e imágenes y descargar otros formatos. Al pulsar «Consultar documentos relacionados» en cualquiera de los 13 bloques se aplica un filtro orientativo. El ZIP de 328 MiB se almacena en IndexedDB si el navegador dispone de cuota; en otro caso permanece durante esa sesión. **No se publica el archivo en GitHub**, no modifica el historial de entrenamientos académicos de los alumnos y no convierte automáticamente documentos ajenos en ejercicios autocorregibles. Las 192 familias previas permanecen intactas.
+
+[Inventario verificable del ZIP y condiciones de uso](auditorias/INVENTARIO_ARCHIVO_ENTREGADO.md).
+
 ## Ejecutar y probar
 
 - `npm test`: batería completa Node para modelos, ejercicios, integridad científica y seguridad de copias locales. Última regresión integral validada: 2.551/2.551 (GitHub Actions [46745680277](https://github.com/JMRB92/TECHCALC/actions/runs/46745680277)).
@@ -21,6 +27,6 @@ Aplicación gratuita y local de Tecnología de Bachillerato: **13 bloques, 60 ca
 
 ## Límites importantes
 
-**No está certificado el 100 %.** Quedan abiertos el cotejo íntegro de los originales y 192 tipos de ejercicio, los derechos de uso del corpus histórico, pruebas públicas HTTPS de *esta rama* y auditoría humana con lectores de pantalla/dispositivos. No confundir la prueba satisfactoria de PWA con HTTP local con instalación de un despliegue nuevo. Ninguna evidencia de terceras partes se considera licenciada automáticamente.
+**No está certificado el 100 %.** Quedan abiertos el cotejo íntegro de las 216 páginas escaneadas originales y la correspondencia de los 192 tipos de ejercicio, los derechos de uso del corpus histórico, pruebas públicas HTTPS de *esta rama* y auditoría humana con lectores de pantalla/dispositivos. No confundir la prueba satisfactoria de PWA con HTTP local con instalación de un despliegue nuevo. Ninguna evidencia de terceras partes se considera licenciada automáticamente.
 
 **No desplegar ni fusionar esta rama hasta resolver los bloqueos obligatorios.** La rama `main` conserva la última versión pública anterior, sin sobrescribir historial local.
