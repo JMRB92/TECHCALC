@@ -7,12 +7,12 @@ let sourceBlob=null, entries=[],persistent=false,activeURL=null,dbPromise=null;
 let query='',group='todos',category='todos',block='todos';
 const nestedStack=[];
 const txt=new TextDecoder('utf-8',{fatal:false});
-const groupOf=path=>path.split('/').slice(1,3).join(' / ')||'Raíz';
+const groupOf=path=>path.split('/').slice(1,-1).join(' / ')||'Raíz';
 export function guessBlock(path){const s=normalize(String(path).split('/').at(-1));const rules=[
  [1,/electr[oó]nica digital|logica digital|boole|puertas logicas/],
  [2,/biestable|secuencial|multiplex|contador|decodificador/],
- [3,/corriente continua|ley de ohm|kirchhoff|circuitos cc/],
  [4,/motores?\s*(de\s*)?corriente continua|motorescc|motorcc/],
+ [3,/corriente continua|ley de ohm|kirchhoff|circuitos cc/],
  [5,/diagramas?.*(fases|equilibrio)|equilibrio de fases/],
  [6,/tratamientos termicos|diagrama ttt/],
  [7,/engranaj|polea|transmision de movimiento/],
@@ -191,6 +191,7 @@ async function preview(index){
  }catch(err){node.innerHTML='<h2>Archivo no disponible</h2><p role="alert">'+html(err.message)+'</p>';}
 }
 export function enableArchiveEvents(){
+ if(typeof document?.addEventListener!=='function')return; // tolera el DOM mínimo de los tests unitarios.
  document.addEventListener('change',async ev=>{
   if(ev.target.id==='archive-kind'){category=ev.target.value;rows();return;}
   if(ev.target.id==='archive-group'){
