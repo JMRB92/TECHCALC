@@ -66,7 +66,7 @@ if audit_dirs:
             new=s
             for old in audit_dirs:
                 name=old.name
-                new=re.sub(r"(?<![\w/-])"+re.escape(name)+r"(?=/|['\"])", "auditorias/datos/"+name,new)
+                new=re.sub(r"(?<![A-Za-z0-9_])"+re.escape(name)+r"(?=/|['\"])", "auditorias/datos/"+name,new)
             if new!=s:
                 p.write_text(new,encoding="utf-8")
                 changed_references.append(p.relative_to(ROOT).as_posix())
