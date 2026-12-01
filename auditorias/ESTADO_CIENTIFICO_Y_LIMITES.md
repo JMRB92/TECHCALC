@@ -36,7 +36,9 @@ La última ejecución focalizada de ambas baterías ha dado **20/20 pruebas apro
 
 ## Licencias y libros
 
-La API pública de GitHub no detecta ninguna licencia de repositorio (campo `license=null`), por lo que tampoco cabe presumir una autorización general de reutilización. Los registros originales del proyecto conservan 492 entradas históricas con derechos **NO ACREDITADOS**; no se atribuyen permisos por el simple hecho de poder leer un PDF o disponer de un archivo. Las 216 páginas y 153 tipos referenciados no se vuelven a marcar como cotejados íntegramente sin examinar los PDF originales. No se distribuyen libros escaneados ni se reclasifica como libre ninguna fuente de terceros sin documento de derechos.
+La API pública de GitHub no detecta ninguna licencia de repositorio (campo `license=null`), por lo que tampoco cabe presumir una autorización general de reutilización. El usuario ha aportado los originales escaneados de los volúmenes I y II (216 páginas) dentro de un ZIP de 492 archivos; están disponibles **para inspección privada**, no acreditan el cotejo exhaustivo ni la licencia de distribución. Véase `auditorias/INVENTARIO_ARCHIVO_ENTREGADO.md`.
+
+Los registros originales del proyecto conservan 492 entradas históricas con derechos **NO ACREDITADOS**; no se atribuyen permisos por el simple hecho de poder leer un PDF o disponer de un archivo. Las 216 páginas y 153 tipos referenciados no se vuelven a marcar como cotejados íntegramente sin examinar y contrastar cada ejercicio del PDF original aportado. No se distribuyen libros escaneados ni se reclasifica como libre ninguna fuente de terceros sin documento de derechos.
 
 ## Verificación externa
 
