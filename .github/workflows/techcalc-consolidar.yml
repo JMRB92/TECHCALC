@@ -57,7 +57,7 @@ jobs:
           assert d["archivos_pdf_fusionados"]>=25
           assert fitz.open("auditorias/AUDITORIAS_HISTORICAS.pdf").page_count>25
           assert len(list(Path("auditorias/datos").glob("auditoria_*")))>10
-          assert len(list(Path("js").glob("*.js")))==59
+          assert len(list(Path("js").glob("*.js")))==60
           print("Verificación positiva:",d["archivos_pdf_fusionados"],"PDF fusionados")
           PY
       - name: Guardar los cambios solamente en la rama de trabajo
