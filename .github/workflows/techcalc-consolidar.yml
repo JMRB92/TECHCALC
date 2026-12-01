@@ -81,7 +81,7 @@ jobs:
           target=Path('/tmp/TECHCALC_Biblioteca_Privada.zip')
           with ZipFile(target,'w',compression=ZIP_DEFLATED,compresslevel=7) as z:
               for path in sources:z.write(path,arcname=path.as_posix())
-          assert len([p for p in sources if p.suffix=='.js'])==60
+          assert len(list(Path('js').glob('*.js')))==60
           print('Paquete de app sin documentos originales:',target.stat().st_size,'bytes',len(sources),'archivos')
           PY
       - uses: actions/upload-artifact@v4
