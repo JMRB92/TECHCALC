@@ -4,7 +4,7 @@ Fecha: 2026-12-01. Rama de desarrollo **sin publicación**. Estado de evidencia,
 
 ## Casos independientes adicionales
 
-Nueva batería reproducible `tests/oraculos-13-bloques-independientes.test.mjs`: prueba los 13 bloques con identidades independientes y valores distintos de los casos históricos. Incluye NAND/NOR/XOR, suma binaria, Ohm, motores CC con escobillas, regla de la palanca, escalas logarítmicas TTT, poleas y potencia, gas ideal y cilindros, Hooke, caída de tensión y sección, realimentación, Carnot y circuitos RLC/transformadores. Estas comprobaciones matemáticas son de **modelos docentes delimitados**; no certifican cada combinación de las 60 calculadoras ni los 192 tipos.
+Baterías reproducibles `tests/oraculos-13-bloques-independientes.test.mjs` y `tests/matriz-etapa6-contrastes.test.mjs`: prueba los 13 bloques con identidades independientes y valores distintos de los casos históricos. Incluye NAND/NOR/XOR, suma binaria, Ohm, motores CC con escobillas, regla de la palanca, escalas logarítmicas TTT, poleas y potencia, gas ideal y cilindros, Hooke, caída de tensión y sección, realimentación, Carnot y circuitos RLC/transformadores. Estas comprobaciones matemáticas son de **modelos docentes delimitados**; no certifican cada combinación de las 60 calculadoras ni los 192 tipos.
 
 | Bloque | Relación comprobada | Límite no cerrado |
 |---|---|---|
@@ -21,6 +21,12 @@ Nueva batería reproducible `tests/oraculos-13-bloques-independientes.test.mjs`:
 | 11 | Transferencia de lazo estático ± | Estabilidad dinámica y modelos avanzados |
 | 12 | Carnot reversible y primer principio | Ciclos reales y originales |
 | 13 | RLC serie simplificado y transformador ideal | Armónicos, pérdidas no modeladas y originales |
+
+## Matriz histórica de contraste disponible
+
+Se ha localizado `TECHCALC_MATRIZ_ETAPA6.xlsx` (88 referencias de B5 a B13), que contiene referencias declaradas a páginas de ambos volúmenes, valores y tolerancias. Es **una matriz secundaria de trabajo, no el escaneo ni una edición autorizada de los libros**. En la nueva prueba se cotejan 14 tiempos logarítmicos B6, cuatro estados de válvulas OR del B8, 10 valores/fronteras de Routh B11 y balances geométricos B12; estos casos no se reclasifican como cotejos literales del original.
+
+La última ejecución focalizada de ambas baterías ha dado **19/19 pruebas aprobadas**, GitHub Actions 46745463017. La disponibilidad de esta matriz no permite declarar los 88 ejemplos comprobados ni cambiar el porcentaje maestro.
 
 ## Fuentes públicas identificadas y límites
 
