@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {deflateRawSync} from 'node:zlib';
-import {inspectZip,readArchiveEntry} from '../js/archive-local.js';
+import {inspectZip,readArchiveEntry,guessBlock,guessBlocks} from '../js/archive-local.js';
 const u32=(view,offset,v)=>view.setUint32(offset,v>>>0,true);
 const u16=(view,offset,v)=>view.setUint16(offset,v,true);
 function crc32(bytes){let crc=0xffffffff;for(const b of bytes){crc^=b;for(let i=0;i<8;i++)crc=(crc>>>1)^(crc&1?0xedb88320:0);}return (crc^0xffffffff)>>>0;}
@@ -36,3 +36,10 @@ test('No admitir archivo binario, ZIP manipulado o rutas de escape',async()=>{
  await assert.rejects(readArchiveEntry(source,{...index[0],crc:0}),/CRC32/);
 });
 test('ZIP vacío es legible como índice sin archivos',async()=>assert.deepEqual(await inspectZip(testArchive([])),[]));
+
+test('Referencias de los dos libros escaneados vinculadas a los 13 bloques',()=>{
+ assert.deepEqual(guessBlocks('++EJERCICIOS/Libro Ejercicios repaso volumen1.pdf'),[1,2,3,4,5,6]);
+ assert.deepEqual(guessBlocks('++EJERCICIOS/Libro Ejercicios repaso volumen2.pdf'),[7,8,9,10,11,12,13]);
+ assert.equal(guessBlock('problemas de motores de corriente continua.PDF'),4);
+ assert.equal(guessBlock('problemas de maquinas termicas.pdf'),12);
+});
