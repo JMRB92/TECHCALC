@@ -44,6 +44,7 @@ jobs:
           python tests/browser_incremento_z.py
           python tests/browser_cierre_logica_digital.py
           python tests/browser_integral_live.py
+          python tests/browser_accessibility_release.py
       - name: Verificar estructura y registrar consolidación sin publicar
         run: |
           python - <<'PY'
