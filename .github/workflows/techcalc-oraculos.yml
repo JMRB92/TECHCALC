@@ -1,0 +1,32 @@
+name: TECHCALC — oráculos independientes
+on:
+  push:
+    branches: [techcalc-consolidacion-auditoria-20261201]
+    paths:
+      - 'js/**'
+      - 'tests/oraculos-13-bloques-independientes.test.mjs'
+      - '.github/workflows/techcalc-oraculos.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ciencia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Casos independientes para 13 bloques
+        run: node --test tests/oraculos-13-bloques-independientes.test.mjs
+      - name: Verificar que ningún módulo ni historial local fue suprimido
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const {TOOLS,BLOCKS}=await import('./js/catalog.js');
+          assert.equal(BLOCKS.length,13);assert.equal(TOOLS.length,60);
+          assert.equal(fs.readdirSync('js').filter(n=>n.endsWith('.js')).length,59);
+          assert.match(fs.readFileSync('js/storage.js','utf8'),/techcalc\\.v101\\./);
+          JS
