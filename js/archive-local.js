@@ -119,7 +119,8 @@ function rows(){
  ).join('')+(filtered.length>250?'<li class="small subtle">Mostrando 250 de '+number(filtered.length)+'. Refina la búsqueda.</li>':'');
  if(!filtered.length)host.innerHTML='<li>No hay coincidencias con estos filtros.</li>';
 }
-export function archivePage(){
+export function archivePage(blockNumber=0){
+ block=Number.isInteger(blockNumber)&&blockNumber>=1&&blockNumber<=13?String(blockNumber):'todos';
  return '<div class="archive-library">'+
  '<div class="eyebrow">BIBLIOTECA PRIVADA</div><h1 class="page-title">Documentos y ejercicios originales</h1>'+
  '<p class="intro">Carga tu archivo ZIP de ejercicios para consultar su contenido en TECHCALC. Nada se envía al servidor: el ZIP permanece en este navegador. Los ejercicios autocorregibles existentes siguen siendo independientes.</p>'+
@@ -128,7 +129,7 @@ export function archivePage(){
  '<div id="archive-status" role="status">Comprobando biblioteca local…</div><div class="form-actions"><button type="button" class="btn btn-outline small" id="archive-back" hidden>Volver al ZIP principal</button><button type="button" class="btn btn-outline small" id="archive-clear">Vaciar solo la biblioteca privada</button></div></section>'+
  '<section class="panel"><h2>Explorar los documentos</h2><div class="archive-filters"><label for="archive-query">Buscar por nombre o carpeta</label><input id="archive-query" type="search" placeholder="Ej.: máquinas térmicas, EBAU, electrónica…" value="'+html(query)+'"/>'+
  '<label for="archive-kind">Formato</label><select id="archive-kind">'+allCategories.map(c=>'<option value="'+html(c)+'" '+(category===c?'selected':'')+'>'+html(c)+'</option>').join('')+'</select>'+
- '<label for="archive-block">Bloque sugerido por nombre de archivo</label><select id="archive-block"><option value="todos">Todos los temas</option>'+Array.from({length:13},(_,i)=>'<option value="'+(i+1)+'">Bloque '+(i+1)+'</option>').join('')+'<option value="0">No clasificables por nombre</option></select>'+ 
+ '<label for="archive-block">Bloque sugerido por nombre de archivo</label><select id="archive-block"><option value="todos">Todos los temas</option>'+Array.from({length:13},(_,i)=>'<option value="'+(i+1)+'" '+(block===String(i+1)?'selected':'')+'>Bloque '+(i+1)+'</option>').join('')+'<option value="0">No clasificables por nombre</option></select>'+ 
  '<label for="archive-group">Carpeta de origen</label><select id="archive-group"><option value="todos">Todas las carpetas</option></select></div><p id="archive-count" role="status"></p><ul id="archive-rows" class="archive-items"></ul></section>'+
  '<section class="panel" id="archive-preview" aria-live="polite"><h2>Vista previa</h2><p>Selecciona un PDF, imagen o archivo de texto. Word y otros formatos se descargan para abrirlos en sus programas.</p></section>'+
  '<p class="small subtle">La biblioteca reproduce los archivos seleccionados por su propietario. No valida automáticamente el contenido científico, no convierte los PDF en ejercicios autocorregibles ni acredita licencias de terceros. Los ejecutables no se ejecutan.</p></div>';
