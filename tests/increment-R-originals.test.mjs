@@ -74,5 +74,5 @@ test('R manifiestos de alcance: 192 tipos, 216 hojas, 68 ejemplos, 492 SHA-256',
 test('R autoría y derechos: ninguna afirmación de licencia implícita de archivos de terceros',()=>{
  const s=readFileSync(new URL('../auditoria_R/INTEGRIDAD_492_R.csv',import.meta.url),'utf8');
  assert.equal((s.match(/,SI,NO,NO,NO/g)||[]).length,492);
- assert.ok(!readFileSync(new URL('../CAMBIOS_INCREMENTO_R.md',import.meta.url),'utf8').includes('licencia acreditada para todos'));
+ assert.ok(!readFileSync(new URL('../AUDITORIAS_CONSOLIDADAS.md',import.meta.url),'utf8').includes('licencia acreditada para todos'));
 });
