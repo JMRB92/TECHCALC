@@ -68,3 +68,24 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "docs: consolidar PDFs, registros y carpetas de auditoría con regresión"
           git push origin HEAD:techcalc-consolidacion-auditoria-20261201
+
+      - name: Generar paquete local sin redistribuir el ZIP de terceros
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile,ZIP_DEFLATED
+          root=Path('.')
+          sources=[Path('index.html'),Path('sw.js'),Path('manifest.webmanifest'),Path('README.md')]
+          for folder in ('js','css','assets'):
+              sources.extend(p for p in Path(folder).rglob('*') if p.is_file())
+          target=Path('/tmp/TECHCALC_Biblioteca_Privada.zip')
+          with ZipFile(target,'w',compression=ZIP_DEFLATED,compresslevel=7) as z:
+              for path in sources:z.write(path,arcname=path.as_posix())
+          assert len([p for p in sources if p.suffix=='.js'])==60
+          print('Paquete de app sin documentos originales:',target.stat().st_size,'bytes',len(sources),'archivos')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TECHCALC_Biblioteca_Privada
+          path: /tmp/TECHCALC_Biblioteca_Privada.zip
+          retention-days: 30
