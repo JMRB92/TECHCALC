@@ -28,6 +28,6 @@ jobs:
           import assert from 'node:assert/strict';
           const {TOOLS,BLOCKS}=await import('./js/catalog.js');
           assert.equal(BLOCKS.length,13);assert.equal(TOOLS.length,60);
-          assert.equal(fs.readdirSync('js').filter(n=>n.endsWith('.js')).length,59);
+          assert.equal(fs.readdirSync('js').filter(n=>n.endsWith('.js')).length,60);
           assert.ok(fs.readFileSync('js/storage.js','utf8').includes('techcalc.v101.'));
           JS
