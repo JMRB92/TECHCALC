@@ -16,6 +16,11 @@ OUT = ROOT / "auditorias"
 DATA = OUT / "datos"
 OUT.mkdir(exist_ok=True)
 DATA.mkdir(exist_ok=True)
+# Idempotencia: las siguientes ejecuciones CI no reescriben el manifiesto
+# ni generan cambios en el árbol si ya se consolidó esta misma base.
+if (OUT/"MANIFIESTO_CONSOLIDACION.json").exists() and (OUT/"AUDITORIAS_HISTORICAS.pdf").exists() and not list(ROOT.glob("INFORME_*.pdf")) and not any(ROOT.glob("auditoria_*")):
+    print("Consolidación existente verificada; no hay nuevos informes ni carpetas para trasladar.")
+    raise SystemExit(0)
 sha256 = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 original_index = []
 def record(p):
