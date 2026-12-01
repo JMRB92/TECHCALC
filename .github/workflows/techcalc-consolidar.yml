@@ -2,6 +2,15 @@ name: TECHCALC — consolidación y regresión integral
 on:
   push:
     branches: [techcalc-consolidacion-auditoria-20261201]
+    paths:
+      - 'js/**'
+      - 'css/**'
+      - 'tests/**'
+      - 'index.html'
+      - 'sw.js'
+      - 'manifest.webmanifest'
+      - 'tools/consolidar_repositorio.py'
+      - '.github/workflows/techcalc-consolidar.yml'
   workflow_dispatch:
 permissions:
   contents: write
