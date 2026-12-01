@@ -23,6 +23,11 @@ export function guessBlock(path){const s=normalize(String(path).split('/').at(-1
  [12,/maquinas termicas|termodinamic|frigorific|motores termicos/],
  [13,/sistemas trifasicos|corriente alterna|transformadores|motores.*corriente alterna/]
  ];return rules.find(([,re])=>re.test(s))?.[0]??0;}
+export function guessBlocks(path){const s=normalize(String(path).split('/').at(-1));
+ if(/libro ejercicios repaso volumen\s*1\.pdf/.test(s))return [1,2,3,4,5,6];
+ if(/libro ejercicios repaso volumen\s*2\.pdf/.test(s))return [7,8,9,10,11,12,13];
+ const b=guessBlock(path);return b?[b]:[];
+}
 const extension=path=>(path.split('/').at(-1).match(/\.([a-z0-9]+)$/i)?.[1]||'otro').toLowerCase();
 const kind=path=>{const e=extension(path);return e==='pdf'?'PDF':e==='doc'?'Word (.doc)':e==='jpg'||e==='gif'||e==='png'?'Imagen':e==='collab'?'Clase (.collab)':e==='zip'||e==='rar'?'Comprimido':e==='msi'||e==='lnk'?'Programa/enlace':e==='ini'?'Metadatos':'Otros';};
 const allCategories=['todos','PDF','Word (.doc)','Imagen','Clase (.collab)','Comprimido','Programa/enlace','Metadatos','Otros'];
@@ -63,7 +68,7 @@ export async function inspectZip(blob){
   if(!path.endsWith('/')){
    sum+=original;
    check(sum<2*1024**3,'El ZIP supera el límite de contenido descomprimido.');
-   result.push({path,compressed,original,crc,method,local,group:groupOf(path),kind:kind(path),block:guessBlock(path)});
+   result.push({path,compressed,original,crc,method,local,group:groupOf(path),kind:kind(path),block:guessBlock(path),blocks:guessBlocks(path)});
   }
   cursor=end;
  }
@@ -109,13 +114,13 @@ function status(message,error=false){
 function rows(){
  const host=document.getElementById('archive-rows');if(!host)return;
  const q=normalize(query);
- const filtered=entries.map((item,index)=>({item,index})).filter(({item})=>(group==='todos'||item.group===group)&&(category==='todos'||item.kind===category)&&(block==='todos'||String(item.block)===block)&&(!q||normalize(item.path).includes(q)));
+ const filtered=entries.map((item,index)=>({item,index})).filter(({item})=>(group==='todos'||item.group===group)&&(category==='todos'||item.kind===category)&&(block==='todos'||(block==='0'?!(item.blocks?.length??(item.block?1:0)):(item.blocks||[item.block]).includes(Number(block))))&&(!q||normalize(item.path).includes(q)));
  const groups=[...new Set(entries.map(e=>e.group))].sort((a,b)=>a.localeCompare(b,'es'));
  const select=document.getElementById('archive-group');
  if(select){const old=select.value;select.innerHTML='<option value="todos">Todas las carpetas</option>'+groups.map((g,i)=>'<option value="'+i+'">'+html(g)+'</option>').join('');select.value=old==='todos'?'todos':String(groups.indexOf(group));}
  const counter=document.getElementById('archive-count');if(counter)counter.textContent=number(filtered.length)+' de '+number(entries.length)+' archivos';
  host.innerHTML=filtered.slice(0,250).map(({item,index})=>
-  '<li class="archive-item"><button type="button" class="archive-open" data-archive-open="'+index+'" title="Abrir archivo"><strong>'+html(item.path.split('/').at(-1))+'</strong><span>'+html(item.group)+'</span><small>'+html(item.kind)+' · '+size(item.original)+(item.block?' · Posible bloque '+item.block:'')+'</small></button></li>'
+  '<li class="archive-item"><button type="button" class="archive-open" data-archive-open="'+index+'" title="Abrir archivo"><strong>'+html(item.path.split('/').at(-1))+'</strong><span>'+html(item.group)+'</span><small>'+html(item.kind)+' · '+size(item.original)+(item.blocks?.length?' · Bloques relacionados '+item.blocks.join(', '):item.block?' · Posible bloque '+item.block:'')+'</small></button></li>'
  ).join('')+(filtered.length>250?'<li class="small subtle">Mostrando 250 de '+number(filtered.length)+'. Refina la búsqueda.</li>':'');
  if(!filtered.length)host.innerHTML='<li>No hay coincidencias con estos filtros.</li>';
 }
