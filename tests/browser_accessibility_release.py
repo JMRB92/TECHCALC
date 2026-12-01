@@ -40,6 +40,7 @@ try:
     for item in issues: unlabeled.append({"route":route,**item})
    page.evaluate("location.hash='#inicio'")
    page.wait_for_selector(".skip-to-content")
+   page.evaluate("document.body.tabIndex=-1;document.body.focus()")
    page.keyboard.press("Tab")
    assert page.evaluate("document.activeElement?.classList.contains('skip-to-content')"),(width,"primer tab no lleva a salto")
    page.keyboard.press("Enter")
