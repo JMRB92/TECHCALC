@@ -4,9 +4,25 @@ const DB_NAME='techcalc.documentos-local.v1', STORE='fuente';
 const html=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 let sourceBlob=null, entries=[],persistent=false,activeURL=null,dbPromise=null;
-let query='',group='todos',category='todos';
+let query='',group='todos',category='todos',block='todos';
+const nestedStack=[];
 const txt=new TextDecoder('utf-8',{fatal:false});
 const groupOf=path=>path.split('/').slice(1,3).join(' / ')||'Raíz';
+export function guessBlock(path){const s=normalize(String(path).split('/').at(-1));const rules=[
+ [1,/electr[oó]nica digital|logica digital|boole|puertas logicas/],
+ [2,/biestable|secuencial|multiplex|contador|decodificador/],
+ [3,/corriente continua|ley de ohm|kirchhoff|circuitos cc/],
+ [4,/motores?\s*(de\s*)?corriente continua|motorescc|motorcc/],
+ [5,/diagramas?.*(fases|equilibrio)|equilibrio de fases/],
+ [6,/tratamientos termicos|diagrama ttt/],
+ [7,/engranaj|polea|transmision de movimiento/],
+ [8,/neumatic|hidraulic/],
+ [9,/ensayos|traccion|flexion|vigas|propiedades tecnologicas/],
+ [10,/instalaciones electricas.*vivienda|electricidad.*vivienda/],
+ [11,/sistemas automaticos|servosistemas|sistemas de control|control automatico/],
+ [12,/maquinas termicas|termodinamic|frigorific|motores termicos/],
+ [13,/sistemas trifasicos|corriente alterna|transformadores|motores.*corriente alterna/]
+ ];return rules.find(([,re])=>re.test(s))?.[0]??0;}
 const extension=path=>(path.split('/').at(-1).match(/\.([a-z0-9]+)$/i)?.[1]||'otro').toLowerCase();
 const kind=path=>{const e=extension(path);return e==='pdf'?'PDF':e==='doc'?'Word (.doc)':e==='jpg'||e==='gif'||e==='png'?'Imagen':e==='collab'?'Clase (.collab)':e==='zip'||e==='rar'?'Comprimido':e==='msi'||e==='lnk'?'Programa/enlace':e==='ini'?'Metadatos':'Otros';};
 const allCategories=['todos','PDF','Word (.doc)','Imagen','Clase (.collab)','Comprimido','Programa/enlace','Metadatos','Otros'];
@@ -47,7 +63,7 @@ export async function inspectZip(blob){
   if(!path.endsWith('/')){
    sum+=original;
    check(sum<2*1024**3,'El ZIP supera el límite de contenido descomprimido.');
-   result.push({path,compressed,original,crc,method,local,group:groupOf(path),kind:kind(path)});
+   result.push({path,compressed,original,crc,method,local,group:groupOf(path),kind:kind(path),block:guessBlock(path)});
   }
   cursor=end;
  }
@@ -93,13 +109,13 @@ function status(message,error=false){
 function rows(){
  const host=document.getElementById('archive-rows');if(!host)return;
  const q=normalize(query);
- const filtered=entries.map((item,index)=>({item,index})).filter(({item})=>(group==='todos'||item.group===group)&&(category==='todos'||item.kind===category)&&(!q||normalize(item.path).includes(q)));
+ const filtered=entries.map((item,index)=>({item,index})).filter(({item})=>(group==='todos'||item.group===group)&&(category==='todos'||item.kind===category)&&(block==='todos'||String(item.block)===block)&&(!q||normalize(item.path).includes(q)));
  const groups=[...new Set(entries.map(e=>e.group))].sort((a,b)=>a.localeCompare(b,'es'));
  const select=document.getElementById('archive-group');
  if(select){const old=select.value;select.innerHTML='<option value="todos">Todas las carpetas</option>'+groups.map((g,i)=>'<option value="'+i+'">'+html(g)+'</option>').join('');select.value=old==='todos'?'todos':String(groups.indexOf(group));}
  const counter=document.getElementById('archive-count');if(counter)counter.textContent=number(filtered.length)+' de '+number(entries.length)+' archivos';
  host.innerHTML=filtered.slice(0,250).map(({item,index})=>
-  '<li class="archive-item"><button type="button" class="archive-open" data-archive-open="'+index+'" title="Abrir archivo"><strong>'+html(item.path.split('/').at(-1))+'</strong><span>'+html(item.group)+'</span><small>'+html(item.kind)+' · '+size(item.original)+'</small></button></li>'
+  '<li class="archive-item"><button type="button" class="archive-open" data-archive-open="'+index+'" title="Abrir archivo"><strong>'+html(item.path.split('/').at(-1))+'</strong><span>'+html(item.group)+'</span><small>'+html(item.kind)+' · '+size(item.original)+(item.block?' · Posible bloque '+item.block:'')+'</small></button></li>'
  ).join('')+(filtered.length>250?'<li class="small subtle">Mostrando 250 de '+number(filtered.length)+'. Refina la búsqueda.</li>':'');
  if(!filtered.length)host.innerHTML='<li>No hay coincidencias con estos filtros.</li>';
 }
@@ -109,9 +125,10 @@ export function archivePage(){
  '<p class="intro">Carga tu archivo ZIP de ejercicios para consultar su contenido en TECHCALC. Nada se envía al servidor: el ZIP permanece en este navegador. Los ejercicios autocorregibles existentes siguen siendo independientes.</p>'+
  '<section class="panel"><label for="archive-file"><strong>Seleccionar archivo ZIP de ejercicios</strong></label><input id="archive-file" type="file" accept=".zip,application/zip" />'+
  '<p class="small subtle">Se guardará una copia local en IndexedDB si hay espacio suficiente; si no, estará disponible durante esta sesión. Importar otro ZIP reemplaza solo la biblioteca, no el historial ni los favoritos.</p>'+
- '<div id="archive-status" role="status">Comprobando biblioteca local…</div><div class="form-actions"><button type="button" class="btn btn-outline small" id="archive-clear">Vaciar solo la biblioteca privada</button></div></section>'+
+ '<div id="archive-status" role="status">Comprobando biblioteca local…</div><div class="form-actions"><button type="button" class="btn btn-outline small" id="archive-back" hidden>Volver al ZIP principal</button><button type="button" class="btn btn-outline small" id="archive-clear">Vaciar solo la biblioteca privada</button></div></section>'+
  '<section class="panel"><h2>Explorar los documentos</h2><div class="archive-filters"><label for="archive-query">Buscar por nombre o carpeta</label><input id="archive-query" type="search" placeholder="Ej.: máquinas térmicas, EBAU, electrónica…" value="'+html(query)+'"/>'+
  '<label for="archive-kind">Formato</label><select id="archive-kind">'+allCategories.map(c=>'<option value="'+html(c)+'" '+(category===c?'selected':'')+'>'+html(c)+'</option>').join('')+'</select>'+
+ '<label for="archive-block">Bloque sugerido por nombre de archivo</label><select id="archive-block"><option value="todos">Todos los temas</option>'+Array.from({length:13},(_,i)=>'<option value="'+(i+1)+'">Bloque '+(i+1)+'</option>').join('')+'<option value="0">No clasificables por nombre</option></select>'+ 
  '<label for="archive-group">Carpeta de origen</label><select id="archive-group"><option value="todos">Todas las carpetas</option></select></div><p id="archive-count" role="status"></p><ul id="archive-rows" class="archive-items"></ul></section>'+
  '<section class="panel" id="archive-preview" aria-live="polite"><h2>Vista previa</h2><p>Selecciona un PDF, imagen o archivo de texto. Word y otros formatos se descargan para abrirlos en sus programas.</p></section>'+
  '<p class="small subtle">La biblioteca reproduce los archivos seleccionados por su propietario. No valida automáticamente el contenido científico, no convierte los PDF en ejercicios autocorregibles ni acredita licencias de terceros. Los ejecutables no se ejecutan.</p></div>';
@@ -121,6 +138,7 @@ export async function mountArchive(){
  try {
   if(!sourceBlob){const [saved,index]=await Promise.all([load('zip'),load('index')]);if(saved&&Array.isArray(index)){sourceBlob=saved;entries=index;persistent=true;}}
   if(!document.getElementById('archive-rows'))return;
+  const back=document.getElementById('archive-back');if(back)back.hidden=nestedStack.length===0;
   status(sourceBlob?number(entries.length)+' archivos disponibles '+(persistent?'sin conexión en este navegador.':'durante esta sesión.'):'No hay biblioteca cargada. Selecciona tu ZIP.');
   rows();
  } catch(err){status('Biblioteca local no disponible: '+err.message,true);}
@@ -151,6 +169,16 @@ async function preview(index){
   if(!document.getElementById('archive-preview'))return;
   const ext=extension(item.path),filename=item.path.split('/').at(-1);
   if(ext==='msi'||ext==='lnk'){node.innerHTML='<h2>'+html(filename)+'</h2><p>Archivo de instalación o acceso directo: no se abre ni ejecuta desde TECHCALC.</p>';return;}
+  if(ext==='zip'){
+   const children=await inspectZip(blob);check(children.length>0,'Este archivo ZIP interno está vacío.');
+   nestedStack.push({sourceBlob,entries});sourceBlob=blob;entries=children;query='';group='todos';category='todos';block='todos';
+   const search=document.getElementById('archive-query');if(search)search.value='';
+   const kindEl=document.getElementById('archive-kind');if(kindEl)kindEl.value='todos';
+   const blockEl=document.getElementById('archive-block');if(blockEl)blockEl.value='todos';
+   const back=document.getElementById('archive-back');if(back)back.hidden=false;
+   status('ZIP interno: '+filename+' · '+children.length+' elementos.');rows();
+   node.innerHTML='<h2>ZIP interno abierto</h2><p>'+html(filename)+'</p>';return;
+  }
   activeURL=URL.createObjectURL(blob);
   const link='<a class="btn btn-outline small" href="'+html(activeURL)+'" download="'+html(filename)+'">Descargar archivo original</a>';
   const allow=['pdf','png','gif','jpg','jpeg','txt','xml','ini','collab'];
@@ -189,9 +217,18 @@ export function enableArchiveEvents(){
  document.addEventListener('click',async ev=>{
   const open=ev.target.closest?.('[data-archive-open]');
   if(open){await preview(Number(open.dataset.archiveOpen));return;}
+  if(ev.target.closest?.('#archive-back')){
+   const prior=nestedStack.pop();if(!prior)return;
+   releasePreview();sourceBlob=prior.sourceBlob;entries=prior.entries;query='';group='todos';category='todos';block='todos';
+   const q=document.getElementById('archive-query');if(q)q.value='';
+   const k=document.getElementById('archive-kind');if(k)k.value='todos';
+   const b=document.getElementById('archive-block');if(b)b.value='todos';
+   document.getElementById('archive-preview').innerHTML='<h2>Biblioteca original</h2><p>Selecciona un documento.</p>';
+   await mountArchive();return;
+  }
   if(ev.target.closest?.('#archive-clear')){
    if(!window.confirm('Se borrará únicamente el ZIP de la biblioteca privada de TECHCALC, nunca el historial ni los favoritos. ¿Continuar?'))return;
-   try{await erase();releasePreview();entries=[];sourceBlob=null;persistent=false;query='';group='todos';category='todos';await mountArchive();}catch(err){status('No se pudo vaciar la biblioteca: '+err.message,true);}
+   try{await erase();releasePreview();nestedStack.length=0;entries=[];sourceBlob=null;persistent=false;query='';group='todos';category='todos';block='todos';await mountArchive();}catch(err){status('No se pudo vaciar la biblioteca: '+err.message,true);}
   }
  });
 }
