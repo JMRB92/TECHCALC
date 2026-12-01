@@ -4,13 +4,13 @@ Aplicación gratuita y local de Tecnología de Bachillerato: **13 bloques, 60 ca
 
 ## Biblioteca documental de los 492 archivos aportados
 
-La sección **Biblioteca** (ruta `#biblioteca`) permite seleccionar el ZIP original del usuario, consultar los **492 archivos** en local, buscar por nombres, carpetas, formatos o bloques sugeridos, abrir PDF e imágenes y descargar otros formatos. Al pulsar «Consultar documentos relacionados» en cualquiera de los 13 bloques se aplica un filtro orientativo. El ZIP de 328 MiB se almacena en IndexedDB si el navegador dispone de cuota; en otro caso permanece durante esa sesión. **No se publica el archivo en GitHub**, no modifica el historial de entrenamientos académicos de los alumnos y no convierte automáticamente documentos ajenos en ejercicios autocorregibles. Las 192 familias previas permanecen intactas.
+La sección **Biblioteca** (ruta `#biblioteca`) permite seleccionar el ZIP original del usuario, consultar los **492 archivos** en local, buscar por nombres, carpetas, formatos o bloques sugeridos, abrir PDF e imágenes y descargar otros formatos. Al pulsar «Consultar documentos relacionados» en cualquiera de los 13 bloques se aplica un filtro orientativo. Abre `http://localhost:8080/#biblioteca` y selecciona tu ZIP original `++EJERCICIOS-20261201T214819Z-1-001.zip`. El ZIP de 328 MiB se almacena en IndexedDB si el navegador dispone de cuota; en otro caso permanece durante esa sesión. **No se publica el archivo en GitHub**, no modifica el historial de entrenamientos académicos de los alumnos y no convierte automáticamente documentos ajenos en ejercicios autocorregibles. Las 192 familias previas permanecen intactas.
 
 [Inventario verificable del ZIP y condiciones de uso](auditorias/INVENTARIO_ARCHIVO_ENTREGADO.md).
 
 ## Ejecutar y probar
 
-- `npm test`: batería completa Node para modelos, ejercicios, integridad científica y seguridad de copias locales. Última regresión integral validada: 2.551/2.551 (GitHub Actions [46745680277](https://github.com/JMRB92/TECHCALC/actions/runs/46745680277)).
+- `npm test`: batería completa Node para modelos, ejercicios, integridad científica y seguridad de copias locales. Última regresión integral validada: 2.555/2.555 (GitHub Actions [46755407783](https://github.com/JMRB92/TECHCALC/actions/runs/46755407783)).
 - `node --test tests/oraculos-13-bloques-independientes.test.mjs tests/matriz-etapa6-contrastes.test.mjs`: 20 grupos de contraste independientes, incluye casos de la matriz documental de etapa 6.
 - `python3 -m http.server 8080`: acceso local `http://localhost:8080`, para pruebas HTTP/PWA con navegador.
 - El flujo `.github/workflows/techcalc-consolidar.yml` ejecuta Node, Chromium móvil/escritorio, examen, historial, importación/exportación, calculadoras y PWA offline local. Incluye una comprobación adicional de accesibilidad automatizada, que no sustituye pruebas humanas.
