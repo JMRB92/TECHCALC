@@ -238,7 +238,7 @@ function registerEvents(){
 }
 function start(){document.body.dataset.theme=data.theme()==='oscuro'?'oscuro':'claro';registerEvents();
  window.addEventListener('storage',ev=>{if(ev.key!==null&&!ev.key.startsWith('techcalc.v101.'))return;document.body.dataset.theme=data.theme()==='oscuro'?'oscuro':'claro';if(['inicio','favoritos','guardados','historial','ajustes'].includes(route())&&!document.activeElement?.matches?.('input,textarea,select'))render();});if(!location.hash)location.hash='#inicio';render();const r=route();if(r.startsWith('herramienta/'))markRecent(r.split('/')[1]);
- window.addEventListener('hashchange',()=>{const r=route();const currentExerciseNavigation=currentRoute.startsWith('ejercicios/')&&r.startsWith('ejercicios/');if(r.startsWith('herramienta/')&&getTool(r.split('/')[1]))markRecent(r.split('/')[1]);render();if(r==='buscar'&&state.search)document.getElementById('results-q')?.focus?.({preventScroll:true});
+ window.addEventListener('hashchange',()=>{const r=route();if(r==='contenido-principal'){document.getElementById('contenido-principal')?.focus({preventScroll:true});return;}const currentExerciseNavigation=currentRoute.startsWith('ejercicios/')&&r.startsWith('ejercicios/');if(r.startsWith('herramienta/')&&getTool(r.split('/')[1]))markRecent(r.split('/')[1]);render();if(r==='buscar'&&state.search)document.getElementById('results-q')?.focus?.({preventScroll:true});
  else if(r.startsWith('ejercicios/')&&currentExerciseNavigation)document.getElementById('exercise-type')?.focus?.({preventScroll:true});
  else document.getElementById('contenido-principal')?.focus?.({preventScroll:true});
  window.scrollTo({top:0,behavior:'instant'});});
