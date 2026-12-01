@@ -1,17 +1,26 @@
-# TECHCALC v1.15
+# TECHCALC v1.15 — rama de validación técnica
 
-Aplicación de Tecnología de Bachillerato con **13 bloques, 60 calculadoras y 192 tipos de ejercicios**. Gratuita, en español, sin registro; almacena los datos en el navegador.
+Aplicación gratuita y local de Tecnología de Bachillerato: **13 bloques, 60 calculadoras, 192 tipos de ejercicios**. No requiere cuenta y el historial de usuario permanece en su navegador mediante las claves `techcalc.v101.*`.
 
-## Acceso rápido
+## Ejecutar y probar
 
-- [Documentación unificada](DOCUMENTACION_CONSOLIDADA.md): uso, registros históricos y cambios.
-- [Auditoría unificada](AUDITORIAS_CONSOLIDADAS.md): revisión funcional estática, evidencia previa, límites y pendientes.
-- [Control maestro](CONTROL_TAREAS_v1.15.md): seguimiento detallado de tareas.
+- `npm test`: batería completa Node para modelos, ejercicios, integridad científica y seguridad de copias locales. Última regresión integral validada: 2.551/2.551 (GitHub Actions [46745680277](https://github.com/JMRB92/TECHCALC/actions/runs/46745680277)).
+- `node --test tests/oraculos-13-bloques-independientes.test.mjs tests/matriz-etapa6-contrastes.test.mjs`: 20 grupos de contraste independientes, incluye casos de la matriz documental de etapa 6.
+- `python3 -m http.server 8080`: acceso local `http://localhost:8080`, para pruebas HTTP/PWA con navegador.
+- El flujo `.github/workflows/techcalc-consolidar.yml` ejecuta Node, Chromium móvil/escritorio, examen, historial, importación/exportación, calculadoras y PWA offline local. Incluye una comprobación adicional de accesibilidad automatizada, que no sustituye pruebas humanas.
 
-## Pruebas
+## Documentación y auditoría
 
-Ejecutar `npm test` con Node.js; para desarrollo local, `python3 -m http.server 8080` y abrir `http://localhost:8080`. La última suite documentada antes de la limpieza fue **2.531/2.531**, pero no se ha repetido en esta reorganización. Las verificaciones HTTPS/PWA real, accesibilidad y cotejo científico integral siguen pendientes. **No declarar el 100 % ni publicar como versión certificada.**
+- [Uso y documentación consolidada](DOCUMENTACION_CONSOLIDADA.md).
+- [Auditorías y trazabilidad](AUDITORIAS_CONSOLIDADAS.md).
+- [Estado científico, licencias y verificaciones externas](auditorias/ESTADO_CIENTIFICO_Y_LIMITES.md).
+- [Control maestro](CONTROL_TAREAS_v1.15.md).
+- `auditorias/AUDITORIAS_HISTORICAS.pdf`: 31 informes PDF fusionados con índice.
+- `auditorias/REGISTROS_HISTORICOS.zip`: 58 registros originales, hashes SHA-256 en `auditorias/MANIFIESTO_CONSOLIDACION.json`.
+- `auditorias/datos/`: evidencias únicas de 15 antiguas carpetas, conservadas byte a byte; los archivos históricos también se recuperan mediante Git.
 
-## Limpieza documental
+## Límites importantes
 
-Los informes Markdown repetidos se retiraron del árbol activo, conservándose completos en el historial Git del commit anterior. Los módulos de la aplicación, tests y datos estructurados se mantienen sin cambios. La simplificación de los PDF, CSV y registros de versiones requiere comprobar sus diferencias antes de reducirlos sin pérdida de evidencia.
+**No está certificado el 100 %.** Quedan abiertos el cotejo íntegro de los originales y 192 tipos de ejercicio, los derechos de uso del corpus histórico, pruebas públicas HTTPS de *esta rama* y auditoría humana con lectores de pantalla/dispositivos. No confundir la prueba satisfactoria de PWA con HTTP local con instalación de un despliegue nuevo. Ninguna evidencia de terceras partes se considera licenciada automáticamente.
+
+**No desplegar ni fusionar esta rama hasta resolver los bloqueos obligatorios.** La rama `main` conserva la última versión pública anterior, sin sobrescribir historial local.
