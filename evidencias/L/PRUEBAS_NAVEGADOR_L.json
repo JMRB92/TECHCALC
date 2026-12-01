@@ -1,0 +1,66 @@
+[
+  {
+    "anchura": 390,
+    "tipos_con_ficha_probados": 4,
+    "controles": [
+      {
+        "tipo": "libro-or",
+        "teclado": "ok",
+        "contenido_de_fuente": "ok",
+        "desbordamiento": "no"
+      },
+      {
+        "tipo": "libro-e-b7-planet-geometry",
+        "teclado": "ok",
+        "contenido_de_fuente": "ok",
+        "desbordamiento": "no"
+      },
+      {
+        "tipo": "libro-f-b11-bloques-serie",
+        "teclado": "ok",
+        "contenido_de_fuente": "ok",
+        "desbordamiento": "no"
+      },
+      {
+        "tipo": "libro-f-b12-bomba-foco-caliente",
+        "teclado": "ok",
+        "contenido_de_fuente": "ok",
+        "desbordamiento": "no"
+      }
+    ],
+    "errores_js": [],
+    "metodo": "Chromium con ESM en memoria; no prueba de SW real"
+  },
+  {
+    "anchura": 1440,
+    "tipos_con_ficha_probados": 4,
+    "controles": [
+      {
+        "tipo": "libro-or",
+        "teclado": "ok",
+        "contenido_de_fuente": "ok",
+        "desbordamiento": "no"
+      },
+      {
+        "tipo": "libro-e-b7-planet-geometry",
+        "teclado": "ok",
+        "contenido_de_fuente": "ok",
+        "desbordamiento": "no"
+      },
+      {
+        "tipo": "libro-f-b11-bloques-serie",
+        "teclado": "ok",
+        "contenido_de_fuente": "ok",
+        "desbordamiento": "no"
+      },
+      {
+        "tipo": "libro-f-b12-bomba-foco-caliente",
+        "teclado": "ok",
+        "contenido_de_fuente": "ok",
+        "desbordamiento": "no"
+      }
+    ],
+    "errores_js": [],
+    "metodo": "Chromium con ESM en memoria; no prueba de SW real"
+  }
+]

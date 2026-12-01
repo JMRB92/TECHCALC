@@ -1,0 +1,26 @@
+{
+  "archivos": 492,
+  "extensiones": {
+    ".collab": 57,
+    ".pdf": 226,
+    ".lnk": 1,
+    ".ini": 25,
+    ".txt": 2,
+    ".zip": 16,
+    ".doc": 111,
+    ".jpg": 26,
+    ".rar": 1,
+    ".gif": 24,
+    ".htm": 1,
+    ".xml": 1,
+    ".msi": 1
+  },
+  "grupos_duplicados_exactos": 105,
+  "entradas_duplicadas_exactas": 166,
+  "errores_archivo": [],
+  "hojas_pdf": 216,
+  "hojas_aparentemente_blancas": [],
+  "grupos_scan_identico": 0,
+  "paginas_sin_texto": 216,
+  "categorias_sin_identificar": 395
+}

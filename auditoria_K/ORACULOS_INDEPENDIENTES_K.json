@@ -1,0 +1,1073 @@
+[
+  {
+    "id": "libro-not",
+    "expected": "10",
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tablas de verdad impresas; filas 00 01 10 11",
+    "pagina_visible": "I PDF8 pp14-15"
+  },
+  {
+    "id": "libro-nor",
+    "expected": "1000",
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tablas de verdad impresas; filas 00 01 10 11",
+    "pagina_visible": "I PDF8 pp14-15"
+  },
+  {
+    "id": "libro-nand",
+    "expected": "1110",
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tablas de verdad impresas; filas 00 01 10 11",
+    "pagina_visible": "I PDF8 pp14-15"
+  },
+  {
+    "id": "libro-xor",
+    "expected": "0110",
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tablas de verdad impresas; filas 00 01 10 11",
+    "pagina_visible": "I PDF8 pp14-15"
+  },
+  {
+    "id": "libro-xnor",
+    "expected": "1001",
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tablas de verdad impresas; filas 00 01 10 11",
+    "pagina_visible": "I PDF8 pp14-15"
+  },
+  {
+    "id": "libro-suma",
+    "expected": "101100",
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Resultado de la suma binaria 10001+11011 en el problema 8",
+    "pagina_visible": "I PDF28 p55"
+  },
+  {
+    "id": "libro-serie-i",
+    "expected": 1.2,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tres resistencias 4+5+1 Ω, 12V, 1 h",
+    "pagina_visible": "I PDF38 p74"
+  },
+  {
+    "id": "libro-serie-u",
+    "expected": 6.0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tres resistencias 4+5+1 Ω, 12V, 1 h",
+    "pagina_visible": "I PDF38 p74"
+  },
+  {
+    "id": "libro-serie-q",
+    "expected": 4320.0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tres resistencias 4+5+1 Ω, 12V, 1 h",
+    "pagina_visible": "I PDF38 p74"
+  },
+  {
+    "id": "libro-serie-p",
+    "expected": 14.399999999999999,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tres resistencias 4+5+1 Ω, 12V, 1 h",
+    "pagina_visible": "I PDF38 p74"
+  },
+  {
+    "id": "libro-paralelo-r",
+    "expected": 2.0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tres resistencias 5,10,5Ω a 24V",
+    "pagina_visible": "I PDF38-39 pp75-76"
+  },
+  {
+    "id": "libro-paralelo-i",
+    "expected": 12.0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tres resistencias 5,10,5Ω a 24V",
+    "pagina_visible": "I PDF38-39 pp75-76"
+  },
+  {
+    "id": "libro-paralelo-rama",
+    "expected": 2.4,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tres resistencias 5,10,5Ω a 24V",
+    "pagina_visible": "I PDF38-39 pp75-76"
+  },
+  {
+    "id": "libro-paralelo-p",
+    "expected": 288.0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tres resistencias 5,10,5Ω a 24V",
+    "pagina_visible": "I PDF38-39 pp75-76"
+  },
+  {
+    "id": "libro-mixto-r",
+    "expected": 24.0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Serie de 1 y 3Ω con paralelo 100||25Ω",
+    "pagina_visible": "I PDF39 p77"
+  },
+  {
+    "id": "libro-mixto-i",
+    "expected": 1.0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Serie de 1 y 3Ω con paralelo 100||25Ω",
+    "pagina_visible": "I PDF39 p77"
+  },
+  {
+    "id": "libro-mixto-u",
+    "expected": 20.0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Serie de 1 y 3Ω con paralelo 100||25Ω",
+    "pagina_visible": "I PDF39 p77"
+  },
+  {
+    "id": "libro-d-pabs",
+    "expected": 3450,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro 1 motor 230V 15A E=220V, pérdidas 250W",
+    "pagina_visible": "I PDF44 p86"
+  },
+  {
+    "id": "libro-d-pconv",
+    "expected": 3300,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro 1 motor 230V 15A E=220V, pérdidas 250W",
+    "pagina_visible": "I PDF44 p86"
+  },
+  {
+    "id": "libro-d-eta-elec",
+    "expected": 95.65217391304348,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro 1 motor 230V 15A E=220V, pérdidas 250W",
+    "pagina_visible": "I PDF44 p86"
+  },
+  {
+    "id": "libro-d-peje",
+    "expected": 3050,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro 1 motor 230V 15A E=220V, pérdidas 250W",
+    "pagina_visible": "I PDF44 p86"
+  },
+  {
+    "id": "libro-d-eta-total",
+    "expected": 88.40579710144928,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro 1 motor 230V 15A E=220V, pérdidas 250W",
+    "pagina_visible": "I PDF44 p86"
+  },
+  {
+    "id": "libro-d-pjoule",
+    "expected": 150,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro 1 motor 230V 15A E=220V, pérdidas 250W",
+    "pagina_visible": "I PDF44 p86"
+  },
+  {
+    "id": "libro-d-corriente-n",
+    "expected": 16.666666666666664,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Motor serie 220V 0.2+0.1Ω E=215V; sin escobillas",
+    "pagina_visible": "I PDF44 p87"
+  },
+  {
+    "id": "libro-d-corriente-a",
+    "expected": 733.3333333333334,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Motor serie 220V 0.2+0.1Ω E=215V; sin escobillas",
+    "pagina_visible": "I PDF44 p87"
+  },
+  {
+    "id": "libro-d-res-arranque",
+    "expected": 6.300000000000001,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Motor serie 220V 0.2+0.1Ω E=215V; sin escobillas",
+    "pagina_visible": "I PDF44 p87"
+  },
+  {
+    "id": "libro-d-cem20",
+    "expected": 7.288135593220337,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro 1 acero 1,20%C; palanca 0,77/0,02/6,67%C",
+    "pagina_visible": "I PDF82-83 pp163-164"
+  },
+  {
+    "id": "libro-d-aus20",
+    "expected": 92.71186440677967,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro 1 acero 1,20%C; palanca 0,77/0,02/6,67%C",
+    "pagina_visible": "I PDF82-83 pp163-164"
+  },
+  {
+    "id": "libro-d-cemtotal20",
+    "expected": 17.74436090225564,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro 1 acero 1,20%C; palanca 0,77/0,02/6,67%C",
+    "pagina_visible": "I PDF82-83 pp163-164"
+  },
+  {
+    "id": "libro-d-ferrita20",
+    "expected": 82.25563909774436,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro 1 acero 1,20%C; palanca 0,77/0,02/6,67%C",
+    "pagina_visible": "I PDF82-83 pp163-164"
+  },
+  {
+    "id": "libro-d-cemeut20",
+    "expected": 10.456225309035302,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro 1 acero 1,20%C; palanca 0,77/0,02/6,67%C",
+    "pagina_visible": "I PDF82-83 pp163-164"
+  },
+  {
+    "id": "libro-d-perlita20",
+    "expected": 92.71186440677967,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro 1 acero 1,20%C; palanca 0,77/0,02/6,67%C",
+    "pagina_visible": "I PDF82-83 pp163-164"
+  },
+  {
+    "id": "libro-d-cem21",
+    "expected": 48.02631578947368,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro 1 fundición eutéctica 4,30%C; palanca entre 2,11 y 6,67",
+    "pagina_visible": "I PDF83-84 pp165-167"
+  },
+  {
+    "id": "libro-d-aus21",
+    "expected": 51.97368421052632,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro 1 fundición eutéctica 4,30%C; palanca entre 2,11 y 6,67",
+    "pagina_visible": "I PDF83-84 pp165-167"
+  },
+  {
+    "id": "libro-d-cem2-21",
+    "expected": 59.83050847457627,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro 1 fundición eutéctica 4,30%C; palanca entre 2,11 y 6,67",
+    "pagina_visible": "I PDF83-84 pp165-167"
+  },
+  {
+    "id": "libro-d-pro21",
+    "expected": 11.804192685102592,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro 1 fundición eutéctica 4,30%C; palanca entre 2,11 y 6,67",
+    "pagina_visible": "I PDF83-84 pp165-167"
+  },
+  {
+    "id": "libro-d-ferrita21",
+    "expected": 35.6390977443609,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro 1 fundición eutéctica 4,30%C; palanca entre 2,11 y 6,67",
+    "pagina_visible": "I PDF83-84 pp165-167"
+  },
+  {
+    "id": "libro-d-tiempo-fin",
+    "expected": 8.91,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tabla original 600°C, 1,58 y 8,91s",
+    "pagina_visible": "I PDF87 pp172-173"
+  },
+  {
+    "id": "libro-d-dura",
+    "expected": 7.33,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tabla original 600°C, 1,58 y 8,91s",
+    "pagina_visible": "I PDF87 pp172-173"
+  },
+  {
+    "id": "libro-d-log-inicio",
+    "expected": 0.19865708695442263,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tabla original 600°C, 1,58 y 8,91s",
+    "pagina_visible": "I PDF87 pp172-173"
+  },
+  {
+    "id": "libro-d-log-fin",
+    "expected": 0.9498777040368748,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tabla original 600°C, 1,58 y 8,91s",
+    "pagina_visible": "I PDF87 pp172-173"
+  },
+  {
+    "id": "libro-e-b8-single-force-real",
+    "expected": 438.16367599923836,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Cilindro SE 30mm, resorte 50N, 8bar, carrera 50mm, 8 ciclos/min",
+    "pagina_visible": "II PDF31 p61"
+  },
+  {
+    "id": "libro-e-b8-single-volume",
+    "expected": 0.035342917352885174,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Cilindro SE 30mm, resorte 50N, 8bar, carrera 50mm, 8 ciclos/min",
+    "pagina_visible": "II PDF31 p61"
+  },
+  {
+    "id": "libro-e-b8-single-flow",
+    "expected": 0.2827433388230814,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Cilindro SE 30mm, resorte 50N, 8bar, carrera 50mm, 8 ciclos/min",
+    "pagina_visible": "II PDF31 p61"
+  },
+  {
+    "id": "libro-e-b8-single-normal",
+    "expected": 2.5446900494077322,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Cilindro SE 30mm, resorte 50N, 8bar, carrera 50mm, 8 ciclos/min",
+    "pagina_visible": "II PDF31 p61"
+  },
+  {
+    "id": "libro-e-b8-single-power",
+    "expected": 3.2044245066615886,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Cilindro SE 30mm, resorte 50N, 8bar, carrera 50mm, 8 ciclos/min",
+    "pagina_visible": "II PDF31 p61"
+  },
+  {
+    "id": "libro-e-b8-double-advance",
+    "expected": 565.4866776461628,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Cilindro DE Ø30/10, carrera 50mm, 8bar, η=.85",
+    "pagina_visible": "II PDF32 p62"
+  },
+  {
+    "id": "libro-e-b8-double-return",
+    "expected": 502.6548245743669,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Cilindro DE Ø30/10, carrera 50mm, 8bar, η=.85",
+    "pagina_visible": "II PDF32 p62"
+  },
+  {
+    "id": "libro-e-b8-double-force-real",
+    "expected": 427.25660088821184,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Cilindro DE Ø30/10, carrera 50mm, 8bar, η=.85",
+    "pagina_visible": "II PDF32 p62"
+  },
+  {
+    "id": "libro-e-b8-double-volume",
+    "expected": 0.0667588438887831,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Cilindro DE Ø30/10, carrera 50mm, 8bar, η=.85",
+    "pagina_visible": "II PDF32 p62"
+  },
+  {
+    "id": "libro-e-b8-double-flow",
+    "expected": 0.5340707511102648,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Cilindro DE Ø30/10, carrera 50mm, 8bar, η=.85",
+    "pagina_visible": "II PDF32 p62"
+  },
+  {
+    "id": "libro-e-b8-double-normal",
+    "expected": 4.806636759992384,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Cilindro DE Ø30/10, carrera 50mm, 8bar, η=.85",
+    "pagina_visible": "II PDF32 p62"
+  },
+  {
+    "id": "libro-f-b11-k-max",
+    "expected": 5,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Routh cúbico s³+3s²+13s+(5-k)",
+    "pagina_visible": "II PDF69-70 pp137-138"
+  },
+  {
+    "id": "libro-f-b11-coef-const",
+    "expected": 5,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Routh cúbico s³+3s²+13s+(5-k)",
+    "pagina_visible": "II PDF69-70 pp137-138"
+  },
+  {
+    "id": "libro-f-b11-coef-s2",
+    "expected": 3,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Routh cúbico s³+3s²+13s+(5-k)",
+    "pagina_visible": "II PDF69-70 pp137-138"
+  },
+  {
+    "id": "libro-f-b11-fila-s1",
+    "expected": 11.333333333333334,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Routh cúbico s³+3s²+13s+(5-k)",
+    "pagina_visible": "II PDF69-70 pp137-138"
+  },
+  {
+    "id": "libro-f-b11-estable",
+    "expected": "SI",
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Routh cúbico s³+3s²+13s+(5-k)",
+    "pagina_visible": "II PDF69-70 pp137-138"
+  },
+  {
+    "id": "libro-f-b11-bloques-serie",
+    "expected": 6,
+    "kind": "TOPOLOGIA_ORIGINAL_VALORES_ADAPTADOS",
+    "evidence": "Topología original G1G2 // G3 con retroacción H1; valores adaptados",
+    "pagina_visible": "II PDF70 p139"
+  },
+  {
+    "id": "libro-f-b11-bloques-paralelo",
+    "expected": 10,
+    "kind": "TOPOLOGIA_ORIGINAL_VALORES_ADAPTADOS",
+    "evidence": "Topología original G1G2 // G3 con retroacción H1; valores adaptados",
+    "pagina_visible": "II PDF70 p139"
+  },
+  {
+    "id": "libro-f-b11-bloques-lazo",
+    "expected": 2.857142857142857,
+    "kind": "TOPOLOGIA_ORIGINAL_VALORES_ADAPTADOS",
+    "evidence": "Topología original G1G2 // G3 con retroacción H1; valores adaptados",
+    "pagina_visible": "II PDF70 p139"
+  },
+  {
+    "id": "libro-f-b11-bloques-error",
+    "expected": 0.2857142857142857,
+    "kind": "TOPOLOGIA_ORIGINAL_VALORES_ADAPTADOS",
+    "evidence": "Topología original G1G2 // G3 con retroacción H1; valores adaptados",
+    "pagina_visible": "II PDF70 p139"
+  },
+  {
+    "id": "libro-f-b11-bloques-retro",
+    "expected": 2.5,
+    "kind": "TOPOLOGIA_ORIGINAL_VALORES_ADAPTADOS",
+    "evidence": "Topología original G1G2 // G3 con retroacción H1; valores adaptados",
+    "pagina_visible": "II PDF70 p139"
+  },
+  {
+    "id": "libro-f-b12-prony-par",
+    "expected": 8.150638500000001,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro II motor Prony masa 0,87kg, brazo 0,955m, n4000rpm, perd 15%, 12kgf/cm²",
+    "pagina_visible": "II PDF91 p181"
+  },
+  {
+    "id": "libro-f-b12-prony-omega",
+    "expected": 418.87902047863906,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro II motor Prony masa 0,87kg, brazo 0,955m, n4000rpm, perd 15%, 12kgf/cm²",
+    "pagina_visible": "II PDF91 p181"
+  },
+  {
+    "id": "libro-f-b12-prony-potencia",
+    "expected": 3414.1314711554846,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro II motor Prony masa 0,87kg, brazo 0,955m, n4000rpm, perd 15%, 12kgf/cm²",
+    "pagina_visible": "II PDF91 p181"
+  },
+  {
+    "id": "libro-f-b12-prony-indicada",
+    "expected": 4016.6252601829233,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro II motor Prony masa 0,87kg, brazo 0,955m, n4000rpm, perd 15%, 12kgf/cm²",
+    "pagina_visible": "II PDF91 p181"
+  },
+  {
+    "id": "libro-f-b12-prony-perdidas",
+    "expected": 602.4937890274387,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro II motor Prony masa 0,87kg, brazo 0,955m, n4000rpm, perd 15%, 12kgf/cm²",
+    "pagina_visible": "II PDF91 p181"
+  },
+  {
+    "id": "libro-f-b12-prony-presion",
+    "expected": 1177200,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro II motor Prony masa 0,87kg, brazo 0,955m, n4000rpm, perd 15%, 12kgf/cm²",
+    "pagina_visible": "II PDF91 p181"
+  },
+  {
+    "id": "libro-f-b12-prony-cilindrada",
+    "expected": 51.1802403183349,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Libro II motor Prony masa 0,87kg, brazo 0,955m, n4000rpm, perd 15%, 12kgf/cm²",
+    "pagina_visible": "II PDF91 p181"
+  },
+  {
+    "id": "libro-f-b13-r-intensidad",
+    "expected": 22.0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Circuito puramente resistivo R=10Ω 220Vrms",
+    "pagina_visible": "II PDF101-102 pp201-202"
+  },
+  {
+    "id": "libro-f-b13-r-potencia-activa",
+    "expected": 4840.0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Circuito puramente resistivo R=10Ω 220Vrms",
+    "pagina_visible": "II PDF101-102 pp201-202"
+  },
+  {
+    "id": "libro-f-b13-r-potencia-reactiva",
+    "expected": 0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Circuito puramente resistivo R=10Ω 220Vrms",
+    "pagina_visible": "II PDF101-102 pp201-202"
+  },
+  {
+    "id": "libro-f-b13-rl-impedancia",
+    "expected": 14.142135623730951,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Circuito RL ideal con XL redondeada a 10Ω 50Hz",
+    "pagina_visible": "II PDF102 pp203"
+  },
+  {
+    "id": "libro-f-b13-rl-intensidad",
+    "expected": 15.556349186104045,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Circuito RL ideal con XL redondeada a 10Ω 50Hz",
+    "pagina_visible": "II PDF102 pp203"
+  },
+  {
+    "id": "libro-f-b13-rl-potencia-activa",
+    "expected": 2419.9999999999995,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Circuito RL ideal con XL redondeada a 10Ω 50Hz",
+    "pagina_visible": "II PDF102 pp203"
+  },
+  {
+    "id": "libro-f-b13-rl-potencia-reactiva",
+    "expected": 2419.9999999999995,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Circuito RL ideal con XL redondeada a 10Ω 50Hz",
+    "pagina_visible": "II PDF102 pp203"
+  },
+  {
+    "id": "libro-f-b13-rl-desfase",
+    "expected": 45.0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Circuito RL ideal con XL redondeada a 10Ω 50Hz",
+    "pagina_visible": "II PDF102 pp203"
+  },
+  {
+    "id": "libro-f-b13-rc-impedancia",
+    "expected": 14.142135623730951,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Circuito RC de reactancia 10Ω y 220Vrms",
+    "pagina_visible": "II PDF103 p205"
+  },
+  {
+    "id": "libro-f-b13-rc-intensidad",
+    "expected": 15.556349186104045,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Circuito RC de reactancia 10Ω y 220Vrms",
+    "pagina_visible": "II PDF103 p205"
+  },
+  {
+    "id": "libro-f-b13-rc-potencia-activa",
+    "expected": 2419.9999999999995,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Circuito RC de reactancia 10Ω y 220Vrms",
+    "pagina_visible": "II PDF103 p205"
+  },
+  {
+    "id": "libro-f-b13-rc-potencia-reactiva",
+    "expected": -2419.9999999999995,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Circuito RC de reactancia 10Ω y 220Vrms",
+    "pagina_visible": "II PDF103 p205"
+  },
+  {
+    "id": "libro-f-b13-rc-desfase",
+    "expected": -45.0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Circuito RC de reactancia 10Ω y 220Vrms",
+    "pagina_visible": "II PDF103 p205"
+  },
+  {
+    "id": "libro-d-liq-10",
+    "expected": 1185.0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tabla líquidos/sólidos de 0-100% A",
+    "pagina_visible": "I PDF64 p127"
+  },
+  {
+    "id": "libro-d-sol-10",
+    "expected": 1140.0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tabla líquidos/sólidos de 0-100% A",
+    "pagina_visible": "I PDF64 p127"
+  },
+  {
+    "id": "libro-d-liq-30",
+    "expected": 1142.5,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tabla líquidos/sólidos de 0-100% A",
+    "pagina_visible": "I PDF64 p127"
+  },
+  {
+    "id": "libro-d-sol-30",
+    "expected": 1042.5,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tabla líquidos/sólidos de 0-100% A",
+    "pagina_visible": "I PDF64 p127"
+  },
+  {
+    "id": "libro-d-liq-50",
+    "expected": 1080.0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tabla líquidos/sólidos de 0-100% A",
+    "pagina_visible": "I PDF64 p127"
+  },
+  {
+    "id": "libro-d-sol-50",
+    "expected": 970.0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tabla líquidos/sólidos de 0-100% A",
+    "pagina_visible": "I PDF64 p127"
+  },
+  {
+    "id": "libro-d-liq-70",
+    "expected": 995.0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tabla líquidos/sólidos de 0-100% A",
+    "pagina_visible": "I PDF64 p127"
+  },
+  {
+    "id": "libro-d-sol-70",
+    "expected": 907.5,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tabla líquidos/sólidos de 0-100% A",
+    "pagina_visible": "I PDF64 p127"
+  },
+  {
+    "id": "libro-d-liq-90",
+    "expected": 890.0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tabla líquidos/sólidos de 0-100% A",
+    "pagina_visible": "I PDF64 p127"
+  },
+  {
+    "id": "libro-d-sol-90",
+    "expected": 857.5,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Tabla líquidos/sólidos de 0-100% A",
+    "pagina_visible": "I PDF64 p127"
+  },
+  {
+    "id": "libro-e-b7-rpm",
+    "expected": 1000.0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Datos originales y transmisión sin deslizamiento; D1 buscado a 1500 rpm",
+    "pagina_visible": "II PDF9-10 pp17-18"
+  },
+  {
+    "id": "libro-e-b7-torque",
+    "expected": 1350.0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Datos originales y transmisión sin deslizamiento; D1 buscado a 1500 rpm",
+    "pagina_visible": "II PDF9-10 pp17-18"
+  },
+  {
+    "id": "libro-e-b7-power-in",
+    "expected": 157079.63267948964,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Datos originales y transmisión sin deslizamiento; D1 buscado a 1500 rpm",
+    "pagina_visible": "II PDF9-10 pp17-18"
+  },
+  {
+    "id": "libro-e-b7-power-out",
+    "expected": 141371.66941154067,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Datos originales y transmisión sin deslizamiento; D1 buscado a 1500 rpm",
+    "pagina_visible": "II PDF9-10 pp17-18"
+  },
+  {
+    "id": "libro-e-b7-output-1500",
+    "expected": 15.0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Datos originales y transmisión sin deslizamiento; D1 buscado a 1500 rpm",
+    "pagina_visible": "II PDF9-10 pp17-18"
+  },
+  {
+    "id": "libro-e-b7-output-675",
+    "expected": 15.0,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Datos originales y transmisión sin deslizamiento; D1 buscado a 1500 rpm",
+    "pagina_visible": "II PDF9-10 pp17-18"
+  },
+  {
+    "id": "libro-e-b9-stress",
+    "expected": 69.99988074832872,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Barra Ø45mm, 300mm, 111330N, E=207000MPa; límite proporcional 89MPa",
+    "pagina_visible": "II PDF48 p95"
+  },
+  {
+    "id": "libro-e-b9-strain",
+    "expected": 0.00033816367511269914,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Barra Ø45mm, 300mm, 111330N, E=207000MPa; límite proporcional 89MPa",
+    "pagina_visible": "II PDF48 p95"
+  },
+  {
+    "id": "libro-e-b9-elongation",
+    "expected": 0.10144910253380975,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Barra Ø45mm, 300mm, 111330N, E=207000MPa; límite proporcional 89MPa",
+    "pagina_visible": "II PDF48 p95"
+  },
+  {
+    "id": "libro-e-b9-length",
+    "expected": 300.1014491025338,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Barra Ø45mm, 300mm, 111330N, E=207000MPa; límite proporcional 89MPa",
+    "pagina_visible": "II PDF48 p95"
+  },
+  {
+    "id": "libro-e-b9-allowable",
+    "expected": 141548.38399830513,
+    "kind": "DATOS_VISUALMENTE_CONTRASTADOS",
+    "evidence": "Barra Ø45mm, 300mm, 111330N, E=207000MPa; límite proporcional 89MPa",
+    "pagina_visible": "II PDF48 p95"
+  },
+  {
+    "id": "libro-or",
+    "expected": "0111",
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Álgebra OR y AND, tabla AB=00,01,10,11",
+    "pagina_visible": "I PDF6 p11"
+  },
+  {
+    "id": "libro-and",
+    "expected": "0001",
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Álgebra OR y AND, tabla AB=00,01,10,11",
+    "pagina_visible": "I PDF6 p11"
+  },
+  {
+    "id": "libro-mux2",
+    "expected": "1",
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "MUX: S=1 selecciona I1=1; S=10 selecciona I2=1",
+    "pagina_visible": "I PDF27-28 pp53-54"
+  },
+  {
+    "id": "libro-mux4",
+    "expected": "1",
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "MUX: S=1 selecciona I1=1; S=10 selecciona I2=1",
+    "pagina_visible": "I PDF27-28 pp53-54"
+  },
+  {
+    "id": "libro-sumador-s",
+    "expected": "1",
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Sumador total A=B=Centrada=1: suma 3 binario 11",
+    "pagina_visible": "I PDF29 p57"
+  },
+  {
+    "id": "libro-sumador-c",
+    "expected": "1",
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Sumador total A=B=Centrada=1: suma 3 binario 11",
+    "pagina_visible": "I PDF29 p57"
+  },
+  {
+    "id": "libro-bcd",
+    "expected": "1001",
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Dígito 9 BCD8421 y activación convencional abcdefg",
+    "pagina_visible": "I PDF26 p51"
+  },
+  {
+    "id": "libro-segmentos",
+    "expected": "1111011",
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Dígito 9 BCD8421 y activación convencional abcdefg",
+    "pagina_visible": "I PDF26 p51"
+  },
+  {
+    "id": "libro-rs-nor",
+    "expected": "1",
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "RS NOR S=1 R=0; RS NAND Sbarra=0 Rbarra=1",
+    "pagina_visible": "I PDF31 p61"
+  },
+  {
+    "id": "libro-rs-nand",
+    "expected": "1",
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "RS NOR S=1 R=0; RS NAND Sbarra=0 Rbarra=1",
+    "pagina_visible": "I PDF31 p61"
+  },
+  {
+    "id": "libro-serie-r",
+    "expected": 10,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Serie tres resistencias",
+    "pagina_visible": "I PDF37 p73"
+  },
+  {
+    "id": "libro-d-fem",
+    "expected": 105.0,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Motor CC bipolar, Z700, 600000Mx, 1500rpm",
+    "pagina_visible": "I PDF43 p85"
+  },
+  {
+    "id": "libro-d-raiz13",
+    "expected": 16.547649401424945,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Motor CC compuesto U150V, RaRs0.3Ω, eje2400W, derivación30Ω",
+    "pagina_visible": "I PDF53-54 pp105-106"
+  },
+  {
+    "id": "libro-d-e13",
+    "expected": 145.03570517957252,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Motor CC compuesto U150V, RaRs0.3Ω, eje2400W, derivación30Ω",
+    "pagina_visible": "I PDF53-54 pp105-106"
+  },
+  {
+    "id": "libro-d-eta13",
+    "expected": 74.25403904586419,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Motor CC compuesto U150V, RaRs0.3Ω, eje2400W, derivación30Ω",
+    "pagina_visible": "I PDF53-54 pp105-106"
+  },
+  {
+    "id": "libro-d-par13",
+    "expected": 22.918311805232932,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Motor CC compuesto U150V, RaRs0.3Ω, eje2400W, derivación30Ω",
+    "pagina_visible": "I PDF53-54 pp105-106"
+  },
+  {
+    "id": "libro-d-tiempo-inicio",
+    "expected": 1.58,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "TTT 600°C inicio1.58 fin8.91 permanencia3s; perlita sobre 540°C",
+    "pagina_visible": "I PDF86-87 pp171-173"
+  },
+  {
+    "id": "libro-d-situacion",
+    "expected": "ENTRE",
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "TTT 600°C inicio1.58 fin8.91 permanencia3s; perlita sobre 540°C",
+    "pagina_visible": "I PDF86-87 pp171-173"
+  },
+  {
+    "id": "libro-d-familia",
+    "expected": "PERLITA",
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "TTT 600°C inicio1.58 fin8.91 permanencia3s; perlita sobre 540°C",
+    "pagina_visible": "I PDF86-87 pp171-173"
+  },
+  {
+    "id": "libro-e-b7-ratio",
+    "expected": 3.0,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Relación de poleas 30/10",
+    "pagina_visible": "II PDF9 p17"
+  },
+  {
+    "id": "libro-e-b7-planet-carrier",
+    "expected": 2666.6666666666665,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Willis con solar fijo; geometría coaxial de dientes corregida como ADAPTACIÓN",
+    "pagina_visible": "II PDF18 p35"
+  },
+  {
+    "id": "libro-e-b7-planet-ratio",
+    "expected": 1.5,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Willis con solar fijo; geometría coaxial de dientes corregida como ADAPTACIÓN",
+    "pagina_visible": "II PDF18 p35"
+  },
+  {
+    "id": "libro-e-b7-planet-ring",
+    "expected": 6000.0,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Willis con solar fijo; geometría coaxial de dientes corregida como ADAPTACIÓN",
+    "pagina_visible": "II PDF18 p35"
+  },
+  {
+    "id": "libro-e-b7-planet-geometry",
+    "expected": 45,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Willis con solar fijo; geometría coaxial de dientes corregida como ADAPTACIÓN",
+    "pagina_visible": "II PDF18 p35"
+  },
+  {
+    "id": "libro-e-b8-single-force-ideal",
+    "expected": 515.4866776461627,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Cilindro SE Ø30mm, 8bar man, muelle50N",
+    "pagina_visible": "II PDF31 p61"
+  },
+  {
+    "id": "libro-e-b9-area",
+    "expected": 1590.4312808798327,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Área circular Ø45mm",
+    "pagina_visible": "II PDF48 p95"
+  },
+  {
+    "id": "libro-e-b9-young",
+    "expected": 8250.0,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Ensayo tracción y módulo triangular (NO resiliencia experimental recuperable)",
+    "pagina_visible": "II PDF52 p103"
+  },
+  {
+    "id": "libro-e-b9-yield",
+    "expected": 15248.536758287995,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Ensayo tracción y módulo triangular (NO resiliencia experimental recuperable)",
+    "pagina_visible": "II PDF52 p103"
+  },
+  {
+    "id": "libro-e-b9-rupture",
+    "expected": 20267.042526838475,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Ensayo tracción y módulo triangular (NO resiliencia experimental recuperable)",
+    "pagina_visible": "II PDF52 p103"
+  },
+  {
+    "id": "libro-e-b9-ductility",
+    "expected": 6.496062992125995,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Ensayo tracción y módulo triangular (NO resiliencia experimental recuperable)",
+    "pagina_visible": "II PDF52 p103"
+  },
+  {
+    "id": "libro-e-b9-necking",
+    "expected": 27.48413085937501,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Ensayo tracción y módulo triangular (NO resiliencia experimental recuperable)",
+    "pagina_visible": "II PDF52 p103"
+  },
+  {
+    "id": "libro-e-b9-resilience",
+    "expected": 1056000.0,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Ensayo tracción y módulo triangular (NO resiliencia experimental recuperable)",
+    "pagina_visible": "II PDF52 p103"
+  },
+  {
+    "id": "libro-f-b10-uni-luz",
+    "expected": "ENCENDIDA",
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Topología básica interruptores y tomas. Estados ENCENDIDA son modelos didácticos, no citas literales",
+    "pagina_visible": "II PDF59-61 pp117-121"
+  },
+  {
+    "id": "libro-f-b10-uni-fase",
+    "expected": "FASE",
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Topología básica interruptores y tomas. Estados ENCENDIDA son modelos didácticos, no citas literales",
+    "pagina_visible": "II PDF59-61 pp117-121"
+  },
+  {
+    "id": "libro-f-b10-bipolar-polos",
+    "expected": 2,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Topología básica interruptores y tomas. Estados ENCENDIDA son modelos didácticos, no citas literales",
+    "pagina_visible": "II PDF59-61 pp117-121"
+  },
+  {
+    "id": "libro-f-b10-bipolar-luz",
+    "expected": "ENCENDIDA",
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Topología básica interruptores y tomas. Estados ENCENDIDA son modelos didácticos, no citas literales",
+    "pagina_visible": "II PDF59-61 pp117-121"
+  },
+  {
+    "id": "libro-f-b10-toma-independiente",
+    "expected": "SI",
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Topología básica interruptores y tomas. Estados ENCENDIDA son modelos didácticos, no citas literales",
+    "pagina_visible": "II PDF59-61 pp117-121"
+  },
+  {
+    "id": "libro-f-b10-toma-proteccion",
+    "expected": "TIERRA",
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Topología básica interruptores y tomas. Estados ENCENDIDA son modelos didácticos, no citas literales",
+    "pagina_visible": "II PDF59-61 pp117-121"
+  },
+  {
+    "id": "libro-f-b10-dos-mandos",
+    "expected": 2,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Topología básica interruptores y tomas. Estados ENCENDIDA son modelos didácticos, no citas literales",
+    "pagina_visible": "II PDF59-61 pp117-121"
+  },
+  {
+    "id": "libro-f-b10-dos-estado",
+    "expected": "ENCENDIDA",
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Topología básica interruptores y tomas. Estados ENCENDIDA son modelos didácticos, no citas literales",
+    "pagina_visible": "II PDF59-61 pp117-121"
+  },
+  {
+    "id": "libro-f-b10-tres-mandos",
+    "expected": 3,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Topología básica interruptores y tomas. Estados ENCENDIDA son modelos didácticos, no citas literales",
+    "pagina_visible": "II PDF59-61 pp117-121"
+  },
+  {
+    "id": "libro-f-b10-tres-cruce",
+    "expected": 1,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Topología básica interruptores y tomas. Estados ENCENDIDA son modelos didácticos, no citas literales",
+    "pagina_visible": "II PDF59-61 pp117-121"
+  },
+  {
+    "id": "libro-f-b11-k-min",
+    "expected": -34,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Routh para cúbico D(s)=s³+3s²+13s+5-k",
+    "pagina_visible": "II PDF69 p137"
+  },
+  {
+    "id": "libro-f-b12-prony-peso",
+    "expected": 8.5347,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Prony masa 0.87kg, g=9.81m/s²",
+    "pagina_visible": "II PDF91 p181"
+  },
+  {
+    "id": "libro-f-b12-bomba-foco-caliente",
+    "expected": 1220,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Balance Sankey adaptado Qf1000W W300W pérdidas80W",
+    "pagina_visible": "II PDF94 p187"
+  },
+  {
+    "id": "libro-f-b12-bomba-cop-frigorifico",
+    "expected": 3.3333333333333335,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Balance Sankey adaptado Qf1000W W300W pérdidas80W",
+    "pagina_visible": "II PDF94 p187"
+  },
+  {
+    "id": "libro-f-b12-bomba-cop-bomba",
+    "expected": 4.066666666666666,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Balance Sankey adaptado Qf1000W W300W pérdidas80W",
+    "pagina_visible": "II PDF94 p187"
+  },
+  {
+    "id": "libro-f-b12-bomba-trabajo",
+    "expected": 300,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Balance Sankey adaptado Qf1000W W300W pérdidas80W",
+    "pagina_visible": "II PDF94 p187"
+  },
+  {
+    "id": "libro-f-b12-bomba-perdida",
+    "expected": 80,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Balance Sankey adaptado Qf1000W W300W pérdidas80W",
+    "pagina_visible": "II PDF94 p187"
+  },
+  {
+    "id": "libro-f-b13-r-resistencia",
+    "expected": 10,
+    "kind": "CALCULO_INDEPENDIENTE_DEL_ENUNCIADO_APP_SIN_COTEJO_LITERAL_COMPLETO",
+    "evidence": "Resistencia pura 10Ω",
+    "pagina_visible": "II PDF101 p201"
+  }
+]

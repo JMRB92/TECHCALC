@@ -1,0 +1,21 @@
+{
+  "version": "v1.15-R",
+  "base": "Q",
+  "base_zip_files": 413,
+  "scientific_independent_checks_R": 35,
+  "checked_sheets_R": 7,
+  "book_sheets_total": 216,
+  "types_total": 192,
+  "types_referenced": 153,
+  "types_user_generated": 39,
+  "books": 2,
+  "bibliographic_entries": 68,
+  "bibliographic_complete_new": 0,
+  "historical_files_SHA_verified": 492,
+  "historical_publication_licenses_verified": 0,
+  "literal_exercises_fully_certified_R": 0,
+  "browser": "ERR_BLOCKED_BY_ADMINISTRATOR on localhost Chromium 390 and 1440",
+  "regression_baseline": 1855,
+  "regression_working_R": 1895,
+  "availability_of_new_original_scans_in_zip": "NOT INCLUDED / pending rights"
+}

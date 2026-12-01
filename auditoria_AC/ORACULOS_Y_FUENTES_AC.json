@@ -1,0 +1,97 @@
+{
+  "familias": [
+    {
+      "id": "B11-P10",
+      "volume": "II",
+      "leaves": [
+        69,
+        70
+      ],
+      "pages": [
+        137,
+        138
+      ],
+      "model": "Routh cúbico 1,3,13,5−k; -34<k<5",
+      "original_numeric": true
+    },
+    {
+      "id": "B11-P12",
+      "volume": "II",
+      "leaves": [
+        70
+      ],
+      "pages": [
+        139
+      ],
+      "model": "(G1G2+G3)/(1+H1(G1G2+G3))",
+      "original_numeric": false
+    },
+    {
+      "id": "B12-P19",
+      "volume": "II",
+      "leaves": [
+        91
+      ],
+      "pages": [
+        181
+      ],
+      "model": "Prony 0.87kg,0.955m,4000rpm,15% y 12kgf/cm2",
+      "original_numeric": true
+    },
+    {
+      "id": "B12-P4",
+      "volume": "II",
+      "leaves": [
+        94
+      ],
+      "pages": [
+        187
+      ],
+      "model": "Qf+W=Qc+perdidas; COP fr y bomba",
+      "original_numeric": false
+    },
+    {
+      "id": "B13-P2",
+      "volume": "II",
+      "leaves": [
+        101,
+        102
+      ],
+      "pages": [
+        201,
+        202
+      ],
+      "model": "R=10,U=220",
+      "original_numeric": true
+    },
+    {
+      "id": "B13-P3",
+      "volume": "II",
+      "leaves": [
+        102
+      ],
+      "pages": [
+        203
+      ],
+      "model": "R=10,L=.032,f=50,U=220, X redondeado 10",
+      "original_numeric": true
+    },
+    {
+      "id": "B13-P4",
+      "volume": "II",
+      "leaves": [
+        103
+      ],
+      "pages": [
+        204,
+        205
+      ],
+      "model": "R=10,C=318e-6,f=50,U=220, X redondeado 10",
+      "original_numeric": true
+    }
+  ],
+  "38_types": true,
+  "original_scans_in_zip": false,
+  "original_permissions_verified": false,
+  "limitations": "Cotejo de modelos físicos y fórmulas, no certificación literal completa de 153 tipos/216 hojas"
+}

@@ -1,7 +1,11 @@
 import {bcd,sevenSegments,multiplexer,arithmetic,compareBinary,rsLatch,flipFlop,counter,simulateWave,binary} from './digital2.js';
 import {minimizeBoolean,truthTable,gateValue} from './logic.js';
 import {EXAMPLES,compileNetwork,evaluateNetwork} from './network.js';
-export const TYPES=[
+import {REPOSITORY_TYPES,repositoryExercise} from './repository-exercises.js';
+import {REPOSITORY_TYPES_D,repositoryExerciseD} from './repository-exercises-d.js';
+import {REPOSITORY_TYPES_E,repositoryExerciseE} from './repository-exercises-e.js';
+import {REPOSITORY_TYPES_F,repositoryExerciseF} from './repository-exercises-f.js';
+export const TYPES=[...REPOSITORY_TYPES,...REPOSITORY_TYPES_D,...REPOSITORY_TYPES_E,...REPOSITORY_TYPES_F,
  {id:'gas8',title:'Ley combinada de los gases',block:8},
  {id:'valvulas8',title:'Lógica de válvulas neumáticas',block:8},
  {id:'traccion9',title:'Ensayo elástico de tracción',block:9},
@@ -42,9 +46,21 @@ export const TYPES=[
  {id:'potencia',title:'Par y potencia',block:7},
  {id:'trenes',title:'Trenes compuestos',block:7}
 ];
-function generator(seed){let state=(Math.trunc(Number(seed))>>>0)||0xA3D5E1F9;return ()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;};}
+function generator(seed){
+ // Mezclar las semillas consecutivas: antes, 100 clics en «Otro ejercicio»
+ // podían repetir la misma categoría por la correlación del primer valor del LCG.
+ let state=(Math.trunc(Number(seed))>>>0)||0xA3D5E1F9;
+ state^=state>>>16;state=Math.imul(state,0x7feb352d);
+ state^=state>>>15;state=Math.imul(state,0x846ca68b);
+ state=(state^(state>>>16))>>>0;
+ return ()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;};
+}
 export function newExercise(type,seed){
  if(!TYPES.some(t=>t.id===type))throw Error('Tipo de ejercicio desconocido.');
+ if(type.startsWith('libro-f-'))return repositoryExerciseF(type,seed);
+ if(type.startsWith('libro-e-'))return repositoryExerciseE(type,seed);
+ if(type.startsWith('libro-d-'))return repositoryExerciseD(type,seed);
+ if(type.startsWith('libro-'))return repositoryExercise(type,seed);
  const r=generator(seed);const pick=(a)=>a[Math.floor(r()*a.length)];const integer=(min,max)=>Math.floor(r()*(max-min+1))+min;
  let ex={id:`${type}-${seed}`,kind:type,seed,source:'Ejercicio original de TECHCALC · datos variables',tolerance:0.005};
  if(type==='ohm3'){
@@ -53,7 +69,7 @@ export function newExercise(type,seed){
  }
  if(type==='resistencias3'){
    const R1=pick([10,15,20,30]),R2=pick([10,20,30,40]),mode=pick(['serie','paralelo']),ans=mode==='serie'?R1+R2:R1*R2/(R1+R2);
-   Object.assign(ex,{prompt:`Dos resistencias de ${R1} Ω y ${R2} Ω están conectadas en ${mode}. Calcula la resistencia equivalente en Ω.`,answer:ans,answerType:'number',unit:'Ω',steps:[mode==='serie'?'En serie se suman las resistencias.':'En paralelo se suman sus inversas.',mode==='serie'?`R_eq=${R1}+${R2}=${ans} Ω.`:`R_eq=${R1}·${R2}/(${R1}+${R2})=${ans} Ω.`]});
+   Object.assign(ex,{prompt:`Dos resistencias de ${R1} Ω y ${R2} Ω están conectadas en ${mode}. Calcula la resistencia equivalente en Ω.`,answer:ans,answerType:'number',unit:'Ω',diagram:{kind:'resistors',mode,r1:R1,r2:R2},steps:[mode==='serie'?'En serie se suman las resistencias.':'En paralelo se suman sus inversas.',mode==='serie'?`R_eq=${R1}+${R2}=${ans} Ω.`:`R_eq=${R1}·${R2}/(${R1}+${R2})=${ans} Ω.`]});
  }
  if(type==='mallas3'){
    const R1=10,R2=10,Rc=5,E1=pick([20,40]),E2=pick([0,10]),D=(R1+Rc)*(R2+Rc)-Rc**2,ans=(E1*(R2+Rc)+Rc*E2)/D;
@@ -73,7 +89,7 @@ export function newExercise(type,seed){
  }
  if(type==='palanca5'){
    const Ca=pick([10,20]),Cb=pick([60,80]),Co=pick([30,40,50]),fa=(Cb-Co)/(Cb-Ca),ans=fa*100;
-   Object.assign(ex,{prompt:`Aleación bifásica en equilibrio: Cα=${Ca} %, Cβ=${Cb} %, composición global C₀=${Co} %. Calcula el porcentaje en masa de fase α.`,answer:ans,answerType:'number',unit:'%',steps:['La regla de la palanca emplea el segmento opuesto.',`fα=(${Cb}−${Co})/(${Cb}−${Ca})=${fa}.`,`Porcentaje fase α=${ans} %.`]});
+   Object.assign(ex,{prompt:`Aleación bifásica en equilibrio: Cα=${Ca} %, Cβ=${Cb} %, composición global C₀=${Co} %. Calcula el porcentaje en masa de fase α.`,answer:ans,answerType:'number',unit:'%',diagram:{kind:'lever',a:Ca,b:Cb,c:Co},steps:['La regla de la palanca emplea el segmento opuesto.',`fα=(${Cb}−${Co})/(${Cb}−${Ca})=${fa}.`,`Porcentaje fase α=${ans} %.`]});
  }
  if(type==='diagrama5'){
    const x=pick([10,30,50,70,90]),table=[[0,1200],[20,1170],[40,1115],[60,1045],[80,945],[100,835]],i=Math.floor(x/20),ans=table[i][1]+(table[i+1][1]-table[i][1])*(x-table[i][0])/(table[i+1][0]-table[i][0]);
@@ -81,11 +97,11 @@ export function newExercise(type,seed){
  }
  if(type==='hierro5'){
    const Ce=.76,Ca=.022,C=pick([.2065,.391,.5755]),ans=100*(C-Ca)/(Ce-Ca);
-   Object.assign(ex,{prompt:`Acero hipoeutectoide (modelo Fe−Fe₃C, equilibrio próximo al eutectoide): Cα=${Ca} %, Ce=${Ce} %, C0=${C} %. Calcula % en masa de perlita.`,answer:ans,answerType:'number',unit:'%',steps:['En el modelo hipoeutectoide, el porcentaje de perlita se obtiene por la regla de la palanca.',`f_perlita=(${C}−${Ca})/(${Ce}−${Ca}).`,`% perlita=${ans} %.`]});
+   Object.assign(ex,{prompt:`Acero hipoeutectoide (modelo Fe−Fe₃C, equilibrio próximo al eutectoide): Cα=${Ca} %, Ce=${Ce} %, C0=${C} %. Calcula % en masa de perlita.`,answer:ans,answerType:'number',unit:'%',diagram:{kind:'fe-c',c:C,ca:Ca,ce:Ce},steps:['En el modelo hipoeutectoide, el porcentaje de perlita se obtiene por la regla de la palanca.',`f_perlita=(${C}−${Ca})/(${Ce}−${Ca}).`,`% perlita=${ans} %.`]});
  }
  if(type==='tiempo6'){
    const power=pick([1,2,3,4]),t=10**power;
-   Object.assign(ex,{prompt:`En el eje temporal de un TTT, ¿qué valor tiene x=log₁₀(t/1s) para t=${t} s?`,answer:power,answerType:'number',unit:'log₁₀(s)',steps:[`x=log₁₀(${t})=${power}.`,'Se utiliza el tiempo en segundos y solo t>0.']});
+   Object.assign(ex,{prompt:`En el eje temporal de un TTT, ¿qué valor tiene x=log₁₀(t/1s) para t=${t} s?`,answer:power,answerType:'number',unit:'log₁₀(s)',diagram:{kind:'time-log',t},steps:[`x=log₁₀(${t})=${power}.`,'Se utiliza el tiempo en segundos y solo t>0.']});
  }
  if(type==='estancia6'){
    const t=pick([2,100,1000]);const ans=t<8?'ANTES':t<800?'ENTRE':'DESPUÉS';
@@ -133,7 +149,7 @@ export function newExercise(type,seed){
  }
  if(type==='puertas'){
    const gate=pick(['Y','O','XOR','NAND','NOR']),a=integer(0,1),b=integer(0,1),ans=gateValue(gate,a,b);
-   Object.assign(ex,{prompt:`Una puerta ${gate} recibe A=${a} y B=${b}. ¿Cuál es su salida?`,answer:String(ans),answerType:'text',unit:'bit',steps:[`La puerta ${gate} aplica su operación lógica a A=${a} y B=${b}.`,`Salida = ${ans}.`]});
+   Object.assign(ex,{prompt:`Una puerta ${gate} recibe A=${a} y B=${b}. ¿Cuál es su salida?`,answer:String(ans),answerType:'text',unit:'bit',diagram:{kind:'gate',gate,a,b},steps:[`La puerta ${gate} aplica su operación lógica a A=${a} y B=${b}.`,`Salida = ${ans}.`]});
  }
  if(type==='karnaugh'){
    const varName=pick(['A','B','C']);const bit={'A':2,'B':1,'C':0}[varName];const ones=[];for(let i=0;i<8;i++)if((i>>bit)&1)ones.push(i);
@@ -156,7 +172,7 @@ export function newExercise(type,seed){
  }
  if(type==='poleas'){
    const n1=pick([600,900,1200,1500]),d1=pick([50,80,100,120]),factor=pick([2,3,4]),d2=d1*factor,ans=n1/factor;
-   Object.assign(ex,{prompt:`Una polea motriz de ${d1} mm gira a ${n1} rpm y arrastra sin deslizamiento una polea de ${d2} mm. Calcula la velocidad de la conducida en rpm.`,answer:ans,answerType:'number',unit:'rpm',steps:['En una transmisión ideal por correa, n₁·D₁ = n₂·D₂.',`Despeje: n₂ = (${n1} × ${d1}) / ${d2}.`,`Resultado: n₂ = ${ans} rpm.`]});
+   Object.assign(ex,{prompt:`Una polea motriz de ${d1} mm gira a ${n1} rpm y arrastra sin deslizamiento una polea de ${d2} mm. Calcula la velocidad de la conducida en rpm.`,answer:ans,answerType:'number',unit:'rpm',diagram:{kind:'pulley',d1,d2,n1},steps:['En una transmisión ideal por correa, n₁·D₁ = n₂·D₂.',`Despeje: n₂ = (${n1} × ${d1}) / ${d2}.`,`Resultado: n₂ = ${ans} rpm.`]});
  }
  if(type==='engranajes'){
    const n1=pick([600,900,1200,1800]),z1=pick([15,20,30]),factor=pick([2,3,4]),z2=z1*factor,ans=n1/factor;
@@ -222,9 +238,32 @@ export function newExercise(type,seed){
 }
 export function checkAnswer(ex,text,{reveal=false}={}){
  if(ex.answerType==='number'){
-   const value=Number(String(text??'').trim().replace(',','.'));if(!Number.isFinite(value)||String(text??'').trim()==='')return {valid:false,reason:'Introduce una respuesta numérica válida.'};
-   const tolerance=Math.max(Number(ex.tolerance)||.005,Math.abs(ex.answer)*0.0001);
-   return {valid:true,correct:Math.abs(value-ex.answer)<=tolerance,reason:(Math.abs(value-ex.answer)<=tolerance||reveal)?`Resultado de referencia: ${new Intl.NumberFormat('es-ES',{maximumFractionDigits:4}).format(ex.answer)} ${ex.unit}. Tolerancia: ±${tolerance.toFixed(3)}.`:'Todavía no coincide. Comprueba las unidades, el despeje y el redondeo; tienes otra oportunidad.'};
+   // No aceptar números hexadecimales, Infinity o expresiones JavaScript como respuestas físicas.
+   const input=String(text??'').trim().replace(',','.');
+   if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(input))return {valid:false,reason:'Introduce una respuesta numérica válida.'};
+   const value=Number(input),answer=Number(ex.answer);
+   if(!Number.isFinite(value)||!Number.isFinite(answer))return {valid:false,reason:'Introduce una respuesta numérica finita.'};
+   // La tolerancia absoluta fija de 0,005 aceptaba, por ejemplo, 0 ante un alargamiento de 0,001 mm.
+   // Para magnitudes pequeñas se utiliza un porcentaje relativo y un suelo numérico de 1e-8;
+   // los ejercicios que declaran una tolerancia explícita la conservan.
+   const explicit=Number(ex.tolerance);
+   const rawTolerance=ex.tolerance!==undefined&&Number.isFinite(explicit)&&explicit>=0
+     ? Math.max(explicit,Math.abs(answer)*0.0001)
+     : Math.max(1e-8,Math.min(.005,Math.abs(answer)*.005),Math.abs(answer)*.0001);
+   // Algunos ejercicios importados declaran ±0,005 incluso al pedir deformaciones
+   // adimensionales de 0,0003: limitarlo al 1 % evita aceptar el cero.
+   // Un suelo absoluto de 1e-8, apropiado para CERO, era destructivo para
+   // respuestas físicas no nulas aún más pequeñas (p.ej. 1e-10): admitía 0.
+   // Para una respuesta distinta de cero, el error permitido se refiere a SU escala;
+   // no se añade una epsilon absoluta de escala unitaria que vuelva a admitir 0.
+   const magnitude=Math.abs(answer);
+   const tolerance=magnitude===0?Math.min(rawTolerance,1e-8):
+     magnitude<.5?Math.min(rawTolerance,magnitude*.01):rawTolerance;
+   const numericalSlack=magnitude===0?0:Number.EPSILON*magnitude;
+   const correct=Math.abs(value-answer)<=tolerance+numericalSlack;
+   const shown=new Intl.NumberFormat('es-ES',{maximumSignificantDigits:8}).format(answer);
+   const shownTolerance=tolerance<.001?tolerance.toPrecision(3):tolerance.toFixed(3);
+   return {valid:true,correct,reason:(correct||reveal)?`Resultado de referencia: ${shown} ${ex.unit}. Tolerancia: ±${shownTolerance}.`:'Todavía no coincide. Comprueba las unidades, el despeje y el redondeo; tienes otra oportunidad.'};
  }
  const clean=s=>String(s??'').trim().toUpperCase().replace(/\s+/g,'');if(!clean(text))return {valid:false,reason:'Escribe una respuesta.'};
  return {valid:true,correct:clean(text)===clean(ex.answer),reason:(clean(text)===clean(ex.answer)||reveal)?`Respuesta de referencia: ${ex.answer}.`:'La respuesta no coincide. Comprueba el estado o la lógica y vuelve a intentarlo.'};

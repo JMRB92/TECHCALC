@@ -1,0 +1,19 @@
+{
+  "version_base": "N",
+  "incremento": "O",
+  "fecha": "2026-11-30",
+  "tipos_totales": 192,
+  "referenciados": 153,
+  "generados": 39,
+  "prioritarios_revisados": 14,
+  "familias_prioritarias_nuevas": 11,
+  "paginas_pdf_con_contraste_prioritario": 10,
+  "paginas_tecnicamente_renderizadas": 216,
+  "paginas_con_validacion_cientifica_integral": 0,
+  "archivo_historico_entradas": 492,
+  "duplicados_exactos_adicionales": 166,
+  "referencias_bibliograficas": 68,
+  "citas_literalmente_verificadas": 0,
+  "tipos_literalmente_certificados": 0,
+  "nota": "La comprobación matemática o parcial no acredita literalidad de las 153 referencias."
+}

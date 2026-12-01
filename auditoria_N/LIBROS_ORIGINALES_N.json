@@ -1,0 +1,16 @@
+{
+  "I": {
+    "nombre": "Volumen_1_original.pdf",
+    "sha256": "aab7897e256c9deecb4562a54f14ea0fcc84a2d9ccd539b6889bdb71ef0eaa1a",
+    "bytes": 5157121,
+    "hojas_pdf": 92,
+    "texto_extraible": 0
+  },
+  "II": {
+    "nombre": "Volumen_2_original.pdf",
+    "sha256": "a84148f07873375e9c36153e803c3618c1c302a2bb64963fc8f0cbb07d95075f",
+    "bytes": 7327212,
+    "hojas_pdf": 124,
+    "texto_extraible": 0
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "pruebas_node_previas": 2000,
+  "pruebas_nuevas": 48,
+  "pruebas_node_finales": 2048,
+  "browser": [
+    {
+      "ancho": 390,
+      "busqueda": true,
+      "enlace_directo": true,
+      "selector_actualiza_enlace": true,
+      "copia_correcta": true,
+      "copia_invalida_rechazada": true,
+      "sincronizacion_tema": true,
+      "PDF_bytes": 31353,
+      "errores_JS": 0
+    },
+    {
+      "ancho": 1440,
+      "busqueda": true,
+      "enlace_directo": true,
+      "selector_actualiza_enlace": true,
+      "copia_correcta": true,
+      "copia_invalida_rechazada": true,
+      "sincronizacion_tema": true,
+      "PDF_bytes": 31353,
+      "errores_JS": 0
+    }
+  ],
+  "casillas_terminadas": 272,
+  "casillas_totales": 386,
+  "porcentaje_control_historico": 70.47,
+  "nueve_tareas_maestras_abiertas": true,
+  "no_publicado": true
+}

@@ -1,0 +1,193 @@
+﻿id,bloque,tipo,coleccion,volumen,pagina_impresa,hoja_pdf,problema,coherencia_impreso_pdf,revision_semantica_original
+libro-or,1,Tabla de verdad de la puerta O,repositorio,I,11,6,1,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-and,1,Tabla de verdad de la puerta Y,repositorio,I,11,6,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-not,1,Tabla de verdad de la puerta NO,repositorio,I,14,8,7,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-nor,1,Tabla de verdad de la puerta NOR,repositorio,I,14,8,8,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-nand,1,Tabla de verdad de la puerta NAND,repositorio,I,14,8,9,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-xor,1,Tabla de verdad de la puerta XOR,repositorio,I,15,8,10,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-xnor,1,Tabla de verdad de la puerta XNOR,repositorio,I,15,8,11,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-mux2,2,Selector multiplexor 2:1,repositorio,I,53,27,6,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-mux4,2,Selector multiplexor 4:1,repositorio,I,54,28,7,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-suma,2,Suma binaria del libro,repositorio,I,55,28,8,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-sumador-s,2,Salida de suma de un sumador total,repositorio,I,57,29,10,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-sumador-c,2,Acarreo de un sumador total,repositorio,I,57,29,10,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-bcd,2,Codificación decimal a BCD 8421,repositorio,I,51,26,3,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-segmentos,2,Representación de siete segmentos,repositorio,I,51,26,3,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-rs-nor,2,Biestable RS NOR de entradas activas altas,repositorio,I,61,31,1,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-rs-nand,2,Biestable RS NAND de entradas activas bajas,repositorio,I,61,31,1,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-serie-r,3,Resistencia equivalente en serie,repositorio,I,73,37,1,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-serie-i,3,Intensidad de una serie,repositorio,I,73,37,1,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-serie-u,3,Caída de tensión en resistencia serie,repositorio,I,74,38,1,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-serie-q,3,Carga eléctrica en una hora,repositorio,I,74,38,1,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-serie-p,3,Potencia consumida por la serie,repositorio,I,74,38,1,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-paralelo-r,3,Resistencia equivalente de tres ramas,repositorio,I,75,38,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-paralelo-i,3,Intensidad total en paralelo,repositorio,I,75,38,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-paralelo-rama,3,Corriente en una rama paralela,repositorio,I,75,38,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-paralelo-p,3,Potencia total en paralelo,repositorio,I,75,38,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-mixto-r,3,Resistencia equivalente mixta,repositorio,I,77,39,3,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-mixto-i,3,Intensidad total en circuito mixto,repositorio,I,77,39,3,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-mixto-u,3,Caída de tensión en rama paralela,repositorio,I,77,39,3,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-fem,4,F.c.e.m. de un motor a partir del flujo,repositorio,I,85,43,1,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-pabs,4,Potencia absorbida por un motor serie,repositorio,I,85,43,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-pconv,4,Potencia electromagnética convertida,repositorio,I,86,44,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-eta-elec,4,Rendimiento eléctrico del motor,repositorio,I,86,44,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-peje,4,Potencia útil del eje,repositorio,I,86,44,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-eta-total,4,Rendimiento industrial,repositorio,I,86,44,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-pjoule,4,Pérdidas por efecto Joule,repositorio,I,86,44,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-corriente-n,4,Intensidad nominal de motor serie,repositorio,I,87,44,3,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-corriente-a,4,Intensidad de arranque de motor serie,repositorio,I,87,44,3,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-res-arranque,4,Resistencia adicional de arranque,repositorio,I,87,44,3,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-raiz13,4,Raíz operativa del motor mixto,repositorio,I,105,53,13,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-e13,4,F.c.e.m. operativa de un motor mixto,repositorio,I,105,53,13,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-eta13,4,Rendimiento real con raíz sin redondear,repositorio,I,106,54,13,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-par13,4,Par útil a partir de potencia y rpm,repositorio,I,106,54,13,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-liq-10,5,Líquidus a 10 % de A,repositorio,I,127,64,4,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-sol-10,5,Sólidus a 10 % de A,repositorio,I,127,64,4,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-liq-30,5,Líquidus a 30 % de A,repositorio,I,127,64,4,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-sol-30,5,Sólidus a 30 % de A,repositorio,I,127,64,4,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-liq-50,5,Líquidus a 50 % de A,repositorio,I,127,64,4,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-sol-50,5,Sólidus a 50 % de A,repositorio,I,127,64,4,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-liq-70,5,Líquidus a 70 % de A,repositorio,I,127,64,4,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-sol-70,5,Sólidus a 70 % de A,repositorio,I,127,64,4,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-liq-90,5,Líquidus a 90 % de A,repositorio,I,127,64,4,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-sol-90,5,Sólidus a 90 % de A,repositorio,I,127,64,4,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-cem20,5,"Cementita proeutectoide del acero 1,20 % C",repositorio,I,163,82,20,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-aus20,5,"Austenita antes del eutectoide: 1,20 % C",repositorio,I,163,82,20,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-cemtotal20,5,"Cementita total del acero 1,20 % C",repositorio,I,164,83,20,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-ferrita20,5,"Ferrita total del acero 1,20 % C",repositorio,I,164,83,20,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-cemeut20,5,"Cementita eutectoide del acero 1,20 % C",repositorio,I,164,83,20,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-perlita20,5,"Perlita del acero 1,20 % C",repositorio,I,164,83,20,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-cem21,5,"Cementita eutéctica de la fundición 4,30 % C",repositorio,I,165,83,21,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-aus21,5,Austenita de la fundición justo bajo el eutéctico,repositorio,I,165,83,21,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-cem2-21,5,Cementita total encima del eutectoide,repositorio,I,166,84,21,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-pro21,5,Cementita proeutectoide de la fundición,repositorio,I,166,84,21,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-ferrita21,5,Ferrita total bajo el eutectoide,repositorio,I,167,84,21,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-tiempo-inicio,6,Tiempo de inicio en TTT experimental,repositorio,I,172,87,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-tiempo-fin,6,Tiempo de finalización en TTT experimental,repositorio,I,172,87,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-dura,6,Duración total de transformación isotérmica,repositorio,I,173,87,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-log-inicio,6,Coordenada logarítmica del inicio TTT,repositorio,I,173,87,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-log-fin,6,Coordenada logarítmica del final TTT,repositorio,I,173,87,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-situacion,6,Posición de permanencia en diagrama TTT,repositorio,I,172,87,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-d-familia,6,Constituyente típico según isoterma del libro,repositorio,I,171,86,1,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b7-ratio,7,Relación de transmisión por correa,repositorio,II,17,9,3,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b7-rpm,7,Velocidad de salida de poleas,repositorio,II,17,9,3,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b7-torque,7,Par de salida con rendimiento,repositorio,II,17,9,3,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b7-power-in,7,Potencia mecánica de entrada,repositorio,II,17,9,3,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b7-power-out,7,Potencia mecánica útil de salida,repositorio,II,17,9,3,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b7-output-1500,7,Diámetro para la velocidad de salida solicitada,repositorio,II,18,10,3,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b7-output-675,7,Diámetro para alcanzar el par solicitado,repositorio,II,18,10,3,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b7-planet-carrier,7,Planetario: corona motriz y porta-satélites,repositorio,II,35,18,17,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b7-planet-ratio,7,Planetario: relación corona a porta-satélites,repositorio,II,35,18,17,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b7-planet-ring,7,Planetario: porta-satélites motriz y corona,repositorio,II,35,18,17,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b7-planet-geometry,7,Planetario: dientes de corona coaxial estándar,repositorio,II,35,18,17,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b8-single-force-ideal,8,Cilindro simple: fuerza ideal neta,repositorio,II,61,31,1,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b8-single-force-real,8,Cilindro simple: fuerza útil real,repositorio,II,61,31,1,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b8-single-volume,8,Cilindro simple: volumen por maniobra,repositorio,II,61,31,1,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b8-single-flow,8,Cilindro simple: caudal comprimido,repositorio,II,61,31,1,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b8-single-normal,8,Cilindro simple: consumo a presión normal,repositorio,II,61,31,1,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b8-single-power,8,Cilindro simple: potencia útil media,repositorio,II,61,31,1,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b8-double-advance,8,Cilindro doble: fuerza de avance,repositorio,II,62,32,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b8-double-return,8,Cilindro doble: fuerza de retroceso,repositorio,II,62,32,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b8-double-force-real,8,Cilindro doble: fuerza real de retroceso,repositorio,II,62,32,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b8-double-volume,8,Cilindro doble: volumen de ciclo completo,repositorio,II,62,32,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b8-double-flow,8,Cilindro doble: consumo de aire comprimido,repositorio,II,62,32,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b8-double-normal,8,Cilindro doble: consumo a condiciones normales,repositorio,II,62,32,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b9-area,9,Ensayo: sección inicial de una probeta,repositorio,II,95,48,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b9-stress,9,Ensayo: tensión normal por fuerza aplicada,repositorio,II,95,48,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b9-strain,9,Ensayo: deformación unitaria elástica,repositorio,II,95,48,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b9-elongation,9,Ensayo: alargamiento de una barra,repositorio,II,95,48,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b9-length,9,Ensayo: longitud de barra cargada,repositorio,II,95,48,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b9-allowable,9,Ensayo: fuerza máxima en régimen proporcional,repositorio,II,95,48,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b9-young,9,Ensayo: módulo de elasticidad desde la gráfica,repositorio,II,103,52,6,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b9-yield,9,Ensayo: fuerza correspondiente al límite elástico convencional,repositorio,II,103,52,6,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b9-rupture,9,Ensayo: fuerza máxima de tracción,repositorio,II,103,52,6,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b9-ductility,9,Ensayo: alargamiento porcentual a rotura,repositorio,II,103,52,6,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b9-necking,9,Ensayo: reducción porcentual de área,repositorio,II,103,52,6,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-e-b9-resilience,9,Ensayo: resiliencia de la zona lineal,repositorio,II,103,52,6,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b10-uni-luz,10,Interruptor unipolar: estado de lámpara,repositorio,II,117,59,1,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b10-uni-fase,10,Conductor que debe cortar el mando unipolar,repositorio,II,117,59,1,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b10-bipolar-polos,10,Interruptor bipolar: contactos simultáneos,repositorio,II,118,60,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b10-bipolar-luz,10,Interruptor bipolar: continuidad del circuito,repositorio,II,118,60,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b10-toma-independiente,10,Circuito de tomas independiente del alumbrado,repositorio,II,119,60,3,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b10-toma-proteccion,10,Protección de una base de enchufe,repositorio,II,119,60,3,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b10-dos-mandos,10,Punto de luz conmutado desde dos sitios,repositorio,II,120,61,4,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b10-dos-estado,10,Conmutada: estado con dos selectores,repositorio,II,120,61,4,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b10-tres-mandos,10,Punto de luz conmutado desde tres sitios,repositorio,II,121,61,5,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b10-tres-cruce,10,Conmutada de tres puntos: número de cruces,repositorio,II,121,61,5,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b11-k-min,11,Routh: extremo inferior del intervalo estable,repositorio,II,137,69,10,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b11-k-max,11,Routh: extremo superior del intervalo estable,repositorio,II,138,70,10,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b11-coef-const,11,Routh: término independiente de lazo cerrado,repositorio,II,137,69,10,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b11-coef-s2,11,Routh: coeficiente de s² en lazo cerrado,repositorio,II,137,69,10,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b11-fila-s1,11,Routh: primer elemento de la fila s¹,repositorio,II,138,70,10,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b11-estable,11,Routh: comprobar estabilidad con un valor de k,repositorio,II,138,70,10,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b11-bloques-serie,11,Bloques: ganancia equivalente en serie,repositorio,II,139,70,12,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b11-bloques-paralelo,11,Bloques: ganancia equivalente de ramas paralelas,repositorio,II,139,70,12,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b11-bloques-lazo,11,Bloques: ganancia estática de lazo cerrado,repositorio,II,139,70,12,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b11-bloques-error,11,Bloques: error estático de referencia,repositorio,II,139,70,12,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b11-bloques-retro,11,Bloques: ganancia del camino de retorno,repositorio,II,139,70,12,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b12-prony-peso,12,Freno de Prony: fuerza de la pesa,repositorio,II,181,91,19,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b12-prony-par,12,Freno de Prony: momento motor,repositorio,II,181,91,19,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b12-prony-omega,12,Velocidad angular del eje,repositorio,II,181,91,19,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b12-prony-potencia,12,Potencia útil del eje,repositorio,II,181,91,19,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b12-prony-indicada,12,Potencia indicada antes de pérdidas,repositorio,II,181,91,19,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b12-prony-perdidas,12,Potencia mecánica disipada,repositorio,II,181,91,19,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b12-prony-presion,12,Presión media admisible en pascales,repositorio,II,181,91,19,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b12-prony-cilindrada,12,Cilindrada de un motor de dos tiempos,repositorio,II,181,91,19,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b12-bomba-foco-caliente,12,Balance energético: calor rechazado al foco caliente,repositorio,II,187,94,4,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b12-bomba-cop-frigorifico,12,Coeficiente de funcionamiento de frigorífico,repositorio,II,187,94,4,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b12-bomba-cop-bomba,12,Coeficiente de funcionamiento de bomba de calor,repositorio,II,187,94,4,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b12-bomba-trabajo,12,Balance energético: trabajo exterior necesario,repositorio,II,187,94,4,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b12-bomba-perdida,12,Balance energético: pérdidas irreversibles,repositorio,II,187,94,4,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b13-r-resistencia,13,Circuito resistivo: resistencia,repositorio,II,201,101,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b13-r-intensidad,13,Circuito resistivo: intensidad,repositorio,II,201,101,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b13-r-potencia-activa,13,Circuito resistivo: potencia activa,repositorio,II,201,101,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b13-r-potencia-reactiva,13,Circuito resistivo: potencia reactiva,repositorio,II,201,101,2,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b13-rl-impedancia,13,Circuito R–L inductivo: impedancia,repositorio,II,203,102,3,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b13-rl-intensidad,13,Circuito R–L inductivo: intensidad,repositorio,II,203,102,3,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b13-rl-potencia-activa,13,Circuito R–L inductivo: potencia activa,repositorio,II,203,102,3,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b13-rl-potencia-reactiva,13,Circuito R–L inductivo: potencia reactiva,repositorio,II,203,102,3,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b13-rl-desfase,13,Circuito R–L inductivo: desfase,repositorio,II,203,102,3,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b13-rc-impedancia,13,Circuito R–C capacitivo: impedancia,repositorio,II,205,103,4,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b13-rc-intensidad,13,Circuito R–C capacitivo: intensidad,repositorio,II,205,103,4,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b13-rc-potencia-activa,13,Circuito R–C capacitivo: potencia activa,repositorio,II,205,103,4,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b13-rc-potencia-reactiva,13,Circuito R–C capacitivo: potencia reactiva,repositorio,II,205,103,4,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+libro-f-b13-rc-desfase,13,Circuito R–C capacitivo: desfase,repositorio,II,205,103,4,COHERENTE,Localización de página coherente; contenido del problema pendiente de contraste visual completo
+gas8,8,Ley combinada de los gases,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+valvulas8,8,Lógica de válvulas neumáticas,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+traccion9,9,Ensayo elástico de tracción,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+dimension9,9,Diámetro mínimo de barras,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+consumo10,10,Consumo eléctrico doméstico,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+caida10,10,Caída de tensión monofásica,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+lazo11,11,Ganancia de lazo cerrado,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+routh11,11,Estabilidad de Routh,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+primera12,12,Primer principio de Termodinámica,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+carnot12,12,Rendimiento de Carnot,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+onda13,13,Valor eficaz y amplitud,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+asincrono13,13,Deslizamiento de motor asíncrono,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+ohm3,3,Ley de Ohm,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+resistencias3,3,Resistencias equivalentes,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+mallas3,3,Dos mallas de corriente continua,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+motorcc4,4,Fuerza contraelectromotriz,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+arranque4,4,Arranque de motores CC,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+rendimiento4,4,Rendimiento de un motor CC,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+palanca5,5,Regla de la palanca,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+diagrama5,5,Interpolación de diagramas,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+hierro5,5,Microconstituyentes en un acero,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+tiempo6,6,Logaritmos de tiempo TTT,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+estancia6,6,Permanencia isotérmica TTT,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+tratamientos6,6,Identificar tratamientos térmicos,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+bcd2,2,Códigos BCD y siete segmentos,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+mux2,2,Multiplexores de dos y cuatro canales,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+suma2,2,Sumas y restas binarias,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+comp2,2,Comparadores binarios,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+biestable2,2,Biestables RS y JK,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+contador2,2,Contadores digitales,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+crono2,2,Cronogramas con reloj,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+bases,1,Conversión de bases,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+puertas,1,Puertas lógicas,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+karnaugh,1,Simplificación lógica,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+redes,1,Redes de puertas lógicas,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+poleas,7,Poleas y velocidades,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+engranajes,7,Engranajes,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+potencia,7,Par y potencia,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"
+trenes,7,Trenes compuestos,autogenerado,,,,,No aplicable,"Ejercicio original autogenerado, sin página de libro"

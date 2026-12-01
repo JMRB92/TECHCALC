@@ -1,0 +1,37 @@
+{
+  "base": "Q",
+  "base_files": 413,
+  "removed": [],
+  "updated": [
+    "CONTROL_TAREAS_v1.15.md",
+    "README.md",
+    "css/styles.css",
+    "js/app.js",
+    "sw.js",
+    "tests/increment-P-evidence.test.mjs",
+    "tests/increment-P-pwa-accessibility.test.mjs",
+    "tests/increment-Q-science.test.mjs"
+  ],
+  "new_files_excluding_integrity_at_run": [
+    "CAMBIOS_INCREMENTO_R.md",
+    "GUIA_PRUEBAS_INCREMENTO_R.md",
+    "INFORME_AUDITORIA_INCREMENTO_R.md",
+    "INFORME_AUDITORIA_INCREMENTO_R.pdf",
+    "INTEGRIDAD_CODIGO_R.csv",
+    "RESULTADOS_PRUEBAS_DESDE_ZIP_R.log",
+    "RESULTADOS_PRUEBAS_INCREMENTO_R.txt",
+    "auditoria_R/BIBLIOGRAFIA_68_R.csv",
+    "auditoria_R/CONSERVACION_413_Q_A_R.json",
+    "auditoria_R/COTEJOS_INDEPENDIENTES_35_R.csv",
+    "auditoria_R/ESTADO_192_R.csv",
+    "auditoria_R/INSTRUCCIONES_REPRODUCIR_R.md",
+    "auditoria_R/INTEGRIDAD_492_R.csv",
+    "auditoria_R/MAPA_216_R.csv",
+    "auditoria_R/ORACULOS_35_R.json",
+    "auditoria_R/RESUMEN_AUDITORIA_R.json",
+    "auditoria_R/recalcular_oraculos_R.py",
+    "js/trazabilidad-r.js",
+    "tests/increment-R-originals.test.mjs"
+  ],
+  "code_files_hashed": 178
+}

@@ -1,0 +1,13 @@
+problema,magnitud,valor,interpretacion
+II p.95–96 problema 2,area_mm2,1590.4312808798327,Descarga lineal desde tensión aplicada ≠ procedimiento del libro; no medida de descarga
+II p.95–96 problema 2,sigma_real_MPa,165.36395074831992,Descarga lineal desde tensión aplicada ≠ procedimiento del libro; no medida de descarga
+II p.95–96 problema 2,elongacion_total_mm,0.3,Descarga lineal desde tensión aplicada ≠ procedimiento del libro; no medida de descarga
+II p.95–96 problema 2,residual_modelo_libro_mm,0.11159420289855071,Descarga lineal desde tensión aplicada ≠ procedimiento del libro; no medida de descarga
+II p.95–96 problema 2,residual_modelo_lineal_mm,0.06034210036475374,Descarga lineal desde tensión aplicada ≠ procedimiento del libro; no medida de descarga
+II p.95–96 problema 2,diferencia_mm,0.05125210253379697,Descarga lineal desde tensión aplicada ≠ procedimiento del libro; no medida de descarga
+II p.102–103 problema 6,pendiente_MPa,8250,Extrapolación triangular didáctica; no resiliencia experimental certificada
+II p.102–103 problema 6,deformacion,0.016,Extrapolación triangular didáctica; no resiliencia experimental certificada
+II p.102–103 problema 6,tension_recta_MPa,132,Extrapolación triangular didáctica; no resiliencia experimental certificada
+II p.102–103 problema 6,limite_convencional_MPa,118.5,Extrapolación triangular didáctica; no resiliencia experimental certificada
+II p.102–103 problema 6,triangulo_libro_J_m3,1056000,Extrapolación triangular didáctica; no resiliencia experimental certificada
+II p.102–103 problema 6,triangulo_cortado_hipotetico_J_m3,851045.4545454545,Extrapolación triangular didáctica; no resiliencia experimental certificada

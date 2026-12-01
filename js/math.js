@@ -1,4 +1,16 @@
-const numeric=value=>{const v=typeof value==='number'?value:Number(String(value??'').trim().replace(',','.'));if(!Number.isFinite(v))throw Error('Introduce un número válido y finito.');return v;};
+const numeric=value=>{
+ if(typeof value==='number'){
+  if(!Number.isFinite(value))throw Error('Introduce un número válido y finito.');
+  return value;
+ }
+ if(typeof value!=='string')throw Error('Introduce un número, no un valor vacío o no numérico.');
+ const raw=value.trim();
+ // Number('') y Number(null) devuelven 0 en JavaScript: no son respuestas introducidas.
+ if(!/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:[eE][+-]?\d+)?$/.test(raw))throw Error('Introduce un número válido y finito.');
+ const v=Number(raw.replace(',','.'));
+ if(!Number.isFinite(v))throw Error('Introduce un número válido y finito.');
+ return v;
+};
 export const num=numeric;
 const positive=(v,label)=>{if(v<=0)throw Error(`${label} debe ser mayor que cero.`);return v;};
 export const fmt=(v,d=3)=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:d}).format(v);
@@ -16,8 +28,8 @@ export const units={
   power:{W:1,kW:1000,CV:735.49875},
   torque:{'N·m':1,'N·cm':.01},
 };
-export function toBase(value,type,unit){if(!(unit in units[type]))throw Error(`Unidad no válida: ${unit}`);return numeric(value)*units[type][unit];}
-export function fromBase(value,type,unit){if(!(unit in units[type]))throw Error(`Unidad no válida: ${unit}`);return value/units[type][unit];}
+export function toBase(value,type,unit){if(!Object.hasOwn(units,type)||!Object.hasOwn(units[type],unit))throw Error(`Unidad no válida: ${unit}`);return numeric(value)*units[type][unit];}
+export function fromBase(value,type,unit){if(!Object.hasOwn(units,type)||!Object.hasOwn(units[type],unit))throw Error(`Unidad no válida: ${unit}`);return value/units[type][unit];}
 function solveRatio({unknown,values,types,formula,unitFor}){
   const names=Object.keys(types);if(!names.includes(unknown))throw Error('Selecciona una incógnita válida.');
   const n={};for(const name of names){if(name!==unknown)n[name]=positive(toBase(values[name],types[name],values[name+'Unit']),name);}

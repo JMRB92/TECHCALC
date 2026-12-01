@@ -1,0 +1,15 @@
+{
+  "referenciados": 153,
+  "generados": 39,
+  "familias": 52,
+  "familias_con_evidencia_visual_L": 10,
+  "tipos_en_familias_examinadas_L": 31,
+  "paginas_inventariadas": 216,
+  "semantica_integral_216_completa": false,
+  "bibliografias_con_cita_literal": 0,
+  "autores_portada_verificados": true,
+  "esquemas_valores_adaptados": 5,
+  "pruebas_entrada": 926,
+  "de_50_iniciales_con_familia_visualmente_examinada_L": 24,
+  "de_50_iniciales_sin_examen_familia_L": 26
+}

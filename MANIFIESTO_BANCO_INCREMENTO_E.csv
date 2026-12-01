@@ -1,0 +1,36 @@
+﻿id;bloque;titulo;nivel;referencia_y_problema;modelo_fuente_con_semilla_4;tipo_de_ilustracion
+libro-e-b7-ratio;7;Relación de transmisión por correa;Básico;Volumen II · p. 17 (PDF, hoja 9) · problema 3;Subapartado original reformulado y recalculado;poleas/correas
+libro-e-b7-rpm;7;Velocidad de salida de poleas;Básico;Volumen II · p. 17 (PDF, hoja 9) · problema 3;Subapartado original reformulado y recalculado;poleas/correas
+libro-e-b7-torque;7;Par de salida con rendimiento;Intermedio;Volumen II · p. 17 (PDF, hoja 9) · problema 3;Subapartado original reformulado y recalculado;poleas/correas
+libro-e-b7-power-in;7;Potencia mecánica de entrada;Intermedio;Volumen II · p. 17 (PDF, hoja 9) · problema 3;Subapartado original reformulado y recalculado;poleas/correas
+libro-e-b7-power-out;7;Potencia mecánica útil de salida;Intermedio;Volumen II · p. 17 (PDF, hoja 9) · problema 3;Subapartado original reformulado y recalculado;poleas/correas
+libro-e-b7-output-1500;7;Diámetro para la velocidad de salida solicitada;Intermedio;Volumen II · p. 18 (PDF, hoja 10) · problema 3;Subapartado original reformulado y recalculado;poleas/correas
+libro-e-b7-output-675;7;Diámetro para alcanzar el par solicitado;Intermedio;Volumen II · p. 18 (PDF, hoja 10) · problema 3;Subapartado original reformulado y recalculado;poleas/correas
+libro-e-b7-planet-carrier;7;Planetario: corona motriz y porta-satélites;Avanzado;Volumen II · p. 35 (PDF, hoja 18) · problema 17;Subapartado original reformulado y recalculado;planetario
+libro-e-b7-planet-ratio;7;Planetario: relación corona a porta-satélites;Avanzado;Volumen II · p. 35 (PDF, hoja 18) · problema 17;Subapartado original reformulado y recalculado;planetario
+libro-e-b7-planet-ring;7;Planetario: porta-satélites motriz y corona;Avanzado;Volumen II · p. 35 (PDF, hoja 18) · problema 17;Subapartado original reformulado y recalculado;planetario
+libro-e-b7-planet-geometry;7;Planetario: dientes de corona coaxial estándar;Avanzado;Volumen II · p. 35 (PDF, hoja 18) · problema 17;Adaptación con datos originales;planetario
+libro-e-b8-single-force-ideal;8;Cilindro simple: fuerza ideal neta;Básico;Volumen II · p. 61 (PDF, hoja 31) · problema 1;Subapartado original reformulado y recalculado;cilindro neumático
+libro-e-b8-single-force-real;8;Cilindro simple: fuerza útil real;Intermedio;Volumen II · p. 61 (PDF, hoja 31) · problema 1;Subapartado original reformulado y recalculado;cilindro neumático
+libro-e-b8-single-volume;8;Cilindro simple: volumen por maniobra;Básico;Volumen II · p. 61 (PDF, hoja 31) · problema 1;Subapartado original reformulado y recalculado;cilindro neumático
+libro-e-b8-single-flow;8;Cilindro simple: caudal comprimido;Intermedio;Volumen II · p. 61 (PDF, hoja 31) · problema 1;Subapartado original reformulado y recalculado;cilindro neumático
+libro-e-b8-single-normal;8;Cilindro simple: consumo a presión normal;Avanzado;Volumen II · p. 61 (PDF, hoja 31) · problema 1;Subapartado original reformulado y recalculado;cilindro neumático
+libro-e-b8-single-power;8;Cilindro simple: potencia útil media;Intermedio;Volumen II · p. 61 (PDF, hoja 31) · problema 1;Subapartado original reformulado y recalculado;cilindro neumático
+libro-e-b8-double-advance;8;Cilindro doble: fuerza de avance;Básico;Volumen II · p. 62 (PDF, hoja 32) · problema 2;Subapartado original reformulado y recalculado;cilindro neumático
+libro-e-b8-double-return;8;Cilindro doble: fuerza de retroceso;Básico;Volumen II · p. 62 (PDF, hoja 32) · problema 2;Subapartado original reformulado y recalculado;cilindro neumático
+libro-e-b8-double-force-real;8;Cilindro doble: fuerza real de retroceso;Intermedio;Volumen II · p. 62 (PDF, hoja 32) · problema 2;Subapartado original reformulado y recalculado;cilindro neumático
+libro-e-b8-double-volume;8;Cilindro doble: volumen de ciclo completo;Intermedio;Volumen II · p. 62 (PDF, hoja 32) · problema 2;Subapartado original reformulado y recalculado;cilindro neumático
+libro-e-b8-double-flow;8;Cilindro doble: consumo de aire comprimido;Intermedio;Volumen II · p. 62 (PDF, hoja 32) · problema 2;Subapartado original reformulado y recalculado;cilindro neumático
+libro-e-b8-double-normal;8;Cilindro doble: consumo a condiciones normales;Avanzado;Volumen II · p. 62 (PDF, hoja 32) · problema 2;Subapartado original reformulado y recalculado;cilindro neumático
+libro-e-b9-area;9;Ensayo: sección inicial de una probeta;Básico;Volumen II · p. 95 (PDF, hoja 48) · problema 2;Subapartado original reformulado y recalculado;probeta de tracción
+libro-e-b9-stress;9;Ensayo: tensión normal por fuerza aplicada;Básico;Volumen II · p. 95 (PDF, hoja 48) · problema 2;Subapartado original reformulado y recalculado;probeta de tracción
+libro-e-b9-strain;9;Ensayo: deformación unitaria elástica;Intermedio;Volumen II · p. 95 (PDF, hoja 48) · problema 2;Subapartado original reformulado y recalculado;probeta de tracción
+libro-e-b9-elongation;9;Ensayo: alargamiento de una barra;Intermedio;Volumen II · p. 95 (PDF, hoja 48) · problema 2;Subapartado original reformulado y recalculado;probeta de tracción
+libro-e-b9-length;9;Ensayo: longitud de barra cargada;Intermedio;Volumen II · p. 95 (PDF, hoja 48) · problema 2;Subapartado original reformulado y recalculado;probeta de tracción
+libro-e-b9-allowable;9;Ensayo: fuerza máxima en régimen proporcional;Intermedio;Volumen II · p. 95 (PDF, hoja 48) · problema 2;Adaptación con datos originales;probeta de tracción
+libro-e-b9-young;9;Ensayo: módulo de elasticidad desde la gráfica;Intermedio;Volumen II · p. 103 (PDF, hoja 52) · problema 6;Subapartado original reformulado y recalculado;gráfica tensión-deformación
+libro-e-b9-yield;9;Ensayo: fuerza correspondiente al límite elástico convencional;Intermedio;Volumen II · p. 103 (PDF, hoja 52) · problema 6;Adaptación con datos originales;gráfica tensión-deformación
+libro-e-b9-rupture;9;Ensayo: fuerza máxima de tracción;Intermedio;Volumen II · p. 103 (PDF, hoja 52) · problema 6;Subapartado original reformulado y recalculado;gráfica tensión-deformación
+libro-e-b9-ductility;9;Ensayo: alargamiento porcentual a rotura;Intermedio;Volumen II · p. 103 (PDF, hoja 52) · problema 6;Subapartado original reformulado y recalculado;gráfica tensión-deformación
+libro-e-b9-necking;9;Ensayo: reducción porcentual de área;Intermedio;Volumen II · p. 103 (PDF, hoja 52) · problema 6;Subapartado original reformulado y recalculado;gráfica tensión-deformación
+libro-e-b9-resilience;9;Ensayo: resiliencia de la zona lineal;Avanzado;Volumen II · p. 103 (PDF, hoja 52) · problema 6;Subapartado original reformulado y recalculado;gráfica tensión-deformación

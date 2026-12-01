@@ -1,0 +1,22 @@
+[
+  {
+    "width": 390,
+    "motor_imprecisiones": true,
+    "rl_rc_modelos": true,
+    "teoria_signos": true,
+    "tema_restablecido": true,
+    "historial_restablecido": true,
+    "pdf_rc_paginas": 1,
+    "js_errors": 0
+  },
+  {
+    "width": 1440,
+    "motor_imprecisiones": true,
+    "rl_rc_modelos": true,
+    "teoria_signos": true,
+    "tema_restablecido": true,
+    "historial_restablecido": true,
+    "pdf_rc_paginas": 1,
+    "js_errors": 0
+  }
+]

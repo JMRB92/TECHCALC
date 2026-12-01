@@ -1,0 +1,6 @@
+TECHCALC v1.15 — Incremento Q, 30/11/2026
+Comando reproducible: node --test tests/*.test.mjs
+Regresión desde proyecto de trabajo: 1855 pruebas; aprobadas 1855; fallidas 0.
+Regresión desde ZIP extraído: se comprueba por segunda vez antes de la entrega.
+66 cotejos independientes de variante base, 13 hojas de apoyo original, 492 SHA históricos.
+BLOQUEO REAL: Chromium http://127.0.0.1 local ERR_BLOCKED_BY_ADMINISTRATOR en 390/1440; NO prueba de navegador, PWA ni impresión real en Q.

@@ -1,0 +1,21 @@
+{
+  "version": "v1.15 Incremento P",
+  "source_increment": "O",
+  "baseline_files": 377,
+  "totals": {
+    "blocks": 13,
+    "calculators": 60,
+    "exercise_types": 192,
+    "referenced": 153,
+    "generated": 39,
+    "examples": 68,
+    "book_pages": 216,
+    "historical_files": 492
+  },
+  "new_individual_scientific_evidence": 30,
+  "new_original_pages_inspected": 8,
+  "verified_literal_full_exercises": 0,
+  "fully_audited_book_pages": 0,
+  "copyright_redistribution_permissions_verified": 0,
+  "notes": "Cotejos de 30 modelos o resultados con páginas escaneadas; NO acreditan literalidad integral. El autor del material conserva original externo, no incorporado a ZIP."
+}

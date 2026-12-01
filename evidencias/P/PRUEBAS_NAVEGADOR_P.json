@@ -1,0 +1,10 @@
+[
+  {
+    "viewport": 390,
+    "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:8397/\nCall log:\n  - navigating to \"http://127.0.0.1:8397/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "viewport": 1440,
+    "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:8397/\nCall log:\n  - navigating to \"http://127.0.0.1:8397/\", waiting until \"domcontentloaded\"\n"
+  }
+]

@@ -1,0 +1,17 @@
+﻿tipo,bloque,pagina_impresa,hoja_pdf,problema,relacion_recalculada,alcance_verificado
+libro-or,1,11,6,1,0111,OR: tabla de verdad
+libro-and,1,11,6,2,0001,AND: tabla de verdad
+libro-not,1,14,8,7,10,NOT: tabla de verdad
+libro-nor,1,14,8,8,1000,NOR: tabla de verdad
+libro-nand,1,14,8,9,1110,NAND: tabla de verdad
+libro-xor,1,15,8,10,0110,XOR: tabla de verdad
+libro-xnor,1,15,8,11,1001,XNOR: tabla de verdad
+libro-mux2,2,53,27,6,selector 0/1,"Adaptación, relación lógica cotejada"
+libro-mux4,2,54,28,7,selector 00/01/10/11,"Adaptación, relación lógica cotejada"
+libro-suma,2,55,28,8,010001 + 011011 = 101100,"Datos originales reformulados, continuación en hoja 29"
+libro-sumador-s,2,57,29,10,XOR de tres entradas,"Adaptación, tabla de 8 combinaciones cotejada"
+libro-sumador-c,2,57,29,10,Mayoría de tres entradas,"Adaptación, tabla de 8 combinaciones cotejada"
+libro-bcd,2,51,26,3,BCD 8421,"Adaptación, no es el tren temporal original"
+libro-segmentos,2,51,26,4,6: 0011111; 9: 1110011,"Adaptación, patrón convencional distinto de libro"
+libro-rs-nor,2,61,31,1,NOR activo alto,"Adaptación, texto original contradictorio"
+libro-rs-nand,2,61,31,1,NAND activo bajo,"Adaptación, no reproduce circuito NOR original"

@@ -1,0 +1,24 @@
+[
+  {
+    "width": 390,
+    "diagram_exercise": true,
+    "diagram_exam": true,
+    "exam_questions": 5,
+    "practice_pages": 1,
+    "exam_pages": 5,
+    "backup_invalid_rejected": true,
+    "backup_valid_imported": true,
+    "js_errors": 0
+  },
+  {
+    "width": 1440,
+    "diagram_exercise": true,
+    "diagram_exam": true,
+    "exam_questions": 5,
+    "practice_pages": 1,
+    "exam_pages": 5,
+    "backup_invalid_rejected": true,
+    "backup_valid_imported": true,
+    "js_errors": 0
+  }
+]

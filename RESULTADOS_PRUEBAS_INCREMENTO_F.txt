@@ -1,0 +1,2896 @@
+TAP version 13
+# Subtest: Inventario de 13 bloques, 60 herramientas y 192 tipos de ejercicios
+ok 1 - Inventario de 13 bloques, 60 herramientas y 192 tipos de ejercicios
+  ---
+  duration_ms: 7.031488
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 1 Conversor de bases
+ok 2 - Modelo disponible: bloque 1 Conversor de bases
+  ---
+  duration_ms: 2.251407
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 1 Funciones y tablas de verdad
+ok 3 - Modelo disponible: bloque 1 Funciones y tablas de verdad
+  ---
+  duration_ms: 1.334849
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 1 Mapas de Karnaugh
+ok 4 - Modelo disponible: bloque 1 Mapas de Karnaugh
+  ---
+  duration_ms: 1.328374
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 1 Circuitos y puertas universales
+ok 5 - Modelo disponible: bloque 1 Circuitos y puertas universales
+  ---
+  duration_ms: 0.276804
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 1 Editor de redes lógicas
+ok 6 - Modelo disponible: bloque 1 Editor de redes lógicas
+  ---
+  duration_ms: 13.286513
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 2 BCD, codificadores y siete segmentos
+ok 7 - Modelo disponible: bloque 2 BCD, codificadores y siete segmentos
+  ---
+  duration_ms: 3.029158
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 2 Multiplexores y demultiplexores
+ok 8 - Modelo disponible: bloque 2 Multiplexores y demultiplexores
+  ---
+  duration_ms: 0.791761
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 2 Sumadores y restadores
+ok 9 - Modelo disponible: bloque 2 Sumadores y restadores
+  ---
+  duration_ms: 1.225889
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 2 Comparadores binarios
+ok 10 - Modelo disponible: bloque 2 Comparadores binarios
+  ---
+  duration_ms: 0.821033
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 2 Biestables RS, D, JK y T
+ok 11 - Modelo disponible: bloque 2 Biestables RS, D, JK y T
+  ---
+  duration_ms: 0.569873
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 2 Simulador de cronogramas
+ok 12 - Modelo disponible: bloque 2 Simulador de cronogramas
+  ---
+  duration_ms: 1.624435
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 2 Contadores y registros
+ok 13 - Modelo disponible: bloque 2 Contadores y registros
+  ---
+  duration_ms: 0.7177
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 3 Ley de Ohm, potencia y energía
+ok 14 - Modelo disponible: bloque 3 Ley de Ohm, potencia y energía
+  ---
+  duration_ms: 20.476543
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 3 Resistencias en serie y paralelo
+ok 15 - Modelo disponible: bloque 3 Resistencias en serie y paralelo
+  ---
+  duration_ms: 0.584811
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 3 Circuitos por nudos
+ok 16 - Modelo disponible: bloque 3 Circuitos por nudos
+  ---
+  duration_ms: 1.403261
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 3 Dos mallas de Maxwell
+ok 17 - Modelo disponible: bloque 3 Dos mallas de Maxwell
+  ---
+  duration_ms: 0.309722
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 3 Estrella, triángulo y Thévenin
+ok 18 - Modelo disponible: bloque 3 Estrella, triángulo y Thévenin
+  ---
+  duration_ms: 0.251744
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 4 Motor CC según excitación
+ok 19 - Modelo disponible: bloque 4 Motor CC según excitación
+  ---
+  duration_ms: 0.605386
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 4 Resistencia de arranque
+ok 20 - Modelo disponible: bloque 4 Resistencia de arranque
+  ---
+  duration_ms: 0.254137
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 4 Potencia y rendimiento del motor
+ok 21 - Modelo disponible: bloque 4 Potencia y rendimiento del motor
+  ---
+  duration_ms: 0.345419
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 4 Curvas de par y equilibrio
+ok 22 - Modelo disponible: bloque 4 Curvas de par y equilibrio
+  ---
+  duration_ms: 0.414525
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 4 Ecuaciones de funcionamiento
+ok 23 - Modelo disponible: bloque 4 Ecuaciones de funcionamiento
+  ---
+  duration_ms: 0.450485
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 5 Regla de la palanca
+ok 24 - Modelo disponible: bloque 5 Regla de la palanca
+  ---
+  duration_ms: 0.495988
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 5 Diagrama binario tabulado
+ok 25 - Modelo disponible: bloque 5 Diagrama binario tabulado
+  ---
+  duration_ms: 1.167571
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 5 Acero y eutectoide Fe–C
+ok 26 - Modelo disponible: bloque 5 Acero y eutectoide Fe–C
+  ---
+  duration_ms: 0.283814
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 5 Curva de enfriamiento
+ok 27 - Modelo disponible: bloque 5 Curva de enfriamiento
+  ---
+  duration_ms: 0.366127
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 6 Diagrama TTT
+ok 28 - Modelo disponible: bloque 6 Diagrama TTT
+  ---
+  duration_ms: 4.806885
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 6 Permanencia isotérmica
+ok 29 - Modelo disponible: bloque 6 Permanencia isotérmica
+  ---
+  duration_ms: 0.332253
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 6 Guía de tratamientos térmicos
+ok 30 - Modelo disponible: bloque 6 Guía de tratamientos térmicos
+  ---
+  duration_ms: 0.46135
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 6 Logaritmo de tiempos
+ok 31 - Modelo disponible: bloque 6 Logaritmo de tiempos
+  ---
+  duration_ms: 0.501309
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 7 Poleas y ruedas de fricción
+ok 32 - Modelo disponible: bloque 7 Poleas y ruedas de fricción
+  ---
+  duration_ms: 1.042709
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 7 Engranajes simples
+ok 33 - Modelo disponible: bloque 7 Engranajes simples
+  ---
+  duration_ms: 0.593475
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 7 Trenes de engranajes
+ok 34 - Modelo disponible: bloque 7 Trenes de engranajes
+  ---
+  duration_ms: 0.813433
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 7 Potencia, par y velocidad
+ok 35 - Modelo disponible: bloque 7 Potencia, par y velocidad
+  ---
+  duration_ms: 0.550888
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 8 Transformación de gases ideales
+ok 36 - Modelo disponible: bloque 8 Transformación de gases ideales
+  ---
+  duration_ms: 0.9683
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 8 Cilindros neumáticos e hidráulicos
+ok 37 - Modelo disponible: bloque 8 Cilindros neumáticos e hidráulicos
+  ---
+  duration_ms: 1.152966
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 8 Caudal, velocidad y potencia de fluido
+ok 38 - Modelo disponible: bloque 8 Caudal, velocidad y potencia de fluido
+  ---
+  duration_ms: 0.613472
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 8 Válvulas OR y AND
+ok 39 - Modelo disponible: bloque 8 Válvulas OR y AND
+  ---
+  duration_ms: 0.497391
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 8 Diagrama espacio-fase
+ok 40 - Modelo disponible: bloque 8 Diagrama espacio-fase
+  ---
+  duration_ms: 0.868908
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 9 Tracción y ley de Hooke
+ok 41 - Modelo disponible: bloque 9 Tracción y ley de Hooke
+  ---
+  duration_ms: 1.028188
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 9 Diámetro mínimo de una barra
+ok 42 - Modelo disponible: bloque 9 Diámetro mínimo de una barra
+  ---
+  duration_ms: 0.541227
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 9 Brinell, Vickers y Charpy
+ok 43 - Modelo disponible: bloque 9 Brinell, Vickers y Charpy
+  ---
+  duration_ms: 0.760114
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 9 Curva tensión-deformación
+ok 44 - Modelo disponible: bloque 9 Curva tensión-deformación
+  ---
+  duration_ms: 1.411279
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 10 Potencia, corriente y consumo
+ok 45 - Modelo disponible: bloque 10 Potencia, corriente y consumo
+  ---
+  duration_ms: 0.973843
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 10 Caída de tensión monofásica
+ok 46 - Modelo disponible: bloque 10 Caída de tensión monofásica
+  ---
+  duration_ms: 0.786036
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 10 Sección teórica por caída
+ok 47 - Modelo disponible: bloque 10 Sección teórica por caída
+  ---
+  duration_ms: 0.713129
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 10 Interruptores y conmutadores
+ok 48 - Modelo disponible: bloque 10 Interruptores y conmutadores
+  ---
+  duration_ms: 0.339458
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 11 Bloques en serie y paralelo
+ok 49 - Modelo disponible: bloque 11 Bloques en serie y paralelo
+  ---
+  duration_ms: 0.352443
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 11 Realimentación positiva y negativa
+ok 50 - Modelo disponible: bloque 11 Realimentación positiva y negativa
+  ---
+  duration_ms: 0.727442
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 11 Criterio de Routh-Hurwitz
+ok 51 - Modelo disponible: bloque 11 Criterio de Routh-Hurwitz
+  ---
+  duration_ms: 0.540625
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 11 Error ante escalón
+ok 52 - Modelo disponible: bloque 11 Error ante escalón
+  ---
+  duration_ms: 0.393682
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 12 Primer principio
+ok 53 - Modelo disponible: bloque 12 Primer principio
+  ---
+  duration_ms: 0.366101
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 12 Carnot, rendimiento y COP
+ok 54 - Modelo disponible: bloque 12 Carnot, rendimiento y COP
+  ---
+  duration_ms: 0.454931
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 12 Máquina frigorífica y COP
+ok 55 - Modelo disponible: bloque 12 Máquina frigorífica y COP
+  ---
+  duration_ms: 0.459696
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 12 Cilindrada y potencia de motor
+ok 56 - Modelo disponible: bloque 12 Cilindrada y potencia de motor
+  ---
+  duration_ms: 0.556682
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 13 Senoide, eficaz y valor máximo
+ok 57 - Modelo disponible: bloque 13 Senoide, eficaz y valor máximo
+  ---
+  duration_ms: 0.552384
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 13 Circuito RLC en serie
+ok 58 - Modelo disponible: bloque 13 Circuito RLC en serie
+  ---
+  duration_ms: 0.759381
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 13 Trifásica equilibrada
+ok 59 - Modelo disponible: bloque 13 Trifásica equilibrada
+  ---
+  duration_ms: 0.823072
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 13 Motor asíncrono
+ok 60 - Modelo disponible: bloque 13 Motor asíncrono
+  ---
+  duration_ms: 0.744271
+  type: 'test'
+  ...
+# Subtest: Modelo disponible: bloque 13 Transformador ideal
+ok 61 - Modelo disponible: bloque 13 Transformador ideal
+  ---
+  duration_ms: 0.701862
+  type: 'test'
+  ...
+# Subtest: Bloque 1: contenido y fuentes pedagógicas
+ok 62 - Bloque 1: contenido y fuentes pedagógicas
+  ---
+  duration_ms: 0.178316
+  type: 'test'
+  ...
+# Subtest: Bloque 2: contenido y fuentes pedagógicas
+ok 63 - Bloque 2: contenido y fuentes pedagógicas
+  ---
+  duration_ms: 0.196324
+  type: 'test'
+  ...
+# Subtest: Bloque 3: contenido y fuentes pedagógicas
+ok 64 - Bloque 3: contenido y fuentes pedagógicas
+  ---
+  duration_ms: 0.060361
+  type: 'test'
+  ...
+# Subtest: Bloque 4: contenido y fuentes pedagógicas
+ok 65 - Bloque 4: contenido y fuentes pedagógicas
+  ---
+  duration_ms: 0.033646
+  type: 'test'
+  ...
+# Subtest: Bloque 5: contenido y fuentes pedagógicas
+ok 66 - Bloque 5: contenido y fuentes pedagógicas
+  ---
+  duration_ms: 0.032699
+  type: 'test'
+  ...
+# Subtest: Bloque 6: contenido y fuentes pedagógicas
+ok 67 - Bloque 6: contenido y fuentes pedagógicas
+  ---
+  duration_ms: 0.031823
+  type: 'test'
+  ...
+# Subtest: Bloque 7: contenido y fuentes pedagógicas
+ok 68 - Bloque 7: contenido y fuentes pedagógicas
+  ---
+  duration_ms: 0.085647
+  type: 'test'
+  ...
+# Subtest: Bloque 8: contenido y fuentes pedagógicas
+ok 69 - Bloque 8: contenido y fuentes pedagógicas
+  ---
+  duration_ms: 0.03199
+  type: 'test'
+  ...
+# Subtest: Bloque 9: contenido y fuentes pedagógicas
+ok 70 - Bloque 9: contenido y fuentes pedagógicas
+  ---
+  duration_ms: 0.029297
+  type: 'test'
+  ...
+# Subtest: Bloque 10: contenido y fuentes pedagógicas
+ok 71 - Bloque 10: contenido y fuentes pedagógicas
+  ---
+  duration_ms: 0.135712
+  type: 'test'
+  ...
+# Subtest: Bloque 11: contenido y fuentes pedagógicas
+ok 72 - Bloque 11: contenido y fuentes pedagógicas
+  ---
+  duration_ms: 0.03624
+  type: 'test'
+  ...
+# Subtest: Bloque 12: contenido y fuentes pedagógicas
+ok 73 - Bloque 12: contenido y fuentes pedagógicas
+  ---
+  duration_ms: 0.027745
+  type: 'test'
+  ...
+# Subtest: Bloque 13: contenido y fuentes pedagógicas
+ok 74 - Bloque 13: contenido y fuentes pedagógicas
+  ---
+  duration_ms: 0.087381
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-or
+ok 75 - Familia de práctica: libro-or
+  ---
+  duration_ms: 3.193528
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-and
+ok 76 - Familia de práctica: libro-and
+  ---
+  duration_ms: 0.380119
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-not
+ok 77 - Familia de práctica: libro-not
+  ---
+  duration_ms: 0.126099
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-nor
+ok 78 - Familia de práctica: libro-nor
+  ---
+  duration_ms: 0.177722
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-nand
+ok 79 - Familia de práctica: libro-nand
+  ---
+  duration_ms: 0.124916
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-xor
+ok 80 - Familia de práctica: libro-xor
+  ---
+  duration_ms: 0.351075
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-xnor
+ok 81 - Familia de práctica: libro-xnor
+  ---
+  duration_ms: 0.960623
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-mux2
+ok 82 - Familia de práctica: libro-mux2
+  ---
+  duration_ms: 0.498614
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-mux4
+ok 83 - Familia de práctica: libro-mux4
+  ---
+  duration_ms: 0.333887
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-suma
+ok 84 - Familia de práctica: libro-suma
+  ---
+  duration_ms: 0.382216
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-sumador-s
+ok 85 - Familia de práctica: libro-sumador-s
+  ---
+  duration_ms: 1.115417
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-sumador-c
+ok 86 - Familia de práctica: libro-sumador-c
+  ---
+  duration_ms: 0.297357
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-bcd
+ok 87 - Familia de práctica: libro-bcd
+  ---
+  duration_ms: 0.317378
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-segmentos
+ok 88 - Familia de práctica: libro-segmentos
+  ---
+  duration_ms: 0.601706
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-rs-nor
+ok 89 - Familia de práctica: libro-rs-nor
+  ---
+  duration_ms: 0.783837
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-rs-nand
+ok 90 - Familia de práctica: libro-rs-nand
+  ---
+  duration_ms: 0.659624
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-serie-r
+ok 91 - Familia de práctica: libro-serie-r
+  ---
+  duration_ms: 1.369003
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-serie-i
+ok 92 - Familia de práctica: libro-serie-i
+  ---
+  duration_ms: 2.50714
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-serie-u
+ok 93 - Familia de práctica: libro-serie-u
+  ---
+  duration_ms: 1.488098
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-serie-q
+ok 94 - Familia de práctica: libro-serie-q
+  ---
+  duration_ms: 1.371032
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-serie-p
+ok 95 - Familia de práctica: libro-serie-p
+  ---
+  duration_ms: 1.539819
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-paralelo-r
+ok 96 - Familia de práctica: libro-paralelo-r
+  ---
+  duration_ms: 2.050855
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-paralelo-i
+ok 97 - Familia de práctica: libro-paralelo-i
+  ---
+  duration_ms: 2.481989
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-paralelo-rama
+ok 98 - Familia de práctica: libro-paralelo-rama
+  ---
+  duration_ms: 1.391203
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-paralelo-p
+ok 99 - Familia de práctica: libro-paralelo-p
+  ---
+  duration_ms: 0.966167
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-mixto-r
+ok 100 - Familia de práctica: libro-mixto-r
+  ---
+  duration_ms: 1.178031
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-mixto-i
+ok 101 - Familia de práctica: libro-mixto-i
+  ---
+  duration_ms: 0.903903
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-mixto-u
+ok 102 - Familia de práctica: libro-mixto-u
+  ---
+  duration_ms: 1.012435
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-fem
+ok 103 - Familia de práctica: libro-d-fem
+  ---
+  duration_ms: 2.826783
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-pabs
+ok 104 - Familia de práctica: libro-d-pabs
+  ---
+  duration_ms: 1.278271
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-pconv
+ok 105 - Familia de práctica: libro-d-pconv
+  ---
+  duration_ms: 0.925838
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-eta-elec
+ok 106 - Familia de práctica: libro-d-eta-elec
+  ---
+  duration_ms: 1.414968
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-peje
+ok 107 - Familia de práctica: libro-d-peje
+  ---
+  duration_ms: 2.016721
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-eta-total
+ok 108 - Familia de práctica: libro-d-eta-total
+  ---
+  duration_ms: 1.064773
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-pjoule
+ok 109 - Familia de práctica: libro-d-pjoule
+  ---
+  duration_ms: 2.958016
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-corriente-n
+ok 110 - Familia de práctica: libro-d-corriente-n
+  ---
+  duration_ms: 0.993261
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-corriente-a
+ok 111 - Familia de práctica: libro-d-corriente-a
+  ---
+  duration_ms: 1.421797
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-res-arranque
+ok 112 - Familia de práctica: libro-d-res-arranque
+  ---
+  duration_ms: 1.004023
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-raiz13
+ok 113 - Familia de práctica: libro-d-raiz13
+  ---
+  duration_ms: 0.793505
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-e13
+ok 114 - Familia de práctica: libro-d-e13
+  ---
+  duration_ms: 0.707273
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-eta13
+ok 115 - Familia de práctica: libro-d-eta13
+  ---
+  duration_ms: 0.844081
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-par13
+ok 116 - Familia de práctica: libro-d-par13
+  ---
+  duration_ms: 0.825928
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-liq-10
+ok 117 - Familia de práctica: libro-d-liq-10
+  ---
+  duration_ms: 1.185768
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-sol-10
+ok 118 - Familia de práctica: libro-d-sol-10
+  ---
+  duration_ms: 1.230813
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-liq-30
+ok 119 - Familia de práctica: libro-d-liq-30
+  ---
+  duration_ms: 1.494402
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-sol-30
+ok 120 - Familia de práctica: libro-d-sol-30
+  ---
+  duration_ms: 1.181961
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-liq-50
+ok 121 - Familia de práctica: libro-d-liq-50
+  ---
+  duration_ms: 1.580525
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-sol-50
+ok 122 - Familia de práctica: libro-d-sol-50
+  ---
+  duration_ms: 1.058981
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-liq-70
+ok 123 - Familia de práctica: libro-d-liq-70
+  ---
+  duration_ms: 1.134905
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-sol-70
+ok 124 - Familia de práctica: libro-d-sol-70
+  ---
+  duration_ms: 0.975289
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-liq-90
+ok 125 - Familia de práctica: libro-d-liq-90
+  ---
+  duration_ms: 1.424745
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-sol-90
+ok 126 - Familia de práctica: libro-d-sol-90
+  ---
+  duration_ms: 1.010328
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-cem20
+ok 127 - Familia de práctica: libro-d-cem20
+  ---
+  duration_ms: 1.22006
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-aus20
+ok 128 - Familia de práctica: libro-d-aus20
+  ---
+  duration_ms: 1.274876
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-cemtotal20
+ok 129 - Familia de práctica: libro-d-cemtotal20
+  ---
+  duration_ms: 1.858316
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-ferrita20
+ok 130 - Familia de práctica: libro-d-ferrita20
+  ---
+  duration_ms: 1.456113
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-cemeut20
+ok 131 - Familia de práctica: libro-d-cemeut20
+  ---
+  duration_ms: 0.980671
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-perlita20
+ok 132 - Familia de práctica: libro-d-perlita20
+  ---
+  duration_ms: 0.911352
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-cem21
+ok 133 - Familia de práctica: libro-d-cem21
+  ---
+  duration_ms: 0.925447
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-aus21
+ok 134 - Familia de práctica: libro-d-aus21
+  ---
+  duration_ms: 0.913063
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-cem2-21
+ok 135 - Familia de práctica: libro-d-cem2-21
+  ---
+  duration_ms: 1.297453
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-pro21
+ok 136 - Familia de práctica: libro-d-pro21
+  ---
+  duration_ms: 0.915924
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-ferrita21
+ok 137 - Familia de práctica: libro-d-ferrita21
+  ---
+  duration_ms: 0.925685
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-tiempo-inicio
+ok 138 - Familia de práctica: libro-d-tiempo-inicio
+  ---
+  duration_ms: 1.180436
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-tiempo-fin
+ok 139 - Familia de práctica: libro-d-tiempo-fin
+  ---
+  duration_ms: 0.80781
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-dura
+ok 140 - Familia de práctica: libro-d-dura
+  ---
+  duration_ms: 1.05458
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-log-inicio
+ok 141 - Familia de práctica: libro-d-log-inicio
+  ---
+  duration_ms: 1.128493
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-log-fin
+ok 142 - Familia de práctica: libro-d-log-fin
+  ---
+  duration_ms: 0.80653
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-situacion
+ok 143 - Familia de práctica: libro-d-situacion
+  ---
+  duration_ms: 0.391323
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-d-familia
+ok 144 - Familia de práctica: libro-d-familia
+  ---
+  duration_ms: 0.237059
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b7-ratio
+ok 145 - Familia de práctica: libro-e-b7-ratio
+  ---
+  duration_ms: 5.98275
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b7-rpm
+ok 146 - Familia de práctica: libro-e-b7-rpm
+  ---
+  duration_ms: 4.405351
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b7-torque
+ok 147 - Familia de práctica: libro-e-b7-torque
+  ---
+  duration_ms: 5.881921
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b7-power-in
+ok 148 - Familia de práctica: libro-e-b7-power-in
+  ---
+  duration_ms: 5.48329
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b7-power-out
+ok 149 - Familia de práctica: libro-e-b7-power-out
+  ---
+  duration_ms: 10.809439
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b7-output-1500
+ok 150 - Familia de práctica: libro-e-b7-output-1500
+  ---
+  duration_ms: 9.049107
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b7-output-675
+ok 151 - Familia de práctica: libro-e-b7-output-675
+  ---
+  duration_ms: 4.443403
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b7-planet-carrier
+ok 152 - Familia de práctica: libro-e-b7-planet-carrier
+  ---
+  duration_ms: 1.385166
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b7-planet-ratio
+ok 153 - Familia de práctica: libro-e-b7-planet-ratio
+  ---
+  duration_ms: 1.158771
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b7-planet-ring
+ok 154 - Familia de práctica: libro-e-b7-planet-ring
+  ---
+  duration_ms: 1.307961
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b7-planet-geometry
+ok 155 - Familia de práctica: libro-e-b7-planet-geometry
+  ---
+  duration_ms: 1.313383
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b8-single-force-ideal
+ok 156 - Familia de práctica: libro-e-b8-single-force-ideal
+  ---
+  duration_ms: 2.728718
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b8-single-force-real
+ok 157 - Familia de práctica: libro-e-b8-single-force-real
+  ---
+  duration_ms: 2.039236
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b8-single-volume
+ok 158 - Familia de práctica: libro-e-b8-single-volume
+  ---
+  duration_ms: 2.047626
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b8-single-flow
+ok 159 - Familia de práctica: libro-e-b8-single-flow
+  ---
+  duration_ms: 2.01578
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b8-single-normal
+ok 160 - Familia de práctica: libro-e-b8-single-normal
+  ---
+  duration_ms: 2.846997
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b8-single-power
+ok 161 - Familia de práctica: libro-e-b8-single-power
+  ---
+  duration_ms: 2.575321
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b8-double-advance
+ok 162 - Familia de práctica: libro-e-b8-double-advance
+  ---
+  duration_ms: 3.369869
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b8-double-return
+ok 163 - Familia de práctica: libro-e-b8-double-return
+  ---
+  duration_ms: 3.352917
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b8-double-force-real
+ok 164 - Familia de práctica: libro-e-b8-double-force-real
+  ---
+  duration_ms: 4.23669
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b8-double-volume
+ok 165 - Familia de práctica: libro-e-b8-double-volume
+  ---
+  duration_ms: 3.251752
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b8-double-flow
+ok 166 - Familia de práctica: libro-e-b8-double-flow
+  ---
+  duration_ms: 4.590821
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b8-double-normal
+ok 167 - Familia de práctica: libro-e-b8-double-normal
+  ---
+  duration_ms: 2.64525
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b9-area
+ok 168 - Familia de práctica: libro-e-b9-area
+  ---
+  duration_ms: 2.185506
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b9-stress
+ok 169 - Familia de práctica: libro-e-b9-stress
+  ---
+  duration_ms: 1.809057
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b9-strain
+ok 170 - Familia de práctica: libro-e-b9-strain
+  ---
+  duration_ms: 2.748985
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b9-elongation
+ok 171 - Familia de práctica: libro-e-b9-elongation
+  ---
+  duration_ms: 2.098179
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b9-length
+ok 172 - Familia de práctica: libro-e-b9-length
+  ---
+  duration_ms: 2.086631
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b9-allowable
+ok 173 - Familia de práctica: libro-e-b9-allowable
+  ---
+  duration_ms: 1.739824
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b9-young
+ok 174 - Familia de práctica: libro-e-b9-young
+  ---
+  duration_ms: 2.732953
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b9-yield
+ok 175 - Familia de práctica: libro-e-b9-yield
+  ---
+  duration_ms: 2.871173
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b9-rupture
+ok 176 - Familia de práctica: libro-e-b9-rupture
+  ---
+  duration_ms: 3.479964
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b9-ductility
+ok 177 - Familia de práctica: libro-e-b9-ductility
+  ---
+  duration_ms: 4.888005
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b9-necking
+ok 178 - Familia de práctica: libro-e-b9-necking
+  ---
+  duration_ms: 2.965385
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-e-b9-resilience
+ok 179 - Familia de práctica: libro-e-b9-resilience
+  ---
+  duration_ms: 2.688404
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b10-uni-luz
+ok 180 - Familia de práctica: libro-f-b10-uni-luz
+  ---
+  duration_ms: 1.32407
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b10-uni-fase
+ok 181 - Familia de práctica: libro-f-b10-uni-fase
+  ---
+  duration_ms: 0.179812
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b10-bipolar-polos
+ok 182 - Familia de práctica: libro-f-b10-bipolar-polos
+  ---
+  duration_ms: 0.924816
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b10-bipolar-luz
+ok 183 - Familia de práctica: libro-f-b10-bipolar-luz
+  ---
+  duration_ms: 0.108004
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b10-toma-independiente
+ok 184 - Familia de práctica: libro-f-b10-toma-independiente
+  ---
+  duration_ms: 0.081205
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b10-toma-proteccion
+ok 185 - Familia de práctica: libro-f-b10-toma-proteccion
+  ---
+  duration_ms: 0.072574
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b10-dos-mandos
+ok 186 - Familia de práctica: libro-f-b10-dos-mandos
+  ---
+  duration_ms: 0.565247
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b10-dos-estado
+ok 187 - Familia de práctica: libro-f-b10-dos-estado
+  ---
+  duration_ms: 0.095814
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b10-tres-mandos
+ok 188 - Familia de práctica: libro-f-b10-tres-mandos
+  ---
+  duration_ms: 0.742497
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b10-tres-cruce
+ok 189 - Familia de práctica: libro-f-b10-tres-cruce
+  ---
+  duration_ms: 0.787956
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b11-k-min
+ok 190 - Familia de práctica: libro-f-b11-k-min
+  ---
+  duration_ms: 1.93923
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b11-k-max
+ok 191 - Familia de práctica: libro-f-b11-k-max
+  ---
+  duration_ms: 0.862595
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b11-coef-const
+ok 192 - Familia de práctica: libro-f-b11-coef-const
+  ---
+  duration_ms: 0.981713
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b11-coef-s2
+ok 193 - Familia de práctica: libro-f-b11-coef-s2
+  ---
+  duration_ms: 0.500397
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b11-fila-s1
+ok 194 - Familia de práctica: libro-f-b11-fila-s1
+  ---
+  duration_ms: 0.85116
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b11-estable
+ok 195 - Familia de práctica: libro-f-b11-estable
+  ---
+  duration_ms: 0.807669
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b11-bloques-serie
+ok 196 - Familia de práctica: libro-f-b11-bloques-serie
+  ---
+  duration_ms: 1.929206
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b11-bloques-paralelo
+ok 197 - Familia de práctica: libro-f-b11-bloques-paralelo
+  ---
+  duration_ms: 1.795619
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b11-bloques-lazo
+ok 198 - Familia de práctica: libro-f-b11-bloques-lazo
+  ---
+  duration_ms: 1.820669
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b11-bloques-error
+ok 199 - Familia de práctica: libro-f-b11-bloques-error
+  ---
+  duration_ms: 1.906481
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b11-bloques-retro
+ok 200 - Familia de práctica: libro-f-b11-bloques-retro
+  ---
+  duration_ms: 2.231116
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b12-prony-peso
+ok 201 - Familia de práctica: libro-f-b12-prony-peso
+  ---
+  duration_ms: 5.796733
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b12-prony-par
+ok 202 - Familia de práctica: libro-f-b12-prony-par
+  ---
+  duration_ms: 4.839115
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b12-prony-omega
+ok 203 - Familia de práctica: libro-f-b12-prony-omega
+  ---
+  duration_ms: 4.909534
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b12-prony-potencia
+ok 204 - Familia de práctica: libro-f-b12-prony-potencia
+  ---
+  duration_ms: 4.128318
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b12-prony-indicada
+ok 205 - Familia de práctica: libro-f-b12-prony-indicada
+  ---
+  duration_ms: 6.54427
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b12-prony-perdidas
+ok 206 - Familia de práctica: libro-f-b12-prony-perdidas
+  ---
+  duration_ms: 7.258085
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b12-prony-presion
+ok 207 - Familia de práctica: libro-f-b12-prony-presion
+  ---
+  duration_ms: 8.760651
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b12-prony-cilindrada
+ok 208 - Familia de práctica: libro-f-b12-prony-cilindrada
+  ---
+  duration_ms: 7.395897
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b12-bomba-foco-caliente
+ok 209 - Familia de práctica: libro-f-b12-bomba-foco-caliente
+  ---
+  duration_ms: 2.439332
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b12-bomba-cop-frigorifico
+ok 210 - Familia de práctica: libro-f-b12-bomba-cop-frigorifico
+  ---
+  duration_ms: 1.897345
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b12-bomba-cop-bomba
+ok 211 - Familia de práctica: libro-f-b12-bomba-cop-bomba
+  ---
+  duration_ms: 1.874577
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b12-bomba-trabajo
+ok 212 - Familia de práctica: libro-f-b12-bomba-trabajo
+  ---
+  duration_ms: 1.649117
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b12-bomba-perdida
+ok 213 - Familia de práctica: libro-f-b12-bomba-perdida
+  ---
+  duration_ms: 2.058338
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b13-r-resistencia
+ok 214 - Familia de práctica: libro-f-b13-r-resistencia
+  ---
+  duration_ms: 6.390026
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b13-r-intensidad
+ok 215 - Familia de práctica: libro-f-b13-r-intensidad
+  ---
+  duration_ms: 2.76357
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b13-r-potencia-activa
+ok 216 - Familia de práctica: libro-f-b13-r-potencia-activa
+  ---
+  duration_ms: 2.721706
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b13-r-potencia-reactiva
+ok 217 - Familia de práctica: libro-f-b13-r-potencia-reactiva
+  ---
+  duration_ms: 3.513244
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b13-rl-impedancia
+ok 218 - Familia de práctica: libro-f-b13-rl-impedancia
+  ---
+  duration_ms: 3.848303
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b13-rl-intensidad
+ok 219 - Familia de práctica: libro-f-b13-rl-intensidad
+  ---
+  duration_ms: 3.495766
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b13-rl-potencia-activa
+ok 220 - Familia de práctica: libro-f-b13-rl-potencia-activa
+  ---
+  duration_ms: 3.449536
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b13-rl-potencia-reactiva
+ok 221 - Familia de práctica: libro-f-b13-rl-potencia-reactiva
+  ---
+  duration_ms: 3.500026
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b13-rl-desfase
+ok 222 - Familia de práctica: libro-f-b13-rl-desfase
+  ---
+  duration_ms: 3.753455
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b13-rc-impedancia
+ok 223 - Familia de práctica: libro-f-b13-rc-impedancia
+  ---
+  duration_ms: 4.242445
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b13-rc-intensidad
+ok 224 - Familia de práctica: libro-f-b13-rc-intensidad
+  ---
+  duration_ms: 4.000318
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b13-rc-potencia-activa
+ok 225 - Familia de práctica: libro-f-b13-rc-potencia-activa
+  ---
+  duration_ms: 3.342408
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b13-rc-potencia-reactiva
+ok 226 - Familia de práctica: libro-f-b13-rc-potencia-reactiva
+  ---
+  duration_ms: 3.15543
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: libro-f-b13-rc-desfase
+ok 227 - Familia de práctica: libro-f-b13-rc-desfase
+  ---
+  duration_ms: 3.336814
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: gas8
+ok 228 - Familia de práctica: gas8
+  ---
+  duration_ms: 1.197967
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: valvulas8
+ok 229 - Familia de práctica: valvulas8
+  ---
+  duration_ms: 0.261618
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: traccion9
+ok 230 - Familia de práctica: traccion9
+  ---
+  duration_ms: 0.869209
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: dimension9
+ok 231 - Familia de práctica: dimension9
+  ---
+  duration_ms: 0.672461
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: consumo10
+ok 232 - Familia de práctica: consumo10
+  ---
+  duration_ms: 2.270259
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: caida10
+ok 233 - Familia de práctica: caida10
+  ---
+  duration_ms: 0.687715
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: lazo11
+ok 234 - Familia de práctica: lazo11
+  ---
+  duration_ms: 0.557733
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: routh11
+ok 235 - Familia de práctica: routh11
+  ---
+  duration_ms: 0.178023
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: primera12
+ok 236 - Familia de práctica: primera12
+  ---
+  duration_ms: 1.713512
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: carnot12
+ok 237 - Familia de práctica: carnot12
+  ---
+  duration_ms: 0.89835
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: onda13
+ok 238 - Familia de práctica: onda13
+  ---
+  duration_ms: 1.009987
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: asincrono13
+ok 239 - Familia de práctica: asincrono13
+  ---
+  duration_ms: 0.496577
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: ohm3
+ok 240 - Familia de práctica: ohm3
+  ---
+  duration_ms: 0.682136
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: resistencias3
+ok 241 - Familia de práctica: resistencias3
+  ---
+  duration_ms: 0.689384
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: mallas3
+ok 242 - Familia de práctica: mallas3
+  ---
+  duration_ms: 0.510392
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: motorcc4
+ok 243 - Familia de práctica: motorcc4
+  ---
+  duration_ms: 0.847056
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: arranque4
+ok 244 - Familia de práctica: arranque4
+  ---
+  duration_ms: 0.964491
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: rendimiento4
+ok 245 - Familia de práctica: rendimiento4
+  ---
+  duration_ms: 0.93114
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: palanca5
+ok 246 - Familia de práctica: palanca5
+  ---
+  duration_ms: 1.054975
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: diagrama5
+ok 247 - Familia de práctica: diagrama5
+  ---
+  duration_ms: 1.702741
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: hierro5
+ok 248 - Familia de práctica: hierro5
+  ---
+  duration_ms: 1.091268
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: tiempo6
+ok 249 - Familia de práctica: tiempo6
+  ---
+  duration_ms: 1.080649
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: estancia6
+ok 250 - Familia de práctica: estancia6
+  ---
+  duration_ms: 0.130811
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: tratamientos6
+ok 251 - Familia de práctica: tratamientos6
+  ---
+  duration_ms: 0.153893
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: bcd2
+ok 252 - Familia de práctica: bcd2
+  ---
+  duration_ms: 0.790932
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: mux2
+ok 253 - Familia de práctica: mux2
+  ---
+  duration_ms: 0.357137
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: suma2
+ok 254 - Familia de práctica: suma2
+  ---
+  duration_ms: 0.576434
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: comp2
+ok 255 - Familia de práctica: comp2
+  ---
+  duration_ms: 0.203554
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: biestable2
+ok 256 - Familia de práctica: biestable2
+  ---
+  duration_ms: 0.170709
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: contador2
+ok 257 - Familia de práctica: contador2
+  ---
+  duration_ms: 0.554453
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: crono2
+ok 258 - Familia de práctica: crono2
+  ---
+  duration_ms: 3.337237
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: bases
+ok 259 - Familia de práctica: bases
+  ---
+  duration_ms: 0.334612
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: puertas
+ok 260 - Familia de práctica: puertas
+  ---
+  duration_ms: 0.129789
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: karnaugh
+ok 261 - Familia de práctica: karnaugh
+  ---
+  duration_ms: 1.460479
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: redes
+ok 262 - Familia de práctica: redes
+  ---
+  duration_ms: 1.046266
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: poleas
+ok 263 - Familia de práctica: poleas
+  ---
+  duration_ms: 1.110025
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: engranajes
+ok 264 - Familia de práctica: engranajes
+  ---
+  duration_ms: 0.845633
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: potencia
+ok 265 - Familia de práctica: potencia
+  ---
+  duration_ms: 0.711284
+  type: 'test'
+  ...
+# Subtest: Familia de práctica: trenes
+ok 266 - Familia de práctica: trenes
+  ---
+  duration_ms: 1.590659
+  type: 'test'
+  ...
+# Subtest: Vickers no depende de campo Brinell oculto
+ok 267 - Vickers no depende de campo Brinell oculto
+  ---
+  duration_ms: 37.009014
+  type: 'test'
+  ...
+# Subtest: Tracción fuera del límite elástico no es solución válida
+ok 268 - Tracción fuera del límite elástico no es solución válida
+  ---
+  duration_ms: 3.346696
+  type: 'test'
+  ...
+# Subtest: Tracción dentro de régimen elástico se mantiene válida
+ok 269 - Tracción dentro de régimen elástico se mantiene válida
+  ---
+  duration_ms: 1.296057
+  type: 'test'
+  ...
+# Subtest: Ajuste de decimales se aplica a valores normales
+ok 270 - Ajuste de decimales se aplica a valores normales
+  ---
+  duration_ms: 40.693401
+  type: 'test'
+  ...
+# Subtest: Valores intermedios pequeños no desaparecen por redondeo
+ok 271 - Valores intermedios pequeños no desaparecen por redondeo
+  ---
+  duration_ms: 0.455
+  type: 'test'
+  ...
+# Subtest: Bloque 1: glosario y pregunta conceptual
+ok 272 - Bloque 1: glosario y pregunta conceptual
+  ---
+  duration_ms: 2.322006
+  type: 'test'
+  ...
+# Subtest: Bloque 2: glosario y pregunta conceptual
+ok 273 - Bloque 2: glosario y pregunta conceptual
+  ---
+  duration_ms: 0.602689
+  type: 'test'
+  ...
+# Subtest: Bloque 3: glosario y pregunta conceptual
+ok 274 - Bloque 3: glosario y pregunta conceptual
+  ---
+  duration_ms: 0.542346
+  type: 'test'
+  ...
+# Subtest: Bloque 4: glosario y pregunta conceptual
+ok 275 - Bloque 4: glosario y pregunta conceptual
+  ---
+  duration_ms: 0.404438
+  type: 'test'
+  ...
+# Subtest: Bloque 5: glosario y pregunta conceptual
+ok 276 - Bloque 5: glosario y pregunta conceptual
+  ---
+  duration_ms: 0.317549
+  type: 'test'
+  ...
+# Subtest: Bloque 6: glosario y pregunta conceptual
+ok 277 - Bloque 6: glosario y pregunta conceptual
+  ---
+  duration_ms: 0.614544
+  type: 'test'
+  ...
+# Subtest: Bloque 7: glosario y pregunta conceptual
+ok 278 - Bloque 7: glosario y pregunta conceptual
+  ---
+  duration_ms: 0.320838
+  type: 'test'
+  ...
+# Subtest: Bloque 8: glosario y pregunta conceptual
+ok 279 - Bloque 8: glosario y pregunta conceptual
+  ---
+  duration_ms: 0.365943
+  type: 'test'
+  ...
+# Subtest: Bloque 9: glosario y pregunta conceptual
+ok 280 - Bloque 9: glosario y pregunta conceptual
+  ---
+  duration_ms: 0.983208
+  type: 'test'
+  ...
+# Subtest: Bloque 10: glosario y pregunta conceptual
+ok 281 - Bloque 10: glosario y pregunta conceptual
+  ---
+  duration_ms: 1.188843
+  type: 'test'
+  ...
+# Subtest: Bloque 11: glosario y pregunta conceptual
+ok 282 - Bloque 11: glosario y pregunta conceptual
+  ---
+  duration_ms: 0.37959
+  type: 'test'
+  ...
+# Subtest: Bloque 12: glosario y pregunta conceptual
+ok 283 - Bloque 12: glosario y pregunta conceptual
+  ---
+  duration_ms: 0.385121
+  type: 'test'
+  ...
+# Subtest: Bloque 13: glosario y pregunta conceptual
+ok 284 - Bloque 13: glosario y pregunta conceptual
+  ---
+  duration_ms: 0.196627
+  type: 'test'
+  ...
+# Subtest: Magnitudes y unidades · Bloque 1
+ok 285 - Magnitudes y unidades · Bloque 1
+  ---
+  duration_ms: 2.644914
+  type: 'test'
+  ...
+# Subtest: Magnitudes y unidades · Bloque 2
+ok 286 - Magnitudes y unidades · Bloque 2
+  ---
+  duration_ms: 0.587063
+  type: 'test'
+  ...
+# Subtest: Magnitudes y unidades · Bloque 3
+ok 287 - Magnitudes y unidades · Bloque 3
+  ---
+  duration_ms: 3.509105
+  type: 'test'
+  ...
+# Subtest: Magnitudes y unidades · Bloque 4
+ok 288 - Magnitudes y unidades · Bloque 4
+  ---
+  duration_ms: 0.381773
+  type: 'test'
+  ...
+# Subtest: Magnitudes y unidades · Bloque 5
+ok 289 - Magnitudes y unidades · Bloque 5
+  ---
+  duration_ms: 0.310592
+  type: 'test'
+  ...
+# Subtest: Magnitudes y unidades · Bloque 6
+ok 290 - Magnitudes y unidades · Bloque 6
+  ---
+  duration_ms: 0.560274
+  type: 'test'
+  ...
+# Subtest: Magnitudes y unidades · Bloque 7
+ok 291 - Magnitudes y unidades · Bloque 7
+  ---
+  duration_ms: 0.56011
+  type: 'test'
+  ...
+# Subtest: Magnitudes y unidades · Bloque 8
+ok 292 - Magnitudes y unidades · Bloque 8
+  ---
+  duration_ms: 0.262681
+  type: 'test'
+  ...
+# Subtest: Magnitudes y unidades · Bloque 9
+ok 293 - Magnitudes y unidades · Bloque 9
+  ---
+  duration_ms: 1.010181
+  type: 'test'
+  ...
+# Subtest: Magnitudes y unidades · Bloque 10
+ok 294 - Magnitudes y unidades · Bloque 10
+  ---
+  duration_ms: 2.776927
+  type: 'test'
+  ...
+# Subtest: Magnitudes y unidades · Bloque 11
+ok 295 - Magnitudes y unidades · Bloque 11
+  ---
+  duration_ms: 0.670598
+  type: 'test'
+  ...
+# Subtest: Magnitudes y unidades · Bloque 12
+ok 296 - Magnitudes y unidades · Bloque 12
+  ---
+  duration_ms: 0.107446
+  type: 'test'
+  ...
+# Subtest: Magnitudes y unidades · Bloque 13
+ok 297 - Magnitudes y unidades · Bloque 13
+  ---
+  duration_ms: 0.0753
+  type: 'test'
+  ...
+# Subtest: Primer intento incorrecto no revela respuesta
+ok 298 - Primer intento incorrecto no revela respuesta
+  ---
+  duration_ms: 5.011238
+  type: 'test'
+  ...
+# Subtest: El segundo intento puede revelar la referencia
+ok 299 - El segundo intento puede revelar la referencia
+  ---
+  duration_ms: 28.782895
+  type: 'test'
+  ...
+# Subtest: Exportación usa etiquetas educativas y unidades
+ok 300 - Exportación usa etiquetas educativas y unidades
+  ---
+  duration_ms: 17.905314
+  type: 'test'
+  ...
+# Subtest: Exportación rechaza valores fuera del modelo
+ok 301 - Exportación rechaza valores fuera del modelo
+  ---
+  duration_ms: 0.407067
+  type: 'test'
+  ...
+# Subtest: No declarar éxito de guardado cuando el navegador lo bloquea
+ok 302 - No declarar éxito de guardado cuando el navegador lo bloquea
+  ---
+  duration_ms: 1.692798
+  type: 'test'
+  ...
+# Subtest: La importación rechaza una copia estructuralmente inválida
+ok 303 - La importación rechaza una copia estructuralmente inválida
+  ---
+  duration_ms: 1.133857
+  type: 'test'
+  ...
+# Subtest: La importación de copia válida conserva estructura y datos
+ok 304 - La importación de copia válida conserva estructura y datos
+  ---
+  duration_ms: 3.679084
+  type: 'test'
+  ...
+# Subtest: Los 13 bloques tienen metodología, ejemplo y errores frecuentes
+ok 305 - Los 13 bloques tienen metodología, ejemplo y errores frecuentes
+  ---
+  duration_ms: 1.985004
+  type: 'test'
+  ...
+# Subtest: B10: potencia activa, intensidad con cosφ y energía
+ok 306 - B10: potencia activa, intensidad con cosφ y energía
+  ---
+  duration_ms: 31.539325
+  type: 'test'
+  ...
+# Subtest: B10: ejemplo histórico de caída de tensión sin redondeo intermedio
+ok 307 - B10: ejemplo histórico de caída de tensión sin redondeo intermedio
+  ---
+  duration_ms: 1.075018
+  type: 'test'
+  ...
+# Subtest: B10: sección teórica y rechazo de límites inválidos
+ok 308 - B10: sección teórica y rechazo de límites inválidos
+  ---
+  duration_ms: 1.04481
+  type: 'test'
+  ...
+# Subtest: B10: estados de alumbrado simple y conmutado
+ok 309 - B10: estados de alumbrado simple y conmutado
+  ---
+  duration_ms: 0.955996
+  type: 'test'
+  ...
+# Subtest: B11: reducción de bloques algebraicos del libro
+ok 310 - B11: reducción de bloques algebraicos del libro
+  ---
+  duration_ms: 35.615284
+  type: 'test'
+  ...
+# Subtest: B11: realimentación negativa y positiva con singularidad
+ok 311 - B11: realimentación negativa y positiva con singularidad
+  ---
+  duration_ms: 1.099674
+  type: 'test'
+  ...
+# Subtest: B11: Routh cúbico, caso F0069 y fronteras
+ok 312 - B11: Routh cúbico, caso F0069 y fronteras
+  ---
+  duration_ms: 6.911739
+  type: 'test'
+  ...
+# Subtest: B11: Routh cuadrático
+ok 313 - B11: Routh cuadrático
+  ---
+  duration_ms: 1.126948
+  type: 'test'
+  ...
+# Subtest: B11: error de escalón en lazo de tipo cero
+ok 314 - B11: error de escalón en lazo de tipo cero
+  ---
+  duration_ms: 0.732757
+  type: 'test'
+  ...
+# Subtest: B12: convención ΔU=Q−W incluida compresión con W negativo
+ok 315 - B12: convención ΔU=Q−W incluida compresión con W negativo
+  ---
+  duration_ms: 25.220635
+  type: 'test'
+  ...
+# Subtest: B12: Carnot en kelvin
+ok 316 - B12: Carnot en kelvin
+  ---
+  duration_ms: 3.035222
+  type: 'test'
+  ...
+# Subtest: B12: balance frío y trabajo, Qcaliente=2600 J COP=1,87964
+ok 317 - B12: balance frío y trabajo, Qcaliente=2600 J COP=1,87964
+  ---
+  duration_ms: 1.091921
+  type: 'test'
+  ...
+# Subtest: B12: cilindrada, 4 tiempos y potencia de presión media
+ok 318 - B12: cilindrada, 4 tiempos y potencia de presión media
+  ---
+  duration_ms: 1.877139
+  type: 'test'
+  ...
+# Subtest: B13: tensión eficaz, máxima y media algebraica nula
+ok 319 - B13: tensión eficaz, máxima y media algebraica nula
+  ---
+  duration_ms: 21.734776
+  type: 'test'
+  ...
+# Subtest: B13: carga resistiva 220 V, 10 Ω y 50 Hz
+ok 320 - B13: carga resistiva 220 V, 10 Ω y 50 Hz
+  ---
+  duration_ms: 1.083741
+  type: 'test'
+  ...
+# Subtest: B13: circuito capacitivo Q negativo y comprobación de impedancia
+ok 321 - B13: circuito capacitivo Q negativo y comprobación de impedancia
+  ---
+  duration_ms: 1.125208
+  type: 'test'
+  ...
+# Subtest: B13: trifásica equilibrada estrella / triángulo
+ok 322 - B13: trifásica equilibrada estrella / triángulo
+  ---
+  duration_ms: 1.522598
+  type: 'test'
+  ...
+# Subtest: B13: original de motor asíncrono 50 Hz, 2 polos, n=2850
+ok 323 - B13: original de motor asíncrono 50 Hz, 2 polos, n=2850
+  ---
+  duration_ms: 0.967072
+  type: 'test'
+  ...
+# Subtest: B13: transformador, relación 1000:100
+ok 324 - B13: transformador, relación 1000:100
+  ---
+  duration_ms: 0.553299
+  type: 'test'
+  ...
+# Subtest: Bloque 3: ley de Ohm en los tres despejes y energía
+ok 325 - Bloque 3: ley de Ohm en los tres despejes y energía
+  ---
+  duration_ms: 16.674079
+  type: 'test'
+  ...
+# Subtest: Bloque 3: serie, paralelo, distribución y balance
+ok 326 - Bloque 3: serie, paralelo, distribución y balance
+  ---
+  duration_ms: 1.190739
+  type: 'test'
+  ...
+# Subtest: Bloque 3: nodos reales y matrices singulares
+ok 327 - Bloque 3: nodos reales y matrices singulares
+  ---
+  duration_ms: 1.503116
+  type: 'test'
+  ...
+# Subtest: Bloque 3: mallas y transformaciones
+ok 328 - Bloque 3: mallas y transformaciones
+  ---
+  duration_ms: 0.892298
+  type: 'test'
+  ...
+# Subtest: Bloque 3: errores físicos y numéricos
+ok 329 - Bloque 3: errores físicos y numéricos
+  ---
+  duration_ms: 0.999286
+  type: 'test'
+  ...
+# Subtest: Bloque 4: motor derivación distingue corriente de línea y de inducido
+ok 330 - Bloque 4: motor derivación distingue corriente de línea y de inducido
+  ---
+  duration_ms: 21.602925
+  type: 'test'
+  ...
+# Subtest: Bloque 4: motor serie e independiente
+ok 331 - Bloque 4: motor serie e independiente
+  ---
+  duration_ms: 1.06133
+  type: 'test'
+  ...
+# Subtest: Bloque 4: reóstato y potencia útil
+ok 332 - Bloque 4: reóstato y potencia útil
+  ---
+  duration_ms: 1.853995
+  type: 'test'
+  ...
+# Subtest: Bloque 4: estabilidad y autoarranque independientes
+ok 333 - Bloque 4: estabilidad y autoarranque independientes
+  ---
+  duration_ms: 0.755379
+  type: 'test'
+  ...
+# Subtest: Bloque 4: ecuación cuadrática del problema 13, sin redondeo prematuro
+ok 334 - Bloque 4: ecuación cuadrática del problema 13, sin redondeo prematuro
+  ---
+  duration_ms: 0.653991
+  type: 'test'
+  ...
+# Subtest: Bloque 5: regla de palanca conserva masa y composición
+ok 335 - Bloque 5: regla de palanca conserva masa y composición
+  ---
+  duration_ms: 25.807337
+  type: 'test'
+  ...
+# Subtest: Bloque 5: interpolación tabulada del volumen I problema 4
+ok 336 - Bloque 5: interpolación tabulada del volumen I problema 4
+  ---
+  duration_ms: 2.277079
+  type: 'test'
+  ...
+# Subtest: Bloque 5: separación microconstituyentes y fases ferrita/cementita
+ok 337 - Bloque 5: separación microconstituyentes y fases ferrita/cementita
+  ---
+  duration_ms: 0.580022
+  type: 'test'
+  ...
+# Subtest: Bloque 5: curva por tramos y mesetas declaradas
+ok 338 - Bloque 5: curva por tramos y mesetas declaradas
+  ---
+  duration_ms: 0.617705
+  type: 'test'
+  ...
+# Subtest: Bloque 6: TTT ejes logarítmicos con tiempos iniciales positivos
+ok 339 - Bloque 6: TTT ejes logarítmicos con tiempos iniciales positivos
+  ---
+  duration_ms: 3.593957
+  type: 'test'
+  ...
+# Subtest: Bloque 6: permanencia antes, entre y después del fin tabulado
+ok 340 - Bloque 6: permanencia antes, entre y después del fin tabulado
+  ---
+  duration_ms: 0.703613
+  type: 'test'
+  ...
+# Subtest: Bloque 6: guías sin predecir porcentajes microestructurales
+ok 341 - Bloque 6: guías sin predecir porcentajes microestructurales
+  ---
+  duration_ms: 0.676826
+  type: 'test'
+  ...
+# Subtest: Bloque 6: tiempo ↔ logaritmo decimal
+ok 342 - Bloque 6: tiempo ↔ logaritmo decimal
+  ---
+  duration_ms: 17.997806
+  type: 'test'
+  ...
+# Subtest: B8: gases ideales usan presión absoluta y kelvin
+ok 343 - B8: gases ideales usan presión absoluta y kelvin
+  ---
+  duration_ms: 22.645799
+  type: 'test'
+  ...
+# Subtest: B8: cilindro, áreas de pistón/anular, muelle y η
+ok 344 - B8: cilindro, áreas de pistón/anular, muelle y η
+  ---
+  duration_ms: 1.912644
+  type: 'test'
+  ...
+# Subtest: B8: caudal y potencia del fluido son magnitudes diferenciadas
+ok 345 - B8: caudal y potencia del fluido son magnitudes diferenciadas
+  ---
+  duration_ms: 0.933281
+  type: 'test'
+  ...
+# Subtest: B8: tabla OR/AND completa y estados de mando
+ok 346 - B8: tabla OR/AND completa y estados de mando
+  ---
+  duration_ms: 1.105577
+  type: 'test'
+  ...
+# Subtest: B8: secuencia A+ B+ B− A− y rechazo de repeticiones
+ok 347 - B8: secuencia A+ B+ B− A− y rechazo de repeticiones
+  ---
+  duration_ms: 1.400278
+  type: 'test'
+  ...
+# Subtest: B9: problema original de tracción elástica, 45 mm 111,33 kN
+ok 348 - B9: problema original de tracción elástica, 45 mm 111,33 kN
+  ---
+  duration_ms: 22.925426
+  type: 'test'
+  ...
+# Subtest: B9: barra por tensión y alargamiento de 0,05 mm
+ok 349 - B9: barra por tensión y alargamiento de 0,05 mm
+  ---
+  duration_ms: 1.088926
+  type: 'test'
+  ...
+# Subtest: B9: tres ensayos distintos con control geométrico
+ok 350 - B9: tres ensayos distintos con control geométrico
+  ---
+  duration_ms: 1.421031
+  type: 'test'
+  ...
+# Subtest: B9: curva tabulada y dominio elástico inicial
+ok 351 - B9: curva tabulada y dominio elástico inicial
+  ---
+  duration_ms: 1.814461
+  type: 'test'
+  ...
+# Subtest: Todas las herramientas activas calculan con entradas por defecto y explican pasos
+ok 352 - Todas las herramientas activas calculan con entradas por defecto y explican pasos
+  ---
+  duration_ms: 53.945754
+  type: 'test'
+  ...
+# Subtest: Función booleana compara y detecta equivalencia
+ok 353 - Función booleana compara y detecta equivalencia
+  ---
+  duration_ms: 0.711965
+  type: 'test'
+  ...
+# Subtest: Editor guiado de dos puertas y condiciones industriales
+ok 354 - Editor guiado de dos puertas y condiciones industriales
+  ---
+  duration_ms: 0.323323
+  type: 'test'
+  ...
+# Subtest: Síntesis NAND/NOR y flancos
+ok 355 - Síntesis NAND/NOR y flancos
+  ---
+  duration_ms: 0.857078
+  type: 'test'
+  ...
+# Subtest: Rendimiento, despeje inverso y nombres en castellano
+ok 356 - Rendimiento, despeje inverso y nombres en castellano
+  ---
+  duration_ms: 0.488492
+  type: 'test'
+  ...
+# Subtest: Las entradas erróneas de herramientas lanzan mensajes específicos
+ok 357 - Las entradas erróneas de herramientas lanzan mensajes específicos
+  ---
+  duration_ms: 0.667901
+  type: 'test'
+  ...
+# Subtest: El catálogo tiene 13 bloques y 7 herramientas reales del bloque 2 con teoría
+ok 358 - El catálogo tiene 13 bloques y 7 herramientas reales del bloque 2 con teoría
+  ---
+  duration_ms: 2.23465
+  type: 'test'
+  ...
+# Subtest: BCD y codificador 10→4 para todas las entradas originales
+ok 359 - BCD y codificador 10→4 para todas las entradas originales
+  ---
+  duration_ms: 2.544474
+  type: 'test'
+  ...
+# Subtest: Los diez patrones a–g del volumen I, incluida la variante del 6 y el 9
+ok 360 - Los diez patrones a–g del volumen I, incluida la variante del 6 y el 9
+  ---
+  duration_ms: 2.019223
+  type: 'test'
+  ...
+# Subtest: Multiplexores 2→1 y 4→1 y demultiplexores en todos los selectores
+ok 361 - Multiplexores 2→1 y 4→1 y demultiplexores en todos los selectores
+  ---
+  duration_ms: 1.420768
+  type: 'test'
+  ...
+# Subtest: Semisumadores, sumadores completos, semirrestadores y restadores completos
+ok 362 - Semisumadores, sumadores completos, semirrestadores y restadores completos
+  ---
+  duration_ms: 0.659058
+  type: 'test'
+  ...
+# Subtest: Aritmética sin signo exhaustiva hasta cuatro bits: resultados, acarreos y préstamos
+ok 363 - Aritmética sin signo exhaustiva hasta cuatro bits: resultados, acarreos y préstamos
+  ---
+  duration_ms: 8.70424
+  type: 'test'
+  ...
+# Subtest: Comparadores de un bit y de 1 a 8 bits sin signo
+ok 364 - Comparadores de un bit y de 1 a 8 bits sin signo
+  ---
+  duration_ms: 1.366787
+  type: 'test'
+  ...
+# Subtest: RS NOR activo alto y RS NAND activo bajo en cada combinación
+ok 365 - RS NOR activo alto y RS NAND activo bajo en cada combinación
+  ---
+  duration_ms: 0.333986
+  type: 'test'
+  ...
+# Subtest: Biestables D, T y JK, flancos y memoria
+ok 366 - Biestables D, T y JK, flancos y memoria
+  ---
+  duration_ms: 0.67116
+  type: 'test'
+  ...
+# Subtest: Cronogramas discretos: D en flancos y RS con estado prohibido y recuperación
+ok 367 - Cronogramas discretos: D en flancos y RS con estado prohibido y recuperación
+  ---
+  duration_ms: 1.257496
+  type: 'test'
+  ...
+# Subtest: Contadores módulo 2–256, recuperación al superar el módulo, registros desplazados
+ok 368 - Contadores módulo 2–256, recuperación al superar el módulo, registros desplazados
+  ---
+  duration_ms: 0.723678
+  type: 'test'
+  ...
+# Subtest: Integración completa del Bloque 2: formularios, cálculos, soluciones y advertencias
+ok 369 - Integración completa del Bloque 2: formularios, cálculos, soluciones y advertencias
+  ---
+  duration_ms: 5.764287
+  type: 'test'
+  ...
+# Subtest: Generación determinista, autocorrección y dificultad de los ejercicios del bloque 2
+ok 370 - Generación determinista, autocorrección y dificultad de los ejercicios del bloque 2
+  ---
+  duration_ms: 29.610539
+  type: 'test'
+  ...
+# Subtest: Todos los tipos generan soluciones verificables y reproducibles
+ok 371 - Todos los tipos generan soluciones verificables y reproducibles
+  ---
+  duration_ms: 1734.266002
+  type: 'test'
+  ...
+# Subtest: Entrada incorrecta y casos límites de autocorrección
+ok 372 - Entrada incorrecta y casos límites de autocorrección
+  ---
+  duration_ms: 0.368831
+  type: 'test'
+  ...
+# Subtest: La aplicación arranca, navega y presenta cálculos en castellano sin errores de renderizado
+ok 373 - La aplicación arranca, navega y presenta cálculos en castellano sin errores de renderizado
+  ---
+  duration_ms: 95.858481
+  type: 'test'
+  ...
+# Subtest: Tabla OR y formas canónicas del ejercicio original
+ok 374 - Tabla OR y formas canónicas del ejercicio original
+  ---
+  duration_ms: 4.866031
+  type: 'test'
+  ...
+# Subtest: Tabla XOR y negación posfija
+ok 375 - Tabla XOR y negación posfija
+  ---
+  duration_ms: 0.710804
+  type: 'test'
+  ...
+# Subtest: Prioridad, concatenación, paréntesis y De Morgan
+ok 376 - Prioridad, concatenación, paréntesis y De Morgan
+  ---
+  duration_ms: 0.782669
+  type: 'test'
+  ...
+# Subtest: Ninguna expresión se ejecuta como JavaScript
+ok 377 - Ninguna expresión se ejecuta como JavaScript
+  ---
+  duration_ms: 0.666741
+  type: 'test'
+  ...
+# Subtest: Mapas Gray con todos los minterminos una sola vez
+ok 378 - Mapas Gray con todos los minterminos una sola vez
+  ---
+  duration_ms: 1.1457
+  type: 'test'
+  ...
+# Subtest: Karnaugh ejemplo Σm(1,3,5,7) simplifica a C
+ok 379 - Karnaugh ejemplo Σm(1,3,5,7) simplifica a C
+  ---
+  duration_ms: 1.07927
+  type: 'test'
+  ...
+# Subtest: Karnaugh constantes y estados indiferentes
+ok 380 - Karnaugh constantes y estados indiferentes
+  ---
+  duration_ms: 0.624375
+  type: 'test'
+  ...
+# Subtest: Minimización conserva todos los estados definidos en 4 variables
+ok 381 - Minimización conserva todos los estados definidos en 4 variables
+  ---
+  duration_ms: 108.996374
+  type: 'test'
+  ...
+# Subtest: Puertas universales y conteo de flancos
+ok 382 - Puertas universales y conteo de flancos
+  ---
+  duration_ms: 0.807687
+  type: 'test'
+  ...
+# Subtest: Conversor de bases: entero, cero, negativo y grandes
+ok 383 - Conversor de bases: entero, cero, negativo y grandes
+  ---
+  duration_ms: 3.414605
+  type: 'test'
+  ...
+# Subtest: Dígitos ilegales de base
+ok 384 - Dígitos ilegales de base
+  ---
+  duration_ms: 0.775033
+  type: 'test'
+  ...
+# Subtest: Poleas con despejes inversos y unidades
+ok 385 - Poleas con despejes inversos y unidades
+  ---
+  duration_ms: 1.13451
+  type: 'test'
+  ...
+# Subtest: Conversión de velocidades rad/s y mm-cm-m
+ok 386 - Conversión de velocidades rad/s y mm-cm-m
+  ---
+  duration_ms: 0.246707
+  type: 'test'
+  ...
+# Subtest: Engranajes: n₂ y número de dientes entero
+ok 387 - Engranajes: n₂ y número de dientes entero
+  ---
+  duration_ms: 0.681407
+  type: 'test'
+  ...
+# Subtest: Tren compuesto, relación y sentido
+ok 388 - Tren compuesto, relación y sentido
+  ---
+  duration_ms: 0.787795
+  type: 'test'
+  ...
+# Subtest: Par, potencia y rendimiento
+ok 389 - Par, potencia y rendimiento
+  ---
+  duration_ms: 0.731838
+  type: 'test'
+  ...
+# Subtest: Errores físicos: entradas nulas, negativas y unidades incompatibles
+ok 390 - Errores físicos: entradas nulas, negativas y unidades incompatibles
+  ---
+  duration_ms: 0.450878
+  type: 'test'
+  ...
+# Subtest: Red NAND: su salida equivale a A·B + C en todas las entradas
+ok 391 - Red NAND: su salida equivale a A·B + C en todas las entradas
+  ---
+  duration_ms: 19.542946
+  type: 'test'
+  ...
+# Subtest: Red NOR: su salida equivale a (A+B)·C
+ok 392 - Red NOR: su salida equivale a (A+B)·C
+  ---
+  duration_ms: 1.250992
+  type: 'test'
+  ...
+# Subtest: Circuitos combinacionales admiten ramificaciones y cuatro variables
+ok 393 - Circuitos combinacionales admiten ramificaciones y cuatro variables
+  ---
+  duration_ms: 2.820803
+  type: 'test'
+  ...
+# Subtest: NO admite una sola entrada y se admiten constantes sin variables
+ok 394 - NO admite una sola entrada y se admiten constantes sin variables
+  ---
+  duration_ms: 0.325376
+  type: 'test'
+  ...
+# Subtest: Bloquear ciclos, referencias futuras y circuitos sin conexión real a F
+ok 395 - Bloquear ciclos, referencias futuras y circuitos sin conexión real a F
+  ---
+  duration_ms: 1.114418
+  type: 'test'
+  ...
+# Subtest: El validador rechaza más de doce puertas intermedias
+ok 396 - El validador rechaza más de doce puertas intermedias
+  ---
+  duration_ms: 0.456699
+  type: 'test'
+  ...
+# Subtest: El SVG es estructural y no incluye código HTML sin sanear
+ok 397 - El SVG es estructural y no incluye código HTML sin sanear
+  ---
+  duration_ms: 1.127857
+  type: 'test'
+  ...
+# Subtest: Formulario y resultado de la nueva calculadora son accesibles en castellano
+ok 398 - Formulario y resultado de la nueva calculadora son accesibles en castellano
+  ---
+  duration_ms: 7.541302
+  type: 'test'
+  ...
+# Subtest: Los ejercicios de redes son reproducibles y se autocorrigen
+ok 399 - Los ejercicios de redes son reproducibles y se autocorrigen
+  ---
+  duration_ms: 18.015048
+  type: 'test'
+  ...
+# Subtest: Bloque 8: autocorrección y 240 ejercicios variables, deterministas
+ok 400 - Bloque 8: autocorrección y 240 ejercicios variables, deterministas
+  ---
+  duration_ms: 35.829894
+  type: 'test'
+  ...
+# Subtest: Bloque 9: autocorrección y 240 ejercicios variables, deterministas
+ok 401 - Bloque 9: autocorrección y 240 ejercicios variables, deterministas
+  ---
+  duration_ms: 11.801642
+  type: 'test'
+  ...
+# Subtest: Bloque 10: autocorrección y 240 ejercicios variables, deterministas
+ok 402 - Bloque 10: autocorrección y 240 ejercicios variables, deterministas
+  ---
+  duration_ms: 11.98214
+  type: 'test'
+  ...
+# Subtest: Bloque 11: autocorrección y 240 ejercicios variables, deterministas
+ok 403 - Bloque 11: autocorrección y 240 ejercicios variables, deterministas
+  ---
+  duration_ms: 7.19675
+  type: 'test'
+  ...
+# Subtest: Bloque 12: autocorrección y 240 ejercicios variables, deterministas
+ok 404 - Bloque 12: autocorrección y 240 ejercicios variables, deterministas
+  ---
+  duration_ms: 10.299282
+  type: 'test'
+  ...
+# Subtest: Bloque 13: autocorrección y 240 ejercicios variables, deterministas
+ok 405 - Bloque 13: autocorrección y 240 ejercicios variables, deterministas
+  ---
+  duration_ms: 9.75
+  type: 'test'
+  ...
+# Subtest: Bloque 3: ejercicios variables reproducibles y autocorrección
+ok 406 - Bloque 3: ejercicios variables reproducibles y autocorrección
+  ---
+  duration_ms: 43.312221
+  type: 'test'
+  ...
+# Subtest: Bloque 4: ejercicios variables reproducibles y autocorrección
+ok 407 - Bloque 4: ejercicios variables reproducibles y autocorrección
+  ---
+  duration_ms: 27.037184
+  type: 'test'
+  ...
+# Subtest: Bloque 5: ejercicios variables reproducibles y autocorrección
+ok 408 - Bloque 5: ejercicios variables reproducibles y autocorrección
+  ---
+  duration_ms: 17.37763
+  type: 'test'
+  ...
+# Subtest: Bloque 6: ejercicios variables reproducibles y autocorrección
+ok 409 - Bloque 6: ejercicios variables reproducibles y autocorrección
+  ---
+  duration_ms: 9.049407
+  type: 'test'
+  ...
+# Subtest: B4: inventario sin duplicados con páginas verificadas 85-106
+ok 410 - B4: inventario sin duplicados con páginas verificadas 85-106
+  ---
+  duration_ms: 1.309037
+  type: 'test'
+  ...
+# Subtest: B4: casos con datos exactos del original resueltos sin redondeos intermedios
+ok 411 - B4: casos con datos exactos del original resueltos sin redondeos intermedios
+  ---
+  duration_ms: 20.016338
+  type: 'test'
+  ...
+# Subtest: B4: cuatro variantes y documentación inequívoca
+ok 412 - B4: cuatro variantes y documentación inequívoca
+  ---
+  duration_ms: 37.363298
+  type: 'test'
+  ...
+# Subtest: B5: 21 tipos originales contrastados con problemas 4, 20 y 21
+ok 413 - B5: 21 tipos originales contrastados con problemas 4, 20 y 21
+  ---
+  duration_ms: 20.928272
+  type: 'test'
+  ...
+# Subtest: B5: 21 preguntas y alternativas reproducibles, sin resultados imposibles
+ok 414 - B5: 21 preguntas y alternativas reproducibles, sin resultados imposibles
+  ---
+  duration_ms: 37.989223
+  type: 'test'
+  ...
+# Subtest: B5: eutéctico sólo se calcula para composición 4,30%; las variantes cambian masa no aleación
+ok 415 - B5: eutéctico sólo se calcula para composición 4,30%; las variantes cambian masa no aleación
+  ---
+  duration_ms: 1.017913
+  type: 'test'
+  ...
+# Subtest: B5: convención del libro 0,77 y 0,02 separada de la antigua 0,76/0,022
+ok 416 - B5: convención del libro 0,77 y 0,02 separada de la antigua 0,76/0,022
+  ---
+  duration_ms: 1.984524
+  type: 'test'
+  ...
+# Subtest: B6: tabla original del problema 2 p.172-173 transcrita en siete isotermas
+ok 417 - B6: tabla original del problema 2 p.172-173 transcrita en siete isotermas
+  ---
+  duration_ms: 2.833509
+  type: 'test'
+  ...
+# Subtest: B6: datos originales para 600°C y clasificación p.171, sin cinética inventada
+ok 418 - B6: datos originales para 600°C y clasificación p.171, sin cinética inventada
+  ---
+  duration_ms: 17.615649
+  type: 'test'
+  ...
+# Subtest: B6: todas las variantes deterministas, evitando porcentajes y ceros logarítmicos
+ok 419 - B6: todas las variantes deterministas, evitando porcentajes y ceros logarítmicos
+  ---
+  duration_ms: 32.679872
+  type: 'test'
+  ...
+# Subtest: Los diagramas científicos mantienen textos accesibles y no muestran respuestas
+ok 420 - Los diagramas científicos mantienen textos accesibles y no muestran respuestas
+  ---
+  duration_ms: 44.313079
+  type: 'test'
+  ...
+# Subtest: Diagrama Fe–Fe₃C: eutectoide y eutéctico anclados; curvas orientativas
+ok 421 - Diagrama Fe–Fe₃C: eutectoide y eutéctico anclados; curvas orientativas
+  ---
+  duration_ms: 0.79427
+  type: 'test'
+  ...
+# Subtest: TTT: se representan exactamente siete puntos originales por curva y escala logarítmica
+ok 422 - TTT: se representan exactamente siete puntos originales por curva y escala logarítmica
+  ---
+  duration_ms: 0.66366
+  type: 'test'
+  ...
+# Subtest: Los formularios TTT ofrecen cargar la tabla original sin sustituir el ejemplo anterior
+ok 423 - Los formularios TTT ofrecen cargar la tabla original sin sustituir el ejemplo anterior
+  ---
+  duration_ms: 0.882955
+  type: 'test'
+  ...
+# Subtest: B7 inventario sin duplicados, páginas y conservación del banco anterior
+ok 424 - B7 inventario sin duplicados, páginas y conservación del banco anterior
+  ---
+  duration_ms: 1.68991
+  type: 'test'
+  ...
+# Subtest: B7 problema 3, p.17-18: velocidad, relación, par y potencias
+ok 425 - B7 problema 3, p.17-18: velocidad, relación, par y potencias
+  ---
+  duration_ms: 32.089449
+  type: 'test'
+  ...
+# Subtest: B7 problema 17, p.35: Willis y alerta de geometría incompatible
+ok 426 - B7 problema 17, p.35: Willis y alerta de geometría incompatible
+  ---
+  duration_ms: 0.891736
+  type: 'test'
+  ...
+# Subtest: B7 semillas conservan determinismo, origen y autocorrección
+ok 427 - B7 semillas conservan determinismo, origen y autocorrección
+  ---
+  duration_ms: 322.197549
+  type: 'test'
+  ...
+# Subtest: B8: 12 tipos documentados en problemas 1/2, pp.61-62
+ok 428 - B8: 12 tipos documentados en problemas 1/2, pp.61-62
+  ---
+  duration_ms: 1.404097
+  type: 'test'
+  ...
+# Subtest: B8: simple efecto con muelle, 8 bar MANOMÉTRICOS y rendimiento 85%
+ok 429 - B8: simple efecto con muelle, 8 bar MANOMÉTRICOS y rendimiento 85%
+  ---
+  duration_ms: 29.452716
+  type: 'test'
+  ...
+# Subtest: B8: doble efecto, área anular, dos carreras y referencia atmosférica
+ok 430 - B8: doble efecto, área anular, dos carreras y referencia atmosférica
+  ---
+  duration_ms: 2.324819
+  type: 'test'
+  ...
+# Subtest: B8: variantes deterministas, respuestas no negativas, etiquetas coherentes
+ok 431 - B8: variantes deterministas, respuestas no negativas, etiquetas coherentes
+  ---
+  duration_ms: 291.367081
+  type: 'test'
+  ...
+# Subtest: B9: 12 tipos trazables de p95 y p103
+ok 432 - B9: 12 tipos trazables de p95 y p103
+  ---
+  duration_ms: 1.376493
+  type: 'test'
+  ...
+# Subtest: B9: problema 2 p95 tensión 70 MPa, Hooke sólo en tramo proporcional
+ok 433 - B9: problema 2 p95 tensión 70 MPa, Hooke sólo en tramo proporcional
+  ---
+  duration_ms: 24.43089
+  type: 'test'
+  ...
+# Subtest: B9: problema 6 p103 E, 0,2%, resistencia y ductilidad del libro
+ok 434 - B9: problema 6 p103 E, 0,2%, resistencia y ductilidad del libro
+  ---
+  duration_ms: 1.961709
+  type: 'test'
+  ...
+# Subtest: B9: semillas y autocorrección, sin NaN en pasos
+ok 435 - B9: semillas y autocorrección, sin NaN en pasos
+  ---
+  duration_ms: 285.669165
+  type: 'test'
+  ...
+# Subtest: Los nueve diagramas representativos preservan esquema, a11y y valores de referencia
+ok 436 - Los nueve diagramas representativos preservan esquema, a11y y valores de referencia
+  ---
+  duration_ms: 173.546161
+  type: 'test'
+  ...
+# Subtest: B7 planetario: incompatibilidad geométrica descrita y nunca representada como plano de fabricación
+ok 437 - B7 planetario: incompatibilidad geométrica descrita y nunca representada como plano de fabricación
+  ---
+  duration_ms: 1.825302
+  type: 'test'
+  ...
+# Subtest: B8: esquema doble incluye vástago; simple incluye muelle; presión manométrica especificada
+ok 438 - B8: esquema doble incluye vástago; simple incluye muelle; presión manométrica especificada
+  ---
+  duration_ms: 1.093382
+  type: 'test'
+  ...
+# Subtest: B9: la gráfica solo representa tramo proporcional medido y no inventa curva plástica
+ok 439 - B9: la gráfica solo representa tramo proporcional medido y no inventa curva plástica
+  ---
+  duration_ms: 1.158325
+  type: 'test'
+  ...
+# Subtest: Entrada inválida: gráficos vacíos y sin excepciones
+ok 440 - Entrada inválida: gráficos vacíos y sin excepciones
+  ---
+  duration_ms: 0.403945
+  type: 'test'
+  ...
+# Subtest: B10: inventario y lectura de páginas 117-121
+ok 441 - B10: inventario y lectura de páginas 117-121
+  ---
+  duration_ms: 1.828613
+  type: 'test'
+  ...
+# Subtest: B10: interruptores unipolar/bipolar y seguridad
+ok 442 - B10: interruptores unipolar/bipolar y seguridad
+  ---
+  duration_ms: 2.744466
+  type: 'test'
+  ...
+# Subtest: B10: mando desde dos y tres puntos, fuente y variantes
+ok 443 - B10: mando desde dos y tres puntos, fuente y variantes
+  ---
+  duration_ms: 9.958402
+  type: 'test'
+  ...
+# Subtest: B11: inventario de problemas 10 (pp.137-138) y 12 (p.139)
+ok 444 - B11: inventario de problemas 10 (pp.137-138) y 12 (p.139)
+  ---
+  duration_ms: 2.892296
+  type: 'test'
+  ...
+# Subtest: B11: Routh original, extremos ABIERTOS -34<k<5
+ok 445 - B11: Routh original, extremos ABIERTOS -34<k<5
+  ---
+  duration_ms: 18.575807
+  type: 'test'
+  ...
+# Subtest: B11: topología original y ganancias estáticas ADAPTADAS
+ok 446 - B11: topología original y ganancias estáticas ADAPTADAS
+  ---
+  duration_ms: 1.876566
+  type: 'test'
+  ...
+# Subtest: B11: reproducibilidad y control de procedencia en variantes
+ok 447 - B11: reproducibilidad y control de procedencia en variantes
+  ---
+  duration_ms: 81.529423
+  type: 'test'
+  ...
+# Subtest: B12: inventario y diferenciación de problemas 19/4
+ok 448 - B12: inventario y diferenciación de problemas 19/4
+  ---
+  duration_ms: 1.483634
+  type: 'test'
+  ...
+# Subtest: B12: freno de Prony real del problema 19
+ok 449 - B12: freno de Prony real del problema 19
+  ---
+  duration_ms: 25.498248
+  type: 'test'
+  ...
+# Subtest: B12: balance bomba de calor con pérdidas, sin inventar datos del libro
+ok 450 - B12: balance bomba de calor con pérdidas, sin inventar datos del libro
+  ---
+  duration_ms: 1.724964
+  type: 'test'
+  ...
+# Subtest: B12: variantes deterministas, con unidades y explicaciones
+ok 451 - B12: variantes deterministas, con unidades y explicaciones
+  ---
+  duration_ms: 369.334392
+  type: 'test'
+  ...
+# Subtest: B13: inventario y lectura de pp. 201,203,205
+ok 452 - B13: inventario y lectura de pp. 201,203,205
+  ---
+  duration_ms: 2.496553
+  type: 'test'
+  ...
+# Subtest: B13: circuito resistivo original, 220 V 10 ohmios
+ok 453 - B13: circuito resistivo original, 220 V 10 ohmios
+  ---
+  duration_ms: 16.538798
+  type: 'test'
+  ...
+# Subtest: B13: R–L original, Q inductiva POSITIVA y cálculo sin redondeo prematuro
+ok 454 - B13: R–L original, Q inductiva POSITIVA y cálculo sin redondeo prematuro
+  ---
+  duration_ms: 1.766703
+  type: 'test'
+  ...
+# Subtest: B13: R–C original, Q NEGATIVA y desfase −45°
+ok 455 - B13: R–C original, Q NEGATIVA y desfase −45°
+  ---
+  duration_ms: 1.334239
+  type: 'test'
+  ...
+# Subtest: B13: variantes, fuentes, determinismo, valor finito
+ok 456 - B13: variantes, fuentes, determinismo, valor finito
+  ---
+  duration_ms: 250.576071
+  type: 'test'
+  ...
+# Subtest: F: inventario 48 nuevos, 144 previos y 60 calculadoras, 13 bloques
+ok 457 - F: inventario 48 nuevos, 144 previos y 60 calculadoras, 13 bloques
+  ---
+  duration_ms: 2.198678
+  type: 'test'
+  ...
+# Subtest: F: 48 tipos, 48 semillas, autocorrección numérica/textual e identificador documental
+ok 458 - F: 48 tipos, 48 semillas, autocorrección numérica/textual e identificador documental
+  ---
+  duration_ms: 855.753318
+  type: 'test'
+  ...
+# Subtest: F: SVG accesibles, con hipótesis, sin mostrar resultado antes de resolver
+ok 459 - F: SVG accesibles, con hipótesis, sin mostrar resultado antes de resolver
+  ---
+  duration_ms: 15.310713
+  type: 'test'
+  ...
+# Subtest: F: diferenciación de problemas históricos y supuestos didácticos
+ok 460 - F: diferenciación de problemas históricos y supuestos didácticos
+  ---
+  duration_ms: 14.997337
+  type: 'test'
+  ...
+# Subtest: F: no aparece una solución numérica de forma intencionada en los gráficos
+ok 461 - F: no aparece una solución numérica de forma intencionada en los gráficos
+  ---
+  duration_ms: 12.583681
+  type: 'test'
+  ...
+# Subtest: F: cache offline versionada incluye módulos nuevos y no duplica recursos
+ok 462 - F: cache offline versionada incluye módulos nuevos y no duplica recursos
+  ---
+  duration_ms: 0.899467
+  type: 'test'
+  ...
+# Subtest: F: casos negativos de Routh cumplen condiciones estrictas y no declaran estable
+ok 463 - F: casos negativos de Routh cumplen condiciones estrictas y no declaran estable
+  ---
+  duration_ms: 0.377211
+  type: 'test'
+  ...
+# Subtest: Los 144 tipos previos de E conservan metadatos, enunciado y respuesta en semillas 0 y 1
+ok 464 - Los 144 tipos previos de E conservan metadatos, enunciado y respuesta en semillas 0 y 1
+  ---
+  duration_ms: 44.255499
+  type: 'test'
+  ...
+# Subtest: Los 28 casos procedentes del repositorio están presentes sin duplicados y se clasifican 1-3
+ok 465 - Los 28 casos procedentes del repositorio están presentes sin duplicados y se clasifican 1-3
+  ---
+  duration_ms: 2.851881
+  type: 'test'
+  ...
+# Subtest: Los datos originales reformulados se contrastan con las soluciones de los libros y un cálculo independiente
+ok 466 - Los datos originales reformulados se contrastan con las soluciones de los libros y un cálculo independiente
+  ---
+  duration_ms: 4.365617
+  type: 'test'
+  ...
+# Subtest: Las preguntas de fuente se autocorrigen y son reproducibles en cuatro variantes de semilla
+ok 467 - Las preguntas de fuente se autocorrigen y son reproducibles en cuatro variantes de semilla
+  ---
+  duration_ms: 117.488878
+  type: 'test'
+  ...
+# Subtest: Las preguntas RS separan dos convenciones sin presentar la tabla contradictoria como original
+ok 468 - Las preguntas RS separan dos convenciones sin presentar la tabla contradictoria como original
+  ---
+  duration_ms: 0.626787
+  type: 'test'
+  ...
+# Subtest: Los diagramas de 3 y 4 resistencias representan todos los elementos sin desvelar soluciones
+ok 469 - Los diagramas de 3 y 4 resistencias representan todos los elementos sin desvelar soluciones
+  ---
+  duration_ms: 1.85662
+  type: 'test'
+  ...
+# Subtest: La respuesta nunca se revela en la pista de primer intento del corrector existente
+ok 470 - La respuesta nunca se revela en la pista de primer intento del corrector existente
+  ---
+  duration_ms: 0.419913
+  type: 'test'
+  ...
+# Subtest: Puertas: símbolos rectangulares coherentes y negación visible
+ok 471 - Puertas: símbolos rectangulares coherentes y negación visible
+  ---
+  duration_ms: 4.442434
+  type: 'test'
+  ...
+# Subtest: Resistencias: esquemas en serie y paralelo con valores y sin resultado
+ok 472 - Resistencias: esquemas en serie y paralelo con valores y sin resultado
+  ---
+  duration_ms: 43.669934
+  type: 'test'
+  ...
+# Subtest: Poleas: valores de entrada, salida desconocida e hipótesis visible
+ok 473 - Poleas: valores de entrada, salida desconocida e hipótesis visible
+  ---
+  duration_ms: 24.632841
+  type: 'test'
+  ...
+# Subtest: TTT: gráfico de tiempos no inventa curvas cinéticas
+ok 474 - TTT: gráfico de tiempos no inventa curvas cinéticas
+  ---
+  duration_ms: 10.664134
+  type: 'test'
+  ...
+# Subtest: Metadatos no válidos no generan esquemas
+ok 475 - Metadatos no válidos no generan esquemas
+  ---
+  duration_ms: 0.29731
+  type: 'test'
+  ...
+# Subtest: Exportación de una solución válida identifica versión 1.15
+ok 476 - Exportación de una solución válida identifica versión 1.15
+  ---
+  duration_ms: 7.681855
+  type: 'test'
+  ...
+# Subtest: Ilustración adaptativa y accesible: puertas
+ok 477 - Ilustración adaptativa y accesible: puertas
+  ---
+  duration_ms: 4.849661
+  type: 'test'
+  ...
+# Subtest: Ilustración adaptativa y accesible: palanca5
+ok 478 - Ilustración adaptativa y accesible: palanca5
+  ---
+  duration_ms: 17.929458
+  type: 'test'
+  ...
+# Subtest: Ilustración adaptativa y accesible: hierro5
+ok 479 - Ilustración adaptativa y accesible: hierro5
+  ---
+  duration_ms: 3.066275
+  type: 'test'
+  ...
+# Subtest: Los ejercicios sin diagrama siguen mostrándose sin errores
+ok 480 - Los ejercicios sin diagrama siguen mostrándose sin errores
+  ---
+  duration_ms: 0.231768
+  type: 'test'
+  ...
+# Subtest: Metadatos fuera de rango no producen SVG
+ok 481 - Metadatos fuera de rango no producen SVG
+  ---
+  duration_ms: 0.129382
+  type: 'test'
+  ...
+1..481
+# tests 481
+# suites 0
+# pass 481
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3959.929687

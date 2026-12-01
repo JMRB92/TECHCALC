@@ -1,0 +1,275 @@
+[
+  {
+    "id": "gas8",
+    "expected": 10.0,
+    "observed": 10,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "valvulas8",
+    "expected": "0",
+    "observed": "0",
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "traccion9",
+    "expected": 0.01,
+    "observed": 0.01,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "dimension9",
+    "expected": 11.283791670955125,
+    "observed": 11.283791670955125,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "consumo10",
+    "expected": 10.0,
+    "observed": 10,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "caida10",
+    "expected": 0.68,
+    "observed": 0.68,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "lazo11",
+    "expected": 1.6666666666666667,
+    "observed": 1.6666666666666667,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "routh11",
+    "expected": "ESTABLE",
+    "observed": "ESTABLE",
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "primera12",
+    "expected": 200,
+    "observed": 200,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "carnot12",
+    "expected": 50.0,
+    "observed": 50,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "onda13",
+    "expected": 169.7056274847714,
+    "observed": 169.7056274847714,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "asincrono13",
+    "expected": 10.0,
+    "observed": 10,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "ohm3",
+    "expected": 2.0,
+    "observed": 2,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "resistencias3",
+    "expected": 25,
+    "observed": 25,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "mallas3",
+    "expected": 1.5,
+    "observed": 1.5,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "motorcc4",
+    "expected": 115.0,
+    "observed": 115,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "arranque4",
+    "expected": 5.8,
+    "observed": 5.8,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "rendimiento4",
+    "expected": 60.0,
+    "observed": 60,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "palanca5",
+    "expected": 60.0,
+    "observed": 60,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "diagrama5",
+    "expected": 1142.5,
+    "observed": 1142.5,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "hierro5",
+    "expected": 25.0,
+    "observed": 25,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "tiempo6",
+    "expected": 2.0,
+    "observed": 2,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "estancia6",
+    "expected": "ANTES",
+    "observed": "ANTES",
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "tratamientos6",
+    "expected": "REVENIDO",
+    "observed": "REVENIDO",
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "bcd2",
+    "expected": "0010",
+    "observed": "0010",
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "mux2",
+    "expected": "0",
+    "observed": "0",
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "suma2",
+    "expected": "00001",
+    "observed": "00001",
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "comp2",
+    "expected": ">",
+    "observed": ">",
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "biestable2",
+    "expected": "0",
+    "observed": "0",
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "contador2",
+    "expected": "010",
+    "observed": "010",
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "crono2",
+    "expected": "1",
+    "observed": "1",
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "bases",
+    "expected": "1010100",
+    "observed": "1010100",
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "puertas",
+    "expected": "0",
+    "observed": "0",
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "karnaugh",
+    "expected": "A",
+    "observed": "A",
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "redes",
+    "expected": "0",
+    "observed": "0",
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "poleas",
+    "expected": 450.0,
+    "observed": 450,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "engranajes",
+    "expected": 450.0,
+    "observed": 450,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "potencia",
+    "expected": 471.2388980384689,
+    "observed": 471.2388980384689,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  },
+  {
+    "id": "trenes",
+    "expected": 150.0,
+    "observed": 150,
+    "verified": true,
+    "level": "SOLUCION_SEMILLA_0_INDEPENDIENTE"
+  }
+]

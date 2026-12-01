@@ -1,0 +1,398 @@
+{
+  "libro-d-liq-10": {
+    "expected": 1185.0,
+    "unit": "°C",
+    "reference": "vol I PDF 64",
+    "formula": "Interpolación de líquidus: (0 % A,1200 °C) a (20 % A,1170 °C) para 10 % A"
+  },
+  "libro-d-sol-10": {
+    "expected": 1140.0,
+    "unit": "°C",
+    "reference": "vol I PDF 64",
+    "formula": "Interpolación de sólidus: (0 % A,1200 °C) a (20 % A,1080 °C) para 10 % A"
+  },
+  "libro-d-liq-30": {
+    "expected": 1142.5,
+    "unit": "°C",
+    "reference": "vol I PDF 64",
+    "formula": "Interpolación de líquidus: (20 % A,1170 °C) a (40 % A,1115 °C) para 30 % A"
+  },
+  "libro-d-sol-30": {
+    "expected": 1042.5,
+    "unit": "°C",
+    "reference": "vol I PDF 64",
+    "formula": "Interpolación de sólidus: (20 % A,1080 °C) a (40 % A,1005 °C) para 30 % A"
+  },
+  "libro-d-liq-50": {
+    "expected": 1080.0,
+    "unit": "°C",
+    "reference": "vol I PDF 64",
+    "formula": "Interpolación de líquidus: (40 % A,1115 °C) a (60 % A,1045 °C) para 50 % A"
+  },
+  "libro-d-sol-50": {
+    "expected": 970.0,
+    "unit": "°C",
+    "reference": "vol I PDF 64",
+    "formula": "Interpolación de sólidus: (40 % A,1005 °C) a (60 % A,935 °C) para 50 % A"
+  },
+  "libro-d-liq-70": {
+    "expected": 995.0,
+    "unit": "°C",
+    "reference": "vol I PDF 64",
+    "formula": "Interpolación de líquidus: (60 % A,1045 °C) a (80 % A,945 °C) para 70 % A"
+  },
+  "libro-d-sol-70": {
+    "expected": 907.5,
+    "unit": "°C",
+    "reference": "vol I PDF 64",
+    "formula": "Interpolación de sólidus: (60 % A,935 °C) a (80 % A,880 °C) para 70 % A"
+  },
+  "libro-d-liq-90": {
+    "expected": 890.0,
+    "unit": "°C",
+    "reference": "vol I PDF 64",
+    "formula": "Interpolación de líquidus: (80 % A,945 °C) a (100 % A,835 °C) para 90 % A"
+  },
+  "libro-d-sol-90": {
+    "expected": 857.5,
+    "unit": "°C",
+    "reference": "vol I PDF 64",
+    "formula": "Interpolación de sólidus: (80 % A,880 °C) a (100 % A,835 °C) para 90 % A"
+  },
+  "libro-d-cem20": {
+    "expected": 7.288135593220338,
+    "unit": "%",
+    "reference": "vol I PDF 82",
+    "formula": "(1,20−0,77)/(6,67−0,77)·100"
+  },
+  "libro-d-aus20": {
+    "expected": 92.71186440677967,
+    "unit": "%",
+    "reference": "vol I PDF 82",
+    "formula": "100−cementita proeutectoide"
+  },
+  "libro-d-cemtotal20": {
+    "expected": 17.744360902255636,
+    "unit": "%",
+    "reference": "vol I PDF 83",
+    "formula": "(1,20−0,02)/(6,67−0,02)·100"
+  },
+  "libro-d-ferrita20": {
+    "expected": 82.25563909774436,
+    "unit": "%",
+    "reference": "vol I PDF 83",
+    "formula": "100−cementita total"
+  },
+  "libro-d-cemeut20": {
+    "expected": 10.456225309035297,
+    "unit": "%",
+    "reference": "vol I PDF 83",
+    "formula": "cementita total−cementita proeutectoide"
+  },
+  "libro-d-perlita20": {
+    "expected": 92.71186440677967,
+    "unit": "%",
+    "reference": "vol I PDF 83",
+    "formula": "austenita previa→perlita como microconstituyente"
+  },
+  "libro-d-cem21": {
+    "expected": 48.02631578947368,
+    "unit": "%",
+    "reference": "vol I PDF 83",
+    "formula": "(4,30−2,11)/(6,67−2,11)·100"
+  },
+  "libro-d-aus21": {
+    "expected": 51.97368421052632,
+    "unit": "%",
+    "reference": "vol I PDF 83",
+    "formula": "100−cementita eutéctica"
+  },
+  "libro-d-cem2-21": {
+    "expected": 59.83050847457626,
+    "unit": "%",
+    "reference": "vol I PDF 84",
+    "formula": "(4,30−0,77)/(6,67−0,77)·100"
+  },
+  "libro-d-pro21": {
+    "expected": 11.804192685102585,
+    "unit": "%",
+    "reference": "vol I PDF 84",
+    "formula": "cementita total−cementita eutéctica"
+  },
+  "libro-d-ferrita21": {
+    "expected": 35.6390977443609,
+    "unit": "%",
+    "reference": "vol I PDF 84",
+    "formula": "(6,67−4,30)/(6,67−0,02)·100"
+  },
+  "libro-d-tiempo-inicio": {
+    "expected": 1.58,
+    "unit": "s",
+    "reference": "vol I PDF 87",
+    "formula": "tabla 600 °C: inicio 1,58 s"
+  },
+  "libro-d-tiempo-fin": {
+    "expected": 8.91,
+    "unit": "s",
+    "reference": "vol I PDF 87",
+    "formula": "tabla 600 °C: fin 8,91 s"
+  },
+  "libro-d-dura": {
+    "expected": 7.33,
+    "unit": "s",
+    "reference": "vol I PDF 87",
+    "formula": "8,91−1,58"
+  },
+  "libro-d-log-inicio": {
+    "expected": 0.19865708695442263,
+    "unit": "log₁₀(s)",
+    "reference": "vol I PDF 87",
+    "formula": "log10(1,58 s /1 s)"
+  },
+  "libro-d-log-fin": {
+    "expected": 0.9498777040368748,
+    "unit": "log₁₀(s)",
+    "reference": "vol I PDF 87",
+    "formula": "log10(8,91 s /1 s)"
+  },
+  "libro-d-situacion": {
+    "expected": "ENTRE",
+    "unit": "estado",
+    "reference": "vol I PDF 87",
+    "formula": "1,58 s < 3 s < 8,91 s"
+  },
+  "libro-d-familia": {
+    "expected": "PERLITA",
+    "unit": "constituyente",
+    "reference": "vol I PDF 86",
+    "formula": "600 °C dentro de 540–727 °C: perlita (isoterma cualitativa)"
+  },
+  "libro-f-b11-k-min": {
+    "expected": -34.0,
+    "unit": "valor de k",
+    "reference": "vol II PDF 70",
+    "formula": "3·13−(5−k)>0 ⇒ k>−34"
+  },
+  "libro-f-b11-k-max": {
+    "expected": 5.0,
+    "unit": "valor de k",
+    "reference": "vol II PDF 70",
+    "formula": "5−k>0 ⇒ k<5"
+  },
+  "libro-f-b11-coef-const": {
+    "expected": 5.0,
+    "unit": "coeficiente",
+    "reference": "vol II PDF 69",
+    "formula": "D(s), k=0 ⇒ 5−0"
+  },
+  "libro-f-b11-coef-s2": {
+    "expected": 3.0,
+    "unit": "coeficiente",
+    "reference": "vol II PDF 69",
+    "formula": "coeficiente de s² en D(s)=s³+3s²+13s+5−k"
+  },
+  "libro-f-b11-fila-s1": {
+    "expected": 11.333333333333334,
+    "unit": "coeficiente",
+    "reference": "vol II PDF 70",
+    "formula": "(3·13−(5−0))/3"
+  },
+  "libro-f-b11-estable": {
+    "expected": "SI",
+    "unit": "SI/NO",
+    "reference": "vol II PDF 70",
+    "formula": "−34<0<5"
+  },
+  "libro-f-b11-bloques-serie": {
+    "expected": 6.0,
+    "unit": "adimensional",
+    "reference": "vol II PDF 70",
+    "formula": "G1·G2=2·3"
+  },
+  "libro-f-b11-bloques-paralelo": {
+    "expected": 10.0,
+    "unit": "adimensional",
+    "reference": "vol II PDF 70",
+    "formula": "G1·G2+G3=2·3+4"
+  },
+  "libro-f-b11-bloques-lazo": {
+    "expected": 2.857142857142857,
+    "unit": "adimensional",
+    "reference": "vol II PDF 70",
+    "formula": "G0/(1+H1·G0), G0=10, H1=0,25"
+  },
+  "libro-f-b11-bloques-error": {
+    "expected": 0.2857142857142857,
+    "unit": "adimensional",
+    "reference": "vol II PDF 70",
+    "formula": "1/(1+H1·G0)=1/3,5"
+  },
+  "libro-f-b11-bloques-retro": {
+    "expected": 2.5,
+    "unit": "adimensional",
+    "reference": "vol II PDF 70",
+    "formula": "H1·G0=0,25·10"
+  },
+  "libro-f-b12-prony-peso": {
+    "expected": 8.5347,
+    "unit": "N",
+    "reference": "vol II PDF 91",
+    "formula": "m·g=0,87·9,81"
+  },
+  "libro-f-b12-prony-par": {
+    "expected": 8.150638500000001,
+    "unit": "N·m",
+    "reference": "vol II PDF 91",
+    "formula": "m·g·l"
+  },
+  "libro-f-b12-prony-omega": {
+    "expected": 418.87902047863906,
+    "unit": "rad/s",
+    "reference": "vol II PDF 91",
+    "formula": "2π·4000/60"
+  },
+  "libro-f-b12-prony-potencia": {
+    "expected": 3414.1314711554846,
+    "unit": "W",
+    "reference": "vol II PDF 91",
+    "formula": "(m·g·l)·(2πn/60)"
+  },
+  "libro-f-b12-prony-indicada": {
+    "expected": 4016.6252601829233,
+    "unit": "W",
+    "reference": "vol II PDF 91",
+    "formula": "P_útil/0,85"
+  },
+  "libro-f-b12-prony-perdidas": {
+    "expected": 602.4937890274387,
+    "unit": "W",
+    "reference": "vol II PDF 91",
+    "formula": "P_indicada−P_útil"
+  },
+  "libro-f-b12-prony-presion": {
+    "expected": 1177200.0,
+    "unit": "Pa",
+    "reference": "vol II PDF 91",
+    "formula": "12 kgf/cm²·9,81 N/kgf·10⁴ cm²/m²"
+  },
+  "libro-f-b12-prony-cilindrada": {
+    "expected": 51.1802403183349,
+    "unit": "cm³",
+    "reference": "vol II PDF 91",
+    "formula": "P_indicada/(p_mi·(n/60))·10⁶ [cm³]"
+  },
+  "libro-f-b12-bomba-foco-caliente": {
+    "expected": 1220.0,
+    "unit": "W",
+    "reference": "vol II PDF 94",
+    "formula": "Q_c=Q_f+W−pérdidas=1000+300−80"
+  },
+  "libro-f-b12-bomba-cop-frigorifico": {
+    "expected": 3.3333333333333335,
+    "unit": "adimensional",
+    "reference": "vol II PDF 94",
+    "formula": "COP_f=Q_f/W=1000/300"
+  },
+  "libro-f-b12-bomba-cop-bomba": {
+    "expected": 4.066666666666666,
+    "unit": "adimensional",
+    "reference": "vol II PDF 94",
+    "formula": "COP_b=Q_c/W=1220/300"
+  },
+  "libro-f-b12-bomba-trabajo": {
+    "expected": 300.0,
+    "unit": "W",
+    "reference": "vol II PDF 94",
+    "formula": "W=Q_c+pérdidas−Q_f"
+  },
+  "libro-f-b12-bomba-perdida": {
+    "expected": 80.0,
+    "unit": "W",
+    "reference": "vol II PDF 94",
+    "formula": "pérdidas=Q_f+W−Q_c"
+  },
+  "libro-f-b13-r-resistencia": {
+    "expected": 10.0,
+    "unit": "Ω",
+    "reference": "vol II PDF 101",
+    "formula": "R=10 Ω"
+  },
+  "libro-f-b13-r-intensidad": {
+    "expected": 22.0,
+    "unit": "A",
+    "reference": "vol II PDF 101",
+    "formula": "I=U/R=220/10"
+  },
+  "libro-f-b13-r-potencia-activa": {
+    "expected": 4840.0,
+    "unit": "W",
+    "reference": "vol II PDF 101",
+    "formula": "P=U²/R"
+  },
+  "libro-f-b13-r-potencia-reactiva": {
+    "expected": 0.0,
+    "unit": "var",
+    "reference": "vol II PDF 101",
+    "formula": "Q=0 var para carga resistiva pura"
+  },
+  "libro-f-b13-rl-impedancia": {
+    "expected": 14.142135623730951,
+    "unit": "Ω",
+    "reference": "vol II PDF 102",
+    "formula": "|Z|=√(R²+X_L²), X_L redondeada a 10 Ω"
+  },
+  "libro-f-b13-rl-intensidad": {
+    "expected": 15.556349186104045,
+    "unit": "A",
+    "reference": "vol II PDF 102",
+    "formula": "I=U/|Z|=220/√200"
+  },
+  "libro-f-b13-rl-potencia-activa": {
+    "expected": 2419.9999999999995,
+    "unit": "W",
+    "reference": "vol II PDF 102",
+    "formula": "P=I²·R"
+  },
+  "libro-f-b13-rl-potencia-reactiva": {
+    "expected": 2419.9999999999995,
+    "unit": "var",
+    "reference": "vol II PDF 102",
+    "formula": "Q=+I²·X_L"
+  },
+  "libro-f-b13-rl-desfase": {
+    "expected": 45.0,
+    "unit": "°",
+    "reference": "vol II PDF 102",
+    "formula": "φ=atan2(X_L,R) en grados"
+  },
+  "libro-f-b13-rc-impedancia": {
+    "expected": 14.142135623730951,
+    "unit": "Ω",
+    "reference": "vol II PDF 103",
+    "formula": "|Z|=√(R²+X_C²), |X_C| redondeada a 10 Ω"
+  },
+  "libro-f-b13-rc-intensidad": {
+    "expected": 15.556349186104045,
+    "unit": "A",
+    "reference": "vol II PDF 103",
+    "formula": "I=U/|Z|"
+  },
+  "libro-f-b13-rc-potencia-activa": {
+    "expected": 2419.9999999999995,
+    "unit": "W",
+    "reference": "vol II PDF 103",
+    "formula": "P=I²·R"
+  },
+  "libro-f-b13-rc-potencia-reactiva": {
+    "expected": -2419.9999999999995,
+    "unit": "var",
+    "reference": "vol II PDF 103",
+    "formula": "Q=−I²·|X_C|"
+  },
+  "libro-f-b13-rc-desfase": {
+    "expected": -45.0,
+    "unit": "°",
+    "reference": "vol II PDF 103",
+    "formula": "φ=−atan2(|X_C|,R)"
+  }
+}

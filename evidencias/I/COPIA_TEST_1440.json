@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "fecha": "2026-11-29T17:03:14.199Z",
+  "favoritos": [],
+  "historial": [
+    {
+      "tool": "ohm3",
+      "form": {
+        "unknown": "I",
+        "U": "24",
+        "I": "3",
+        "R": "8",
+        "time": "60"
+      },
+      "value": "3",
+      "unit": "A",
+      "time": "2026-11-29T17:03:14.018Z"
+    }
+  ],
+  "recientes": [
+    "ohm3"
+  ],
+  "ajustes": {
+    "digits": 5
+  }
+}

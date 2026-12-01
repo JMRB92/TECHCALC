@@ -1,0 +1,67 @@
+{
+  "L-F03": {
+    "libro-not": "10"
+  },
+  "L-F04": {
+    "libro-nor": "1000"
+  },
+  "L-F05": {
+    "libro-nand": "1110"
+  },
+  "L-F06": {
+    "libro-xor": "0110"
+  },
+  "L-F07": {
+    "libro-xnor": "1001"
+  },
+  "L-F14": {
+    "libro-serie-r": 10,
+    "libro-serie-i": 1.2
+  },
+  "L-F15": {
+    "libro-serie-u": 6,
+    "libro-serie-q": 4320,
+    "libro-serie-p": 14.4
+  },
+  "L-F16": {
+    "libro-paralelo-r": 2,
+    "libro-paralelo-i": 12
+  },
+  "L-F18": {
+    "libro-d-fem": 105
+  },
+  "L-F19": {
+    "libro-d-pabs": 3450
+  },
+  "L-F20": {
+    "libro-d-pconv": 3300,
+    "libro-d-peje": 3050,
+    "libro-d-pjoule": 150
+  },
+  "L-F31": {
+    "libro-d-tiempo-inicio": 1.58,
+    "libro-d-tiempo-fin": 8.91
+  },
+  "L-F33": {
+    "libro-e-b7-ratio": 3,
+    "libro-e-b7-rpm": 1000,
+    "libro-e-b7-torque": 1350
+  },
+  "L-F36": {
+    "libro-e-b8-single-force-ideal": 515.4866776461628
+  },
+  "L-F37": {
+    "libro-e-b8-double-advance": 565.4866776461628
+  },
+  "L-F46": {
+    "libro-f-b11-k-max": 5
+  },
+  "L-F48": {
+    "libro-f-b12-prony-peso": 8.5347
+  },
+  "L-F50": {
+    "libro-f-b13-r-resistencia": 10,
+    "libro-f-b13-r-intensidad": 22,
+    "libro-f-b13-r-potencia-activa": 4840
+  }
+}

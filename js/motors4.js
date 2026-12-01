@@ -40,13 +40,29 @@ export function motorEquilibrium(f,digits=3){const M0=number(f.M0,'Par motor a n
  valid?'El punto de equilibrio pertenece al intervalo de velocidad no negativa.':'Velocidad negativa: equilibrio fuera del dominio n≥0.'
  ],{digits,warning:!valid?'El equilibrio obtenido no representa funcionamiento motriz con velocidad no negativa.':'',extra:tabular(['Criterio','Resultado'],[['Velocidad de equilibrio',n(neq)+' rpm'],['Estabilidad local',stable?'Estable':'Inestable'],['Arranque ideal',starts?'Sí':'No'],['Dominio físico n≥0',valid?'Cumple':'No cumple']])});
 }
-export function motorQuadratic(f,digits=3){const a=number(f.a,'Coeficiente a'),b=number(f.b,'Coeficiente b'),c=number(f.c,'Coeficiente c');if(a===0)throw Error('El coeficiente cuadrático a debe ser distinto de cero.');const D=b*b-4*a*c;
- if(D<0)throw Error('No hay raíces reales para los coeficientes introducidos.');const root=Math.sqrt(D),q=b>=0?-.5*(b+root):-.5*(b-root);let roots=q!==0?[q/a,c/q]:[-b/(2*a),-b/(2*a)];roots.sort((x,y)=>x-y);
+/** Solución normalizada y estable. El cálculo tradicional b*b - 4*a*c
+ * puede desbordar a Infinity o NaN incluso cuando las raíces son pequeñas. */
+export function motorQuadratic(f,digits=3){
+ const a=number(f.a,'Coeficiente a'),b=number(f.b,'Coeficiente b'),c=number(f.c,'Coeficiente c');
+ if(a===0)throw Error('El coeficiente cuadrático a debe ser distinto de cero.');
+ const scale=Math.max(Math.abs(a),Math.abs(b),Math.abs(c));
+ const A=a/scale,B=b/scale,C=c/scale;
+ if(A===0)throw Error('Ecuación mal condicionada: la escala de los coeficientes hace inestable el cálculo.');
+ const D=B*B-4*A*C;
+ if(!Number.isFinite(D)||D<0)throw Error('No hay raíces reales finitas para los coeficientes introducidos.');
+ const root=Math.sqrt(D);
+ const stableQ=-.5*(B+(B>=0?root:-root));
+ let roots=stableQ!==0?[stableQ/A,C/stableQ]:[-B/(2*A),-B/(2*A)];
+ if(roots.some(v=>!Number.isFinite(v)))throw Error('Las raíces no son finitas; revisa la escala de los coeficientes.');
+ roots.sort((x,y)=>x-y);
  const lo=nonnegative(f.minI,'Corriente mínima'),hi=positive(f.maxI,'Corriente máxima');if(lo>hi)throw Error('La corriente mínima no puede superar la máxima.');
  const allowed=roots.filter(x=>x>=lo-1e-10&&x<=hi+1e-10);
+ const normalizedResidual=x=>Math.abs((A*x+B)*x+C);
  return out(roots.map(n).join(' / '),'A',`a·I² + b·I + c = 0; Δ = b² − 4ac`,[
- `Discriminante Δ = ${n(D)}.`,`Raíces matemáticas: ${roots.map(n).join(' A y ')} A.`,
+ `El polinomio se normaliza por su coeficiente de mayor valor absoluto para evitar desbordamiento.`,
+ `Discriminante normalizado Δ = ${n(D)}.`,`Raíces matemáticas: ${roots.map(n).join(' A y ')} A.`,
  `En el intervalo de corrientes declarado [${n(lo)}, ${n(hi)}] A aparecen ${allowed.length} soluciones: ${allowed.map(n).join('; ')||'ninguna'}.`,
+ `Residuos normalizados de ambas raíces: ${roots.map(x=>n(normalizedResidual(x))).join(' y ')}.`,
  'Cumplir un intervalo de intensidad no certifica que una raíz represente un punto de funcionamiento estable: deben comprobarse el modelo eléctrico y el mecánico.'
  ],{digits,extra:tabular(['Raíz','Dentro del intervalo declarado'],roots.map(r=>[n(r)+' A',allowed.includes(r)?'Sí':'No']))});
 }

@@ -1,0 +1,20 @@
+[
+  {
+    "anchura": 390,
+    "modelos_examinados": 2,
+    "ficha_sin_y_con_solucion": true,
+    "foco_autocorreccion": true,
+    "teoria": true,
+    "impresion_pdf_generada": true,
+    "errores_js": 0
+  },
+  {
+    "anchura": 1440,
+    "modelos_examinados": 2,
+    "ficha_sin_y_con_solucion": true,
+    "foco_autocorreccion": true,
+    "teoria": true,
+    "impresion_pdf_generada": true,
+    "errores_js": 0
+  }
+]

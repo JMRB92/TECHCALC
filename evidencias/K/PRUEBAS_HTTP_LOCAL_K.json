@@ -1,0 +1,7 @@
+{
+  "origen": "http://127.0.0.1:40033/",
+  "publico": false,
+  "publicacion_verificada": false,
+  "no_equivale_a_PWA_https_publica": true,
+  "fallo_entorno_o_navegador": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:40033/\nCall log:\n  - navigating to \"http://127.0.0.1:40033/\", waiting until \"domcontentloaded\"\n"
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "ancho": 390,
+    "busqueda": true,
+    "enlace_directo": true,
+    "selector_actualiza_enlace": true,
+    "copia_correcta": true,
+    "copia_invalida_rechazada": true,
+    "sincronizacion_tema": true,
+    "PDF_bytes": 31441,
+    "errores_JS": 0
+  },
+  {
+    "ancho": 1440,
+    "busqueda": true,
+    "enlace_directo": true,
+    "selector_actualiza_enlace": true,
+    "copia_correcta": true,
+    "copia_invalida_rechazada": true,
+    "sincronizacion_tema": true,
+    "PDF_bytes": 31441,
+    "errores_JS": 0
+  }
+]

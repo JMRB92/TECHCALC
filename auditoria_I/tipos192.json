@@ -1,0 +1,1307 @@
+[
+  {
+    "id": "libro-or",
+    "block": 1,
+    "title": "Tabla de verdad de la puerta O",
+    "sourcePage": "Volumen I · p. 11 (PDF, hoja 6) · problema 1",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-and",
+    "block": 1,
+    "title": "Tabla de verdad de la puerta Y",
+    "sourcePage": "Volumen I · p. 11 (PDF, hoja 6) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-not",
+    "block": 1,
+    "title": "Tabla de verdad de la puerta NO",
+    "sourcePage": "Volumen I · p. 14 (PDF, hoja 8) · problema 7",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-nor",
+    "block": 1,
+    "title": "Tabla de verdad de la puerta NOR",
+    "sourcePage": "Volumen I · p. 14 (PDF, hoja 8) · problema 8",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-nand",
+    "block": 1,
+    "title": "Tabla de verdad de la puerta NAND",
+    "sourcePage": "Volumen I · p. 14 (PDF, hoja 8) · problema 9",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-xor",
+    "block": 1,
+    "title": "Tabla de verdad de la puerta XOR",
+    "sourcePage": "Volumen I · p. 15 (PDF, hoja 8) · problema 10",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-xnor",
+    "block": 1,
+    "title": "Tabla de verdad de la puerta XNOR",
+    "sourcePage": "Volumen I · p. 15 (PDF, hoja 8) · problema 11",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-mux2",
+    "block": 2,
+    "title": "Selector multiplexor 2:1",
+    "sourcePage": "Volumen I · p. 53 (PDF, hoja 27) · problema 6",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-mux4",
+    "block": 2,
+    "title": "Selector multiplexor 4:1",
+    "sourcePage": "Volumen I · p. 54 (PDF, hoja 28) · problema 7",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-suma",
+    "block": 2,
+    "title": "Suma binaria del libro",
+    "sourcePage": "Volumen I · p. 55 (PDF, hoja 28) · problema 8",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-sumador-s",
+    "block": 2,
+    "title": "Salida de suma de un sumador total",
+    "sourcePage": "Volumen I · p. 57 (PDF, hoja 29) · problema 10",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-sumador-c",
+    "block": 2,
+    "title": "Acarreo de un sumador total",
+    "sourcePage": "Volumen I · p. 57 (PDF, hoja 29) · problema 10",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-bcd",
+    "block": 2,
+    "title": "Codificación decimal a BCD 8421",
+    "sourcePage": "Volumen I · p. 51 (PDF, hoja 26) · problema 3",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-segmentos",
+    "block": 2,
+    "title": "Representación de siete segmentos",
+    "sourcePage": "Volumen I · p. 51 (PDF, hoja 26) · problema 3",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-rs-nor",
+    "block": 2,
+    "title": "Biestable RS NOR de entradas activas altas",
+    "sourcePage": "Volumen I · p. 61 (PDF, hoja 31) · problema 1",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-rs-nand",
+    "block": 2,
+    "title": "Biestable RS NAND de entradas activas bajas",
+    "sourcePage": "Volumen I · p. 61 (PDF, hoja 31) · problema 1",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-serie-r",
+    "block": 3,
+    "title": "Resistencia equivalente en serie",
+    "sourcePage": "Volumen I · p. 73 (PDF, hoja 37) · problema 1",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-serie-i",
+    "block": 3,
+    "title": "Intensidad de una serie",
+    "sourcePage": "Volumen I · p. 73 (PDF, hoja 37) · problema 1",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-serie-u",
+    "block": 3,
+    "title": "Caída de tensión en resistencia serie",
+    "sourcePage": "Volumen I · p. 74 (PDF, hoja 38) · problema 1",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-serie-q",
+    "block": 3,
+    "title": "Carga eléctrica en una hora",
+    "sourcePage": "Volumen I · p. 74 (PDF, hoja 38) · problema 1",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-serie-p",
+    "block": 3,
+    "title": "Potencia consumida por la serie",
+    "sourcePage": "Volumen I · p. 74 (PDF, hoja 38) · problema 1",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-paralelo-r",
+    "block": 3,
+    "title": "Resistencia equivalente de tres ramas",
+    "sourcePage": "Volumen I · p. 75 (PDF, hoja 38) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-paralelo-i",
+    "block": 3,
+    "title": "Intensidad total en paralelo",
+    "sourcePage": "Volumen I · p. 75 (PDF, hoja 38) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-paralelo-rama",
+    "block": 3,
+    "title": "Corriente en una rama paralela",
+    "sourcePage": "Volumen I · p. 75 (PDF, hoja 38) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-paralelo-p",
+    "block": 3,
+    "title": "Potencia total en paralelo",
+    "sourcePage": "Volumen I · p. 75 (PDF, hoja 38) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-mixto-r",
+    "block": 3,
+    "title": "Resistencia equivalente mixta",
+    "sourcePage": "Volumen I · p. 77 (PDF, hoja 39) · problema 3",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-mixto-i",
+    "block": 3,
+    "title": "Intensidad total en circuito mixto",
+    "sourcePage": "Volumen I · p. 77 (PDF, hoja 39) · problema 3",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-mixto-u",
+    "block": 3,
+    "title": "Caída de tensión en rama paralela",
+    "sourcePage": "Volumen I · p. 77 (PDF, hoja 39) · problema 3",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-fem",
+    "block": 4,
+    "title": "F.c.e.m. de un motor a partir del flujo",
+    "sourcePage": "Volumen I · p. 85 (PDF, hoja 43) · problema 1",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-pabs",
+    "block": 4,
+    "title": "Potencia absorbida por un motor serie",
+    "sourcePage": "Volumen I · p. 85 (PDF, hoja 43) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-pconv",
+    "block": 4,
+    "title": "Potencia electromagnética convertida",
+    "sourcePage": "Volumen I · p. 86 (PDF, hoja 44) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-eta-elec",
+    "block": 4,
+    "title": "Rendimiento eléctrico del motor",
+    "sourcePage": "Volumen I · p. 86 (PDF, hoja 44) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-peje",
+    "block": 4,
+    "title": "Potencia útil del eje",
+    "sourcePage": "Volumen I · p. 86 (PDF, hoja 44) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-eta-total",
+    "block": 4,
+    "title": "Rendimiento industrial",
+    "sourcePage": "Volumen I · p. 86 (PDF, hoja 44) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-pjoule",
+    "block": 4,
+    "title": "Pérdidas por efecto Joule",
+    "sourcePage": "Volumen I · p. 86 (PDF, hoja 44) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-corriente-n",
+    "block": 4,
+    "title": "Intensidad nominal de motor serie",
+    "sourcePage": "Volumen I · p. 87 (PDF, hoja 44) · problema 3",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-corriente-a",
+    "block": 4,
+    "title": "Intensidad de arranque de motor serie",
+    "sourcePage": "Volumen I · p. 87 (PDF, hoja 44) · problema 3",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-res-arranque",
+    "block": 4,
+    "title": "Resistencia adicional de arranque",
+    "sourcePage": "Volumen I · p. 87 (PDF, hoja 44) · problema 3",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-raiz13",
+    "block": 4,
+    "title": "Raíz operativa del motor mixto",
+    "sourcePage": "Volumen I · p. 105 (PDF, hoja 53) · problema 13",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-e13",
+    "block": 4,
+    "title": "F.c.e.m. operativa de un motor mixto",
+    "sourcePage": "Volumen I · p. 105 (PDF, hoja 53) · problema 13",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-eta13",
+    "block": 4,
+    "title": "Rendimiento real con raíz sin redondear",
+    "sourcePage": "Volumen I · p. 106 (PDF, hoja 54) · problema 13",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-par13",
+    "block": 4,
+    "title": "Par útil a partir de potencia y rpm",
+    "sourcePage": "Volumen I · p. 106 (PDF, hoja 54) · problema 13",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-liq-10",
+    "block": 5,
+    "title": "Líquidus a 10 % de A",
+    "sourcePage": "Volumen I · p. 127 (PDF, hoja 64) · problema 4",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-sol-10",
+    "block": 5,
+    "title": "Sólidus a 10 % de A",
+    "sourcePage": "Volumen I · p. 127 (PDF, hoja 64) · problema 4",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-liq-30",
+    "block": 5,
+    "title": "Líquidus a 30 % de A",
+    "sourcePage": "Volumen I · p. 127 (PDF, hoja 64) · problema 4",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-sol-30",
+    "block": 5,
+    "title": "Sólidus a 30 % de A",
+    "sourcePage": "Volumen I · p. 127 (PDF, hoja 64) · problema 4",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-liq-50",
+    "block": 5,
+    "title": "Líquidus a 50 % de A",
+    "sourcePage": "Volumen I · p. 127 (PDF, hoja 64) · problema 4",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-sol-50",
+    "block": 5,
+    "title": "Sólidus a 50 % de A",
+    "sourcePage": "Volumen I · p. 127 (PDF, hoja 64) · problema 4",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-liq-70",
+    "block": 5,
+    "title": "Líquidus a 70 % de A",
+    "sourcePage": "Volumen I · p. 127 (PDF, hoja 64) · problema 4",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-sol-70",
+    "block": 5,
+    "title": "Sólidus a 70 % de A",
+    "sourcePage": "Volumen I · p. 127 (PDF, hoja 64) · problema 4",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-liq-90",
+    "block": 5,
+    "title": "Líquidus a 90 % de A",
+    "sourcePage": "Volumen I · p. 127 (PDF, hoja 64) · problema 4",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-sol-90",
+    "block": 5,
+    "title": "Sólidus a 90 % de A",
+    "sourcePage": "Volumen I · p. 127 (PDF, hoja 64) · problema 4",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-cem20",
+    "block": 5,
+    "title": "Cementita proeutectoide del acero 1,20 % C",
+    "sourcePage": "Volumen I · p. 163 (PDF, hoja 82) · problema 20",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-aus20",
+    "block": 5,
+    "title": "Austenita antes del eutectoide: 1,20 % C",
+    "sourcePage": "Volumen I · p. 163 (PDF, hoja 82) · problema 20",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-cemtotal20",
+    "block": 5,
+    "title": "Cementita total del acero 1,20 % C",
+    "sourcePage": "Volumen I · p. 164 (PDF, hoja 83) · problema 20",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-ferrita20",
+    "block": 5,
+    "title": "Ferrita total del acero 1,20 % C",
+    "sourcePage": "Volumen I · p. 164 (PDF, hoja 83) · problema 20",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-cemeut20",
+    "block": 5,
+    "title": "Cementita eutectoide del acero 1,20 % C",
+    "sourcePage": "Volumen I · p. 164 (PDF, hoja 83) · problema 20",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-perlita20",
+    "block": 5,
+    "title": "Perlita del acero 1,20 % C",
+    "sourcePage": "Volumen I · p. 164 (PDF, hoja 83) · problema 20",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-cem21",
+    "block": 5,
+    "title": "Cementita eutéctica de la fundición 4,30 % C",
+    "sourcePage": "Volumen I · p. 165 (PDF, hoja 83) · problema 21",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-aus21",
+    "block": 5,
+    "title": "Austenita de la fundición justo bajo el eutéctico",
+    "sourcePage": "Volumen I · p. 165 (PDF, hoja 83) · problema 21",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-cem2-21",
+    "block": 5,
+    "title": "Cementita total encima del eutectoide",
+    "sourcePage": "Volumen I · p. 166 (PDF, hoja 84) · problema 21",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-pro21",
+    "block": 5,
+    "title": "Cementita proeutectoide de la fundición",
+    "sourcePage": "Volumen I · p. 166 (PDF, hoja 84) · problema 21",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-ferrita21",
+    "block": 5,
+    "title": "Ferrita total bajo el eutectoide",
+    "sourcePage": "Volumen I · p. 167 (PDF, hoja 84) · problema 21",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-tiempo-inicio",
+    "block": 6,
+    "title": "Tiempo de inicio en TTT experimental",
+    "sourcePage": "Volumen I · p. 172 (PDF, hoja 87) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-tiempo-fin",
+    "block": 6,
+    "title": "Tiempo de finalización en TTT experimental",
+    "sourcePage": "Volumen I · p. 172 (PDF, hoja 87) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-dura",
+    "block": 6,
+    "title": "Duración total de transformación isotérmica",
+    "sourcePage": "Volumen I · p. 173 (PDF, hoja 87) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-log-inicio",
+    "block": 6,
+    "title": "Coordenada logarítmica del inicio TTT",
+    "sourcePage": "Volumen I · p. 173 (PDF, hoja 87) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-log-fin",
+    "block": 6,
+    "title": "Coordenada logarítmica del final TTT",
+    "sourcePage": "Volumen I · p. 173 (PDF, hoja 87) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-situacion",
+    "block": 6,
+    "title": "Posición de permanencia en diagrama TTT",
+    "sourcePage": "Volumen I · p. 172 (PDF, hoja 87) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-d-familia",
+    "block": 6,
+    "title": "Constituyente típico según isoterma del libro",
+    "sourcePage": "Volumen I · p. 171 (PDF, hoja 86) · problema 1",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b7-ratio",
+    "block": 7,
+    "title": "Relación de transmisión por correa",
+    "sourcePage": "Volumen II · p. 17 (PDF, hoja 9) · problema 3",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b7-rpm",
+    "block": 7,
+    "title": "Velocidad de salida de poleas",
+    "sourcePage": "Volumen II · p. 17 (PDF, hoja 9) · problema 3",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b7-torque",
+    "block": 7,
+    "title": "Par de salida con rendimiento",
+    "sourcePage": "Volumen II · p. 17 (PDF, hoja 9) · problema 3",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b7-power-in",
+    "block": 7,
+    "title": "Potencia mecánica de entrada",
+    "sourcePage": "Volumen II · p. 17 (PDF, hoja 9) · problema 3",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b7-power-out",
+    "block": 7,
+    "title": "Potencia mecánica útil de salida",
+    "sourcePage": "Volumen II · p. 17 (PDF, hoja 9) · problema 3",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b7-output-1500",
+    "block": 7,
+    "title": "Diámetro para la velocidad de salida solicitada",
+    "sourcePage": "Volumen II · p. 18 (PDF, hoja 10) · problema 3",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b7-output-675",
+    "block": 7,
+    "title": "Diámetro para alcanzar el par solicitado",
+    "sourcePage": "Volumen II · p. 18 (PDF, hoja 10) · problema 3",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b7-planet-carrier",
+    "block": 7,
+    "title": "Planetario: corona motriz y porta-satélites",
+    "sourcePage": "Volumen II · p. 35 (PDF, hoja 18) · problema 17",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b7-planet-ratio",
+    "block": 7,
+    "title": "Planetario: relación corona a porta-satélites",
+    "sourcePage": "Volumen II · p. 35 (PDF, hoja 18) · problema 17",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b7-planet-ring",
+    "block": 7,
+    "title": "Planetario: porta-satélites motriz y corona",
+    "sourcePage": "Volumen II · p. 35 (PDF, hoja 18) · problema 17",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b7-planet-geometry",
+    "block": 7,
+    "title": "Planetario: dientes de corona coaxial estándar",
+    "sourcePage": "Volumen II · p. 35 (PDF, hoja 18) · problema 17",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b8-single-force-ideal",
+    "block": 8,
+    "title": "Cilindro simple: fuerza ideal neta",
+    "sourcePage": "Volumen II · p. 61 (PDF, hoja 31) · problema 1",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b8-single-force-real",
+    "block": 8,
+    "title": "Cilindro simple: fuerza útil real",
+    "sourcePage": "Volumen II · p. 61 (PDF, hoja 31) · problema 1",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b8-single-volume",
+    "block": 8,
+    "title": "Cilindro simple: volumen por maniobra",
+    "sourcePage": "Volumen II · p. 61 (PDF, hoja 31) · problema 1",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b8-single-flow",
+    "block": 8,
+    "title": "Cilindro simple: caudal comprimido",
+    "sourcePage": "Volumen II · p. 61 (PDF, hoja 31) · problema 1",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b8-single-normal",
+    "block": 8,
+    "title": "Cilindro simple: consumo a presión normal",
+    "sourcePage": "Volumen II · p. 61 (PDF, hoja 31) · problema 1",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b8-single-power",
+    "block": 8,
+    "title": "Cilindro simple: potencia útil media",
+    "sourcePage": "Volumen II · p. 61 (PDF, hoja 31) · problema 1",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b8-double-advance",
+    "block": 8,
+    "title": "Cilindro doble: fuerza de avance",
+    "sourcePage": "Volumen II · p. 62 (PDF, hoja 32) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b8-double-return",
+    "block": 8,
+    "title": "Cilindro doble: fuerza de retroceso",
+    "sourcePage": "Volumen II · p. 62 (PDF, hoja 32) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b8-double-force-real",
+    "block": 8,
+    "title": "Cilindro doble: fuerza real de retroceso",
+    "sourcePage": "Volumen II · p. 62 (PDF, hoja 32) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b8-double-volume",
+    "block": 8,
+    "title": "Cilindro doble: volumen de ciclo completo",
+    "sourcePage": "Volumen II · p. 62 (PDF, hoja 32) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b8-double-flow",
+    "block": 8,
+    "title": "Cilindro doble: consumo de aire comprimido",
+    "sourcePage": "Volumen II · p. 62 (PDF, hoja 32) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b8-double-normal",
+    "block": 8,
+    "title": "Cilindro doble: consumo a condiciones normales",
+    "sourcePage": "Volumen II · p. 62 (PDF, hoja 32) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b9-area",
+    "block": 9,
+    "title": "Ensayo: sección inicial de una probeta",
+    "sourcePage": "Volumen II · p. 95 (PDF, hoja 48) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b9-stress",
+    "block": 9,
+    "title": "Ensayo: tensión normal por fuerza aplicada",
+    "sourcePage": "Volumen II · p. 95 (PDF, hoja 48) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b9-strain",
+    "block": 9,
+    "title": "Ensayo: deformación unitaria elástica",
+    "sourcePage": "Volumen II · p. 95 (PDF, hoja 48) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b9-elongation",
+    "block": 9,
+    "title": "Ensayo: alargamiento de una barra",
+    "sourcePage": "Volumen II · p. 95 (PDF, hoja 48) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b9-length",
+    "block": 9,
+    "title": "Ensayo: longitud de barra cargada",
+    "sourcePage": "Volumen II · p. 95 (PDF, hoja 48) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b9-allowable",
+    "block": 9,
+    "title": "Ensayo: fuerza máxima en régimen proporcional",
+    "sourcePage": "Volumen II · p. 95 (PDF, hoja 48) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b9-young",
+    "block": 9,
+    "title": "Ensayo: módulo de elasticidad desde la gráfica",
+    "sourcePage": "Volumen II · p. 103 (PDF, hoja 52) · problema 6",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b9-yield",
+    "block": 9,
+    "title": "Ensayo: fuerza correspondiente al límite elástico convencional",
+    "sourcePage": "Volumen II · p. 103 (PDF, hoja 52) · problema 6",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b9-rupture",
+    "block": 9,
+    "title": "Ensayo: fuerza máxima de tracción",
+    "sourcePage": "Volumen II · p. 103 (PDF, hoja 52) · problema 6",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b9-ductility",
+    "block": 9,
+    "title": "Ensayo: alargamiento porcentual a rotura",
+    "sourcePage": "Volumen II · p. 103 (PDF, hoja 52) · problema 6",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b9-necking",
+    "block": 9,
+    "title": "Ensayo: reducción porcentual de área",
+    "sourcePage": "Volumen II · p. 103 (PDF, hoja 52) · problema 6",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-e-b9-resilience",
+    "block": 9,
+    "title": "Ensayo: resiliencia de la zona lineal",
+    "sourcePage": "Volumen II · p. 103 (PDF, hoja 52) · problema 6",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b10-uni-luz",
+    "block": 10,
+    "title": "Interruptor unipolar: estado de lámpara",
+    "sourcePage": "Volumen II · p. 117 (PDF, hoja 59) · problema 1",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b10-uni-fase",
+    "block": 10,
+    "title": "Conductor que debe cortar el mando unipolar",
+    "sourcePage": "Volumen II · p. 117 (PDF, hoja 59) · problema 1",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b10-bipolar-polos",
+    "block": 10,
+    "title": "Interruptor bipolar: contactos simultáneos",
+    "sourcePage": "Volumen II · p. 118 (PDF, hoja 60) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b10-bipolar-luz",
+    "block": 10,
+    "title": "Interruptor bipolar: continuidad del circuito",
+    "sourcePage": "Volumen II · p. 118 (PDF, hoja 60) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b10-toma-independiente",
+    "block": 10,
+    "title": "Circuito de tomas independiente del alumbrado",
+    "sourcePage": "Volumen II · p. 119 (PDF, hoja 60) · problema 3",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b10-toma-proteccion",
+    "block": 10,
+    "title": "Protección de una base de enchufe",
+    "sourcePage": "Volumen II · p. 119 (PDF, hoja 60) · problema 3",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b10-dos-mandos",
+    "block": 10,
+    "title": "Punto de luz conmutado desde dos sitios",
+    "sourcePage": "Volumen II · p. 120 (PDF, hoja 61) · problema 4",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b10-dos-estado",
+    "block": 10,
+    "title": "Conmutada: estado con dos selectores",
+    "sourcePage": "Volumen II · p. 120 (PDF, hoja 61) · problema 4",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b10-tres-mandos",
+    "block": 10,
+    "title": "Punto de luz conmutado desde tres sitios",
+    "sourcePage": "Volumen II · p. 121 (PDF, hoja 61) · problema 5",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b10-tres-cruce",
+    "block": 10,
+    "title": "Conmutada de tres puntos: número de cruces",
+    "sourcePage": "Volumen II · p. 121 (PDF, hoja 61) · problema 5",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b11-k-min",
+    "block": 11,
+    "title": "Routh: extremo inferior del intervalo estable",
+    "sourcePage": "Volumen II · p. 137 (PDF, hoja 69) · problema 10",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b11-k-max",
+    "block": 11,
+    "title": "Routh: extremo superior del intervalo estable",
+    "sourcePage": "Volumen II · p. 138 (PDF, hoja 70) · problema 10",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b11-coef-const",
+    "block": 11,
+    "title": "Routh: término independiente de lazo cerrado",
+    "sourcePage": "Volumen II · p. 137 (PDF, hoja 69) · problema 10",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b11-coef-s2",
+    "block": 11,
+    "title": "Routh: coeficiente de s² en lazo cerrado",
+    "sourcePage": "Volumen II · p. 137 (PDF, hoja 69) · problema 10",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b11-fila-s1",
+    "block": 11,
+    "title": "Routh: primer elemento de la fila s¹",
+    "sourcePage": "Volumen II · p. 138 (PDF, hoja 70) · problema 10",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b11-estable",
+    "block": 11,
+    "title": "Routh: comprobar estabilidad con un valor de k",
+    "sourcePage": "Volumen II · p. 138 (PDF, hoja 70) · problema 10",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b11-bloques-serie",
+    "block": 11,
+    "title": "Bloques: ganancia equivalente en serie",
+    "sourcePage": "Volumen II · p. 139 (PDF, hoja 70) · problema 12",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b11-bloques-paralelo",
+    "block": 11,
+    "title": "Bloques: ganancia equivalente de ramas paralelas",
+    "sourcePage": "Volumen II · p. 139 (PDF, hoja 70) · problema 12",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b11-bloques-lazo",
+    "block": 11,
+    "title": "Bloques: ganancia estática de lazo cerrado",
+    "sourcePage": "Volumen II · p. 139 (PDF, hoja 70) · problema 12",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b11-bloques-error",
+    "block": 11,
+    "title": "Bloques: error estático de referencia",
+    "sourcePage": "Volumen II · p. 139 (PDF, hoja 70) · problema 12",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b11-bloques-retro",
+    "block": 11,
+    "title": "Bloques: ganancia del camino de retorno",
+    "sourcePage": "Volumen II · p. 139 (PDF, hoja 70) · problema 12",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b12-prony-peso",
+    "block": 12,
+    "title": "Freno de Prony: fuerza de la pesa",
+    "sourcePage": "Volumen II · p. 181 (PDF, hoja 91) · problema 19",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b12-prony-par",
+    "block": 12,
+    "title": "Freno de Prony: momento motor",
+    "sourcePage": "Volumen II · p. 181 (PDF, hoja 91) · problema 19",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b12-prony-omega",
+    "block": 12,
+    "title": "Velocidad angular del eje",
+    "sourcePage": "Volumen II · p. 181 (PDF, hoja 91) · problema 19",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b12-prony-potencia",
+    "block": 12,
+    "title": "Potencia útil del eje",
+    "sourcePage": "Volumen II · p. 181 (PDF, hoja 91) · problema 19",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b12-prony-indicada",
+    "block": 12,
+    "title": "Potencia indicada antes de pérdidas",
+    "sourcePage": "Volumen II · p. 181 (PDF, hoja 91) · problema 19",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b12-prony-perdidas",
+    "block": 12,
+    "title": "Potencia mecánica disipada",
+    "sourcePage": "Volumen II · p. 181 (PDF, hoja 91) · problema 19",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b12-prony-presion",
+    "block": 12,
+    "title": "Presión media admisible en pascales",
+    "sourcePage": "Volumen II · p. 181 (PDF, hoja 91) · problema 19",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b12-prony-cilindrada",
+    "block": 12,
+    "title": "Cilindrada de un motor de dos tiempos",
+    "sourcePage": "Volumen II · p. 181 (PDF, hoja 91) · problema 19",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b12-bomba-foco-caliente",
+    "block": 12,
+    "title": "Balance energético: calor rechazado al foco caliente",
+    "sourcePage": "Volumen II · p. 187 (PDF, hoja 94) · problema 4",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b12-bomba-cop-frigorifico",
+    "block": 12,
+    "title": "Coeficiente de funcionamiento de frigorífico",
+    "sourcePage": "Volumen II · p. 187 (PDF, hoja 94) · problema 4",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b12-bomba-cop-bomba",
+    "block": 12,
+    "title": "Coeficiente de funcionamiento de bomba de calor",
+    "sourcePage": "Volumen II · p. 187 (PDF, hoja 94) · problema 4",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b12-bomba-trabajo",
+    "block": 12,
+    "title": "Balance energético: trabajo exterior necesario",
+    "sourcePage": "Volumen II · p. 187 (PDF, hoja 94) · problema 4",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b12-bomba-perdida",
+    "block": 12,
+    "title": "Balance energético: pérdidas irreversibles",
+    "sourcePage": "Volumen II · p. 187 (PDF, hoja 94) · problema 4",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b13-r-resistencia",
+    "block": 13,
+    "title": "Circuito resistivo: resistencia",
+    "sourcePage": "Volumen II · p. 201 (PDF, hoja 101) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b13-r-intensidad",
+    "block": 13,
+    "title": "Circuito resistivo: intensidad",
+    "sourcePage": "Volumen II · p. 201 (PDF, hoja 101) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b13-r-potencia-activa",
+    "block": 13,
+    "title": "Circuito resistivo: potencia activa",
+    "sourcePage": "Volumen II · p. 201 (PDF, hoja 101) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b13-r-potencia-reactiva",
+    "block": 13,
+    "title": "Circuito resistivo: potencia reactiva",
+    "sourcePage": "Volumen II · p. 201 (PDF, hoja 101) · problema 2",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b13-rl-impedancia",
+    "block": 13,
+    "title": "Circuito R–L inductivo: impedancia",
+    "sourcePage": "Volumen II · p. 203 (PDF, hoja 102) · problema 3",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b13-rl-intensidad",
+    "block": 13,
+    "title": "Circuito R–L inductivo: intensidad",
+    "sourcePage": "Volumen II · p. 203 (PDF, hoja 102) · problema 3",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b13-rl-potencia-activa",
+    "block": 13,
+    "title": "Circuito R–L inductivo: potencia activa",
+    "sourcePage": "Volumen II · p. 203 (PDF, hoja 102) · problema 3",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b13-rl-potencia-reactiva",
+    "block": 13,
+    "title": "Circuito R–L inductivo: potencia reactiva",
+    "sourcePage": "Volumen II · p. 203 (PDF, hoja 102) · problema 3",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b13-rl-desfase",
+    "block": 13,
+    "title": "Circuito R–L inductivo: desfase",
+    "sourcePage": "Volumen II · p. 203 (PDF, hoja 102) · problema 3",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b13-rc-impedancia",
+    "block": 13,
+    "title": "Circuito R–C capacitivo: impedancia",
+    "sourcePage": "Volumen II · p. 205 (PDF, hoja 103) · problema 4",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b13-rc-intensidad",
+    "block": 13,
+    "title": "Circuito R–C capacitivo: intensidad",
+    "sourcePage": "Volumen II · p. 205 (PDF, hoja 103) · problema 4",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b13-rc-potencia-activa",
+    "block": 13,
+    "title": "Circuito R–C capacitivo: potencia activa",
+    "sourcePage": "Volumen II · p. 205 (PDF, hoja 103) · problema 4",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b13-rc-potencia-reactiva",
+    "block": 13,
+    "title": "Circuito R–C capacitivo: potencia reactiva",
+    "sourcePage": "Volumen II · p. 205 (PDF, hoja 103) · problema 4",
+    "collection": "repositorio"
+  },
+  {
+    "id": "libro-f-b13-rc-desfase",
+    "block": 13,
+    "title": "Circuito R–C capacitivo: desfase",
+    "sourcePage": "Volumen II · p. 205 (PDF, hoja 103) · problema 4",
+    "collection": "repositorio"
+  },
+  {
+    "id": "gas8",
+    "block": 8,
+    "title": "Ley combinada de los gases",
+    "sourcePage": ""
+  },
+  {
+    "id": "valvulas8",
+    "block": 8,
+    "title": "Lógica de válvulas neumáticas",
+    "sourcePage": ""
+  },
+  {
+    "id": "traccion9",
+    "block": 9,
+    "title": "Ensayo elástico de tracción",
+    "sourcePage": ""
+  },
+  {
+    "id": "dimension9",
+    "block": 9,
+    "title": "Diámetro mínimo de barras",
+    "sourcePage": ""
+  },
+  {
+    "id": "consumo10",
+    "block": 10,
+    "title": "Consumo eléctrico doméstico",
+    "sourcePage": ""
+  },
+  {
+    "id": "caida10",
+    "block": 10,
+    "title": "Caída de tensión monofásica",
+    "sourcePage": ""
+  },
+  {
+    "id": "lazo11",
+    "block": 11,
+    "title": "Ganancia de lazo cerrado",
+    "sourcePage": ""
+  },
+  {
+    "id": "routh11",
+    "block": 11,
+    "title": "Estabilidad de Routh",
+    "sourcePage": ""
+  },
+  {
+    "id": "primera12",
+    "block": 12,
+    "title": "Primer principio de Termodinámica",
+    "sourcePage": ""
+  },
+  {
+    "id": "carnot12",
+    "block": 12,
+    "title": "Rendimiento de Carnot",
+    "sourcePage": ""
+  },
+  {
+    "id": "onda13",
+    "block": 13,
+    "title": "Valor eficaz y amplitud",
+    "sourcePage": ""
+  },
+  {
+    "id": "asincrono13",
+    "block": 13,
+    "title": "Deslizamiento de motor asíncrono",
+    "sourcePage": ""
+  },
+  {
+    "id": "ohm3",
+    "block": 3,
+    "title": "Ley de Ohm",
+    "sourcePage": ""
+  },
+  {
+    "id": "resistencias3",
+    "block": 3,
+    "title": "Resistencias equivalentes",
+    "sourcePage": ""
+  },
+  {
+    "id": "mallas3",
+    "block": 3,
+    "title": "Dos mallas de corriente continua",
+    "sourcePage": ""
+  },
+  {
+    "id": "motorcc4",
+    "block": 4,
+    "title": "Fuerza contraelectromotriz",
+    "sourcePage": ""
+  },
+  {
+    "id": "arranque4",
+    "block": 4,
+    "title": "Arranque de motores CC",
+    "sourcePage": ""
+  },
+  {
+    "id": "rendimiento4",
+    "block": 4,
+    "title": "Rendimiento de un motor CC",
+    "sourcePage": ""
+  },
+  {
+    "id": "palanca5",
+    "block": 5,
+    "title": "Regla de la palanca",
+    "sourcePage": ""
+  },
+  {
+    "id": "diagrama5",
+    "block": 5,
+    "title": "Interpolación de diagramas",
+    "sourcePage": ""
+  },
+  {
+    "id": "hierro5",
+    "block": 5,
+    "title": "Microconstituyentes en un acero",
+    "sourcePage": ""
+  },
+  {
+    "id": "tiempo6",
+    "block": 6,
+    "title": "Logaritmos de tiempo TTT",
+    "sourcePage": ""
+  },
+  {
+    "id": "estancia6",
+    "block": 6,
+    "title": "Permanencia isotérmica TTT",
+    "sourcePage": ""
+  },
+  {
+    "id": "tratamientos6",
+    "block": 6,
+    "title": "Identificar tratamientos térmicos",
+    "sourcePage": ""
+  },
+  {
+    "id": "bcd2",
+    "block": 2,
+    "title": "Códigos BCD y siete segmentos",
+    "sourcePage": ""
+  },
+  {
+    "id": "mux2",
+    "block": 2,
+    "title": "Multiplexores de dos y cuatro canales",
+    "sourcePage": ""
+  },
+  {
+    "id": "suma2",
+    "block": 2,
+    "title": "Sumas y restas binarias",
+    "sourcePage": ""
+  },
+  {
+    "id": "comp2",
+    "block": 2,
+    "title": "Comparadores binarios",
+    "sourcePage": ""
+  },
+  {
+    "id": "biestable2",
+    "block": 2,
+    "title": "Biestables RS y JK",
+    "sourcePage": ""
+  },
+  {
+    "id": "contador2",
+    "block": 2,
+    "title": "Contadores digitales",
+    "sourcePage": ""
+  },
+  {
+    "id": "crono2",
+    "block": 2,
+    "title": "Cronogramas con reloj",
+    "sourcePage": ""
+  },
+  {
+    "id": "bases",
+    "block": 1,
+    "title": "Conversión de bases",
+    "sourcePage": ""
+  },
+  {
+    "id": "puertas",
+    "block": 1,
+    "title": "Puertas lógicas",
+    "sourcePage": ""
+  },
+  {
+    "id": "karnaugh",
+    "block": 1,
+    "title": "Simplificación lógica",
+    "sourcePage": ""
+  },
+  {
+    "id": "redes",
+    "block": 1,
+    "title": "Redes de puertas lógicas",
+    "sourcePage": ""
+  },
+  {
+    "id": "poleas",
+    "block": 7,
+    "title": "Poleas y velocidades",
+    "sourcePage": ""
+  },
+  {
+    "id": "engranajes",
+    "block": 7,
+    "title": "Engranajes",
+    "sourcePage": ""
+  },
+  {
+    "id": "potencia",
+    "block": 7,
+    "title": "Par y potencia",
+    "sourcePage": ""
+  },
+  {
+    "id": "trenes",
+    "block": 7,
+    "title": "Trenes compuestos",
+    "sourcePage": ""
+  }
+]

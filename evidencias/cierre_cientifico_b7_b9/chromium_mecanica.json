@@ -1,0 +1,18 @@
+[
+  {
+    "width": 390,
+    "tested_types": 6,
+    "no_errors_js": true,
+    "source_hidden_until_reveal": true,
+    "adapted_isolated": true,
+    "print_bytes": 43323
+  },
+  {
+    "width": 1440,
+    "tested_types": 6,
+    "no_errors_js": true,
+    "source_hidden_until_reveal": true,
+    "adapted_isolated": true,
+    "print_bytes": 43323
+  }
+]

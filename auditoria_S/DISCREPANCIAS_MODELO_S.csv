@@ -1,0 +1,5 @@
+﻿familia,volumen,hoja_pdf,pagina_impresa,tipo,detalle,valor_libro,valor_alternativo,estado
+B9-P2,II,49,96,Modelo de descarga,La resta de la deformación elástica a 130 MPa de una deformación total a 165 MPa no coincide con descarga lineal desde 165 MPa con E=207 GPa.,"aprox 0,11 mm","aprox 0,0603 mm",ABIERTA: no homogeneizar modelos
+B8-P1,II,31,61,Convenciones de potencia,ηpQ = potencia según libro; la potencia neta que descuenta muelle requiere restar Fmuelle y no es magnitud idéntica.,"3,20 W","2,92109 W",ACLARADO; AMBOS MODELOS DISTINTOS
+B7-P3,II,9-10,17-18,Unidades/recambio,Se cambia el diámetro motriz en parte 2 y el conducido en parte 3; ambos son 15 cm.,"0,15 m",15 cm,CORROBORADO
+B8-P2,II,32,62,Apartado no incluido como tipo,"La potencia para doble efecto no estaba como tipo individual, ahora explicada en la ficha de familia.","6,05 W","6,05280 W","AÑADIDA EXPLICACIÓN, NO NUEVO TIPO"

@@ -1,0 +1,18 @@
+[
+  {
+    "anchura": 390,
+    "casos": 14,
+    "errores_js": [],
+    "desbordamiento_horizontal": false,
+    "teclado": true,
+    "metodo": "Chromium DOM, módulos ES en memoria; no prueba de SW HTTPS"
+  },
+  {
+    "anchura": 1440,
+    "casos": 14,
+    "errores_js": [],
+    "desbordamiento_horizontal": false,
+    "teclado": true,
+    "metodo": "Chromium DOM, módulos ES en memoria; no prueba de SW HTTPS"
+  }
+]

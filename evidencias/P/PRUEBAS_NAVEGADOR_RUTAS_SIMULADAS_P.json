@@ -1,0 +1,12 @@
+[
+  {
+    "viewport": 390,
+    "test_type": "RUTAS HTTP(S) SIMULADAS; NO SERVIDOR NI PWA PUBLICA",
+    "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://techcalc.test/\nCall log:\n  - navigating to \"https://techcalc.test/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "viewport": 1440,
+    "test_type": "RUTAS HTTP(S) SIMULADAS; NO SERVIDOR NI PWA PUBLICA",
+    "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://techcalc.test/\nCall log:\n  - navigating to \"https://techcalc.test/\", waiting until \"domcontentloaded\"\n"
+  }
+]

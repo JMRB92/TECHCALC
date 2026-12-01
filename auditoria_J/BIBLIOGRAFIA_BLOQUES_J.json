@@ -1,0 +1,80 @@
+{
+  "1": {
+    "fuente": "Volumen I, electrónica digital básica",
+    "tema": "Edición original de Castaño y Morán",
+    "url": "",
+    "alcance": "Cotejo de lógica digital a partir del capítulo; cita precisa del ejemplo pendiente"
+  },
+  "2": {
+    "fuente": "Volumen I, circuitos combinacionales",
+    "tema": "Edición original de Castaño y Morán",
+    "url": "",
+    "alcance": "Cotejo de funciones lógicas a partir del capítulo; cita precisa pendiente"
+  },
+  "3": {
+    "fuente": "OpenStax University Physics 2, §9.4-9.5",
+    "tema": "Ley de Ohm y potencia eléctrica",
+    "url": "https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law",
+    "alcance": "Referencia física general; no validación textual de cada ejemplo"
+  },
+  "4": {
+    "fuente": "Volumen I, motores de corriente continua",
+    "tema": "Edición original de Castaño y Morán",
+    "url": "",
+    "alcance": "Ejemplo motor de libro cotejado; otros ejemplos no cotejados literalmente"
+  },
+  "5": {
+    "fuente": "Volumen I, diagramas de equilibrio de fases",
+    "tema": "Edición original de Castaño y Morán",
+    "url": "",
+    "alcance": "Tabla líquidus/sólidus cotejada; otros ejemplos pendientes"
+  },
+  "6": {
+    "fuente": "Volumen I, tratamientos térmicos",
+    "tema": "Edición original de Castaño y Morán",
+    "url": "",
+    "alcance": "Curva TTT 600 °C cotejada; resto pendiente"
+  },
+  "7": {
+    "fuente": "OpenStax University Physics 1, §10",
+    "tema": "Movimiento y par de torsión",
+    "url": "https://openstax.org/books/university-physics-volume-1/pages/10-key-equations",
+    "alcance": "Referencia general de par; el problema de poleas se coteja con el volumen II"
+  },
+  "8": {
+    "fuente": "OpenStax University Physics 1, §14.3",
+    "tema": "Principio de Pascal e hidráulica",
+    "url": "https://openstax.org/books/university-physics-volume-1/pages/14-3-pascals-principle-and-hydraulics",
+    "alcance": "Referencia general; neumática y pérdidas contrastadas con libro"
+  },
+  "9": {
+    "fuente": "OpenStax University Physics 1, §12.3",
+    "tema": "Tensión, deformación y elasticidad",
+    "url": "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus",
+    "alcance": "Referencia general de elasticidad; tabla del libro cotejada parcialmente"
+  },
+  "10": {
+    "fuente": "Volumen II, instalaciones eléctricas",
+    "tema": "Edición original de Castaño y Morán",
+    "url": "",
+    "alcance": "Esquema didáctico; no usar como instrucción profesional de instalaciones"
+  },
+  "11": {
+    "fuente": "Volumen II, sistemas de control",
+    "tema": "Edición original de Castaño y Morán",
+    "url": "",
+    "alcance": "Ejemplo del criterio de Routh contrastado con página 137"
+  },
+  "12": {
+    "fuente": "OpenStax University Physics 2, §4.2-4.5",
+    "tema": "Máquinas térmicas y eficiencia",
+    "url": "https://openstax.org/books/university-physics-volume-2/pages/4-2-heat-engines",
+    "alcance": "Referencia termodinámica general; Prony cotejado en libro II"
+  },
+  "13": {
+    "fuente": "OpenStax University Physics 2, §15.2-15.4",
+    "tema": "Circuitos CA y potencia",
+    "url": "https://openstax.org/books/university-physics-volume-2/pages/15-4-power-in-an-ac-circuit",
+    "alcance": "Referencia física general; circuito R cotejado en libro II"
+  }
+}

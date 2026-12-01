@@ -1,0 +1,2 @@
+OK 390 13 bloques, 68 temas, SVG/texto, navegación, skip, contraste 15.63 tarjetas 15.51 errores []
+OK 1440 13 bloques, 68 temas, SVG/texto, navegación, skip, contraste 15.63 tarjetas 15.51 errores []

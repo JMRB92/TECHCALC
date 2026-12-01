@@ -1,0 +1,21 @@
+{
+  "fecha": "2026-11-29",
+  "version_base": "TECHCALC v1.15 Incremento I",
+  "hojas_pdf": 216,
+  "hojas_con_miniatura_generada": 216,
+  "hojas_referenciadas_distintas": 37,
+  "hojas_pdf_renderizadas_para_cotejo": 37,
+  "tipos_de_ejercicios": 192,
+  "tipos_referenciados": 153,
+  "problemas_agrupados": 52,
+  "bloques_con_muestra_visual_numerica": 13,
+  "tipos_con_muestra_manual": 13,
+  "tipos_pendientes_cotejo_num_exacto": 140,
+  "bibliografia_68_referenciada": 68,
+  "citas_literalmente_verificadas_68": 0,
+  "zip_anidados": 16,
+  "ficheros_anidados_leidos": 146,
+  "ficheros_anidados_errores": 0,
+  "rutas_inseguras": 0,
+  "alerta": "Miniaturas e inventarios no equivalen a revisión científica de 216 hojas; las 68 referencias bibliográficas son temáticas y NO citas literales."
+}

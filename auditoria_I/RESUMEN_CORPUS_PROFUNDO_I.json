@@ -1,0 +1,12 @@
+{
+  "total": 492,
+  "lectura_pdf_texto": 178,
+  "pdf_sin_texto_muestras": 48,
+  "docs_legibles": 110,
+  "docs_no_legibles": 1,
+  "zip_anidados": 16,
+  "entradas_zip_anidados": 146,
+  "errores": [],
+  "bloques_tentativos_por_contenido": 274,
+  "pdf_paginas_archivo": 5027
+}

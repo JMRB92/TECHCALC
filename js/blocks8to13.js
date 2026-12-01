@@ -38,7 +38,7 @@ export function fluidCylinder(f){
 export function fluidFlow(f){
  const Q=p(f,'Q')/60000,area=p(f,'area')*1e-6,pressure=nn(f,'pressure')*1e5,eta=rate(f,'eta');
  const v=Q/area,P=pressure*Q;
- return done(P,'W','Q = A·v; P_fluido = Δp·Q; P_eje,ideal = η·P_fluido',[
+ return done(P,'W','Q = A·v; P_fluido = Δp·Q; P_útil = η·P_fluido',[
  `Caudal Q=${fmt(Q,8)} m³/s; sección A=${fmt(area,9)} m².`,
  `Velocidad media v=Q/A=${fmt(v)} m/s.`,
  `Potencia transmitida al fluido: Δp·Q=${fmt(P)} W.`,
@@ -47,6 +47,7 @@ export function fluidFlow(f){
 }
 export function fluidValves(f){
  const A=validInt(f,'A',{max:1}),B=validInt(f,'B',{max:1});
+ if(!['AND','OR'].includes(f.mode))throw Error('Selecciona una válvula lógica AND u OR.');
  const isAnd=f.mode==='AND';const output=isAnd?A&B:A|B;
  const rows=[];for(let a=0;a<=1;a++)for(let b=0;b<=1;b++)rows.push([a,b,isAnd?a&b:a|b]);
  return done(output,'estado lógico',isAnd?'Y=A·B':'Y=A+B',[`Entrada A=${A}; entrada B=${B}.`,`Válvula lógica ${isAnd?'de simultaneidad (AND)':'selectora (OR)'}.`,`Salida Y=${output}: ${output?'hay señal de mando':'no hay señal de mando'}.`],
@@ -90,6 +91,9 @@ export function dimension(f){
 }
 export function hardness(f){
  const mode=f.mode;
+ // No interpretar una modalidad desconocida como Brinell: genera resultados válidos
+ // numéricamente pero incorrectamente atribuidos al ensayo seleccionado.
+ if(!['brinell','vickers','charpy'].includes(mode))throw Error('Selecciona el ensayo Brinell, Vickers o Charpy.');
  if(mode==='charpy'){
   const energy=p(f,'energy'),section=p(f,'section');return done(energy/section,'J/cm²','Resiliencia = energía absorbida / sección útil',[
    `Energía absorbida=${fmt(energy)} J; sección en entalla=${fmt(section)} cm².`,
@@ -152,6 +156,7 @@ export function homeSection(f){
 }
 export function homeSwitches(f){
  const A=validInt(f,'A',{max:1}),B=validInt(f,'B',{max:1}),mode=f.mode;
+ if(!['simple','conmutada'].includes(mode))throw Error('Selecciona interruptor simple o conmutada.');
  const state=mode==='simple'?A:A^B;
  return done(state,'estado de lámpara',mode==='simple'?'L=A':'L=A⊕B',[
   mode==='simple'?'Un interruptor simple conecta (1) o desconecta (0) la lámpara.':'Dos conmutadores ideales controlan una misma lámpara mediante una lógica de exclusión según el cableado docente elegido.',
@@ -162,6 +167,7 @@ export function homeSwitches(f){
 // BLOQUE 11
 export function controlBlocks(f){
  const G1=n(f,'G1'),G2=n(f,'G2'),G3=n(f,'G3'),mode=f.mode;
+ if(!['serie','mixto'].includes(mode))throw Error('Selecciona una reducción en serie o mixto.');
  const result=mode==='serie'?G1*G2*G3:G1*G2+G3;
  return done(result,'ganancia','Serie: G₁G₂G₃; paralelo mixto: G₁G₂+G₃',[
   `G₁=${fmt(G1)}, G₂=${fmt(G2)}, G₃=${fmt(G3)}.`,
@@ -169,7 +175,9 @@ export function controlBlocks(f){
  {warning:'Ganancias constantes o bloques algebraicamente compatibles; la reducción de funciones de transferencia completas necesita tratamiento polinómico.'});
 }
 export function controlFeedback(f){
- const G=n(f,'G'),H=n(f,'H'),sign=f.sign,den=sign==='negativa'?1+G*H:1-G*H;
+ const G=n(f,'G'),H=n(f,'H'),sign=f.sign;
+ if(!['negativa','positiva'].includes(sign))throw Error('Selecciona realimentación negativa o positiva.');
+ const den=sign==='negativa'?1+G*H:1-G*H;
  if(Math.abs(den)<1e-12)throw Error('El denominador del lazo cerrado es cero: ganancia no finita.');
  const value=G/den;
  return done(value,'ganancia cerrada',sign==='negativa'?'T=G/(1+GH)':'T=G/(1−GH)',[
@@ -179,7 +187,9 @@ export function controlFeedback(f){
  {warning:'Ganancias estáticas. Un valor finito de ganancia no demuestra estabilidad dinámica; deben estudiarse los polos.'});
 }
 export function controlRouth(f){
- const mode=f.mode;let a,b,c,d,rows,stable;
+ const mode=f.mode;
+ if(!['cuadratico','cubico'].includes(mode))throw Error('Selecciona orden cuadrático o cúbico.');
+ let a,b,c,d,rows,stable;
  if(mode==='cuadratico'){
   a=p(f,'a'),b=n(f,'b'),c=n(f,'c');rows=[['s²',fmt(a),fmt(c)],['s¹',fmt(b),'0'],['s⁰',fmt(c),'0']];stable=b>0&&c>0;
  }else{
@@ -267,6 +277,7 @@ export function acRlc(f){
 }
 export function acThreePhase(f){
  const lineU=p(f,'U'),lineI=p(f,'I'),fp=number(f.fp,'cosφ',{min:0,max:1,strict:true}),kind=f.kind;
+ if(!['estrella','triangulo'].includes(kind))throw Error('Selecciona conexión en estrella o triángulo.');
  const P=SQ3*lineU*lineI*fp,S=SQ3*lineU*lineI,Q=Math.sqrt(Math.max(0,S*S-P*P));
  const Vphase=kind==='estrella'?lineU/SQ3:lineU,Iphase=kind==='estrella'?lineI:lineI/SQ3;
  return done(P/1000,'kW','P_3φ=√3·U_línea·I_línea·cosφ (sistema equilibrado)',[

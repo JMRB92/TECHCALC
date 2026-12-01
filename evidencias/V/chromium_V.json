@@ -1,0 +1,26 @@
+[
+  {
+    "ancho": 390,
+    "bloques_navegados": 13,
+    "calculadoras_navegadas": 60,
+    "bloques_ejercicios": 13,
+    "tipos_individuales": 192,
+    "enlaces_bidi": true,
+    "foco_teclado": true,
+    "PDF_bytes": 30591,
+    "sin_desbordamiento": true,
+    "errores_JS": 0
+  },
+  {
+    "ancho": 1440,
+    "bloques_navegados": 13,
+    "calculadoras_navegadas": 60,
+    "bloques_ejercicios": 13,
+    "tipos_individuales": 192,
+    "enlaces_bidi": true,
+    "foco_teclado": true,
+    "PDF_bytes": 30591,
+    "sin_desbordamiento": true,
+    "errores_JS": 0
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "version": "v1.15-Q",
+  "new_independent_partial_checks": 66,
+  "book_pages_total": 216,
+  "full_book_page_certifications_new": 0,
+  "fully_verified_literal_exercises_new": 0,
+  "full_bibliography_verified_new": 0,
+  "historical_files_authorized_for_redistribution": 0,
+  "types_per_block": {
+    "5": 21,
+    "6": 7,
+    "11": 11,
+    "12": 13,
+    "13": 14
+  },
+  "original_ZIP_P_files": 393,
+  "original_492_files_sha_verified": 492,
+  "direct_pdf_sheets_for_q_checks": 13,
+  "total_pdf_sheets": 216,
+  "browser_real_validation": "BLOQUEADA: ERR_BLOCKED_BY_ADMINISTRATOR local HTTP Chromium 390/1440",
+  "regression_working_tree": 1855,
+  "scientific_full_citations_certified": 0
+}

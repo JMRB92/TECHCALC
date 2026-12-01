@@ -1,0 +1,3345 @@
+{
+  "version": "E",
+  "count": 144,
+  "entries": [
+    {
+      "meta": {
+        "id": "libro-or",
+        "title": "Tabla de verdad de la puerta O",
+        "block": 1,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 11 (PDF, hoja 6) · problema 1"
+      },
+      "examples": [
+        {
+          "prompt": "Completa la tabla de verdad de la puerta O (OR). Escribe las salidas en orden AB=00,01,10,11, sin espacios.",
+          "answer": "0111",
+          "unit": "bits",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Para una puerta O (OR), calcula la salida F si A=1 y B=0. Escribe 0 o 1.",
+          "answer": "1",
+          "unit": "bit",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-and",
+        "title": "Tabla de verdad de la puerta Y",
+        "block": 1,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 11 (PDF, hoja 6) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Completa la tabla de verdad de la puerta Y (AND). Escribe las salidas en orden AB=00,01,10,11, sin espacios.",
+          "answer": "0001",
+          "unit": "bits",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Para una puerta Y (AND), calcula la salida F si A=1 y B=0. Escribe 0 o 1.",
+          "answer": "0",
+          "unit": "bit",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-not",
+        "title": "Tabla de verdad de la puerta NO",
+        "block": 1,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 14 (PDF, hoja 8) · problema 7"
+      },
+      "examples": [
+        {
+          "prompt": "Completa la tabla de verdad de la puerta NO (NOT). Escribe las salidas en orden A=0,1, sin espacios.",
+          "answer": "10",
+          "unit": "bits",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Para una puerta NO (NOT), calcula la salida F si A=1. Escribe 0 o 1.",
+          "answer": "0",
+          "unit": "bit",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-nor",
+        "title": "Tabla de verdad de la puerta NOR",
+        "block": 1,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 14 (PDF, hoja 8) · problema 8"
+      },
+      "examples": [
+        {
+          "prompt": "Completa la tabla de verdad de la puerta NOR. Escribe las salidas en orden AB=00,01,10,11, sin espacios.",
+          "answer": "1000",
+          "unit": "bits",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Para una puerta NOR, calcula la salida F si A=1 y B=0. Escribe 0 o 1.",
+          "answer": "0",
+          "unit": "bit",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-nand",
+        "title": "Tabla de verdad de la puerta NAND",
+        "block": 1,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 14 (PDF, hoja 8) · problema 9"
+      },
+      "examples": [
+        {
+          "prompt": "Completa la tabla de verdad de la puerta NAND. Escribe las salidas en orden AB=00,01,10,11, sin espacios.",
+          "answer": "1110",
+          "unit": "bits",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Para una puerta NAND, calcula la salida F si A=1 y B=0. Escribe 0 o 1.",
+          "answer": "1",
+          "unit": "bit",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-xor",
+        "title": "Tabla de verdad de la puerta XOR",
+        "block": 1,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 15 (PDF, hoja 8) · problema 10"
+      },
+      "examples": [
+        {
+          "prompt": "Completa la tabla de verdad de la puerta XOR. Escribe las salidas en orden AB=00,01,10,11, sin espacios.",
+          "answer": "0110",
+          "unit": "bits",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Para una puerta XOR, calcula la salida F si A=1 y B=0. Escribe 0 o 1.",
+          "answer": "1",
+          "unit": "bit",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-xnor",
+        "title": "Tabla de verdad de la puerta XNOR",
+        "block": 1,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 15 (PDF, hoja 8) · problema 11"
+      },
+      "examples": [
+        {
+          "prompt": "Completa la tabla de verdad de la puerta XNOR. Escribe las salidas en orden AB=00,01,10,11, sin espacios.",
+          "answer": "1001",
+          "unit": "bits",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Para una puerta XNOR, calcula la salida F si A=1 y B=0. Escribe 0 o 1.",
+          "answer": "0",
+          "unit": "bit",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-mux2",
+        "title": "Selector multiplexor 2:1",
+        "block": 2,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 53 (PDF, hoja 27) · problema 6"
+      },
+      "examples": [
+        {
+          "prompt": "Multiplexor 2:1 ideal: entradas D0=0, D1=1; selector S=1. ¿Cuál es la salida Y?",
+          "answer": "1",
+          "unit": "bit",
+          "sourceType": "ADAPTADO"
+        },
+        {
+          "prompt": "Multiplexor 2:1 ideal: entradas D0=1, D1=0; selector S=1. ¿Cuál es la salida Y?",
+          "answer": "0",
+          "unit": "bit",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-mux4",
+        "title": "Selector multiplexor 4:1",
+        "block": 2,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 54 (PDF, hoja 28) · problema 7"
+      },
+      "examples": [
+        {
+          "prompt": "Multiplexor 4:1 ideal: entradas D0=0, D1=1, D2=1, D3=0; selector S₁S₀=10. ¿Cuál es la salida Y?",
+          "answer": "1",
+          "unit": "bit",
+          "sourceType": "ADAPTADO"
+        },
+        {
+          "prompt": "Multiplexor 4:1 ideal: entradas D0=1, D1=0, D2=1, D3=0; selector S₁S₀=01. ¿Cuál es la salida Y?",
+          "answer": "0",
+          "unit": "bit",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-suma",
+        "title": "Suma binaria del libro",
+        "block": 2,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 55 (PDF, hoja 28) · problema 8"
+      },
+      "examples": [
+        {
+          "prompt": "Suma 010001 + 011011. Escribe el resultado binario completo.",
+          "answer": "101100",
+          "unit": "binario",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Suma 01011 + 00110. Escribe el resultado binario completo.",
+          "answer": "10001",
+          "unit": "binario",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-sumador-s",
+        "title": "Salida de suma de un sumador total",
+        "block": 2,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 57 (PDF, hoja 29) · problema 10"
+      },
+      "examples": [
+        {
+          "prompt": "Sumador completo de un bit: A=1, B=1, acarreo entrante Cₑ=1. Calcula el bit de suma.",
+          "answer": "1",
+          "unit": "bit",
+          "sourceType": "ADAPTADO"
+        },
+        {
+          "prompt": "Sumador completo de un bit: A=1, B=0, acarreo entrante Cₑ=1. Calcula el bit de suma.",
+          "answer": "0",
+          "unit": "bit",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-sumador-c",
+        "title": "Acarreo de un sumador total",
+        "block": 2,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 57 (PDF, hoja 29) · problema 10"
+      },
+      "examples": [
+        {
+          "prompt": "Sumador completo de un bit: A=1, B=1, acarreo entrante Cₑ=1. Calcula el acarreo saliente.",
+          "answer": "1",
+          "unit": "bit",
+          "sourceType": "ADAPTADO"
+        },
+        {
+          "prompt": "Sumador completo de un bit: A=1, B=0, acarreo entrante Cₑ=1. Calcula el acarreo saliente.",
+          "answer": "1",
+          "unit": "bit",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-bcd",
+        "title": "Codificación decimal a BCD 8421",
+        "block": 2,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 51 (PDF, hoja 26) · problema 3"
+      },
+      "examples": [
+        {
+          "prompt": "Codifica el dígito decimal 9 en BCD 8421. Escribe exactamente cuatro bits.",
+          "answer": "1001",
+          "unit": "BCD",
+          "sourceType": "ADAPTADO"
+        },
+        {
+          "prompt": "Codifica el dígito decimal 3 en BCD 8421. Escribe exactamente cuatro bits.",
+          "answer": "0011",
+          "unit": "BCD",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-segmentos",
+        "title": "Representación de siete segmentos",
+        "block": 2,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 51 (PDF, hoja 26) · problema 4"
+      },
+      "examples": [
+        {
+          "prompt": "Decodificador de siete segmentos, cátodo común activo alto, patrón convencional de TECHCALC (segmentos a–g). Para el dígito 9, escribe los siete bits abcdefg (1 = encendido).",
+          "answer": "1111011",
+          "unit": "abcdefg",
+          "sourceType": "ADAPTADO"
+        },
+        {
+          "prompt": "Decodificador de siete segmentos, cátodo común activo alto, patrón convencional de TECHCALC (segmentos a–g). Para el dígito 4, escribe los siete bits abcdefg (1 = encendido).",
+          "answer": "0110011",
+          "unit": "abcdefg",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-rs-nor",
+        "title": "Biestable RS NOR de entradas activas altas",
+        "block": 2,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 61 (PDF, hoja 31) · problema 1"
+      },
+      "examples": [
+        {
+          "prompt": "Modelo RS NOR (S,R activos a 1): S=1; R=0; estado anterior Q=0. Escribe 0, 1 o PROHIBIDO.",
+          "answer": "1",
+          "unit": "Q",
+          "sourceType": "ADAPTADO"
+        },
+        {
+          "prompt": "Modelo RS NOR (S,R activos a 1): S=0; R=1; estado anterior Q=1. Escribe 0, 1 o PROHIBIDO.",
+          "answer": "0",
+          "unit": "Q",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-rs-nand",
+        "title": "Biestable RS NAND de entradas activas bajas",
+        "block": 2,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 61 (PDF, hoja 31) · problema 1"
+      },
+      "examples": [
+        {
+          "prompt": "Modelo RS NAND (S̅,R̅ activos a 0): S̅=0; R̅=1; estado anterior Q=0. Escribe 0, 1 o PROHIBIDO.",
+          "answer": "1",
+          "unit": "Q",
+          "sourceType": "ADAPTADO"
+        },
+        {
+          "prompt": "Modelo RS NAND (S̅,R̅ activos a 0): S̅=1; R̅=0; estado anterior Q=1. Escribe 0, 1 o PROHIBIDO.",
+          "answer": "0",
+          "unit": "Q",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-serie-r",
+        "title": "Resistencia equivalente en serie",
+        "block": 3,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 73 (PDF, hoja 37) · problema 1"
+      },
+      "examples": [
+        {
+          "prompt": "Circuito ideal de corriente continua: tres resistencias en serie (4, 5, 1 Ω), fuente de 12 V. Calcula la resistencia equivalente.",
+          "answer": 10,
+          "unit": "Ω",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Circuito ideal de corriente continua: tres resistencias en serie (2, 4, 6 Ω), fuente de 24 V. Calcula la resistencia equivalente.",
+          "answer": 12,
+          "unit": "Ω",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-serie-i",
+        "title": "Intensidad de una serie",
+        "block": 3,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 73 (PDF, hoja 37) · problema 1"
+      },
+      "examples": [
+        {
+          "prompt": "Circuito ideal de corriente continua: tres resistencias en serie (4, 5, 1 Ω), fuente de 12 V. Calcula la intensidad de la corriente.",
+          "answer": 1.2,
+          "unit": "A",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Circuito ideal de corriente continua: tres resistencias en serie (2, 4, 6 Ω), fuente de 24 V. Calcula la intensidad de la corriente.",
+          "answer": 2,
+          "unit": "A",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-serie-u",
+        "title": "Caída de tensión en resistencia serie",
+        "block": 3,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 74 (PDF, hoja 38) · problema 1"
+      },
+      "examples": [
+        {
+          "prompt": "Circuito ideal de corriente continua: tres resistencias en serie (4, 5, 1 Ω), fuente de 12 V. Calcula la caída de tensión en la segunda resistencia.",
+          "answer": 6,
+          "unit": "V",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Circuito ideal de corriente continua: tres resistencias en serie (2, 4, 6 Ω), fuente de 24 V. Calcula la caída de tensión en la segunda resistencia.",
+          "answer": 8,
+          "unit": "V",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-serie-q",
+        "title": "Carga eléctrica en una hora",
+        "block": 3,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 74 (PDF, hoja 38) · problema 1"
+      },
+      "examples": [
+        {
+          "prompt": "Circuito ideal de corriente continua: tres resistencias en serie (4, 5, 1 Ω), fuente de 12 V. Calcula la carga eléctrica que circula durante una hora.",
+          "answer": 4320,
+          "unit": "C",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Circuito ideal de corriente continua: tres resistencias en serie (2, 4, 6 Ω), fuente de 24 V. Calcula la carga eléctrica que circula durante una hora.",
+          "answer": 7200,
+          "unit": "C",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-serie-p",
+        "title": "Potencia consumida por la serie",
+        "block": 3,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 74 (PDF, hoja 38) · problema 1"
+      },
+      "examples": [
+        {
+          "prompt": "Circuito ideal de corriente continua: tres resistencias en serie (4, 5, 1 Ω), fuente de 12 V. Calcula la potencia total consumida.",
+          "answer": 14.399999999999999,
+          "unit": "W",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Circuito ideal de corriente continua: tres resistencias en serie (2, 4, 6 Ω), fuente de 24 V. Calcula la potencia total consumida.",
+          "answer": 48,
+          "unit": "W",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-paralelo-r",
+        "title": "Resistencia equivalente de tres ramas",
+        "block": 3,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 75 (PDF, hoja 38) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Tres resistencias en paralelo (5, 10, 5 Ω) conectadas a 24 V. Calcula resistencia equivalente.",
+          "answer": 2,
+          "unit": "Ω",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Tres resistencias en paralelo (3, 6, 3 Ω) conectadas a 12 V. Calcula resistencia equivalente.",
+          "answer": 1.2000000000000002,
+          "unit": "Ω",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-paralelo-i",
+        "title": "Intensidad total en paralelo",
+        "block": 3,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 75 (PDF, hoja 38) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Tres resistencias en paralelo (5, 10, 5 Ω) conectadas a 24 V. Calcula intensidad total.",
+          "answer": 12,
+          "unit": "A",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Tres resistencias en paralelo (3, 6, 3 Ω) conectadas a 12 V. Calcula intensidad total.",
+          "answer": 9.999999999999998,
+          "unit": "A",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-paralelo-rama",
+        "title": "Corriente en una rama paralela",
+        "block": 3,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 75 (PDF, hoja 38) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Tres resistencias en paralelo (5, 10, 5 Ω) conectadas a 24 V. Calcula corriente de la segunda rama.",
+          "answer": 2.4,
+          "unit": "A",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Tres resistencias en paralelo (3, 6, 3 Ω) conectadas a 12 V. Calcula corriente de la segunda rama.",
+          "answer": 2,
+          "unit": "A",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-paralelo-p",
+        "title": "Potencia total en paralelo",
+        "block": 3,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 75 (PDF, hoja 38) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Tres resistencias en paralelo (5, 10, 5 Ω) conectadas a 24 V. Calcula potencia total.",
+          "answer": 288,
+          "unit": "W",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Tres resistencias en paralelo (3, 6, 3 Ω) conectadas a 12 V. Calcula potencia total.",
+          "answer": 119.99999999999997,
+          "unit": "W",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-mixto-r",
+        "title": "Resistencia equivalente mixta",
+        "block": 3,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 77 (PDF, hoja 39) · problema 3"
+      },
+      "examples": [
+        {
+          "prompt": "Red mixta: R₁=1 Ω en serie con (R₂=100 Ω || R₃=25 Ω) y R₄=3 Ω, alimentada con 24 V. Calcula resistencia equivalente total.",
+          "answer": 24,
+          "unit": "Ω",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Red mixta: R₁=2 Ω en serie con (R₂=60 Ω || R₃=30 Ω) y R₄=4 Ω, alimentada con 18 V. Calcula resistencia equivalente total.",
+          "answer": 26,
+          "unit": "Ω",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-mixto-i",
+        "title": "Intensidad total en circuito mixto",
+        "block": 3,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 77 (PDF, hoja 39) · problema 3"
+      },
+      "examples": [
+        {
+          "prompt": "Red mixta: R₁=1 Ω en serie con (R₂=100 Ω || R₃=25 Ω) y R₄=3 Ω, alimentada con 24 V. Calcula intensidad total.",
+          "answer": 1,
+          "unit": "A",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Red mixta: R₁=2 Ω en serie con (R₂=60 Ω || R₃=30 Ω) y R₄=4 Ω, alimentada con 18 V. Calcula intensidad total.",
+          "answer": 0.6923076923076923,
+          "unit": "A",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-mixto-u",
+        "title": "Caída de tensión en rama paralela",
+        "block": 3,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 77 (PDF, hoja 39) · problema 3"
+      },
+      "examples": [
+        {
+          "prompt": "Red mixta: R₁=1 Ω en serie con (R₂=100 Ω || R₃=25 Ω) y R₄=3 Ω, alimentada con 24 V. Calcula tensión en el grupo paralelo.",
+          "answer": 20,
+          "unit": "V",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Red mixta: R₁=2 Ω en serie con (R₂=60 Ω || R₃=30 Ω) y R₄=4 Ω, alimentada con 18 V. Calcula tensión en el grupo paralelo.",
+          "answer": 13.846153846153847,
+          "unit": "V",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-fem",
+        "title": "F.c.e.m. de un motor a partir del flujo",
+        "block": 4,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 85 (PDF, hoja 43) · problema 1"
+      },
+      "examples": [
+        {
+          "prompt": "Motor bipolar con dos ramas en paralelo, 700 conductores, n=1500 rpm y Φ=600000 Mx por polo. Determina la f.c.e.m. inducida (V).",
+          "answer": 105,
+          "unit": "V",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Motor bipolar con dos ramas en paralelo, 700 conductores, n=900 rpm y Φ=400000 Mx por polo. Determina la f.c.e.m. inducida (V).",
+          "answer": 42,
+          "unit": "V",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-pabs",
+        "title": "Potencia absorbida por un motor serie",
+        "block": 4,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 85 (PDF, hoja 43) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Motor CC serie idealizado: U=230 V, I=15 A, E=220 V y pérdidas en hierro más mecánicas=250 W. Calcula potencia eléctrica absorbida (W).",
+          "answer": 3450,
+          "unit": "W",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Motor CC serie idealizado: U=220 V, I=10 A, E=210 V y pérdidas en hierro más mecánicas=100 W. Calcula potencia eléctrica absorbida (W).",
+          "answer": 2200,
+          "unit": "W",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-pconv",
+        "title": "Potencia electromagnética convertida",
+        "block": 4,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 86 (PDF, hoja 44) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Motor CC serie idealizado: U=230 V, I=15 A, E=220 V y pérdidas en hierro más mecánicas=250 W. Calcula potencia electromagnética convertida (W).",
+          "answer": 3300,
+          "unit": "W",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Motor CC serie idealizado: U=220 V, I=10 A, E=210 V y pérdidas en hierro más mecánicas=100 W. Calcula potencia electromagnética convertida (W).",
+          "answer": 2100,
+          "unit": "W",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-eta-elec",
+        "title": "Rendimiento eléctrico del motor",
+        "block": 4,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 86 (PDF, hoja 44) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Motor CC serie idealizado: U=230 V, I=15 A, E=220 V y pérdidas en hierro más mecánicas=250 W. Calcula rendimiento eléctrico (%).",
+          "answer": 95.652173913,
+          "unit": "%",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Motor CC serie idealizado: U=220 V, I=10 A, E=210 V y pérdidas en hierro más mecánicas=100 W. Calcula rendimiento eléctrico (%).",
+          "answer": 95.454545455,
+          "unit": "%",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-peje",
+        "title": "Potencia útil del eje",
+        "block": 4,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 86 (PDF, hoja 44) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Motor CC serie idealizado: U=230 V, I=15 A, E=220 V y pérdidas en hierro más mecánicas=250 W. Calcula potencia útil en el eje (W).",
+          "answer": 3050,
+          "unit": "W",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Motor CC serie idealizado: U=220 V, I=10 A, E=210 V y pérdidas en hierro más mecánicas=100 W. Calcula potencia útil en el eje (W).",
+          "answer": 2000,
+          "unit": "W",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-eta-total",
+        "title": "Rendimiento industrial",
+        "block": 4,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 86 (PDF, hoja 44) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Motor CC serie idealizado: U=230 V, I=15 A, E=220 V y pérdidas en hierro más mecánicas=250 W. Calcula rendimiento industrial (%).",
+          "answer": 88.405797101,
+          "unit": "%",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Motor CC serie idealizado: U=220 V, I=10 A, E=210 V y pérdidas en hierro más mecánicas=100 W. Calcula rendimiento industrial (%).",
+          "answer": 90.909090909,
+          "unit": "%",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-pjoule",
+        "title": "Pérdidas por efecto Joule",
+        "block": 4,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 86 (PDF, hoja 44) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Motor CC serie idealizado: U=230 V, I=15 A, E=220 V y pérdidas en hierro más mecánicas=250 W. Calcula pérdidas por efecto Joule (W).",
+          "answer": 150,
+          "unit": "W",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Motor CC serie idealizado: U=220 V, I=10 A, E=210 V y pérdidas en hierro más mecánicas=100 W. Calcula pérdidas por efecto Joule (W).",
+          "answer": 100,
+          "unit": "W",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-corriente-n",
+        "title": "Intensidad nominal de motor serie",
+        "block": 4,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 87 (PDF, hoja 44) · problema 3"
+      },
+      "examples": [
+        {
+          "prompt": "Motor serie: U=220 V, R_a=0.2 Ω, R_s=0.1 Ω y f.c.e.m. nominal E=215 V. Desprecia escobillas. Calcula corriente nominal (A).",
+          "answer": 16.666666667,
+          "unit": "A",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Motor serie: U=230 V, R_a=0.3 Ω, R_s=0.2 Ω y f.c.e.m. nominal E=221 V. Desprecia escobillas. Calcula corriente nominal (A).",
+          "answer": 18,
+          "unit": "A",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-corriente-a",
+        "title": "Intensidad de arranque de motor serie",
+        "block": 4,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 87 (PDF, hoja 44) · problema 3"
+      },
+      "examples": [
+        {
+          "prompt": "Motor serie: U=220 V, R_a=0.2 Ω, R_s=0.1 Ω y f.c.e.m. nominal E=215 V. Desprecia escobillas. Calcula corriente de arranque sin resistencia externa (A).",
+          "answer": 733.33333333,
+          "unit": "A",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Motor serie: U=230 V, R_a=0.3 Ω, R_s=0.2 Ω y f.c.e.m. nominal E=221 V. Desprecia escobillas. Calcula corriente de arranque sin resistencia externa (A).",
+          "answer": 460,
+          "unit": "A",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-res-arranque",
+        "title": "Resistencia adicional de arranque",
+        "block": 4,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 87 (PDF, hoja 44) · problema 3"
+      },
+      "examples": [
+        {
+          "prompt": "Motor serie: U=220 V, R_a=0.2 Ω, R_s=0.1 Ω y f.c.e.m. nominal E=215 V. Desprecia escobillas. Calcula resistencia externa para limitar el arranque a dos veces la nominal (Ω).",
+          "answer": 6.3,
+          "unit": "Ω",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Motor serie: U=230 V, R_a=0.3 Ω, R_s=0.2 Ω y f.c.e.m. nominal E=221 V. Desprecia escobillas. Calcula resistencia externa para limitar el arranque a dos veces la nominal (Ω).",
+          "answer": 5.8888888889,
+          "unit": "Ω",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-raiz13",
+        "title": "Raíz operativa del motor mixto",
+        "block": 4,
+        "collection": "repositorio",
+        "level": "Avanzado",
+        "sourcePage": "Volumen I · p. 105 (PDF, hoja 53) · problema 13"
+      },
+      "examples": [
+        {
+          "prompt": "Motor mixto largo (modelo sin pérdidas mecánicas): U=150 V, R_a+R_s=0.3 Ω, P_eje=2400 W, R_d=30 Ω y n=1000 rpm. Calcula corriente de inducido operativa de la rama baja (A) sin redondear las raíces intermedias.",
+          "answer": 16.547649401,
+          "unit": "A",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Motor mixto largo (modelo sin pérdidas mecánicas): U=180 V, R_a+R_s=0.35 Ω, P_eje=3000 W, R_d=36 Ω y n=1200 rpm. Calcula corriente de inducido operativa de la rama baja (A) sin redondear las raíces intermedias.",
+          "answer": 17.244919661,
+          "unit": "A",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-e13",
+        "title": "F.c.e.m. operativa de un motor mixto",
+        "block": 4,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 105 (PDF, hoja 53) · problema 13"
+      },
+      "examples": [
+        {
+          "prompt": "Motor mixto largo (modelo sin pérdidas mecánicas): U=150 V, R_a+R_s=0.3 Ω, P_eje=2400 W, R_d=30 Ω y n=1000 rpm. Calcula f.c.e.m. de la raíz operativa (V) sin redondear las raíces intermedias.",
+          "answer": 145.03570518,
+          "unit": "V",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Motor mixto largo (modelo sin pérdidas mecánicas): U=180 V, R_a+R_s=0.35 Ω, P_eje=3000 W, R_d=36 Ω y n=1200 rpm. Calcula f.c.e.m. de la raíz operativa (V) sin redondear las raíces intermedias.",
+          "answer": 173.96427812,
+          "unit": "V",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-eta13",
+        "title": "Rendimiento real con raíz sin redondear",
+        "block": 4,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 106 (PDF, hoja 54) · problema 13"
+      },
+      "examples": [
+        {
+          "prompt": "Motor mixto largo (modelo sin pérdidas mecánicas): U=150 V, R_a+R_s=0.3 Ω, P_eje=2400 W, R_d=30 Ω y n=1000 rpm. Calcula rendimiento industrial (%) sin redondear las raíces intermedias.",
+          "answer": 74.254039046,
+          "unit": "%",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Motor mixto largo (modelo sin pérdidas mecánicas): U=180 V, R_a+R_s=0.35 Ω, P_eje=3000 W, R_d=36 Ω y n=1200 rpm. Calcula rendimiento industrial (%) sin redondear las raíces intermedias.",
+          "answer": 74.923474307,
+          "unit": "%",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-par13",
+        "title": "Par útil a partir de potencia y rpm",
+        "block": 4,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 106 (PDF, hoja 54) · problema 13"
+      },
+      "examples": [
+        {
+          "prompt": "Motor mixto largo (modelo sin pérdidas mecánicas): U=150 V, R_a+R_s=0.3 Ω, P_eje=2400 W, R_d=30 Ω y n=1000 rpm. Calcula par del motor (N·m) sin redondear las raíces intermedias.",
+          "answer": 22.918311805,
+          "unit": "N·m",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Motor mixto largo (modelo sin pérdidas mecánicas): U=180 V, R_a+R_s=0.35 Ω, P_eje=3000 W, R_d=36 Ω y n=1200 rpm. Calcula par del motor (N·m) sin redondear las raíces intermedias.",
+          "answer": 23.873241464,
+          "unit": "N·m",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-liq-10",
+        "title": "Líquidus a 10 % de A",
+        "block": 5,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 127 (PDF, hoja 64) · problema 4"
+      },
+      "examples": [
+        {
+          "prompt": "Según la tabla líquidus/sólidus del problema 4, para una aleación con 10 % de A, interpola la temperatura de líquidus (°C).",
+          "answer": 1185,
+          "unit": "°C",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Según la tabla líquidus/sólidus del problema 4, para una aleación con 13 % de A, interpola la temperatura de líquidus (°C).",
+          "answer": 1180.5,
+          "unit": "°C",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-sol-10",
+        "title": "Sólidus a 10 % de A",
+        "block": 5,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 127 (PDF, hoja 64) · problema 4"
+      },
+      "examples": [
+        {
+          "prompt": "Según la tabla líquidus/sólidus del problema 4, para una aleación con 10 % de A, interpola la temperatura de sólidus (°C).",
+          "answer": 1140,
+          "unit": "°C",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Según la tabla líquidus/sólidus del problema 4, para una aleación con 13 % de A, interpola la temperatura de sólidus (°C).",
+          "answer": 1122,
+          "unit": "°C",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-liq-30",
+        "title": "Líquidus a 30 % de A",
+        "block": 5,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 127 (PDF, hoja 64) · problema 4"
+      },
+      "examples": [
+        {
+          "prompt": "Según la tabla líquidus/sólidus del problema 4, para una aleación con 30 % de A, interpola la temperatura de líquidus (°C).",
+          "answer": 1142.5,
+          "unit": "°C",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Según la tabla líquidus/sólidus del problema 4, para una aleación con 33 % de A, interpola la temperatura de líquidus (°C).",
+          "answer": 1134.25,
+          "unit": "°C",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-sol-30",
+        "title": "Sólidus a 30 % de A",
+        "block": 5,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 127 (PDF, hoja 64) · problema 4"
+      },
+      "examples": [
+        {
+          "prompt": "Según la tabla líquidus/sólidus del problema 4, para una aleación con 30 % de A, interpola la temperatura de sólidus (°C).",
+          "answer": 1042.5,
+          "unit": "°C",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Según la tabla líquidus/sólidus del problema 4, para una aleación con 33 % de A, interpola la temperatura de sólidus (°C).",
+          "answer": 1031.25,
+          "unit": "°C",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-liq-50",
+        "title": "Líquidus a 50 % de A",
+        "block": 5,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 127 (PDF, hoja 64) · problema 4"
+      },
+      "examples": [
+        {
+          "prompt": "Según la tabla líquidus/sólidus del problema 4, para una aleación con 50 % de A, interpola la temperatura de líquidus (°C).",
+          "answer": 1080,
+          "unit": "°C",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Según la tabla líquidus/sólidus del problema 4, para una aleación con 53 % de A, interpola la temperatura de líquidus (°C).",
+          "answer": 1069.5,
+          "unit": "°C",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-sol-50",
+        "title": "Sólidus a 50 % de A",
+        "block": 5,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 127 (PDF, hoja 64) · problema 4"
+      },
+      "examples": [
+        {
+          "prompt": "Según la tabla líquidus/sólidus del problema 4, para una aleación con 50 % de A, interpola la temperatura de sólidus (°C).",
+          "answer": 970,
+          "unit": "°C",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Según la tabla líquidus/sólidus del problema 4, para una aleación con 53 % de A, interpola la temperatura de sólidus (°C).",
+          "answer": 959.5,
+          "unit": "°C",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-liq-70",
+        "title": "Líquidus a 70 % de A",
+        "block": 5,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 127 (PDF, hoja 64) · problema 4"
+      },
+      "examples": [
+        {
+          "prompt": "Según la tabla líquidus/sólidus del problema 4, para una aleación con 70 % de A, interpola la temperatura de líquidus (°C).",
+          "answer": 995,
+          "unit": "°C",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Según la tabla líquidus/sólidus del problema 4, para una aleación con 73 % de A, interpola la temperatura de líquidus (°C).",
+          "answer": 980,
+          "unit": "°C",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-sol-70",
+        "title": "Sólidus a 70 % de A",
+        "block": 5,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 127 (PDF, hoja 64) · problema 4"
+      },
+      "examples": [
+        {
+          "prompt": "Según la tabla líquidus/sólidus del problema 4, para una aleación con 70 % de A, interpola la temperatura de sólidus (°C).",
+          "answer": 907.5,
+          "unit": "°C",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Según la tabla líquidus/sólidus del problema 4, para una aleación con 73 % de A, interpola la temperatura de sólidus (°C).",
+          "answer": 899.25,
+          "unit": "°C",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-liq-90",
+        "title": "Líquidus a 90 % de A",
+        "block": 5,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 127 (PDF, hoja 64) · problema 4"
+      },
+      "examples": [
+        {
+          "prompt": "Según la tabla líquidus/sólidus del problema 4, para una aleación con 90 % de A, interpola la temperatura de líquidus (°C).",
+          "answer": 890,
+          "unit": "°C",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Según la tabla líquidus/sólidus del problema 4, para una aleación con 93 % de A, interpola la temperatura de líquidus (°C).",
+          "answer": 873.5,
+          "unit": "°C",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-sol-90",
+        "title": "Sólidus a 90 % de A",
+        "block": 5,
+        "collection": "repositorio",
+        "level": "Básico",
+        "sourcePage": "Volumen I · p. 127 (PDF, hoja 64) · problema 4"
+      },
+      "examples": [
+        {
+          "prompt": "Según la tabla líquidus/sólidus del problema 4, para una aleación con 90 % de A, interpola la temperatura de sólidus (°C).",
+          "answer": 857.5,
+          "unit": "°C",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Según la tabla líquidus/sólidus del problema 4, para una aleación con 93 % de A, interpola la temperatura de sólidus (°C).",
+          "answer": 850.75,
+          "unit": "°C",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-cem20",
+        "title": "Cementita proeutectoide del acero 1,20 % C",
+        "block": 5,
+        "collection": "repositorio",
+        "level": "Avanzado",
+        "sourcePage": "Volumen I · p. 163 (PDF, hoja 82) · problema 20"
+      },
+      "examples": [
+        {
+          "prompt": "Acero hipereutectoide C₀=1.2 % C. Utiliza C_e=0.77 %, C_α=0.02 %, C_Fe₃C=6.67 %. Calcula la fracción en masa de cementita proeutectoide (%).",
+          "answer": 7.2881355932,
+          "unit": "%",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Acero hipereutectoide C₀=1 % C. Utiliza C_e=0.77 %, C_α=0.02 %, C_Fe₃C=6.67 %. Calcula la fracción en masa de cementita proeutectoide (%).",
+          "answer": 3.8983050847,
+          "unit": "%",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-aus20",
+        "title": "Austenita antes del eutectoide: 1,20 % C",
+        "block": 5,
+        "collection": "repositorio",
+        "level": "Avanzado",
+        "sourcePage": "Volumen I · p. 163 (PDF, hoja 82) · problema 20"
+      },
+      "examples": [
+        {
+          "prompt": "Acero hipereutectoide C₀=1.2 % C. Utiliza C_e=0.77 %, C_α=0.02 %, C_Fe₃C=6.67 %. Calcula la fracción en masa de austenita justo antes de la reacción eutectoide (%).",
+          "answer": 92.711864407,
+          "unit": "%",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Acero hipereutectoide C₀=1 % C. Utiliza C_e=0.77 %, C_α=0.02 %, C_Fe₃C=6.67 %. Calcula la fracción en masa de austenita justo antes de la reacción eutectoide (%).",
+          "answer": 96.101694915,
+          "unit": "%",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-cemtotal20",
+        "title": "Cementita total del acero 1,20 % C",
+        "block": 5,
+        "collection": "repositorio",
+        "level": "Avanzado",
+        "sourcePage": "Volumen I · p. 164 (PDF, hoja 83) · problema 20"
+      },
+      "examples": [
+        {
+          "prompt": "Acero hipereutectoide C₀=1.2 % C. Utiliza C_e=0.77 %, C_α=0.02 %, C_Fe₃C=6.67 %. Calcula la fracción en masa de cementita total justo bajo 727 °C (%).",
+          "answer": 17.744360902,
+          "unit": "%",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Acero hipereutectoide C₀=1 % C. Utiliza C_e=0.77 %, C_α=0.02 %, C_Fe₃C=6.67 %. Calcula la fracción en masa de cementita total justo bajo 727 °C (%).",
+          "answer": 14.736842105,
+          "unit": "%",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-ferrita20",
+        "title": "Ferrita total del acero 1,20 % C",
+        "block": 5,
+        "collection": "repositorio",
+        "level": "Avanzado",
+        "sourcePage": "Volumen I · p. 164 (PDF, hoja 83) · problema 20"
+      },
+      "examples": [
+        {
+          "prompt": "Acero hipereutectoide C₀=1.2 % C. Utiliza C_e=0.77 %, C_α=0.02 %, C_Fe₃C=6.67 %. Calcula la fracción en masa de ferrita total justo bajo 727 °C (%).",
+          "answer": 82.255639098,
+          "unit": "%",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Acero hipereutectoide C₀=1 % C. Utiliza C_e=0.77 %, C_α=0.02 %, C_Fe₃C=6.67 %. Calcula la fracción en masa de ferrita total justo bajo 727 °C (%).",
+          "answer": 85.263157895,
+          "unit": "%",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-cemeut20",
+        "title": "Cementita eutectoide del acero 1,20 % C",
+        "block": 5,
+        "collection": "repositorio",
+        "level": "Avanzado",
+        "sourcePage": "Volumen I · p. 164 (PDF, hoja 83) · problema 20"
+      },
+      "examples": [
+        {
+          "prompt": "Acero hipereutectoide C₀=1.2 % C. Utiliza C_e=0.77 %, C_α=0.02 %, C_Fe₃C=6.67 %. Calcula la fracción en masa de cementita eutectoide (%).",
+          "answer": 10.456225309,
+          "unit": "%",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Acero hipereutectoide C₀=1 % C. Utiliza C_e=0.77 %, C_α=0.02 %, C_Fe₃C=6.67 %. Calcula la fracción en masa de cementita eutectoide (%).",
+          "answer": 10.838537021,
+          "unit": "%",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-perlita20",
+        "title": "Perlita del acero 1,20 % C",
+        "block": 5,
+        "collection": "repositorio",
+        "level": "Avanzado",
+        "sourcePage": "Volumen I · p. 164 (PDF, hoja 83) · problema 20"
+      },
+      "examples": [
+        {
+          "prompt": "Acero hipereutectoide C₀=1.2 % C. Utiliza C_e=0.77 %, C_α=0.02 %, C_Fe₃C=6.67 %. Calcula la fracción en masa de perlita como microconstituyente (%).",
+          "answer": 92.711864407,
+          "unit": "%",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Acero hipereutectoide C₀=1 % C. Utiliza C_e=0.77 %, C_α=0.02 %, C_Fe₃C=6.67 %. Calcula la fracción en masa de perlita como microconstituyente (%).",
+          "answer": 96.101694915,
+          "unit": "%",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-cem21",
+        "title": "Cementita eutéctica de la fundición 4,30 % C",
+        "block": 5,
+        "collection": "repositorio",
+        "level": "Avanzado",
+        "sourcePage": "Volumen I · p. 165 (PDF, hoja 83) · problema 21"
+      },
+      "examples": [
+        {
+          "prompt": "Fundición blanca EUTÉCTICA de C₀=4,30 % C con C_γ,eut=2,11 %, C_γ,727=0,77 %, C_α=0,02 % y C_Fe₃C=6,67 %. Sobre una base de 100 g, calcula el porcentaje en masa de cementita eutéctica debajo de 1148 °C (%).",
+          "answer": 48.026315789,
+          "unit": "%",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Fundición blanca EUTÉCTICA de C₀=4,30 % C con C_γ,eut=2,11 %, C_γ,727=0,77 %, C_α=0,02 % y C_Fe₃C=6,67 %. Sobre una base de 200 g, calcula la masa en gramos de cementita eutéctica debajo de 1148 °C (g).",
+          "answer": 96.052631579,
+          "unit": "g",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-aus21",
+        "title": "Austenita de la fundición justo bajo el eutéctico",
+        "block": 5,
+        "collection": "repositorio",
+        "level": "Avanzado",
+        "sourcePage": "Volumen I · p. 165 (PDF, hoja 83) · problema 21"
+      },
+      "examples": [
+        {
+          "prompt": "Fundición blanca EUTÉCTICA de C₀=4,30 % C con C_γ,eut=2,11 %, C_γ,727=0,77 %, C_α=0,02 % y C_Fe₃C=6,67 %. Sobre una base de 100 g, calcula el porcentaje en masa de austenita debajo de 1148 °C (%).",
+          "answer": 51.973684211,
+          "unit": "%",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Fundición blanca EUTÉCTICA de C₀=4,30 % C con C_γ,eut=2,11 %, C_γ,727=0,77 %, C_α=0,02 % y C_Fe₃C=6,67 %. Sobre una base de 200 g, calcula la masa en gramos de austenita debajo de 1148 °C (g).",
+          "answer": 103.94736842,
+          "unit": "g",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-cem2-21",
+        "title": "Cementita total encima del eutectoide",
+        "block": 5,
+        "collection": "repositorio",
+        "level": "Avanzado",
+        "sourcePage": "Volumen I · p. 166 (PDF, hoja 84) · problema 21"
+      },
+      "examples": [
+        {
+          "prompt": "Fundición blanca EUTÉCTICA de C₀=4,30 % C con C_γ,eut=2,11 %, C_γ,727=0,77 %, C_α=0,02 % y C_Fe₃C=6,67 %. Sobre una base de 100 g, calcula el porcentaje en masa de cementita total sobre 727 °C (%).",
+          "answer": 59.830508475,
+          "unit": "%",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Fundición blanca EUTÉCTICA de C₀=4,30 % C con C_γ,eut=2,11 %, C_γ,727=0,77 %, C_α=0,02 % y C_Fe₃C=6,67 %. Sobre una base de 200 g, calcula la masa en gramos de cementita total sobre 727 °C (g).",
+          "answer": 119.66101695,
+          "unit": "g",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-pro21",
+        "title": "Cementita proeutectoide de la fundición",
+        "block": 5,
+        "collection": "repositorio",
+        "level": "Avanzado",
+        "sourcePage": "Volumen I · p. 166 (PDF, hoja 84) · problema 21"
+      },
+      "examples": [
+        {
+          "prompt": "Fundición blanca EUTÉCTICA de C₀=4,30 % C con C_γ,eut=2,11 %, C_γ,727=0,77 %, C_α=0,02 % y C_Fe₃C=6,67 %. Sobre una base de 100 g, calcula el porcentaje en masa de cementita proeutectoide sobre 727 °C (%).",
+          "answer": 11.804192685,
+          "unit": "%",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Fundición blanca EUTÉCTICA de C₀=4,30 % C con C_γ,eut=2,11 %, C_γ,727=0,77 %, C_α=0,02 % y C_Fe₃C=6,67 %. Sobre una base de 200 g, calcula la masa en gramos de cementita proeutectoide sobre 727 °C (g).",
+          "answer": 23.60838537,
+          "unit": "g",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-ferrita21",
+        "title": "Ferrita total bajo el eutectoide",
+        "block": 5,
+        "collection": "repositorio",
+        "level": "Avanzado",
+        "sourcePage": "Volumen I · p. 167 (PDF, hoja 84) · problema 21"
+      },
+      "examples": [
+        {
+          "prompt": "Fundición blanca EUTÉCTICA de C₀=4,30 % C con C_γ,eut=2,11 %, C_γ,727=0,77 %, C_α=0,02 % y C_Fe₃C=6,67 %. Sobre una base de 100 g, calcula el porcentaje en masa de ferrita total bajo 727 °C (%).",
+          "answer": 35.639097744,
+          "unit": "%",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Fundición blanca EUTÉCTICA de C₀=4,30 % C con C_γ,eut=2,11 %, C_γ,727=0,77 %, C_α=0,02 % y C_Fe₃C=6,67 %. Sobre una base de 200 g, calcula la masa en gramos de ferrita total bajo 727 °C (g).",
+          "answer": 71.278195489,
+          "unit": "g",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-tiempo-inicio",
+        "title": "Tiempo de inicio en TTT experimental",
+        "block": 6,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 172 (PDF, hoja 87) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Curva TTT tabulada del problema 2: a 600 °C se observa inicio a 1.58 s y final a 8.91 s. Calcula tiempo de inicio (s).",
+          "answer": 1.58,
+          "unit": "s",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Curva TTT tabulada del problema 2: a 560 °C se observa inicio a 0.63 s y final a 6.31 s. Calcula tiempo de inicio (s).",
+          "answer": 0.63,
+          "unit": "s",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-tiempo-fin",
+        "title": "Tiempo de finalización en TTT experimental",
+        "block": 6,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 172 (PDF, hoja 87) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Curva TTT tabulada del problema 2: a 600 °C se observa inicio a 1.58 s y final a 8.91 s. Calcula tiempo de finalización (s).",
+          "answer": 8.91,
+          "unit": "s",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Curva TTT tabulada del problema 2: a 560 °C se observa inicio a 0.63 s y final a 6.31 s. Calcula tiempo de finalización (s).",
+          "answer": 6.31,
+          "unit": "s",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-dura",
+        "title": "Duración total de transformación isotérmica",
+        "block": 6,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 173 (PDF, hoja 87) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Curva TTT tabulada del problema 2: a 600 °C se observa inicio a 1.58 s y final a 8.91 s. Calcula intervalo entre inicio y fin (s).",
+          "answer": 7.33,
+          "unit": "s",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Curva TTT tabulada del problema 2: a 560 °C se observa inicio a 0.63 s y final a 6.31 s. Calcula intervalo entre inicio y fin (s).",
+          "answer": 5.68,
+          "unit": "s",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-log-inicio",
+        "title": "Coordenada logarítmica del inicio TTT",
+        "block": 6,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 173 (PDF, hoja 87) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Curva TTT tabulada del problema 2: a 600 °C se observa inicio a 1.58 s y final a 8.91 s. Calcula logaritmo del tiempo de inicio (log₁₀(s)).",
+          "answer": 0.19865708695,
+          "unit": "log₁₀(s)",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Curva TTT tabulada del problema 2: a 560 °C se observa inicio a 0.63 s y final a 6.31 s. Calcula logaritmo del tiempo de inicio (log₁₀(s)).",
+          "answer": -0.20065945055,
+          "unit": "log₁₀(s)",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-log-fin",
+        "title": "Coordenada logarítmica del final TTT",
+        "block": 6,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 173 (PDF, hoja 87) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Curva TTT tabulada del problema 2: a 600 °C se observa inicio a 1.58 s y final a 8.91 s. Calcula logaritmo del tiempo de fin (log₁₀(s)).",
+          "answer": 0.94987770404,
+          "unit": "log₁₀(s)",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Curva TTT tabulada del problema 2: a 560 °C se observa inicio a 0.63 s y final a 6.31 s. Calcula logaritmo del tiempo de fin (log₁₀(s)).",
+          "answer": 0.80002935924,
+          "unit": "log₁₀(s)",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-situacion",
+        "title": "Posición de permanencia en diagrama TTT",
+        "block": 6,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 172 (PDF, hoja 87) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "En el TTT tabulado del problema 2: T=600 °C, inicio=1.58 s y final=8.91 s. Si la permanencia es t=3 s, responde ANTES, ENTRE o DESPUÉS del intervalo de transformación.",
+          "answer": "ENTRE",
+          "unit": "estado",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "En el TTT tabulado del problema 2: T=560 °C, inicio=0.63 s y final=6.31 s. Si la permanencia es t=0.315 s, responde ANTES, ENTRE o DESPUÉS del intervalo de transformación.",
+          "answer": "ANTES",
+          "unit": "estado",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-d-familia",
+        "title": "Constituyente típico según isoterma del libro",
+        "block": 6,
+        "collection": "repositorio",
+        "level": "Intermedio",
+        "sourcePage": "Volumen I · p. 171 (PDF, hoja 86) · problema 1"
+      },
+      "examples": [
+        {
+          "prompt": "Acero eutectoide austenizado: se enfría rápidamente hasta 600 °C, se mantiene hasta finalizar una transformación isotérmica y luego se enfría a temperatura ambiente. Según el esquema cualitativo del libro, ¿predomina PERLITA o BAINITA?",
+          "answer": "PERLITA",
+          "unit": "constituyente",
+          "sourceType": "ADAPTADO"
+        },
+        {
+          "prompt": "Acero eutectoide austenizado: se enfría rápidamente hasta 700 °C, se mantiene hasta finalizar una transformación isotérmica y luego se enfría a temperatura ambiente. Según el esquema cualitativo del libro, ¿predomina PERLITA o BAINITA?",
+          "answer": "PERLITA",
+          "unit": "constituyente",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b7-ratio",
+        "title": "Relación de transmisión por correa",
+        "block": 7,
+        "level": "Básico",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 17 (PDF, hoja 9) · problema 3"
+      },
+      "examples": [
+        {
+          "prompt": "Transmisión con polea motriz D₁=10 cm, conducida D₂=30 cm, n₁=3000 rpm, M₁=500 N·m y rendimiento η=0.9. Calcula relación de transmisión i=n₁/n₂ (adimensional).",
+          "answer": 3,
+          "unit": "adimensional",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Transmisión con polea motriz D₁=12 cm, conducida D₂=36 cm, n₁=1800 rpm, M₁=300 N·m y rendimiento η=0.85. Calcula relación de transmisión i=n₁/n₂ (adimensional).",
+          "answer": 3,
+          "unit": "adimensional",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b7-rpm",
+        "title": "Velocidad de salida de poleas",
+        "block": 7,
+        "level": "Básico",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 17 (PDF, hoja 9) · problema 3"
+      },
+      "examples": [
+        {
+          "prompt": "Transmisión con polea motriz D₁=10 cm, conducida D₂=30 cm, n₁=3000 rpm, M₁=500 N·m y rendimiento η=0.9. Calcula velocidad de salida n₂ (rpm).",
+          "answer": 1000,
+          "unit": "rpm",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Transmisión con polea motriz D₁=12 cm, conducida D₂=36 cm, n₁=1800 rpm, M₁=300 N·m y rendimiento η=0.85. Calcula velocidad de salida n₂ (rpm).",
+          "answer": 600,
+          "unit": "rpm",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b7-torque",
+        "title": "Par de salida con rendimiento",
+        "block": 7,
+        "level": "Intermedio",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 17 (PDF, hoja 9) · problema 3"
+      },
+      "examples": [
+        {
+          "prompt": "Transmisión con polea motriz D₁=10 cm, conducida D₂=30 cm, n₁=3000 rpm, M₁=500 N·m y rendimiento η=0.9. Calcula par de salida M₂ (N·m).",
+          "answer": 1350,
+          "unit": "N·m",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Transmisión con polea motriz D₁=12 cm, conducida D₂=36 cm, n₁=1800 rpm, M₁=300 N·m y rendimiento η=0.85. Calcula par de salida M₂ (N·m).",
+          "answer": 765,
+          "unit": "N·m",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b7-power-in",
+        "title": "Potencia mecánica de entrada",
+        "block": 7,
+        "level": "Intermedio",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 17 (PDF, hoja 9) · problema 3"
+      },
+      "examples": [
+        {
+          "prompt": "Transmisión con polea motriz D₁=10 cm, conducida D₂=30 cm, n₁=3000 rpm, M₁=500 N·m y rendimiento η=0.9. Calcula potencia de entrada P₁ (W).",
+          "answer": 157079.632679,
+          "unit": "W",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Transmisión con polea motriz D₁=12 cm, conducida D₂=36 cm, n₁=1800 rpm, M₁=300 N·m y rendimiento η=0.85. Calcula potencia de entrada P₁ (W).",
+          "answer": 56548.6677646,
+          "unit": "W",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b7-power-out",
+        "title": "Potencia mecánica útil de salida",
+        "block": 7,
+        "level": "Intermedio",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 17 (PDF, hoja 9) · problema 3"
+      },
+      "examples": [
+        {
+          "prompt": "Transmisión con polea motriz D₁=10 cm, conducida D₂=30 cm, n₁=3000 rpm, M₁=500 N·m y rendimiento η=0.9. Calcula potencia útil de salida P₂ (W).",
+          "answer": 141371.669412,
+          "unit": "W",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Transmisión con polea motriz D₁=12 cm, conducida D₂=36 cm, n₁=1800 rpm, M₁=300 N·m y rendimiento η=0.85. Calcula potencia útil de salida P₂ (W).",
+          "answer": 48066.3675999,
+          "unit": "W",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b7-output-1500",
+        "title": "Diámetro para la velocidad de salida solicitada",
+        "block": 7,
+        "level": "Intermedio",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 18 (PDF, hoja 10) · problema 3"
+      },
+      "examples": [
+        {
+          "prompt": "Transmisión con polea motriz D₁=10 cm, conducida D₂=30 cm, n₁=3000 rpm, M₁=500 N·m y rendimiento η=0.9. Calcula NUEVO diámetro de la polea MOTRIZ necesario para n₂=1500 rpm, manteniendo D₂ (cm).",
+          "answer": 15,
+          "unit": "cm",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Transmisión con polea motriz D₁=12 cm, conducida D₂=36 cm, n₁=1800 rpm, M₁=300 N·m y rendimiento η=0.85. Calcula NUEVO diámetro de la polea MOTRIZ necesario para n₂=900 rpm, manteniendo D₂ (cm).",
+          "answer": 18,
+          "unit": "cm",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b7-output-675",
+        "title": "Diámetro para alcanzar el par solicitado",
+        "block": 7,
+        "level": "Intermedio",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 18 (PDF, hoja 10) · problema 3"
+      },
+      "examples": [
+        {
+          "prompt": "Transmisión con polea motriz D₁=10 cm, conducida D₂=30 cm, n₁=3000 rpm, M₁=500 N·m y rendimiento η=0.9. Calcula diámetro conducido requerido para M₂=675 N·m (cm).",
+          "answer": 15,
+          "unit": "cm",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Transmisión con polea motriz D₁=12 cm, conducida D₂=36 cm, n₁=1800 rpm, M₁=300 N·m y rendimiento η=0.85. Calcula diámetro conducido requerido para M₂=382,5 N·m (cm).",
+          "answer": 18,
+          "unit": "cm",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b7-planet-carrier",
+        "title": "Planetario: corona motriz y porta-satélites",
+        "block": 7,
+        "level": "Avanzado",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 35 (PDF, hoja 18) · problema 17"
+      },
+      "examples": [
+        {
+          "prompt": "Corona 42 dientes, solar fijo 21 dientes, 12 dientes en cada satélite. La corona gira a 4000 rpm. ¿Cuánto gira el porta-satélites?",
+          "answer": 2666.66666667,
+          "unit": "rpm",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Corona 45 dientes, solar fijo 21 dientes, 12 dientes en cada satélite. La corona gira a 3600 rpm. ¿Cuánto gira el porta-satélites?",
+          "answer": 2454.54545455,
+          "unit": "rpm",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b7-planet-ratio",
+        "title": "Planetario: relación corona a porta-satélites",
+        "block": 7,
+        "level": "Avanzado",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 35 (PDF, hoja 18) · problema 17"
+      },
+      "examples": [
+        {
+          "prompt": "Corona 42 dientes, solar fijo 21 dientes, 12 dientes en cada satélite. La corona es el eje de entrada. Calcula i=n_entrada/n_salida.",
+          "answer": 1.5,
+          "unit": "adimensional",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Corona 45 dientes, solar fijo 21 dientes, 12 dientes en cada satélite. La corona es el eje de entrada. Calcula i=n_entrada/n_salida.",
+          "answer": 1.46666666667,
+          "unit": "adimensional",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b7-planet-ring",
+        "title": "Planetario: porta-satélites motriz y corona",
+        "block": 7,
+        "level": "Avanzado",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 35 (PDF, hoja 18) · problema 17"
+      },
+      "examples": [
+        {
+          "prompt": "Corona 42 dientes, solar fijo 21 dientes, 12 dientes en cada satélite. El porta-satélites gira a 4000 rpm. ¿Cuánto gira la corona?",
+          "answer": 6000,
+          "unit": "rpm",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Corona 45 dientes, solar fijo 21 dientes, 12 dientes en cada satélite. El porta-satélites gira a 3600 rpm. ¿Cuánto gira la corona?",
+          "answer": 5280,
+          "unit": "rpm",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b7-planet-geometry",
+        "title": "Planetario: dientes de corona coaxial estándar",
+        "block": 7,
+        "level": "Avanzado",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 35 (PDF, hoja 18) · problema 17"
+      },
+      "examples": [
+        {
+          "prompt": "Corona 42 dientes, solar fijo 21 dientes, 12 dientes en cada satélite. ¿Cuántos dientes necesitaría la corona para la geometría coaxial estándar, si se conservan solar y satélites?",
+          "answer": 45,
+          "unit": "dientes",
+          "sourceType": "ADAPTADO"
+        },
+        {
+          "prompt": "Corona 45 dientes, solar fijo 21 dientes, 12 dientes en cada satélite. ¿Cuántos dientes necesitaría la corona para la geometría coaxial estándar, si se conservan solar y satélites?",
+          "answer": 45,
+          "unit": "dientes",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b8-single-force-ideal",
+        "title": "Cilindro simple: fuerza ideal neta",
+        "block": 8,
+        "level": "Básico",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 61 (PDF, hoja 31) · problema 1"
+      },
+      "examples": [
+        {
+          "prompt": "Cilindro de simple efecto. Diámetro del émbolo 30 mm y muelle opuesto de 50 N, carrera 50 mm, 8 bar MANOMÉTRICOS, 8 ciclos/min y rendimiento mecánico 85 %. Calcula fuerza neta ideal de avance (N).",
+          "answer": 515.486677646,
+          "unit": "N",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Cilindro de simple efecto. Diámetro del émbolo 40 mm y muelle opuesto de 60 N, carrera 60 mm, 7 bar MANOMÉTRICOS, 6 ciclos/min y rendimiento mecánico 80 %. Calcula fuerza neta ideal de avance (N).",
+          "answer": 819.645943005,
+          "unit": "N",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b8-single-force-real",
+        "title": "Cilindro simple: fuerza útil real",
+        "block": 8,
+        "level": "Intermedio",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 61 (PDF, hoja 31) · problema 1"
+      },
+      "examples": [
+        {
+          "prompt": "Cilindro de simple efecto. Diámetro del émbolo 30 mm y muelle opuesto de 50 N, carrera 50 mm, 8 bar MANOMÉTRICOS, 8 ciclos/min y rendimiento mecánico 85 %. Calcula fuerza útil real de avance (N).",
+          "answer": 438.163675999,
+          "unit": "N",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Cilindro de simple efecto. Diámetro del émbolo 40 mm y muelle opuesto de 60 N, carrera 60 mm, 7 bar MANOMÉTRICOS, 6 ciclos/min y rendimiento mecánico 80 %. Calcula fuerza útil real de avance (N).",
+          "answer": 655.716754404,
+          "unit": "N",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b8-single-volume",
+        "title": "Cilindro simple: volumen por maniobra",
+        "block": 8,
+        "level": "Básico",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 61 (PDF, hoja 31) · problema 1"
+      },
+      "examples": [
+        {
+          "prompt": "Cilindro de simple efecto. Diámetro del émbolo 30 mm y muelle opuesto de 50 N, carrera 50 mm, 8 bar MANOMÉTRICOS, 8 ciclos/min y rendimiento mecánico 85 %. Calcula volumen comprimido por carrera (litros) (L).",
+          "answer": 0.0353429173529,
+          "unit": "L",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Cilindro de simple efecto. Diámetro del émbolo 40 mm y muelle opuesto de 60 N, carrera 60 mm, 7 bar MANOMÉTRICOS, 6 ciclos/min y rendimiento mecánico 80 %. Calcula volumen comprimido por carrera (litros) (L).",
+          "answer": 0.0753982236862,
+          "unit": "L",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b8-single-flow",
+        "title": "Cilindro simple: caudal comprimido",
+        "block": 8,
+        "level": "Intermedio",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 61 (PDF, hoja 31) · problema 1"
+      },
+      "examples": [
+        {
+          "prompt": "Cilindro de simple efecto. Diámetro del émbolo 30 mm y muelle opuesto de 50 N, carrera 50 mm, 8 bar MANOMÉTRICOS, 8 ciclos/min y rendimiento mecánico 85 %. Calcula consumo volumétrico a presión de trabajo (L/min).",
+          "answer": 0.282743338823,
+          "unit": "L/min",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Cilindro de simple efecto. Diámetro del émbolo 40 mm y muelle opuesto de 60 N, carrera 60 mm, 7 bar MANOMÉTRICOS, 6 ciclos/min y rendimiento mecánico 80 %. Calcula consumo volumétrico a presión de trabajo (L/min).",
+          "answer": 0.452389342117,
+          "unit": "L/min",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b8-single-normal",
+        "title": "Cilindro simple: consumo a presión normal",
+        "block": 8,
+        "level": "Avanzado",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 61 (PDF, hoja 31) · problema 1"
+      },
+      "examples": [
+        {
+          "prompt": "Cilindro de simple efecto. Diámetro del émbolo 30 mm y muelle opuesto de 50 N, carrera 50 mm, 8 bar MANOMÉTRICOS, 8 ciclos/min y rendimiento mecánico 85 %. Calcula consumo volumétrico referido a 1 bar absoluto (L/min).",
+          "answer": 2.54469004941,
+          "unit": "L/min",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Cilindro de simple efecto. Diámetro del émbolo 40 mm y muelle opuesto de 60 N, carrera 60 mm, 7 bar MANOMÉTRICOS, 6 ciclos/min y rendimiento mecánico 80 %. Calcula consumo volumétrico referido a 1 bar absoluto (L/min).",
+          "answer": 3.61911473694,
+          "unit": "L/min",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b8-single-power",
+        "title": "Cilindro simple: potencia útil media",
+        "block": 8,
+        "level": "Intermedio",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 61 (PDF, hoja 31) · problema 1"
+      },
+      "examples": [
+        {
+          "prompt": "Cilindro de simple efecto. Diámetro del émbolo 30 mm y muelle opuesto de 50 N, carrera 50 mm, 8 bar MANOMÉTRICOS, 8 ciclos/min y rendimiento mecánico 85 %. Calcula potencia media η·p·Q según el libro (NO es potencia neta tras descontar muelle) (W).",
+          "answer": 3.20442450666,
+          "unit": "W",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Cilindro de simple efecto. Diámetro del émbolo 40 mm y muelle opuesto de 60 N, carrera 60 mm, 7 bar MANOMÉTRICOS, 6 ciclos/min y rendimiento mecánico 80 %. Calcula potencia media η·p·Q según el libro (NO es potencia neta tras descontar muelle) (W).",
+          "answer": 4.22230052642,
+          "unit": "W",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b8-double-advance",
+        "title": "Cilindro doble: fuerza de avance",
+        "block": 8,
+        "level": "Básico",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 62 (PDF, hoja 32) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Cilindro de doble efecto. Diámetro del émbolo 30 mm, vástago 10 mm, carrera 50 mm, 8 bar MANOMÉTRICOS, 8 ciclos/min y rendimiento mecánico 85 %. Calcula fuerza ideal de avance (N).",
+          "answer": 565.486677646,
+          "unit": "N",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Cilindro de doble efecto. Diámetro del émbolo 40 mm, vástago 12 mm, carrera 60 mm, 7 bar MANOMÉTRICOS, 6 ciclos/min y rendimiento mecánico 80 %. Calcula fuerza ideal de avance (N).",
+          "answer": 879.645943005,
+          "unit": "N",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b8-double-return",
+        "title": "Cilindro doble: fuerza de retroceso",
+        "block": 8,
+        "level": "Básico",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 62 (PDF, hoja 32) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Cilindro de doble efecto. Diámetro del émbolo 30 mm, vástago 10 mm, carrera 50 mm, 8 bar MANOMÉTRICOS, 8 ciclos/min y rendimiento mecánico 85 %. Calcula fuerza ideal de retroceso (N).",
+          "answer": 502.654824574,
+          "unit": "N",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Cilindro de doble efecto. Diámetro del émbolo 40 mm, vástago 12 mm, carrera 60 mm, 7 bar MANOMÉTRICOS, 6 ciclos/min y rendimiento mecánico 80 %. Calcula fuerza ideal de retroceso (N).",
+          "answer": 800.477808135,
+          "unit": "N",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b8-double-force-real",
+        "title": "Cilindro doble: fuerza real de retroceso",
+        "block": 8,
+        "level": "Intermedio",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 62 (PDF, hoja 32) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Cilindro de doble efecto. Diámetro del émbolo 30 mm, vástago 10 mm, carrera 50 mm, 8 bar MANOMÉTRICOS, 8 ciclos/min y rendimiento mecánico 85 %. Calcula fuerza real de retroceso (N).",
+          "answer": 427.256600888,
+          "unit": "N",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Cilindro de doble efecto. Diámetro del émbolo 40 mm, vástago 12 mm, carrera 60 mm, 7 bar MANOMÉTRICOS, 6 ciclos/min y rendimiento mecánico 80 %. Calcula fuerza real de retroceso (N).",
+          "answer": 640.382246508,
+          "unit": "N",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b8-double-volume",
+        "title": "Cilindro doble: volumen de ciclo completo",
+        "block": 8,
+        "level": "Intermedio",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 62 (PDF, hoja 32) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Cilindro de doble efecto. Diámetro del émbolo 30 mm, vástago 10 mm, carrera 50 mm, 8 bar MANOMÉTRICOS, 8 ciclos/min y rendimiento mecánico 85 %. Calcula volumen comprimido para el ciclo completo (L).",
+          "answer": 0.0667588438888,
+          "unit": "L",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Cilindro de doble efecto. Diámetro del émbolo 40 mm, vástago 12 mm, carrera 60 mm, 7 bar MANOMÉTRICOS, 6 ciclos/min y rendimiento mecánico 80 %. Calcula volumen comprimido para el ciclo completo (L).",
+          "answer": 0.144010607241,
+          "unit": "L",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b8-double-flow",
+        "title": "Cilindro doble: consumo de aire comprimido",
+        "block": 8,
+        "level": "Intermedio",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 62 (PDF, hoja 32) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Cilindro de doble efecto. Diámetro del émbolo 30 mm, vástago 10 mm, carrera 50 mm, 8 bar MANOMÉTRICOS, 8 ciclos/min y rendimiento mecánico 85 %. Calcula caudal medio de aire comprimido (L/min).",
+          "answer": 0.53407075111,
+          "unit": "L/min",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Cilindro de doble efecto. Diámetro del émbolo 40 mm, vástago 12 mm, carrera 60 mm, 7 bar MANOMÉTRICOS, 6 ciclos/min y rendimiento mecánico 80 %. Calcula caudal medio de aire comprimido (L/min).",
+          "answer": 0.864063643443,
+          "unit": "L/min",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b8-double-normal",
+        "title": "Cilindro doble: consumo a condiciones normales",
+        "block": 8,
+        "level": "Avanzado",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 62 (PDF, hoja 32) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Cilindro de doble efecto. Diámetro del émbolo 30 mm, vástago 10 mm, carrera 50 mm, 8 bar MANOMÉTRICOS, 8 ciclos/min y rendimiento mecánico 85 %. Calcula consumo equivalente referido a 1 bar absoluto (L/min).",
+          "answer": 4.80663675999,
+          "unit": "L/min",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Cilindro de doble efecto. Diámetro del émbolo 40 mm, vástago 12 mm, carrera 60 mm, 7 bar MANOMÉTRICOS, 6 ciclos/min y rendimiento mecánico 80 %. Calcula consumo equivalente referido a 1 bar absoluto (L/min).",
+          "answer": 6.91250914755,
+          "unit": "L/min",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b9-area",
+        "title": "Ensayo: sección inicial de una probeta",
+        "block": 9,
+        "level": "Básico",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 95 (PDF, hoja 48) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Barra de longitud inicial 300 mm, diámetro 45 mm, E=207000 MPa, carga F=111330 N, límite proporcional 89 MPa y elástico 130 MPa. Calcula sección inicial A₀ (mm²).",
+          "answer": 1590.43128088,
+          "unit": "mm²",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Barra de longitud inicial 250 mm, diámetro 30 mm, E=200000 MPa, carga F=60000 N, límite proporcional 100 MPa y elástico 160 MPa. Calcula sección inicial A₀ (mm²).",
+          "answer": 706.858347058,
+          "unit": "mm²",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b9-stress",
+        "title": "Ensayo: tensión normal por fuerza aplicada",
+        "block": 9,
+        "level": "Básico",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 95 (PDF, hoja 48) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Barra de longitud inicial 300 mm, diámetro 45 mm, E=207000 MPa, carga F=111330 N, límite proporcional 89 MPa y elástico 130 MPa. Calcula tensión normal σ (MPa).",
+          "answer": 69.9998807483,
+          "unit": "MPa",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Barra de longitud inicial 250 mm, diámetro 30 mm, E=200000 MPa, carga F=60000 N, límite proporcional 100 MPa y elástico 160 MPa. Calcula tensión normal σ (MPa).",
+          "answer": 84.8826363157,
+          "unit": "MPa",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b9-strain",
+        "title": "Ensayo: deformación unitaria elástica",
+        "block": 9,
+        "level": "Intermedio",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 95 (PDF, hoja 48) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Barra de longitud inicial 300 mm, diámetro 45 mm, E=207000 MPa, carga F=111330 N, límite proporcional 89 MPa y elástico 130 MPa. Calcula deformación unitaria ε en zona proporcional (adimensional).",
+          "answer": 0.000338163675113,
+          "unit": "adimensional",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Barra de longitud inicial 250 mm, diámetro 30 mm, E=200000 MPa, carga F=60000 N, límite proporcional 100 MPa y elástico 160 MPa. Calcula deformación unitaria ε en zona proporcional (adimensional).",
+          "answer": 0.000424413181578,
+          "unit": "adimensional",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b9-elongation",
+        "title": "Ensayo: alargamiento de una barra",
+        "block": 9,
+        "level": "Intermedio",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 95 (PDF, hoja 48) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Barra de longitud inicial 300 mm, diámetro 45 mm, E=207000 MPa, carga F=111330 N, límite proporcional 89 MPa y elástico 130 MPa. Calcula alargamiento elástico ΔL (mm).",
+          "answer": 0.101449102534,
+          "unit": "mm",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Barra de longitud inicial 250 mm, diámetro 30 mm, E=200000 MPa, carga F=60000 N, límite proporcional 100 MPa y elástico 160 MPa. Calcula alargamiento elástico ΔL (mm).",
+          "answer": 0.106103295395,
+          "unit": "mm",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b9-length",
+        "title": "Ensayo: longitud de barra cargada",
+        "block": 9,
+        "level": "Intermedio",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 95 (PDF, hoja 48) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Barra de longitud inicial 300 mm, diámetro 45 mm, E=207000 MPa, carga F=111330 N, límite proporcional 89 MPa y elástico 130 MPa. Calcula longitud de la probeta bajo carga (mm).",
+          "answer": 300.101449103,
+          "unit": "mm",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Barra de longitud inicial 250 mm, diámetro 30 mm, E=200000 MPa, carga F=60000 N, límite proporcional 100 MPa y elástico 160 MPa. Calcula longitud de la probeta bajo carga (mm).",
+          "answer": 250.106103295,
+          "unit": "mm",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b9-allowable",
+        "title": "Ensayo: fuerza máxima en régimen proporcional",
+        "block": 9,
+        "level": "Intermedio",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 95 (PDF, hoja 48) · problema 2"
+      },
+      "examples": [
+        {
+          "prompt": "Barra de longitud inicial 300 mm, diámetro 45 mm, E=207000 MPa, carga F=111330 N, límite proporcional 89 MPa y elástico 130 MPa. Calcula fuerza máxima en régimen proporcional (N).",
+          "answer": 141548.383998,
+          "unit": "N",
+          "sourceType": "ADAPTADO"
+        },
+        {
+          "prompt": "Barra de longitud inicial 250 mm, diámetro 30 mm, E=200000 MPa, carga F=60000 N, límite proporcional 100 MPa y elástico 160 MPa. Calcula fuerza máxima en régimen proporcional (N).",
+          "answer": 70685.8347058,
+          "unit": "N",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b9-young",
+        "title": "Ensayo: módulo de elasticidad desde la gráfica",
+        "block": 9,
+        "level": "Intermedio",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 103 (PDF, hoja 52) · problema 6"
+      },
+      "examples": [
+        {
+          "prompt": "Ensayo de tracción: d₀=12.8 mm, L₀=50.8 mm, d_u=10.9 mm y L_u=54.1 mm. Punto Q=(ε=0.01; σ=82.5 MPa), límite elástico convencional 118.5 MPa, resistencia 157.5 MPa, y tramo ideal para resiliencia E=8250 MPa hasta ε=0.016. Determina módulo de Young entre el origen y Q (MPa).",
+          "answer": 8250,
+          "unit": "MPa",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Ensayo de tracción: d₀=10 mm, L₀=50 mm, d_u=8.5 mm y L_u=53 mm. Punto Q=(ε=0.01; σ=80 MPa), límite elástico convencional 115 MPa, resistencia 150 MPa, y tramo ideal para resiliencia E=8000 MPa hasta ε=0.015. Determina módulo de Young entre el origen y Q (MPa).",
+          "answer": 8000,
+          "unit": "MPa",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b9-yield",
+        "title": "Ensayo: fuerza correspondiente al límite elástico convencional",
+        "block": 9,
+        "level": "Intermedio",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 103 (PDF, hoja 52) · problema 6"
+      },
+      "examples": [
+        {
+          "prompt": "Ensayo de tracción: d₀=12.8 mm, L₀=50.8 mm, d_u=10.9 mm y L_u=54.1 mm. Punto Q=(ε=0.01; σ=82.5 MPa), límite elástico convencional 118.5 MPa, resistencia 157.5 MPa, y tramo ideal para resiliencia E=8250 MPa hasta ε=0.016. Determina fuerza máxima al alcanzar la tensión convencional indicada (σ_0,2) (N).",
+          "answer": 15248.5367583,
+          "unit": "N",
+          "sourceType": "ADAPTADO"
+        },
+        {
+          "prompt": "Ensayo de tracción: d₀=10 mm, L₀=50 mm, d_u=8.5 mm y L_u=53 mm. Punto Q=(ε=0.01; σ=80 MPa), límite elástico convencional 115 MPa, resistencia 150 MPa, y tramo ideal para resiliencia E=8000 MPa hasta ε=0.015. Determina fuerza máxima al alcanzar la tensión convencional indicada (σ_0,2) (N).",
+          "answer": 9032.07887907,
+          "unit": "N",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b9-rupture",
+        "title": "Ensayo: fuerza máxima de tracción",
+        "block": 9,
+        "level": "Intermedio",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 103 (PDF, hoja 52) · problema 6"
+      },
+      "examples": [
+        {
+          "prompt": "Ensayo de tracción: d₀=12.8 mm, L₀=50.8 mm, d_u=10.9 mm y L_u=54.1 mm. Punto Q=(ε=0.01; σ=82.5 MPa), límite elástico convencional 118.5 MPa, resistencia 157.5 MPa, y tramo ideal para resiliencia E=8250 MPa hasta ε=0.016. Determina fuerza máxima a la resistencia a tracción (N).",
+          "answer": 20267.0425268,
+          "unit": "N",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Ensayo de tracción: d₀=10 mm, L₀=50 mm, d_u=8.5 mm y L_u=53 mm. Punto Q=(ε=0.01; σ=80 MPa), límite elástico convencional 115 MPa, resistencia 150 MPa, y tramo ideal para resiliencia E=8000 MPa hasta ε=0.015. Determina fuerza máxima a la resistencia a tracción (N).",
+          "answer": 11780.972451,
+          "unit": "N",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b9-ductility",
+        "title": "Ensayo: alargamiento porcentual a rotura",
+        "block": 9,
+        "level": "Intermedio",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 103 (PDF, hoja 52) · problema 6"
+      },
+      "examples": [
+        {
+          "prompt": "Ensayo de tracción: d₀=12.8 mm, L₀=50.8 mm, d_u=10.9 mm y L_u=54.1 mm. Punto Q=(ε=0.01; σ=82.5 MPa), límite elástico convencional 118.5 MPa, resistencia 157.5 MPa, y tramo ideal para resiliencia E=8250 MPa hasta ε=0.016. Determina alargamiento relativo porcentual tras la rotura (%).",
+          "answer": 6.49606299213,
+          "unit": "%",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Ensayo de tracción: d₀=10 mm, L₀=50 mm, d_u=8.5 mm y L_u=53 mm. Punto Q=(ε=0.01; σ=80 MPa), límite elástico convencional 115 MPa, resistencia 150 MPa, y tramo ideal para resiliencia E=8000 MPa hasta ε=0.015. Determina alargamiento relativo porcentual tras la rotura (%).",
+          "answer": 6,
+          "unit": "%",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b9-necking",
+        "title": "Ensayo: reducción porcentual de área",
+        "block": 9,
+        "level": "Intermedio",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 103 (PDF, hoja 52) · problema 6"
+      },
+      "examples": [
+        {
+          "prompt": "Ensayo de tracción: d₀=12.8 mm, L₀=50.8 mm, d_u=10.9 mm y L_u=54.1 mm. Punto Q=(ε=0.01; σ=82.5 MPa), límite elástico convencional 118.5 MPa, resistencia 157.5 MPa, y tramo ideal para resiliencia E=8250 MPa hasta ε=0.016. Determina reducción porcentual de sección en la estricción (%).",
+          "answer": 27.4841308594,
+          "unit": "%",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Ensayo de tracción: d₀=10 mm, L₀=50 mm, d_u=8.5 mm y L_u=53 mm. Punto Q=(ε=0.01; σ=80 MPa), límite elástico convencional 115 MPa, resistencia 150 MPa, y tramo ideal para resiliencia E=8000 MPa hasta ε=0.015. Determina reducción porcentual de sección en la estricción (%).",
+          "answer": 27.75,
+          "unit": "%",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "libro-e-b9-resilience",
+        "title": "Ensayo: resiliencia de la zona lineal",
+        "block": 9,
+        "level": "Avanzado",
+        "collection": "repositorio",
+        "sourcePage": "Volumen II · p. 103 (PDF, hoja 52) · problema 6"
+      },
+      "examples": [
+        {
+          "prompt": "Ensayo de tracción: d₀=12.8 mm, L₀=50.8 mm, d_u=10.9 mm y L_u=54.1 mm. Punto Q=(ε=0.01; σ=82.5 MPa), límite elástico convencional 118.5 MPa, resistencia 157.5 MPa, y tramo ideal para resiliencia E=8250 MPa hasta ε=0.016. Determina módulo de resiliencia triangular simplificado (J/m³).",
+          "answer": 1056000,
+          "unit": "J/m³",
+          "sourceType": "ORIGINAL_REFORMULADO"
+        },
+        {
+          "prompt": "Ensayo de tracción: d₀=10 mm, L₀=50 mm, d_u=8.5 mm y L_u=53 mm. Punto Q=(ε=0.01; σ=80 MPa), límite elástico convencional 115 MPa, resistencia 150 MPa, y tramo ideal para resiliencia E=8000 MPa hasta ε=0.015. Determina módulo de resiliencia triangular simplificado (J/m³).",
+          "answer": 900000,
+          "unit": "J/m³",
+          "sourceType": "ADAPTADO"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "gas8",
+        "title": "Ley combinada de los gases",
+        "block": 8
+      },
+      "examples": [
+        {
+          "prompt": "Gas ideal a temperatura constante: p₁(abs)=2 bar y V₁=5 L. Si p₂(abs)=1 bar, calcula V₂ en litros.",
+          "answer": 10,
+          "unit": "L",
+          "sourceType": null
+        },
+        {
+          "prompt": "Gas ideal a temperatura constante: p₁(abs)=4 bar y V₁=10 L. Si p₂(abs)=2 bar, calcula V₂ en litros.",
+          "answer": 20,
+          "unit": "L",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "valvulas8",
+        "title": "Lógica de válvulas neumáticas",
+        "block": 8
+      },
+      "examples": [
+        {
+          "prompt": "Válvula neumática lógica OR con A=0 y B=0. ¿Sale señal 0 o 1?",
+          "answer": "0",
+          "unit": "bit",
+          "sourceType": null
+        },
+        {
+          "prompt": "Válvula neumática lógica AND con A=0 y B=1. ¿Sale señal 0 o 1?",
+          "answer": "0",
+          "unit": "bit",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "traccion9",
+        "title": "Ensayo elástico de tracción",
+        "block": 9
+      },
+      "examples": [
+        {
+          "prompt": "Barra elástica axial: F=1000 N, A₀=50 mm², longitud 100 mm, E=200000 MPa. Calcula el alargamiento en mm.",
+          "answer": 0.01,
+          "unit": "mm",
+          "sourceType": null
+        },
+        {
+          "prompt": "Barra elástica axial: F=2000 N, A₀=100 mm², longitud 300 mm, E=200000 MPa. Calcula el alargamiento en mm.",
+          "answer": 0.03,
+          "unit": "mm",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "dimension9",
+        "title": "Diámetro mínimo de barras",
+        "block": 9
+      },
+      "examples": [
+        {
+          "prompt": "Una barra circular admite σ=100 MPa y soporta F=10000 N. Ignora el alargamiento. ¿Cuál es el diámetro mínimo en mm?",
+          "answer": 11.283791670955125,
+          "unit": "mm",
+          "sourceType": null
+        },
+        {
+          "prompt": "Una barra circular admite σ=200 MPa y soporta F=20000 N. Ignora el alargamiento. ¿Cuál es el diámetro mínimo en mm?",
+          "answer": 11.283791670955125,
+          "unit": "mm",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "consumo10",
+        "title": "Consumo eléctrico doméstico",
+        "block": 10
+      },
+      "examples": [
+        {
+          "prompt": "Un equipo consume 500 W durante 2 h/día, 10 días. ¿Cuántos kWh consume?",
+          "answer": 10,
+          "unit": "kWh",
+          "sourceType": null
+        },
+        {
+          "prompt": "Un equipo consume 1000 W durante 4 h/día, 20 días. ¿Cuántos kWh consume?",
+          "answer": 80,
+          "unit": "kWh",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "caida10",
+        "title": "Caída de tensión monofásica",
+        "block": 10
+      },
+      "examples": [
+        {
+          "prompt": "Línea monofásica resistiva: longitud solo ida 10 m, I=5 A, S=2.5 mm², ρ=0.017 Ω·mm²/m. Calcula ΔU aproximada en voltios.",
+          "answer": 0.68,
+          "unit": "V",
+          "sourceType": null
+        },
+        {
+          "prompt": "Línea monofásica resistiva: longitud solo ida 20 m, I=10 A, S=4 mm², ρ=0.017 Ω·mm²/m. Calcula ΔU aproximada en voltios.",
+          "answer": 1.7000000000000002,
+          "unit": "V",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "lazo11",
+        "title": "Ganancia de lazo cerrado",
+        "block": 11
+      },
+      "examples": [
+        {
+          "prompt": "Ganancia directa G=2, retorno H=0.1, realimentación negativa. Calcula la ganancia del lazo cerrado.",
+          "answer": 1.6666666666666667,
+          "unit": "ganancia",
+          "sourceType": null
+        },
+        {
+          "prompt": "Ganancia directa G=3, retorno H=0.2, realimentación negativa. Calcula la ganancia del lazo cerrado.",
+          "answer": 1.875,
+          "unit": "ganancia",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "routh11",
+        "title": "Estabilidad de Routh",
+        "block": 11
+      },
+      "examples": [
+        {
+          "prompt": "Para p(s)=2s³+3s²+3s+1, indica ESTABLE o NO ESTABLE según Routh (sin casos singulares).",
+          "answer": "ESTABLE",
+          "unit": "clasificación",
+          "sourceType": null
+        },
+        {
+          "prompt": "Para p(s)=2s³+5s²+6s+2, indica ESTABLE o NO ESTABLE según Routh (sin casos singulares).",
+          "answer": "ESTABLE",
+          "unit": "clasificación",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "primera12",
+        "title": "Primer principio de Termodinámica",
+        "block": 12
+      },
+      "examples": [
+        {
+          "prompt": "Sistema cerrado: recibe calor Q=100 J y realiza trabajo firmado W=-100 J (positivo si sale del sistema). Calcula ΔU en J.",
+          "answer": 200,
+          "unit": "J",
+          "sourceType": null
+        },
+        {
+          "prompt": "Sistema cerrado: recibe calor Q=500 J y realiza trabajo firmado W=50 J (positivo si sale del sistema). Calcula ΔU en J.",
+          "answer": 450,
+          "unit": "J",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "carnot12",
+        "title": "Rendimiento de Carnot",
+        "block": 12
+      },
+      "examples": [
+        {
+          "prompt": "Máquina térmica reversible entre 400 K y 200 K. ¿Cuál es el rendimiento máximo en %?",
+          "answer": 50,
+          "unit": "%",
+          "sourceType": null
+        },
+        {
+          "prompt": "Máquina térmica reversible entre 500 K y 250 K. ¿Cuál es el rendimiento máximo en %?",
+          "answer": 50,
+          "unit": "%",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "onda13",
+        "title": "Valor eficaz y amplitud",
+        "block": 13
+      },
+      "examples": [
+        {
+          "prompt": "Una tensión senoidal tiene valor eficaz 120 V. Calcula el valor máximo (pico) en V.",
+          "answer": 169.7056274847714,
+          "unit": "V",
+          "sourceType": null
+        },
+        {
+          "prompt": "Una tensión senoidal tiene valor eficaz 230 V. Calcula el valor máximo (pico) en V.",
+          "answer": 325.2691193458119,
+          "unit": "V",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "asincrono13",
+        "title": "Deslizamiento de motor asíncrono",
+        "block": 13
+      },
+      "examples": [
+        {
+          "prompt": "Motor asíncrono a 50 Hz con 2 polos y velocidad de rotor 2700 rpm. Calcula el deslizamiento en %.",
+          "answer": 10,
+          "unit": "%",
+          "sourceType": null
+        },
+        {
+          "prompt": "Motor asíncrono a 50 Hz con 4 polos y velocidad de rotor 1425 rpm. Calcula el deslizamiento en %.",
+          "answer": 5,
+          "unit": "%",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "ohm3",
+        "title": "Ley de Ohm",
+        "block": 3
+      },
+      "examples": [
+        {
+          "prompt": "Un resistor de 6 Ω está conectado a 12 V de corriente continua. Calcula la intensidad en amperios.",
+          "answer": 2,
+          "unit": "A",
+          "sourceType": null
+        },
+        {
+          "prompt": "Un resistor de 8 Ω está conectado a 56 V de corriente continua. Calcula la intensidad en amperios.",
+          "answer": 7,
+          "unit": "A",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "resistencias3",
+        "title": "Resistencias equivalentes",
+        "block": 3
+      },
+      "examples": [
+        {
+          "prompt": "Dos resistencias de 15 Ω y 10 Ω están conectadas en serie. Calcula la resistencia equivalente en Ω.",
+          "answer": 25,
+          "unit": "Ω",
+          "sourceType": null
+        },
+        {
+          "prompt": "Dos resistencias de 15 Ω y 30 Ω están conectadas en paralelo. Calcula la resistencia equivalente en Ω.",
+          "answer": 10,
+          "unit": "Ω",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "mallas3",
+        "title": "Dos mallas de corriente continua",
+        "block": 3
+      },
+      "examples": [
+        {
+          "prompt": "Dos mallas horarias: R1=10 Ω, R2=10 Ω, resistencia común Rc=5 Ω, fuentes firmadas E1=20 V, E2=0 V. Calcula I1 (A).",
+          "answer": 1.5,
+          "unit": "A",
+          "sourceType": null
+        },
+        {
+          "prompt": "Dos mallas horarias: R1=10 Ω, R2=10 Ω, resistencia común Rc=5 Ω, fuentes firmadas E1=20 V, E2=10 V. Calcula I1 (A).",
+          "answer": 1.75,
+          "unit": "A",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "motorcc4",
+        "title": "Fuerza contraelectromotriz",
+        "block": 4
+      },
+      "examples": [
+        {
+          "prompt": "Motor CC serie, corriente inducido=10 A, resistencia total del circuito del inducido 0.3 Ω, tensión U=120 V y caída de escobillas 2 V. Calcula la f.c.e.m. E.",
+          "answer": 115,
+          "unit": "V",
+          "sourceType": null
+        },
+        {
+          "prompt": "Motor CC serie, corriente inducido=20 A, resistencia total del circuito del inducido 0.5 Ω, tensión U=120 V y caída de escobillas 2 V. Calcula la f.c.e.m. E.",
+          "answer": 108,
+          "unit": "V",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "arranque4",
+        "title": "Arranque de motores CC",
+        "block": 4
+      },
+      "examples": [
+        {
+          "prompt": "Motor CC en reposo con U=120 V, resistencia interna 0.2 Ω y corriente máxima admisible 20 A (sin caída de escobillas). ¿Qué resistencia externa mínima exige el modelo?",
+          "answer": 5.8,
+          "unit": "Ω",
+          "sourceType": null
+        },
+        {
+          "prompt": "Motor CC en reposo con U=120 V, resistencia interna 0.4 Ω y corriente máxima admisible 40 A (sin caída de escobillas). ¿Qué resistencia externa mínima exige el modelo?",
+          "answer": 2.6,
+          "unit": "Ω",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "rendimiento4",
+        "title": "Rendimiento de un motor CC",
+        "block": 4
+      },
+      "examples": [
+        {
+          "prompt": "Un motor CC absorbe U=120 V e I=10 A. Entrega al eje 720 W. ¿Cuál es su rendimiento en %?",
+          "answer": 60,
+          "unit": "%",
+          "sourceType": null
+        },
+        {
+          "prompt": "Un motor CC absorbe U=220 V e I=15 A. Entrega al eje 2310 W. ¿Cuál es su rendimiento en %?",
+          "answer": 70,
+          "unit": "%",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "palanca5",
+        "title": "Regla de la palanca",
+        "block": 5
+      },
+      "examples": [
+        {
+          "prompt": "Aleación bifásica en equilibrio: Cα=10 %, Cβ=60 %, composición global C₀=30 %. Calcula el porcentaje en masa de fase α.",
+          "answer": 60,
+          "unit": "%",
+          "sourceType": null
+        },
+        {
+          "prompt": "Aleación bifásica en equilibrio: Cα=10 %, Cβ=80 %, composición global C₀=40 %. Calcula el porcentaje en masa de fase α.",
+          "answer": 57.14285714285714,
+          "unit": "%",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "diagrama5",
+        "title": "Interpolación de diagramas",
+        "block": 5
+      },
+      "examples": [
+        {
+          "prompt": "Según la tabla del problema 4 del Volumen I (valores de línea líquidus), T_L(20 % A)=1170 °C y T_L(40 % A)=1115 °C. Interpola linealmente T_L a 30 % A.",
+          "answer": 1142.5,
+          "unit": "°C",
+          "sourceType": null
+        },
+        {
+          "prompt": "Según la tabla del problema 4 del Volumen I (valores de línea líquidus), T_L(40 % A)=1115 °C y T_L(60 % A)=1045 °C. Interpola linealmente T_L a 50 % A.",
+          "answer": 1080,
+          "unit": "°C",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "hierro5",
+        "title": "Microconstituyentes en un acero",
+        "block": 5
+      },
+      "examples": [
+        {
+          "prompt": "Acero hipoeutectoide (modelo Fe−Fe₃C, equilibrio próximo al eutectoide): Cα=0.022 %, Ce=0.76 %, C0=0.2065 %. Calcula % en masa de perlita.",
+          "answer": 25,
+          "unit": "%",
+          "sourceType": null
+        },
+        {
+          "prompt": "Acero hipoeutectoide (modelo Fe−Fe₃C, equilibrio próximo al eutectoide): Cα=0.022 %, Ce=0.76 %, C0=0.391 %. Calcula % en masa de perlita.",
+          "answer": 50,
+          "unit": "%",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "tiempo6",
+        "title": "Logaritmos de tiempo TTT",
+        "block": 6
+      },
+      "examples": [
+        {
+          "prompt": "En el eje temporal de un TTT, ¿qué valor tiene x=log₁₀(t/1s) para t=100 s?",
+          "answer": 2,
+          "unit": "log₁₀(s)",
+          "sourceType": null
+        },
+        {
+          "prompt": "En el eje temporal de un TTT, ¿qué valor tiene x=log₁₀(t/1s) para t=100 s?",
+          "answer": 2,
+          "unit": "log₁₀(s)",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "estancia6",
+        "title": "Permanencia isotérmica TTT",
+        "block": 6
+      },
+      "examples": [
+        {
+          "prompt": "TTT didáctico a 600 °C: transformación comienza a 8 s y termina a 800 s. Permanencia isotérmica 2 s. Responde ANTES, ENTRE o DESPUÉS según el tiempo tabulado.",
+          "answer": "ANTES",
+          "unit": "estado",
+          "sourceType": null
+        },
+        {
+          "prompt": "TTT didáctico a 600 °C: transformación comienza a 8 s y termina a 800 s. Permanencia isotérmica 100 s. Responde ANTES, ENTRE o DESPUÉS según el tiempo tabulado.",
+          "answer": "ENTRE",
+          "unit": "estado",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "tratamientos6",
+        "title": "Identificar tratamientos térmicos",
+        "block": 6
+      },
+      "examples": [
+        {
+          "prompt": "Identifica el tratamiento asociado al procedimiento general «calentamiento controlado del acero previamente templado». Escribe TEMPLE, REVENIDO, RECOCIDO o NORMALIZADO.",
+          "answer": "REVENIDO",
+          "unit": "tratamiento",
+          "sourceType": null
+        },
+        {
+          "prompt": "Identifica el tratamiento asociado al procedimiento general «calentamiento controlado del acero previamente templado». Escribe TEMPLE, REVENIDO, RECOCIDO o NORMALIZADO.",
+          "answer": "REVENIDO",
+          "unit": "tratamiento",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "bcd2",
+        "title": "Códigos BCD y siete segmentos",
+        "block": 2
+      },
+      "examples": [
+        {
+          "prompt": "Convierte el dígito decimal 2 a BCD 8421. Escribe cuatro bits.",
+          "answer": "0010",
+          "unit": "BCD",
+          "sourceType": null
+        },
+        {
+          "prompt": "El decodificador de siete segmentos (patrón convencional, activo alto) recibe el dígito 4. Escribe las siete salidas abcdefg.",
+          "answer": "0110011",
+          "unit": "abcdefg",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "mux2",
+        "title": "Multiplexores de dos y cuatro canales",
+        "block": 2
+      },
+      "examples": [
+        {
+          "prompt": "Multiplexor 2:1: selector 0, entradas I0=0, I1=0. ¿Cuál es F?",
+          "answer": "0",
+          "unit": "bit",
+          "sourceType": null
+        },
+        {
+          "prompt": "Multiplexor 2:1: selector 0, entradas I0=1, I1=1. ¿Cuál es F?",
+          "answer": "1",
+          "unit": "bit",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "suma2",
+        "title": "Sumas y restas binarias",
+        "block": 2
+      },
+      "examples": [
+        {
+          "prompt": "Realiza la suma sin signo con 4 bits: A=0000₂ y B=0001₂. Responde en binario incluyendo el acarreo final.",
+          "answer": "00001",
+          "unit": "binario",
+          "sourceType": null
+        },
+        {
+          "prompt": "Realiza la resta sin signo con 5 bits: A=10010₂ y B=00101₂. Responde en binario con la anchura fijada.",
+          "answer": "01101",
+          "unit": "binario",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "comp2",
+        "title": "Comparadores binarios",
+        "block": 2
+      },
+      "examples": [
+        {
+          "prompt": "Compara A=001₂ y B=000₂ como números sin signo. Escribe >, < o = para completar A __ B.",
+          "answer": ">",
+          "unit": "relación",
+          "sourceType": null
+        },
+        {
+          "prompt": "Compara A=1010₂ y B=1001₂ como números sin signo. Escribe >, < o = para completar A __ B.",
+          "answer": ">",
+          "unit": "relación",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "biestable2",
+        "title": "Biestables RS y JK",
+        "block": 2
+      },
+      "examples": [
+        {
+          "prompt": "Un biestable RS NOR parte de Q=0 y recibe S=0, R=0. ¿Cuál es su salida? Escribe 0, 1 o X si el estado es prohibido.",
+          "answer": "0",
+          "unit": "Q",
+          "sourceType": null
+        },
+        {
+          "prompt": "Un biestable RS NAND parte de Q=1 y recibe S=1, R=0. ¿Cuál es su salida? Escribe 0, 1 o X si el estado es prohibido.",
+          "answer": "0",
+          "unit": "Q",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "contador2",
+        "title": "Contadores digitales",
+        "block": 2
+      },
+      "examples": [
+        {
+          "prompt": "Contador ascendente módulo 8, estado inicial decimal 1. ¿Qué estado binario presenta después de 1 impulsos? Escribe 3 bits.",
+          "answer": "010",
+          "unit": "estado binario",
+          "sourceType": null
+        },
+        {
+          "prompt": "Contador ascendente módulo 8, estado inicial decimal 5. ¿Qué estado binario presenta después de 7 impulsos? Escribe 3 bits.",
+          "answer": "100",
+          "unit": "estado binario",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "crono2",
+        "title": "Cronogramas con reloj",
+        "block": 2
+      },
+      "examples": [
+        {
+          "prompt": "Biestable D: Q inicial=0, reloj=01010101, D=00001110; se dispara en flanco de bajada. Indica la salida Q después de la última muestra.",
+          "answer": "1",
+          "unit": "bit",
+          "sourceType": null
+        },
+        {
+          "prompt": "Biestable D: Q inicial=0, reloj=01010101, D=01101010; se dispara en flanco de bajada. Indica la salida Q después de la última muestra.",
+          "answer": "1",
+          "unit": "bit",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "bases",
+        "title": "Conversión de bases",
+        "block": 1
+      },
+      "examples": [
+        {
+          "prompt": "Convierte el número decimal 84 a base 2.",
+          "answer": "1010100",
+          "unit": "base 2",
+          "sourceType": null
+        },
+        {
+          "prompt": "Convierte el número decimal 131 a base 8.",
+          "answer": "203",
+          "unit": "base 8",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "puertas",
+        "title": "Puertas lógicas",
+        "block": 1
+      },
+      "examples": [
+        {
+          "prompt": "Una puerta O recibe A=0 y B=0. ¿Cuál es su salida?",
+          "answer": "0",
+          "unit": "bit",
+          "sourceType": null
+        },
+        {
+          "prompt": "Una puerta XOR recibe A=1 y B=1. ¿Cuál es su salida?",
+          "answer": "0",
+          "unit": "bit",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "karnaugh",
+        "title": "Simplificación lógica",
+        "block": 1
+      },
+      "examples": [
+        {
+          "prompt": "Simplifica F(A,B,C) = Σm(4, 5, 6, 7). Escribe una sola variable como resultado.",
+          "answer": "A",
+          "unit": "función booleana",
+          "sourceType": null
+        },
+        {
+          "prompt": "Simplifica F(A,B,C) = Σm(2, 3, 6, 7). Escribe una sola variable como resultado.",
+          "answer": "B",
+          "unit": "función booleana",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "redes",
+        "title": "Redes de puertas lógicas",
+        "block": 1
+      },
+      "examples": [
+        {
+          "prompt": "Calcula la salida F del siguiente circuito combinacional:\nT1 = NAND(A,B)\nT2 = NAND(C,C)\nF = NAND(T1,T2)\nEntradas: A=0, B=0, C=0.",
+          "answer": "0",
+          "unit": "bit",
+          "sourceType": null
+        },
+        {
+          "prompt": "Calcula la salida F del siguiente circuito combinacional:\nT1 = NOR(A,B)\nT2 = NOR(C,C)\nF = NOR(T1,T2)\nEntradas: A=1, B=1, C=0.",
+          "answer": "0",
+          "unit": "bit",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "poleas",
+        "title": "Poleas y velocidades",
+        "block": 7
+      },
+      "examples": [
+        {
+          "prompt": "Una polea motriz de 50 mm gira a 900 rpm y arrastra sin deslizamiento una polea de 100 mm. Calcula la velocidad de la conducida en rpm.",
+          "answer": 450,
+          "unit": "rpm",
+          "sourceType": null
+        },
+        {
+          "prompt": "Una polea motriz de 100 mm gira a 900 rpm y arrastra sin deslizamiento una polea de 300 mm. Calcula la velocidad de la conducida en rpm.",
+          "answer": 300,
+          "unit": "rpm",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "engranajes",
+        "title": "Engranajes",
+        "block": 7
+      },
+      "examples": [
+        {
+          "prompt": "Un engranaje motriz de 15 dientes gira a 900 rpm y acciona otro de 30 dientes. Calcula las rpm de salida.",
+          "answer": 450,
+          "unit": "rpm",
+          "sourceType": null
+        },
+        {
+          "prompt": "Un engranaje motriz de 20 dientes gira a 900 rpm y acciona otro de 60 dientes. Calcula las rpm de salida.",
+          "answer": 300,
+          "unit": "rpm",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "potencia",
+        "title": "Par y potencia",
+        "block": 7
+      },
+      "examples": [
+        {
+          "prompt": "Un eje gira a 900 rpm con un par de 5 N·m. Calcula su potencia mecánica en W.",
+          "answer": 471.2388980384689,
+          "unit": "W",
+          "sourceType": null
+        },
+        {
+          "prompt": "Un eje gira a 900 rpm con un par de 15 N·m. Calcula su potencia mecánica en W.",
+          "answer": 1413.7166941154069,
+          "unit": "W",
+          "sourceType": null
+        }
+      ]
+    },
+    {
+      "meta": {
+        "id": "trenes",
+        "title": "Trenes compuestos",
+        "block": 7
+      },
+      "examples": [
+        {
+          "prompt": "Un tren compuesto ideal tiene dos etapas 15/30 y 12/36 (dientes motrices/conducidos). Si la entrada gira a 900 rpm, calcula la velocidad de salida.",
+          "answer": 150,
+          "unit": "rpm",
+          "sourceType": null
+        },
+        {
+          "prompt": "Un tren compuesto ideal tiene dos etapas 20/60 y 12/36 (dientes motrices/conducidos). Si la entrada gira a 1200 rpm, calcula la velocidad de salida.",
+          "answer": 133.33333333333334,
+          "unit": "rpm",
+          "sourceType": null
+        }
+      ]
+    }
+  ]
+}

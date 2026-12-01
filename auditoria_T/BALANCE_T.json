@@ -1,0 +1,47 @@
+{
+  "base_S_archivos": 448,
+  "base_conservados": 448,
+  "archivos_base_modificados": 13,
+  "archivos_base_sin_modificar": 435,
+  "archivos_base_modificados_rutas": [
+    "CONTROL_TAREAS_v1.15.md",
+    "README.md",
+    "css/styles.css",
+    "js/app.js",
+    "js/print.js",
+    "js/repository-exercises-e.js",
+    "js/view.js",
+    "sw.js",
+    "tests/increment-P-evidence.test.mjs",
+    "tests/increment-P-pwa-accessibility.test.mjs",
+    "tests/increment-Q-science.test.mjs",
+    "tests/increment-R-originals.test.mjs",
+    "tests/increment-S-family-solutions.test.mjs"
+  ],
+  "pruebas_node_previas": 1969,
+  "pruebas_node_finales": 2000,
+  "errores_node": 0,
+  "chromium_dom_anchuras_px": [
+    390,
+    1440
+  ],
+  "impresiones_pdf_a4": 2,
+  "modelos_fisicos_corregidos": [
+    "acero_descarga",
+    "resiliencia_triangular"
+  ],
+  "tipos_materiales_con_panel": 12,
+  "calculadoras": 60,
+  "bloques": 13,
+  "tipos_ejercicios": 192,
+  "casillas_control_cerradas": 265,
+  "casillas_control_pendientes": 114,
+  "porcentaje_casillas_cerradas": 69.9,
+  "tareas_maestras_cerradas": 0,
+  "tareas_maestras_total": 9,
+  "bloqueos": [
+    "PWA HTTPS sin publicación",
+    "NVDA/VoiceOver sin pruebas de dispositivo real",
+    "curva física de descarga experimental ausente"
+  ]
+}

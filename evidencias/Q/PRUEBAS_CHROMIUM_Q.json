@@ -1,0 +1,12 @@
+[
+  {
+    "width": 390,
+    "browser_error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:8765/index.html#ejercicios\nCall log:\n  - navigating to \"http://127.0.0.1:8765/index.html#ejercicios\", waiting until \"domcontentloaded\"\n",
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "browser_error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:8765/index.html#ejercicios\nCall log:\n  - navigating to \"http://127.0.0.1:8765/index.html#ejercicios\", waiting until \"domcontentloaded\"\n",
+    "errors": []
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "base": "v1.15-R",
+  "files_before": 432,
+  "preserved": 432,
+  "unchanged": 423,
+  "modified": 9,
+  "added_before_manifest": 14,
+  "missing": [],
+  "modified_files": [
+    "CONTROL_TAREAS_v1.15.md",
+    "README.md",
+    "css/styles.css",
+    "js/app.js",
+    "sw.js",
+    "tests/increment-P-evidence.test.mjs",
+    "tests/increment-P-pwa-accessibility.test.mjs",
+    "tests/increment-Q-science.test.mjs",
+    "tests/increment-R-originals.test.mjs"
+  ],
+  "new_files": [
+    "CAMBIOS_INCREMENTO_S.md",
+    "INFORME_AUDITORIA_INCREMENTO_S.pdf",
+    "INFORME_AUDITORIA_INCREMENTO_S.md",
+    "GUIA_PRUEBAS_INCREMENTO_S.md",
+    "auditoria_S/recalcular_oraculos_S.py",
+    "auditoria_S/RESUMEN_AUDITORIA_S.json",
+    "auditoria_S/ESTADO_FAMILIAS_4_S.csv",
+    "auditoria_S/REGRESION_TRABAJO_S.log",
+    "auditoria_S/COTEJO_SUBAPARTADOS_37_S.csv",
+    "auditoria_S/SOLUCIONES_COMPLETAS_4_FAMILIAS_S.json",
+    "auditoria_S/NAVEGADOR_S.json",
+    "auditoria_S/DISCREPANCIAS_MODELO_S.csv",
+    "tests/increment-S-family-solutions.test.mjs",
+    "js/trazabilidad-s.js"
+  ]
+}

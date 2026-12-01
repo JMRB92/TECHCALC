@@ -1,0 +1,22 @@
+[
+  {
+    "ancho": 390,
+    "bloques_navegados": 13,
+    "bibliografias_contenido": 68,
+    "teclado_acordeon": "ok",
+    "referencia_externa_segura": "ok",
+    "overflow_horizontal": "no",
+    "errores_js": [],
+    "entorno": "Chromium con módulos importados en memoria; no despliegue HTTPS"
+  },
+  {
+    "ancho": 1440,
+    "bloques_navegados": 13,
+    "bibliografias_contenido": 68,
+    "teclado_acordeon": "ok",
+    "referencia_externa_segura": "ok",
+    "overflow_horizontal": "no",
+    "errores_js": [],
+    "entorno": "Chromium con módulos importados en memoria; no despliegue HTTPS"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "ancho": 390,
+    "subtipos": 12,
+    "cotejo_original_oculto_hasta_autorizacion": true,
+    "variantes_separadas": true,
+    "pdf_bytes": 42123,
+    "errores_js": 0
+  },
+  {
+    "ancho": 1440,
+    "subtipos": 12,
+    "cotejo_original_oculto_hasta_autorizacion": true,
+    "variantes_separadas": true,
+    "pdf_bytes": 42123,
+    "errores_js": 0
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "viewport": 390,
+    "tipos": 38,
+    "tablas_ocultas_antes": true,
+    "sin_desbordamiento": true,
+    "sin_errores_js": true,
+    "paginas_pdf": 1,
+    "semilla_adaptada_no_hereda_respuestas": true
+  },
+  {
+    "viewport": 1440,
+    "tipos": 38,
+    "tablas_ocultas_antes": true,
+    "sin_desbordamiento": true,
+    "sin_errores_js": true,
+    "paginas_pdf": 1,
+    "semilla_adaptada_no_hereda_respuestas": true
+  }
+]

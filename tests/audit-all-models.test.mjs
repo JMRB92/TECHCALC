@@ -4,8 +4,8 @@ import {DEFAULTS,calculate} from '../js/calculators.js';
 import {DIGITAL_DEFAULTS} from '../js/digital2-ui.js';
 import {TYPES,newExercise,checkAnswer} from '../js/exercises.js';
 import {COURSE} from '../js/theory-expanded.js';
-test('Inventario de 13 bloques, 60 herramientas y 39 familias de ejercicios',()=>{
- assert.equal(BLOCKS.length,13);assert.equal(TOOLS.length,60);assert.equal(TYPES.length,39);
+test('Inventario de 13 bloques, 60 herramientas y 192 tipos de ejercicios',()=>{
+ assert.equal(BLOCKS.length,13);assert.equal(TOOLS.length,60);assert.equal(TYPES.length,192);
  assert.deepEqual([...BLOCKS].map(b=>b.id).sort((a,b)=>a-b),Array.from({length:13},(_,i)=>i+1));
 });
 for(const t of TOOLS)test(`Modelo disponible: bloque ${t.block} ${t.name}`,()=>{

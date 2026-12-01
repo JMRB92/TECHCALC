@@ -1,0 +1,48 @@
+[
+  {
+    "anchura": 390,
+    "tipos_probados": 13,
+    "ids": [
+      "libro-or",
+      "libro-bcd",
+      "libro-serie-r",
+      "libro-d-fem",
+      "libro-d-liq-10",
+      "libro-d-tiempo-inicio",
+      "libro-e-b7-ratio",
+      "libro-e-b8-single-force-ideal",
+      "libro-e-b9-area",
+      "libro-f-b10-uni-luz",
+      "libro-f-b11-k-max",
+      "libro-f-b12-prony-peso",
+      "libro-f-b13-r-resistencia"
+    ],
+    "teclado_y_aria": "comprobado parcialmente",
+    "desbordamiento_horizontal": "no",
+    "errores_js": [],
+    "metodo": "Chromium real con módulos ES en memoria; no prueba de SW instalado"
+  },
+  {
+    "anchura": 1440,
+    "tipos_probados": 13,
+    "ids": [
+      "libro-or",
+      "libro-bcd",
+      "libro-serie-r",
+      "libro-d-fem",
+      "libro-d-liq-10",
+      "libro-d-tiempo-inicio",
+      "libro-e-b7-ratio",
+      "libro-e-b8-single-force-ideal",
+      "libro-e-b9-area",
+      "libro-f-b10-uni-luz",
+      "libro-f-b11-k-max",
+      "libro-f-b12-prony-peso",
+      "libro-f-b13-r-resistencia"
+    ],
+    "teclado_y_aria": "comprobado parcialmente",
+    "desbordamiento_horizontal": "no",
+    "errores_js": [],
+    "metodo": "Chromium real con módulos ES en memoria; no prueba de SW instalado"
+  }
+]

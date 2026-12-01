@@ -1,0 +1,18 @@
+{
+  "mode": "ESM inline (no PWA HTTPS)",
+  "viewports": {
+    "390": {
+      "passed_types": 41,
+      "overflow": false,
+      "printed": 1,
+      "pdf": "/mnt/data/TECHCALC_AD_practica_390.pdf"
+    },
+    "1440": {
+      "passed_types": 41,
+      "overflow": false,
+      "printed": 1,
+      "pdf": "/mnt/data/TECHCALC_AD_practica_1440.pdf"
+    }
+  },
+  "js_errors": []
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "anchura": 390,
+    "borrado_obsoleto_bloqueado": true,
+    "copia_incompatible_rechazada": true,
+    "copia_valida_restaurada": true,
+    "borrado_voluntario": true,
+    "impresion_A4_bytes": 33039,
+    "examen_PDF_bytes": 36774,
+    "examen_5_preguntas": true,
+    "errores_JS": 0
+  },
+  {
+    "anchura": 1440,
+    "borrado_obsoleto_bloqueado": true,
+    "copia_incompatible_rechazada": true,
+    "copia_valida_restaurada": true,
+    "borrado_voluntario": true,
+    "impresion_A4_bytes": 33039,
+    "examen_PDF_bytes": 36774,
+    "examen_5_preguntas": true,
+    "errores_JS": 0
+  }
+]

@@ -1,0 +1,119 @@
+[
+  {
+    "id": "libro-or",
+    "bloque": 1,
+    "vol": "I",
+    "hoja": 6,
+    "pagina": 11,
+    "problema": 1,
+    "respuesta": "0111"
+  },
+  {
+    "id": "libro-mux2",
+    "bloque": 2,
+    "vol": "I",
+    "hoja": 27,
+    "pagina": 53,
+    "problema": 6,
+    "respuesta": "1"
+  },
+  {
+    "id": "libro-serie-r",
+    "bloque": 3,
+    "vol": "I",
+    "hoja": 37,
+    "pagina": 73,
+    "problema": 1,
+    "respuesta": "10"
+  },
+  {
+    "id": "libro-d-fem",
+    "bloque": 4,
+    "vol": "I",
+    "hoja": 43,
+    "pagina": 85,
+    "problema": 1,
+    "respuesta": "105"
+  },
+  {
+    "id": "libro-d-liq-10",
+    "bloque": 5,
+    "vol": "I",
+    "hoja": 64,
+    "pagina": 127,
+    "problema": 4,
+    "respuesta": "1185"
+  },
+  {
+    "id": "libro-d-tiempo-inicio",
+    "bloque": 6,
+    "vol": "I",
+    "hoja": 87,
+    "pagina": 172,
+    "problema": 2,
+    "respuesta": "1.58"
+  },
+  {
+    "id": "libro-e-b7-ratio",
+    "bloque": 7,
+    "vol": "II",
+    "hoja": 9,
+    "pagina": 17,
+    "problema": 3,
+    "respuesta": "3"
+  },
+  {
+    "id": "libro-e-b8-single-force-ideal",
+    "bloque": 8,
+    "vol": "II",
+    "hoja": 31,
+    "pagina": 61,
+    "problema": 1,
+    "respuesta": "515.486677646"
+  },
+  {
+    "id": "libro-e-b9-area",
+    "bloque": 9,
+    "vol": "II",
+    "hoja": 48,
+    "pagina": 95,
+    "problema": 2,
+    "respuesta": "1590.43128088"
+  },
+  {
+    "id": "libro-f-b10-uni-luz",
+    "bloque": 10,
+    "vol": "II",
+    "hoja": 59,
+    "pagina": 117,
+    "problema": 1,
+    "respuesta": "ENCENDIDA"
+  },
+  {
+    "id": "libro-f-b11-k-min",
+    "bloque": 11,
+    "vol": "II",
+    "hoja": 69,
+    "pagina": 137,
+    "problema": 10,
+    "respuesta": "-34"
+  },
+  {
+    "id": "libro-f-b12-prony-peso",
+    "bloque": 12,
+    "vol": "II",
+    "hoja": 91,
+    "pagina": 181,
+    "problema": 19,
+    "respuesta": "8.5347"
+  },
+  {
+    "id": "libro-f-b13-r-resistencia",
+    "bloque": 13,
+    "vol": "II",
+    "hoja": 101,
+    "pagina": 201,
+    "problema": 2,
+    "respuesta": "10"
+  }
+]

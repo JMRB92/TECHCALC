@@ -1,0 +1,22 @@
+[
+  {
+    "anchura": 390,
+    "historial_corrupto_preservado": true,
+    "alerta_accesible": true,
+    "guardar_y_recuperar": true,
+    "favoritos_corruptos_preservados": true,
+    "pdf_A4_bytes": 32948,
+    "sin_desbordamiento": true,
+    "errores_JS": 0
+  },
+  {
+    "anchura": 1440,
+    "historial_corrupto_preservado": true,
+    "alerta_accesible": true,
+    "guardar_y_recuperar": true,
+    "favoritos_corruptos_preservados": true,
+    "pdf_A4_bytes": 32948,
+    "sin_desbordamiento": true,
+    "errores_JS": 0
+  }
+]

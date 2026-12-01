@@ -1,0 +1,29 @@
+{
+  "version": "v1.15-S",
+  "base_zip_count": 432,
+  "families_reviewed": 4,
+  "families_mathematically_closed": 3,
+  "families_with_unresolved_model_discrepancy": 1,
+  "original_subresults_checked": 37,
+  "associated_exercise_types": 25,
+  "original_pdf_sheets_direct": [
+    9,
+    10,
+    31,
+    32,
+    48,
+    49
+  ],
+  "total_source_pdf_sheets": 216,
+  "types_total": 192,
+  "types_referenced": 153,
+  "types_generated": 39,
+  "certifications_literal": 0,
+  "scientific_licences_verified": 0,
+  "source_sha256": {
+    "1": "aab7897e256c9deecb4562a54f14ea0fcc84a2d9ccd539b6889bdb71ef0eaa1a",
+    "2": "a84148f07873375e9c36153e803c3618c1c302a2bb64963fc8f0cbb07d95075f"
+  },
+  "method": "Independent formulas + visual original comparison, without redistribution of scans",
+  "browser_status": "CHROMIUM 390/1440: ERR_BLOCKED_BY_ADMINISTRATOR, pruebas NO ejecutadas"
+}

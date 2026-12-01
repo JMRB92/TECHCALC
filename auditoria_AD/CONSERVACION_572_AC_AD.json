@@ -1,0 +1,19 @@
+{
+  "source_archive": "TECHCALC_v1.15_INCREMENTO_AC_GitHub_Pages.zip",
+  "source_sha256": "0548c8a5d14a360d92a1d0eeae8fd8536c3dd5fc4bab662d24f770c6a8cbedfe",
+  "source_files": 572,
+  "retained_files": 572,
+  "unchanged_files": 562,
+  "modified_files": 10,
+  "new_files_before_manifest": 9,
+  "source_removed": [],
+  "excluded_scanned_sources": true,
+  "catalog": {
+    "blocks": 13,
+    "calculators": 60,
+    "exercise_types": 192
+  },
+  "tests": "2441/2441 passed",
+  "browser": "41 kinds x 2 widths, ESM loaded in memory, no PWA/HTTPS validation",
+  "master_progress": "288/399 (72.2%), 2/9 closed"
+}

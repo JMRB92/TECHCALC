@@ -1,0 +1,13 @@
+﻿tipo,volumen,paginas_impresas,hojas_pdf,problema,resultado_independiente,unidad,nivel_cotejo
+libro-serie-r,1,73-74,37-38,1,10,Ω,"numérico completo de los datos base, no equivalencia literal de cada adaptación"
+libro-serie-i,1,73-74,37-38,1,1.2,A,"numérico completo de los datos base, no equivalencia literal de cada adaptación"
+libro-serie-u,1,73-74,37-38,1,6,V,"numérico completo de los datos base, no equivalencia literal de cada adaptación"
+libro-serie-q,1,73-74,37-38,1,4320,C,"numérico completo de los datos base, no equivalencia literal de cada adaptación"
+libro-serie-p,1,73-74,37-38,1,14.4,W,"numérico completo de los datos base, no equivalencia literal de cada adaptación"
+libro-paralelo-r,1,75-76,38-39,2,2,Ω,"numérico completo de los datos base, no equivalencia literal de cada adaptación"
+libro-paralelo-i,1,75-76,38-39,2,12,A,"numérico completo de los datos base, no equivalencia literal de cada adaptación"
+libro-paralelo-rama,1,75-76,38-39,2,2.4,A,"numérico completo de los datos base, no equivalencia literal de cada adaptación"
+libro-paralelo-p,1,75-76,38-39,2,288,W,"numérico completo de los datos base, no equivalencia literal de cada adaptación"
+libro-mixto-r,1,76-77,39,3,24,Ω,"numérico completo de los datos base, no equivalencia literal de cada adaptación"
+libro-mixto-i,1,76-77,39,3,1,A,"numérico completo de los datos base, no equivalencia literal de cada adaptación"
+libro-mixto-u,1,76-77,39,3,20,V,"numérico completo de los datos base, no equivalencia literal de cada adaptación"

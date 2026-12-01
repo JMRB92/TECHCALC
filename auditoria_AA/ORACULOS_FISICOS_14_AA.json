@@ -1,0 +1,24 @@
+{
+  "model": "fisico_sin_redondeo_de_componentes",
+  "fuentes": [
+    "Volumen I, hojas PDF 53–54, pp. impresas 104–106",
+    "Volumen II, hojas PDF 102–103, pp. impresas 202–205"
+  ],
+  "oraculos": {
+    "libro-d-raiz13": 16.547649401424945,
+    "libro-d-e13": 145.03570517957252,
+    "libro-d-eta13": 74.25403904586419,
+    "libro-d-par13": 22.918311805232932,
+    "libro-f-b13-rl-impedancia": 14.179730218419355,
+    "libro-f-b13-rl-intensidad": 15.515104773588837,
+    "libro-f-b13-rl-potencia-activa": 2407.184761354391,
+    "libro-f-b13-rl-potencia-reactiva": 2419.966067873361,
+    "libro-f-b13-rl-desfase": 45.151707132165285,
+    "libro-f-b13-rc-impedancia": 14.149027950110591,
+    "libro-f-b13-rc-intensidad": 15.54877132024327,
+    "libro-f-b13-rc-potencia-activa": 2417.642895692197,
+    "libro-f-b13-rc-potencia-reactiva": -2419.998852078092,
+    "libro-f-b13-rc-desfase": -45.02790333678991
+  },
+  "advertencia": "los 10 oráculos R-L/R-C NO sustituyen las respuestas impresas basadas en X=10 ohmios"
+}

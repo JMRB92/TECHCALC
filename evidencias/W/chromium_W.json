@@ -1,0 +1,20 @@
+[
+  {
+    "anchura": 390,
+    "autocorreccion_cero_rechazado": true,
+    "teclado_decimal": true,
+    "backup_corrupto_rechazado": true,
+    "backup_sano_permitido": true,
+    "impresion_A4_bytes": 30410,
+    "errores_js": 0
+  },
+  {
+    "anchura": 1440,
+    "autocorreccion_cero_rechazado": true,
+    "teclado_decimal": true,
+    "backup_corrupto_rechazado": true,
+    "backup_sano_permitido": true,
+    "impresion_A4_bytes": 30410,
+    "errores_js": 0
+  }
+]
