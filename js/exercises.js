@@ -225,8 +225,25 @@ export function newExercise(type,seed){
    Object.assign(ex,{prompt:`Ganancia directa G=${G}, retorno H=${H}, realimentación negativa. Calcula la ganancia del lazo cerrado.`,answer:ans,answerType:'number',unit:'ganancia',steps:['Para un sumador con realimentación negativa T=G/(1+GH).',`T=${G}/(1+${G}·${H})=${ans}.`,'El resultado no basta para demostrar estabilidad dinámica.']});
  }
  if(type==='routh11'){
-   const a=2,b=pick([3,5,7]),c=pick([3,6]),d=pick([1,2,3]),ans=b*c>a*d?'ESTABLE':'NO ESTABLE';
-   Object.assign(ex,{prompt:`Para p(s)=${a}s³+${b}s²+${c}s+${d}, indica ESTABLE o NO ESTABLE según Routh (sin casos singulares).`,answer:ans,answerType:'text',unit:'clasificación',steps:['La primera columna es [a,b,(bc−ad)/b,d].',`bc−ad=${b}·${c}−${a}·${d}=${b*c-a*d}.`,`Resultado ${ans}.`]});
+   if(seed===0 || seed===4){
+     // Vol. II p.136, problemas 9 y 8: dos casos singulares de Routh
+     // que la fórmula cúbica ordinaria NO puede resolver por división.
+     const ninth=seed===0,problem=ninth?9:8;
+     Object.assign(ex,{prompt:ninth?
+       'En el polinomio característico p(s)=s³+2s²−s−2 se anula la fila s¹ de Routh. ¿Es ESTABLE o NO ESTABLE asintóticamente?':
+       'En el polinomio característico p(s)=s³−5s+1 se anula el primer elemento de la fila s² de Routh. ¿Es ESTABLE o NO ESTABLE asintóticamente?',
+       answer:'NO ESTABLE',answerType:'text',unit:'clasificación',steps:ninth?
+       ['Routh presenta una fila nula: no aplicar sin más (bc−ad)/b.','Se factoriza p(s)=(s+2)(s−1)(s+1).',
+        'Las raíces son −2, −1 y +1; existe una raíz positiva.','NO ESTABLE.']:
+       ['La fila s² comienza por cero; exige ε positivo y el límite ε→0⁺.','El original halla dos cambios de signo en la primera columna.',
+        'Hay dos raíces con parte real positiva.','NO ESTABLE.']});
+     ex.sourcePage=`Volumen II · p. 136 (PDF, hoja 69) · problema ${problem}`;
+     ex.source=ex.sourcePage+'. Datos originales reformulados; singularidad de Routh tratada expresamente.';
+     ex.sourceType='ORIGINAL_REFORMULADO';
+   }else{
+     const a=2,b=pick([3,5,7]),c=pick([3,6]),d=pick([1,2,3]),ans=b*c>a*d?'ESTABLE':'NO ESTABLE';
+     Object.assign(ex,{prompt:`Para p(s)=${a}s³+${b}s²+${c}s+${d}, indica ESTABLE o NO ESTABLE según Routh (sin casos singulares).`,answer:ans,answerType:'text',unit:'clasificación',steps:['La primera columna es [a,b,(bc−ad)/b,d].',`bc−ad=${b}·${c}−${a}·${d}=${b*c-a*d}.`,`Resultado ${ans}.`]});
+   }
  }
  if(type==='primera12'){
    const Q=pick([100,500,1000]),W=pick([-100,50,200]),ans=Q-W;
