@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {TYPES,newExercise} from '../js/exercises.js';
+import {TYPES,newExercise,checkAnswer} from '../js/exercises.js';
 
 const documentary=TYPES.filter(t=>t.sourcePage);
 const fullReference=/^Volumen (I|II) · p\. (\d+) \(PDF, hoja (\d+)\) · problema ([^\s].*)$/;
@@ -67,4 +67,25 @@ test('No generar enunciados idénticos entre modalidades diferentes',()=>{
    'Enunciado duplicado entre '+previous+' y '+t.id);
   samples.set(key,t.id);
  }
+});
+
+
+test('Volumen II original p136: problemas de Routh singulares integrados sin crear otro tipo',()=>{
+ const ninth=newExercise('routh11',0),eighth=newExercise('routh11',4);
+ assert.equal(ninth.sourcePage,'Volumen II · p. 136 (PDF, hoja 69) · problema 9');
+ assert.equal(eighth.sourcePage,'Volumen II · p. 136 (PDF, hoja 69) · problema 8');
+ for(const ex of [ninth,eighth]){
+  assert.equal(ex.answer,'NO ESTABLE');
+  assert.equal(ex.sourceType,'ORIGINAL_REFORMULADO');
+  assert.equal(checkAnswer(ex,'NO ESTABLE').correct,true);
+  assert.equal(checkAnswer(ex,'ESTABLE').correct,false);
+ }
+ // Problema 9: (s+2)(s-1)(s+1) implica raíces -2,-1,+1.
+ const p9=s=>s**3+2*s**2-s-2;
+ for(const root of [-2,-1,1])assert.equal(p9(root),0);
+ // Problema 8: s³-5s+1 cambia de signo entre (0,1) y (2,3),
+ // por tanto tiene al menos dos raíces reales positivas independientes.
+ const p8=s=>s**3-5*s+1;
+ assert.ok(p8(0)>0&&p8(1)<0&&p8(2)<0&&p8(3)>0);
+ assert.equal(TYPES.filter(t=>t.id==='routh11').length,1);
 });
