@@ -45,7 +45,7 @@ const witnesses=[
  ['libro-f-b13-rl-impedancia',13,'II','3',root(10**2+10**2)],
  ['libro-f-b13-rc-impedancia',13,'II','4',root(10**2+10**2)]
 ];
-test('44 problemas: muestra original contra fórmula independiente sin repetición',()=>{
+test('44 grupos documentales: muestra independiente, sin atribuir adaptaciones al original',()=>{
  assert.equal(witnesses.length,44);
  const documented=TYPES.filter(t=>t.sourcePage);
  const groups=new Map();
@@ -64,7 +64,8 @@ test('44 problemas: muestra original contra fórmula independiente sin repetici�
   assert.ok(!seen.has(k),'Repetición de problema: '+k);
   seen.add(k);
   const ex=newExercise(id,0);
-  assert.equal(ex.sourceType,'ORIGINAL_REFORMULADO','Semilla original sin procedencia: '+id);
+  assert.ok(['ORIGINAL_REFORMULADO','ADAPTADO'].includes(ex.sourceType),'Procedencia no explicitada: '+id);
+  assert.ok(ex.sourcePage,'Documento sin referencia: '+id);
   if(typeof expected==='number'){
    assert.equal(typeof ex.answer,'number',id);
    const abs=Math.abs(ex.answer-expected),scale=Math.max(1,Math.abs(expected));
