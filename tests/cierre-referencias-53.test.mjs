@@ -45,3 +45,26 @@ test('Problema original no duplicado B5 p.126: fase líquida 33,33 % y fuente tr
  assert.equal(adapted.sourcePage,undefined,'Una adaptación no debe reclamar la fuente literal');
  assert.equal(TYPES.filter(t=>t.id==='palanca5').length,1,'No crear otro tipo idéntico');
 });
+
+
+test('Evitar contabilizar dos veces problemas continuados en páginas distintas',()=>{
+ const groups=new Map();
+ for(const t of documentary){
+  const [,volume,, ,problem]=fullReference.exec(t.sourcePage);
+  const key=t.block+'|'+volume+'|'+problem;
+  const set=groups.get(key)||new Set();set.add(t.sourcePage);groups.set(key,set);
+ }
+ assert.equal(groups.size,44,'53 referencias de páginas no son 53 problemas independientes');
+ assert.equal([...groups.values()].filter(s=>s.size>1).length,8,
+  'Ocho problemas continúan en varias páginas y no deben duplicarse');
+});
+test('No generar enunciados idénticos entre modalidades diferentes',()=>{
+ const samples=new Map();
+ for(const t of TYPES)for(let seed=0;seed<8;seed++){
+  const ex=newExercise(t.id,seed),key=ex.prompt.trim().replace(/\s+/g,' ');
+  const previous=samples.get(key);
+  assert.ok(!previous||previous===t.id,
+   'Enunciado duplicado entre '+previous+' y '+t.id);
+  samples.set(key,t.id);
+ }
+});
