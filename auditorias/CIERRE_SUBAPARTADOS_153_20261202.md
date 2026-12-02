@@ -1,0 +1,32 @@
+# Cierre académico parcial: 153 subapartados, tres problemas omitidos y control de Carnot (02/12/2026)
+
+**Base de la intervención:** `fbe379f37bc71221a531f9a00c36bcce720bae8f`. Trabajo en rama `techcalc-consolidacion-auditoria-20261201`; **no publicar**.
+
+## Comprobación independiente de las 153 modalidades documentales
+
+Se han añadido dos suites separadas:
+
+- `tests/oraculos-subapartados-b3-b13.test.mjs`: **95 resultados** de los bloques 3 y 7–13, calculados con datos y expresiones físicas independientes del generador.
+- `tests/oraculos-subapartados-b1-b6.test.mjs`: **58 resultados** de lógica, circuitos digitales, motores CC, Fe–C, interpolación y TTT de los bloques 1, 2, 4, 5 y 6, calculados con operaciones o tablas propias.
+- Los 95 y 58 IDs no se solapan y completan los **153 IDs documentales**. Las pruebas comparan **semilla 0** (caso de referencia) y comprueban que cada ID sigue existiendo. Se conservan las comprobaciones anteriores de **32 semillas × 153 tipos = 4896 instancias** para integridad de generación, y las 44 unidades distintas previamente cotejadas.
+- **Limitación crucial:** una cuenta independiente de la respuesta en la semilla 0 no equivale a certificar todos los enunciados, los diagramas ni los subapartados de cada fuente, ni a inspeccionar visualmente los 216 folios. Algunas modalidades se declaran como **ADAPTADO** y deben mantenerse separadas de los originales.
+
+## Ejercicios del volumen II no representados anteriormente
+
+Inspección visual directa de los originales escaneados, **página de PDF 95** (impresas 188–189) y **página de PDF 96** (impresas 190–191):
+
+| Ejercicio original | Datos cotejados | Resultado independiente |
+|---|---|---|
+| p.188, problema 5: tres ciclos de frigorífico, 280–290 K | COP reversible 280/(290−280)=28; ciclo I Qf=2000 kJ, W=500 kJ; ciclo II Qh=4142,86 kJ, Qf=4000 kJ; ciclo III Qh=4100 kJ, W=100 kJ | COP 4 (irreversible); COP aprox.28 (reversible dentro del redondeo); COP 40 (imposible) |
+| p.189, problema 6: convertir 300 g de agua a 19 °C en hielo a −18 °C | m=300 g, cagua=1 cal/(g°C), L=80 cal/g, chielo=0,5 cal/(g°C); dibujo Qh=536,70 J y Qf=463,98 J; tiempo 28 min | Q=32400 cal=135432 J; W=72,72 J/ciclo; 291,89 ciclos; potencia aritmética ≈12,635 W, **pero ciclo físicamente imposible con datos de dibujo** |
+| pp.190–191, problema 7: refrigeración por compresión | Refrigerante 120 g; evaporador de 20 % a 75 % de vapor (55 % de masa se evapora), Lf=5,6 cal/g; condensador 8 cal/g, cal=4,18 J | Qh=4012,8 J, Qf=1544,928 J y W=2467,872 J |
+
+**Incoherencia científica localizada:** en el problema 6, el diagrama entrega COP=463,98/72,72≈**6,3804** cuando el límite reversible a −18 °C y 23 °C es `(273,15−18)/(23−(−18))`≈**6,2232**. La solución impresa calcula potencia utilizando flujos del diagrama, pero ese supuesto ciclo supera Carnot en ≈2,5 %. No debe presentarse como una máquina posible. Se ha añadido el caso como ejemplo académico **con advertencia**, sin cambiar las respuestas históricas o introducir una solución falsa en una calculadora.
+
+Los tres problemas se muestran en **teoría del bloque 12**, con datos reformulados, y tienen suite de prueba `tests/cotejos-frigorificos-escaneos-originales.test.mjs`. Los PDF originales permanecen en la biblioteca local privada; no se suben al repositorio.
+
+## Integridad y bloqueo de publicación
+
+No se ha cambiado `js/exercises.js`, ni las 192 modalidades, ni los generadores por semilla, ni el esquema de historial `techcalc.v101.*`. La actualización modifica únicamente teoría/documentación/pruebas/CI. No se han retirado archivos.
+
+**Pendiente de cierre integral:** revisión visual y listado exhaustivo de ejercicios de las hojas restantes, cotejo completo de las soluciones de todas las variantes numéricas y de gráficos, derechos de terceros, verificación final de migración sobre instalación real HTTPS. **No certificar el 100 % ni integrar en `main`**.
