@@ -57,8 +57,10 @@ test('PDF original B12, p. 1/12: COP frío del ciclo e identificación de errata
  near(copReal,1.8797142857142857);
  const Qh=2600,W=Qh/(1+copReal),Qc=Qh-W;
  near(thermoFridge({Qh,COP:copReal}).raw,W,1e-8);
- near(Qc,1697.28,0.08);
- near(W,902.81,0.1);
+ near(Qc,1697.1326520488144,1e-8);
+ near(W,902.8673479511856,1e-8);
+ // El documento redondea COP a 1,88 y ofrece 1697,28/902,81 J,
+ // próximos, pero NO iguales a la cuenta sin redondeo.
  // El PDF muestra en el numerador de una ecuación Th, pero calcula con Tc.
  assert.ok(Th/(Th-Tc)>copIdeal);
 });
