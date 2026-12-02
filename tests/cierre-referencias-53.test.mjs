@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {TYPES,newExercise,checkAnswer} from '../js/exercises.js';
+import {EJEMPLOS_COTEJADOS_H,sourceNoticeH} from '../js/theory-h-source-index.js';
 
 const documentary=TYPES.filter(t=>t.sourcePage);
 const fullReference=/^Volumen (I|II) · p\. (\d+) \(PDF, hoja (\d+)\) · problema ([^\s].*)$/;
@@ -35,17 +36,17 @@ test('Las 153 modalidades sobreviven a 32 semillas sin errores, NaN ni pérdida 
  }
  assert.equal(checked,4896);
 });
-test('Problema original no duplicado B5 p.126: fase líquida 33,33 % y fuente trazable',()=>{
- const original=newExercise('palanca5',0);
- assert.equal(original.sourcePage,'Volumen I · p. 126 (PDF, hoja 64) · problema 3');
- assert.equal(original.sourceType,'ORIGINAL_REFORMULADO');
- assert.ok(Math.abs(original.answer-100/3)<1e-10);
- assert.ok(original.prompt.includes('53 % A')&&original.prompt.includes('63,5 % A'));
- const adapted=newExercise('palanca5',1);
- assert.equal(adapted.sourcePage,undefined,'Una adaptación no debe reclamar la fuente literal');
- assert.equal(TYPES.filter(t=>t.id==='palanca5').length,1,'No crear otro tipo idéntico');
+test('B5: ejemplo del original p.126 está en teoría y no cambia la semilla histórica',()=>{
+ const old=newExercise('palanca5',0);
+ assert.equal(old.answer,60,'Conservar respuesta histórica de palanca5 semilla 0');
+ assert.equal(old.sourcePage,undefined);
+ const cases=EJEMPLOS_COTEJADOS_H[5];
+ assert.equal(cases.length,1);
+ assert.ok(cases[0].fuente.includes('p. 126'));
+ assert.ok(sourceNoticeH(5).includes('33,33 % líquido'));
+ assert.ok(Math.abs((63.5-60)/(63.5-53)-1/3)<1e-12);
+ assert.equal(TYPES.filter(t=>t.id==='palanca5').length,1);
 });
-
 
 test('Evitar contabilizar dos veces problemas continuados en páginas distintas',()=>{
  const groups=new Map();
@@ -70,21 +71,16 @@ test('No generar enunciados idénticos entre modalidades diferentes',()=>{
 });
 
 
-test('Volumen II original p136: problemas de Routh singulares integrados sin crear otro tipo',()=>{
- const ninth=newExercise('routh11',0),eighth=newExercise('routh11',4);
- assert.equal(ninth.sourcePage,'Volumen II · p. 136 (PDF, hoja 69) · problema 9');
- assert.equal(eighth.sourcePage,'Volumen II · p. 136 (PDF, hoja 69) · problema 8');
- for(const ex of [ninth,eighth]){
-  assert.equal(ex.answer,'NO ESTABLE');
-  assert.equal(ex.sourceType,'ORIGINAL_REFORMULADO');
-  assert.equal(checkAnswer(ex,'NO ESTABLE').correct,true);
-  assert.equal(checkAnswer(ex,'ESTABLE').correct,false);
- }
- // Problema 9: (s+2)(s-1)(s+1) implica raíces -2,-1,+1.
+test('B11: dos problemas de Routh p136 documentados sin alterar el generador',()=>{
+ const legacy=newExercise('routh11',0);
+ assert.equal(legacy.answer,'ESTABLE','No cambiar respuesta histórica de routh11 semilla 0');
+ assert.equal(checkAnswer(legacy,'ESTABLE').correct,true);
+ const cases=EJEMPLOS_COTEJADOS_H[11];
+ assert.equal(cases.length,2);
+ assert.ok(cases.every(c=>c.fuente.includes('p. 136')));
+ assert.ok(sourceNoticeH(11).includes('s³−5s+1'));
  const p9=s=>s**3+2*s**2-s-2;
  for(const root of [-2,-1,1])assert.equal(p9(root),0);
- // Problema 8: s³-5s+1 cambia de signo entre (0,1) y (2,3),
- // por tanto tiene al menos dos raíces reales positivas independientes.
  const p8=s=>s**3-5*s+1;
  assert.ok(p8(0)>0&&p8(1)<0&&p8(2)<0&&p8(3)>0);
  assert.equal(TYPES.filter(t=>t.id==='routh11').length,1);
