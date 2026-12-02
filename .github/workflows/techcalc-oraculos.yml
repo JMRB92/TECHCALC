@@ -12,6 +12,7 @@ on:
       - 'tests/cierre-referencias-53.test.mjs'
       - 'tests/44-unidades-oraculos-numericos.test.mjs'
       - 'tests/soluciones-originales-omitidas.test.mjs'
+      - 'tests/cotejos-frigorificos-escaneos-originales.test.mjs'
       - 'js/archive-local.js'
       - '.github/workflows/techcalc-oraculos.yml'
   workflow_dispatch:
@@ -27,7 +28,7 @@ jobs:
         with:
           node-version: '22'
       - name: Casos independientes para 13 bloques
-        run: node --test tests/oraculos-13-bloques-independientes.test.mjs tests/matriz-etapa6-contrastes.test.mjs tests/archive-local.test.mjs tests/cotejos-literales-zip-original.test.mjs tests/audit-procedencia-192-tipos.test.mjs tests/cierre-referencias-53.test.mjs tests/44-unidades-oraculos-numericos.test.mjs tests/soluciones-originales-omitidas.test.mjs
+        run: node --test tests/oraculos-13-bloques-independientes.test.mjs tests/matriz-etapa6-contrastes.test.mjs tests/archive-local.test.mjs tests/cotejos-literales-zip-original.test.mjs tests/audit-procedencia-192-tipos.test.mjs tests/cierre-referencias-53.test.mjs tests/44-unidades-oraculos-numericos.test.mjs tests/soluciones-originales-omitidas.test.mjs tests/cotejos-frigorificos-escaneos-originales.test.mjs
       - name: Verificar que ningún módulo ni historial local fue suprimido
         run: |
           node --input-type=module <<'JS'
