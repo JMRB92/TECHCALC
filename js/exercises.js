@@ -88,18 +88,8 @@ export function newExercise(type,seed){
    Object.assign(ex,{prompt:`Un motor CC absorbe U=${U} V e I=${I} A. Entrega al eje ${Pout} W. ¿Cuál es su rendimiento en %?`,answer:100*eta,answerType:'number',unit:'%',steps:[`Pabs=${U}·${I}=${U*I} W.`,`η=Pútil/Pabs=${Pout}/${U*I}=${eta}.`,`Rendimiento=${100*eta} %.`]});
  }
  if(type==='palanca5'){
-   // Volumen I, p.126, problema 3: 53 % A (líquido), 63,5 % A (sólido),
-   // composición global 60 % A. No se copia el enunciado ni la figura.
-   const cited=seed%4===0;
-   const Ca=cited?53:pick([10,20]),Cb=cited?63.5:pick([60,80]),Co=cited?60:pick([30,40,50]);
-   const fa=(Cb-Co)/(Cb-Ca),ans=fa*100;
-   Object.assign(ex,{prompt:cited?
-    `Aleación binaria en equilibrio a 850 °C, con C_líquido=53 % A, C_sólido=63,5 % A y composición global C₀=60 % A. Calcula el porcentaje en masa de fase líquida.`:
-    `Aleación bifásica en equilibrio: Cα=${Ca} %, Cβ=${Cb} %, composición global C₀=${Co} %. Calcula el porcentaje en masa de fase α.`,
-    answer:ans,answerType:'number',unit:'%',diagram:{kind:'lever',a:Ca,b:Cb,c:Co},
-    steps:['La regla de la palanca emplea el segmento opuesto.',`fα=(${Cb}−${Co})/(${Cb}−${Ca})=${fa}.`,`Porcentaje ${cited?'líquido':'fase α'}=${ans} %.`]});
-   if(cited){ex.source='Volumen I · p. 126 (PDF, hoja 64) · problema 3. Datos originales, enunciado reformulado y respuesta comprobada.';
-    ex.sourcePage='Volumen I · p. 126 (PDF, hoja 64) · problema 3';ex.sourceType='ORIGINAL_REFORMULADO';}
+   const Ca=pick([10,20]),Cb=pick([60,80]),Co=pick([30,40,50]),fa=(Cb-Co)/(Cb-Ca),ans=fa*100;
+   Object.assign(ex,{prompt:`Aleación bifásica en equilibrio: Cα=${Ca} %, Cβ=${Cb} %, composición global C₀=${Co} %. Calcula el porcentaje en masa de fase α.`,answer:ans,answerType:'number',unit:'%',diagram:{kind:'lever',a:Ca,b:Cb,c:Co},steps:['La regla de la palanca emplea el segmento opuesto.',`fα=(${Cb}−${Co})/(${Cb}−${Ca})=${fa}.`,`Porcentaje fase α=${ans} %.`]});
  }
  if(type==='diagrama5'){
    const x=pick([10,30,50,70,90]),table=[[0,1200],[20,1170],[40,1115],[60,1045],[80,945],[100,835]],i=Math.floor(x/20),ans=table[i][1]+(table[i+1][1]-table[i][1])*(x-table[i][0])/(table[i+1][0]-table[i][0]);
@@ -225,25 +215,8 @@ export function newExercise(type,seed){
    Object.assign(ex,{prompt:`Ganancia directa G=${G}, retorno H=${H}, realimentación negativa. Calcula la ganancia del lazo cerrado.`,answer:ans,answerType:'number',unit:'ganancia',steps:['Para un sumador con realimentación negativa T=G/(1+GH).',`T=${G}/(1+${G}·${H})=${ans}.`,'El resultado no basta para demostrar estabilidad dinámica.']});
  }
  if(type==='routh11'){
-   if(seed===0 || seed===4){
-     // Vol. II p.136, problemas 9 y 8: dos casos singulares de Routh
-     // que la fórmula cúbica ordinaria NO puede resolver por división.
-     const ninth=seed===0,problem=ninth?9:8;
-     Object.assign(ex,{prompt:ninth?
-       'En el polinomio característico p(s)=s³+2s²−s−2 se anula la fila s¹ de Routh. ¿Es ESTABLE o NO ESTABLE asintóticamente?':
-       'En el polinomio característico p(s)=s³−5s+1 se anula el primer elemento de la fila s² de Routh. ¿Es ESTABLE o NO ESTABLE asintóticamente?',
-       answer:'NO ESTABLE',answerType:'text',unit:'clasificación',steps:ninth?
-       ['Routh presenta una fila nula: no aplicar sin más (bc−ad)/b.','Se factoriza p(s)=(s+2)(s−1)(s+1).',
-        'Las raíces son −2, −1 y +1; existe una raíz positiva.','NO ESTABLE.']:
-       ['La fila s² comienza por cero; exige ε positivo y el límite ε→0⁺.','El original halla dos cambios de signo en la primera columna.',
-        'Hay dos raíces con parte real positiva.','NO ESTABLE.']});
-     ex.sourcePage=`Volumen II · p. 136 (PDF, hoja 69) · problema ${problem}`;
-     ex.source=ex.sourcePage+'. Datos originales reformulados; singularidad de Routh tratada expresamente.';
-     ex.sourceType='ORIGINAL_REFORMULADO';
-   }else{
-     const a=2,b=pick([3,5,7]),c=pick([3,6]),d=pick([1,2,3]),ans=b*c>a*d?'ESTABLE':'NO ESTABLE';
-     Object.assign(ex,{prompt:`Para p(s)=${a}s³+${b}s²+${c}s+${d}, indica ESTABLE o NO ESTABLE según Routh (sin casos singulares).`,answer:ans,answerType:'text',unit:'clasificación',steps:['La primera columna es [a,b,(bc−ad)/b,d].',`bc−ad=${b}·${c}−${a}·${d}=${b*c-a*d}.`,`Resultado ${ans}.`]});
-   }
+   const a=2,b=pick([3,5,7]),c=pick([3,6]),d=pick([1,2,3]),ans=b*c>a*d?'ESTABLE':'NO ESTABLE';
+   Object.assign(ex,{prompt:`Para p(s)=${a}s³+${b}s²+${c}s+${d}, indica ESTABLE o NO ESTABLE según Routh (sin casos singulares).`,answer:ans,answerType:'text',unit:'clasificación',steps:['La primera columna es [a,b,(bc−ad)/b,d].',`bc−ad=${b}·${c}−${a}·${d}=${b*c-a*d}.`,`Resultado ${ans}.`]});
  }
  if(type==='primera12'){
    const Q=pick([100,500,1000]),W=pick([-100,50,200]),ans=Q-W;
