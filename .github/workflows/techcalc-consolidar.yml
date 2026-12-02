@@ -31,8 +31,13 @@ jobs:
       - name: Preparar herramientas PDF y navegador
         run: |
           python -m pip install pymupdf playwright
-          sudo apt-get update -qq
-          sudo apt-get install -y chromium
+          # Evitar chromium-browser distribuido como Snap: el registro Snapcraft
+          # devolvió errores HTTP 408 y rompió una regresión ajena al producto.
+          python -m playwright install --with-deps chromium
+          CHROME_PATH="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          test -x "$CHROME_PATH"
+          sudo ln -sf "$CHROME_PATH" /usr/bin/chromium
+          /usr/bin/chromium --version
       - name: Unificar y reubicar documentación conservando hashes
         run: python tools/consolidar_repositorio.py
       - name: Pruebas automáticas de módulos
