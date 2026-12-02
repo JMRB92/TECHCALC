@@ -106,6 +106,7 @@ const expected={
  'libro-f-b13-rc-potencia-reactiva':-(220**2)*10/200,
  'libro-f-b13-rc-desfase':-Math.atan(1)*180/pi
 };
+export const ORACULOS_B3_B13=Object.keys(expected);
 test('95 soluciones documentales en 8 bloques, oráculos físicos independientes',()=>{
  assert.equal(Object.keys(expected).length,95);
  for(const [id,want] of Object.entries(expected)){
