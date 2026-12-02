@@ -4,6 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {solveSystem} from '../js/electric3.js';
+import {leverRule,phaseDiagram,DIAGRAM_DEFAULT} from '../js/phases5.js';
 import {motorElectrical,motorStart} from '../js/motors4.js';
 import {controlRouth,thermoFridge,acWave,dimension,homeUse,homeDrop,acThreePhase} from '../js/blocks8to13.js';
 const near=(actual,want,tol=1e-8)=>assert.ok(Math.abs(Number(actual)-want)<=tol,actual+' no coincide con '+want);
@@ -105,4 +106,23 @@ test('PDF original B13, p. 1/14: triángulo trifásico equilibrado, líneas de 1
  near(lineI,38.1051177665153,1e-8);
  const P=3*U*phaseI*fp;
  near(acThreePhase({U,I:lineI,fp,kind:'triangulo'}).raw,P/1000,1e-7);
+});
+
+
+test('Volumen I escaneado, p. impresa 126 (PDF 64): problema 3, regla de la palanca',()=>{
+ // SOLUCIÓN original inspeccionada visualmente en página escaneada.
+ // Composiciones de las fases A: 53% líquido y 63,5% sólido; 1/3 líquido, 2/3 sólido.
+ const liq=53,sol=63.5,C=(liq+2*sol)/3;
+ near(C,60);
+ near(leverRule({a:liq,b:sol,c:C,mass:3}).raw,100/3,1e-8);
+});
+test('Volumen I escaneado, p. impresa 127 (PDF 64): problema 4, tabla de líneas',()=>{
+ // 6 coordenadas leídas de la tabla del original, no de la matriz secundaria.
+ const expected=[[0,1200,1200],[20,1170,1080],[40,1115,1005],[60,1045,935],[80,945,880],[100,835,835]];
+ assert.deepEqual(DIAGRAM_DEFAULT.split('\n').map(line=>line.split(';').map(Number)),expected);
+ for(const [x,liquidus,solidus] of expected){
+  if(liquidus===solidus)continue;
+  const r=phaseDiagram({table:DIAGRAM_DEFAULT,composition:x,temperature:(liquidus+solidus)/2});
+  assert.equal(r.raw,'Región sólido + líquido');
+ }
 });
