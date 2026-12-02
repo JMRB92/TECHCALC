@@ -13,6 +13,7 @@ for(const type of TYPES.filter(t=>t.sourcePage)){
 const chapters={I:[[9,1],[47,2],[67,3],[83,4],[119,5],[169,6]],II:[[11,7],[51,8],[91,9],[113,10],[125,11],[156,12],[195,13]]};
 const reviewed=new Map([
  ['I:75','Diagrama eutéctico: problema 13 en p.148–149; incorporado a teoría B5'],
+ ['II:104','RLC serie: problema 5 en p.206–207; incorporado a teoría B13'],
  ['II:108','Ramas R/RL y condensador: problema 9 en p.214–215; incorporado a teoría B13']
 ]);
 export const rows=[];
