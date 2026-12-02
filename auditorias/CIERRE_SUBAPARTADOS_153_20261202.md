@@ -25,6 +25,15 @@ Inspección visual directa de los originales escaneados, **página de PDF 95** (
 
 Los tres problemas se muestran en **teoría del bloque 12**, con datos reformulados, y tienen suite de prueba `tests/cotejos-frigorificos-escaneos-originales.test.mjs`. Los PDF originales permanecen en la biblioteca local privada; no se suben al repositorio.
 
+## Dos problemas adicionales identificados en el volumen I (circuitos de CC)
+
+Inspección visual directa del escaneo **PDF hoja 40** (páginas impresas 78–79) y **PDF hoja 41** (páginas impresas 80–81):
+
+- **Problema 4, pp.78–79:** circuito serie con ocho resistencias cuya suma es 24 Ω, generadores con signos −24, +36 y +12 V. Corriente de malla **1 A**; diferencias originales **33 V**, **1 V** y **−43 V** según orientación.
+- **Problema 5, pp.79–81:** mallas acopladas con ecuaciones `10 IA − 5 IB = 36` y `−5 IA + 8 IB = 6`. Cálculo por Cramer: IA=**318/55 A**, IB=**240/55 A**, rama común **78/55 A**, tensión AB **78/11 V**. La solución impresa redondea las intensidades y la tensión.
+
+Ambos se han añadido como **ejemplos no literales en la teoría del bloque 3**. Se verifican con cálculo independiente y `solveSystem` en `tests/cotejos-circuitos-vol1-p78-81.test.mjs`, sin duplicar modalidades ni variar respuestas históricas.
+
 ## Integridad y bloqueo de publicación
 
 No se ha cambiado `js/exercises.js`, ni las 192 modalidades, ni los generadores por semilla, ni el esquema de historial `techcalc.v101.*`. La actualización modifica únicamente teoría/documentación/pruebas/CI. No se han retirado archivos.
