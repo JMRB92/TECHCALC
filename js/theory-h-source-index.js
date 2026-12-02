@@ -18,7 +18,38 @@ export const CAPITULOS_H={
  12:{vol:'II',inicio:156,muestra:'180–181',pdf:91,secundaria:'Teoría de máquinas térmicas',pdfSec:2},
  13:{vol:'II',inicio:195,muestra:'200–201',pdf:101,secundaria:'Teoría de corriente alterna',pdfSec:1}
 };
+
+// Tres problemas adicionales cotejados directamente en las páginas originales.
+// No se reproducen dibujos ni enunciados literales protegidos.
+export const EJEMPLOS_COTEJADOS_H={
+ 5:[{
+  fuente:'Volumen I, p. 126 (PDF hoja 64), problema 3',
+  asunto:'Regla de la palanca: porcentaje de líquido',
+  datos:'A 850 °C: líquido 53 % A, sólido 63,5 % A, composición global 60 % A.',
+  desarrollo:'Fracción líquida = (63,5−60)/(63,5−53) = 1/3.',
+  resultado:'33,33 % líquido y 66,67 % sólido.',
+  advertencia:'Composiciones de fases y proporciones másicas no son la misma magnitud.'
+ }],
+ 11:[{
+  fuente:'Volumen II, p. 136 (PDF hoja 69), problema 9',
+  asunto:'Routh: fila completa de ceros',
+  datos:'Polinomio s³+2s²−s−2.',
+  desarrollo:'Factorización (s+2)(s−1)(s+1); raíces −2, −1 y +1.',
+  resultado:'No estable: una raíz está en el semiplano real positivo.',
+  advertencia:'Una fila nula requiere el caso especial de Routh; no dividir por cero.'
+ },{
+  fuente:'Volumen II, p. 136 (PDF hoja 69), problema 8',
+  asunto:'Routh: cero en el primer elemento de una fila',
+  datos:'Polinomio s³−5s+1.',
+  desarrollo:'La función cambia de signo entre 0 y 1 y entre 2 y 3; existen dos raíces positivas.',
+  resultado:'No estable asintóticamente.',
+  advertencia:'El método necesita una perturbación ε>0 y el límite ε→0⁺.'
+ }]
+};
+const safe=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const sourceNoticeH=id=>{
  const s=CAPITULOS_H[id];if(!s)return '';
- return `<section class="source-h" aria-label="Trazabilidad documental del bloque ${id}"><h3>Contraste documental actualizado (incremento I)</h3><p><strong>Libro escaneado, volumen ${s.vol}:</strong> el índice sitúa el capítulo en la página impresa ${s.inicio}; la hoja ${s.pdf} del PDF digitalizado contiene las páginas impresas ${s.muestra}.</p>${s.secundaria?`<p><strong>Documento de apoyo:</strong> ${s.secundaria}, página ${s.pdfSec} del PDF, con terminología relacionada localizada en el texto.</p>`:''}<p class="small subtle"><strong>Alcance:</strong> revisión de índice, anclas documentales y correspondencia PDF/impreso corregida en I. Se han inventariado técnicamente las 216 hojas; ello NO acredita la lectura científica de todos los problemas ni que cada ejemplo aparezca literalmente en esas páginas. La verificación matemática de los 68 ejemplos se documenta por separado.</p></section>`;
+ const casos=(EJEMPLOS_COTEJADOS_H[id]||[]).map(e=>`<li><strong>${safe(e.asunto)}</strong> (${safe(e.fuente)}). <span>${safe(e.datos)}</span> <span>${safe(e.desarrollo)}</span> <strong>${safe(e.resultado)}</strong> <span class="small subtle">${safe(e.advertencia)}</span></li>`).join('');
+ const ejemplos=casos?`<section class="panel" aria-label="Ejemplos originales cotejados"><h3>Ejemplos numéricos comprobados con los originales</h3><ul class="theory-sources">${casos}</ul></section>`:'';
+ return `<section class="source-h" aria-label="Trazabilidad documental del bloque ${id}"><h3>Contraste documental actualizado (incremento I)</h3><p><strong>Libro escaneado, volumen ${s.vol}:</strong> el índice sitúa el capítulo en la página impresa ${s.inicio}; la hoja ${s.pdf} del PDF digitalizado contiene las páginas impresas ${s.muestra}.</p>${s.secundaria?`<p><strong>Documento de apoyo:</strong> ${s.secundaria}, página ${s.pdfSec} del PDF, con terminología relacionada localizada en el texto.</p>`:''}<p class="small subtle"><strong>Alcance:</strong> revisión de índice, anclas documentales y correspondencia PDF/impreso corregida en I. Se han inventariado técnicamente las 216 hojas; ello NO acredita la lectura científica de todos los problemas ni que cada ejemplo aparezca literalmente en esas páginas. La verificación matemática de los 68 ejemplos se documenta por separado.</p></section>${ejemplos}`;
 };
