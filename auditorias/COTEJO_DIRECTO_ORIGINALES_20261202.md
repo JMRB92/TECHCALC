@@ -44,7 +44,7 @@
 
 ## Auditoría estructural de las 192 modalidades
 
-El catálogo real de `js/exercises.js` contiene **192 identificadores únicos** en los 13 bloques: **153 modalidades documentales** con `sourcePage`, correspondientes a **53 referencias de problema** diferentes de los volúmenes I/II, y **39 modalidades didácticas propias** sin atribución documental. Se han verificado expresiones y límites de hojas PDF (I: 92, II: 124), inexistencia de IDs repetidos y separación entre ejercicios generados y documentales con `tests/audit-procedencia-192-tipos.test.mjs`. Es **un control de estructura**, no certificación numérica de las 153 variantes. Un problema puede dar lugar a varias modalidades (incógnitas distintas); 153 ≠ 153 problemas independientes.
+El catálogo real de `js/exercises.js` contiene **192 identificadores únicos** en los 13 bloques: **153 modalidades documentales** con `sourcePage`, correspondientes a **53 referencias de página y 44 problemas lógicos distintos** de los volúmenes I/II, y **39 modalidades didácticas propias** sin atribución documental. Se han verificado expresiones y límites de hojas PDF (I: 92, II: 124), inexistencia de IDs repetidos y separación entre ejercicios generados y documentales con `tests/audit-procedencia-192-tipos.test.mjs`. Es **un control de estructura**, no certificación numérica de las 153 variantes. Un problema puede dar lugar a varias modalidades (incógnitas distintas); 153 ≠ 153 problemas independientes; ocho problemas aparecen divididos en varias páginas.
 
 ## Qué certifican y qué no
 
@@ -55,4 +55,4 @@ El catálogo real de `js/exercises.js` contiene **192 identificadores únicos** 
 
 ## Pruebas y próximos requisitos de aceptación
 
-La batería científica rápida incorpora los cotejos originales; una regresión integral en Chromium debe seguir verificando que no hay daños colaterales. Para marcar el contenido del ZIP como *terminado* se exige enumerar cada problema, adjudicarle modelo o demostrar que ya está duplicado, cotejar resultado/figura/tolerancia y registrar una prueba o estado no resoluble. Sin ello, el inventario documental y la biblioteca privada **no son equivalentes a una base autocorregible íntegra**.
+La batería científica rápida incorpora los cotejos originales; una regresión integral en Chromium debe seguir verificando que no hay daños colaterales. Para marcar el contenido del ZIP como *terminado* se exige enumerar cada problema lógico (sin contar sus continuaciones como casos nuevos), adjudicarle modelo o demostrar que ya está duplicado, cotejar resultado/figura/tolerancia y registrar una prueba o estado no resoluble. Sin ello, el inventario documental y la biblioteca privada **no son equivalentes a una base autocorregible íntegra**.
