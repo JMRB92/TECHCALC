@@ -47,6 +47,14 @@ export const EJEMPLOS_COTEJADOS_H={
   advertencia:'Los valores 5,78, 4,36, 1,42 y 7,1 de la resolución están redondeados; no deben emplearse como exactos en verificaciones de potencia.'
  }],
  5:[{
+  fuente:'Volumen I, p. 148–149 (PDF hoja 75), problema 13',
+  asunto:'Diagrama eutéctico desde cinco curvas de enfriamiento',
+  datos:'Metales puros A y B con puntos de fusión 625 °C y 500 °C; eutéctico a 300 °C y composición 40 % A–60 % B. Puntos adicionales de líquidus: 70 % A a 430 °C y 20 % A a 380 °C.',
+  desarrollo:'El líquidus se obtiene uniendo (100 % A, 625 °C), (70 % A, 430 °C) y (40 % A, 300 °C) en la rama rica en A; la otra rama une (40 % A, 300 °C), (20 % A, 380 °C) y (0 % A, 500 °C). La isoterma eutéctica está en 300 °C. Justo por encima de esa isoterma, a composición 70 % A, la regla de la palanca entre sólido A puro (100 % A) y líquido eutéctico (40 % A) da un 50 % de líquido.',
+  resultado:'Punto eutéctico: 300 °C y 40 % A. A 70 % A y 300 °C por encima de la isoterma: fracción líquida (100−70)/(100−40)=0,5.',
+  advertencia:'La regla de la palanca se aplica al límite superior de la transformación eutéctica; exactamente sobre la isoterma hay transformación y debe distinguirse el estado antes/después.'
+ },{
+
   fuente:'Volumen I, p. 126 (PDF hoja 64), problema 3',
   asunto:'Regla de la palanca: porcentaje de líquido',
   datos:'A 850 °C: líquido 53 % A, sólido 63,5 % A, composición global 60 % A.',
