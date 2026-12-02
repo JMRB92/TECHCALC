@@ -4,9 +4,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {solveSystem} from '../js/electric3.js';
+import {gateValue} from '../js/logic.js';
+import {bcd,BOOK_SEGMENTS,sevenSegments} from '../js/digital2.js';
+import {SOURCE_TTT_172} from '../js/repository-exercises-d.js';
+import {solvePulleys,solveTorque,solveEfficiency} from '../js/math.js';
 import {leverRule,phaseDiagram,DIAGRAM_DEFAULT} from '../js/phases5.js';
 import {motorElectrical,motorStart} from '../js/motors4.js';
-import {controlRouth,thermoFridge,acWave,dimension,homeUse,homeDrop,acThreePhase} from '../js/blocks8to13.js';
+import {controlRouth,thermoFridge,acWave,dimension,homeUse,homeDrop,acThreePhase,fluidCylinder} from '../js/blocks8to13.js';
 const near=(actual,want,tol=1e-8)=>assert.ok(Math.abs(Number(actual)-want)<=tol,actual+' no coincide con '+want);
 
 test('PDF original B3, p. 1/12: Kirchhoff con tres incógnitas y balance de potencia',()=>{
@@ -142,4 +146,51 @@ test('Volumen II escaneado, p. impresa 136 (PDF 69): problema 9, fila Routh de c
  // P(s)=s³+2s²−s−2 tiene fila de ceros; el original usa polinomio auxiliar.
  // TECHCALC no debe declarar estabilidad normal sin tratar este caso especial.
  assert.throws(()=>controlRouth({mode:'cubico',a:1,b:2,c:-1,d:-2}),/frontera/);
+});
+
+
+test('Volumen I escaneado, p. impresa 13 (PDF 7): circuito lógico A·B·(C+D)',()=>{
+ for(const a of [0,1])for(const b of [0,1])for(const c of [0,1])for(const d of [0,1]){
+  const expected=a*b*Number(Boolean(c||d));
+  near(gateValue('Y',gateValue('Y',a,b),gateValue('O',c,d)),expected);
+ }
+});
+test('Volumen I escaneado, p. impresa 51 (PDF 26): BCD 8421 y siete segmentos del libro',()=>{
+ for(let digit=0;digit<10;digit++){
+  const binary=digit.toString(2).padStart(4,'0');
+  assert.equal(bcd(String(digit)),binary);
+  assert.equal(sevenSegments(binary,{variant:'libro',active:'alto'}).signals,BOOK_SEGMENTS[digit]);
+ }
+ assert.deepEqual([BOOK_SEGMENTS[0],BOOK_SEGMENTS[1],BOOK_SEGMENTS[6],BOOK_SEGMENTS[9]],[
+  '1111110','0110000','0011111','1110011'
+ ]);
+});
+test('Volumen I escaneado, p. impresas 172-173 (PDF 87): siete isotermas TTT originales',()=>{
+ const original=[[700,199.5,31623],[650,7.94,125.9],[600,1.58,8.91],
+ [560,.63,6.31],[500,1,15.85],[400,5.01,158.5],[300,100,2818.4]];
+ assert.deepEqual(SOURCE_TTT_172,original);
+ for(const [temperature,start,finish] of original){
+  assert.ok(start<finish,'TTT: transformación termina después de empezar a '+temperature+' ºC');
+  near(Math.pow(10,Math.log10(start)),start,1e-8);
+ }
+});
+test('Volumen II escaneado, p. impresa 17 (PDF 9): poleas 3:1 y rendimiento 90%',()=>{
+ // Polea motriz de 10 cm a 3000 rpm y conducida de 30 cm; par de entrada 500 N·m.
+ const n2=solvePulleys({n1:3000,D1:10,D2:30,n1Unit:'rpm',n2Unit:'rpm',D1Unit:'cm',D2Unit:'cm'},'n2').value;
+ near(n2,1000);
+ const M2=3*.9*500;
+ near(M2,1350);
+ const P1=solveTorque({M:500,n:3000,MUnit:'N·m',nUnit:'rpm',PUnit:'W'},'P').value;
+ const P2=solveTorque({M:M2,n:n2,MUnit:'N·m',nUnit:'rpm',PUnit:'W'},'P').value;
+ near(P2/P1,.9,1e-10);
+ near(solveEfficiency({input:P1,output:P2},'efficiency').value,.9,1e-10);
+});
+test('Volumen II escaneado, p. impresa 61 (PDF 31): cilindro neumático con muelle',()=>{
+ // D=30 mm, carrera 50 mm, presión manométrica 8 bar, muelle 50 N, η=0,85.
+ const A=Math.PI*(.03)**2/4,Fi=8e5*A-50,Fr=.85*Fi;
+ near(Fi,515.4866776461628,.01);
+ near(Fr,438.163676,.01);
+ near(fluidCylinder({D:30,d:0,stroke:50,bar:8,back:0,spring:50,eta:.85}).raw,Fr,1e-8);
+ // NOTA: el modelo de fuerza permite d=0 y retroceso sin contrapresión;
+ // el consumo normalizado descrito en la fuente requiere análisis separado.
 });
