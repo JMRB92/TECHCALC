@@ -41,8 +41,8 @@ test('B5: ejemplo del original p.126 está en teoría y no cambia la semilla his
  assert.equal(old.answer,60,'Conservar respuesta histórica de palanca5 semilla 0');
  assert.equal(old.sourcePage,undefined);
  const cases=EJEMPLOS_COTEJADOS_H[5];
- assert.equal(cases.length,1);
- assert.ok(cases[0].fuente.includes('p. 126'));
+ assert.ok(cases.some(c=>c.fuente.includes('p. 126')));
+ assert.ok(cases.some(c=>c.fuente.includes('p. 148–149')));
  assert.ok(sourceNoticeH(5).includes('33,33 % líquido'));
  assert.ok(Math.abs((63.5-60)/(63.5-53)-1/3)<1e-12);
  assert.equal(TYPES.filter(t=>t.id==='palanca5').length,1);
