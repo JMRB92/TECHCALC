@@ -30,6 +30,14 @@ export const EJEMPLOS_COTEJADOS_H={
   resultado:'33,33 % líquido y 66,67 % sólido.',
   advertencia:'Composiciones de fases y proporciones másicas no son la misma magnitud.'
  }],
+ 12:[{
+  fuente:'Volumen II, p. 186 (PDF hoja 94), problema 3',
+  asunto:'Bomba de calor doméstica: COP ideal y potencia real',
+  datos:'Exterior 8 °C; interior 22 °C; calor necesario 6000 MJ al día; COP real igual al 25 % del reversible.',
+  desarrollo:'Temperaturas 281,15 K y 295,15 K. COP reversible de bomba = 295,15/(295,15−281,15) = 21,08214. COP real = 5,27054. Calor útil medio = 6000·10⁶/86400 = 69444,44 W. Potencia absorbida = 69444,44/5,27054 ≈ 13175,97 W.',
+  resultado:'Potencia eléctrica ≈13,176 kW y calor extraído del exterior ≈56,268 kW.',
+  advertencia:'La resolución impresa obtiene aproximadamente 13177,31 W porque redondea COP a 5,27 antes de dividir. Es una diferencia de redondeo, no de modelo; no se confunde COP de bomba con COP frigorífico.'
+ }],
  11:[{
   fuente:'Volumen II, p. 136 (PDF hoja 69), problema 9',
   asunto:'Routh: fila completa de ceros',
