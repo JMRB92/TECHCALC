@@ -77,8 +77,8 @@ test('PDF original B9, p. 1/5: alargamiento de 0,05 mm, errata de factor 10 en s
  // 8500 kp, E=2,1·10^6 kp/cm², L=400 mm, ΔLmáx=50 milésimas =0,05 mm.
  // La fuente calcula 0,5 mm y obtiene d≈2,03 cm, contradiciendo el enunciado.
  const kpToN=9.80665,Fkp=8500,EMod=2.1e6,allowed=5000;
- const FkN=Fkp*kpToN/1000, E=EMod*kpToN/1000*100, sigmaAdm=allowed*kpToN/1000*100;
- const L=400,delta=.05,area=Fkp*L/(EMod/100*delta),d=Math.sqrt(4*area/Math.PI);
+ const FkN=Fkp*kpToN/1000, E=EMod*kpToN/100, sigmaAdm=allowed*kpToN/100;
+ const L=400,delta=.05;
  // En cm²: E=2,1e6 kp/cm², σ=E*(0,05/400)=262,5 kp/cm².
  const expectedCm2=Fkp/(EMod*(delta/L));
  near(expectedCm2,32.38095238095238,1e-8);
