@@ -22,6 +22,21 @@ export const CAPITULOS_H={
 // Tres problemas adicionales cotejados directamente en las páginas originales.
 // No se reproducen dibujos ni enunciados literales protegidos.
 export const EJEMPLOS_COTEJADOS_H={
+ 3:[{
+  fuente:'Volumen I, p. 78–79 (PDF hoja 40), problema 4',
+  asunto:'Ley de Ohm generalizada: circuito cerrado con tres generadores',
+  datos:'Fuentes firmadas −24 V, +36 V y +12 V; resistencias totales 5+3+1+6+4+2+2+1=24 Ω.',
+  desarrollo:'Intensidad de malla I=(−24+36+12)/24=1 A. Diferencias de potencial originales: U_AD=33 V, U_CG=1 V y U_FA=−43 V.',
+  resultado:'I=1 A; U_AD=33 V; U_CG=1 V; U_FA=−43 V (U_AF=43 V).',
+  advertencia:'El sentido y signo de cada fuente y de cada diferencia de potencial dependen del recorrido elegido.'
+ },{
+  fuente:'Volumen I, p. 79–81 (PDF hojas 40–41), problema 5',
+  asunto:'Dos mallas acopladas: corrientes y potencias de las fuentes',
+  datos:'Ecuaciones de las mallas del original: 10 I_A−5 I_B=36 V y −5 I_A+8 I_B=6 V.',
+  desarrollo:'Determinante 10·8−5²=55; I_A=318/55≈5,7818 A, I_B=240/55≈4,3636 A. Corriente en rama común I_2=78/55≈1,4182 A; U_AB=5·I_2=78/11≈7,0909 V.',
+  resultado:'I_A≈5,782 A, I_B≈4,364 A; rama común≈1,418 A; U_AB≈7,091 V.',
+  advertencia:'Los valores 5,78, 4,36, 1,42 y 7,1 de la resolución están redondeados; no deben emplearse como exactos en verificaciones de potencia.'
+ }],
  5:[{
   fuente:'Volumen I, p. 126 (PDF hoja 64), problema 3',
   asunto:'Regla de la palanca: porcentaje de líquido',
