@@ -13,6 +13,7 @@
 | `problemas ensayos y propiedades tecnologicas.PDF` (1/5) | B9 | Fuerza 8500 kp, E 2,1·10⁶ kp/cm², L 400 mm y alargamiento **0,05 mm** requieren diámetro ≈ **64,21 mm** | **Errata grave:** la solución emplea **0,5 mm** y da ≈20,3 mm; no respeta el dato del enunciado |
 | `problemas de instalaciones electricas en lavivienda.PDF` (1/8) | B10 | 4000 W/220 V = 18,1818 A; resistencia ida/vuelta 0,056667 Ω; caída 1,0303 V | El original usa redondeos intermedios que dan 1,02 V. El modelo no sustituye REBT |
 | `problemas de sistemas automaticos.PDF` (1/12) | B11 | Routh para 2s³ +7s² +3s +18K: estabilidad asintótica si **0 < K < 7/12** | Fronteras requieren un procedimiento especial |
+| Volumen II escaneado, páginas impresas 136-137 (PDF 69) | B11 | Problema 9: caso singular P(s)=s³+2s²−s−2, fila de ceros; problema 10: P(s)=s³+3s²+13s+(5−K), estabilidad **−34<K<5** | Las fronteras se excluyen y se conserva la advertencia de procedimiento especial |
 | `problemas de maquinas termicas.PDF` (1/12) | B12 | COP frigorífico ideal = 263,16/35 ≈7,51886; COP real ≈1,87971; con Qh=2600 J, W≈902,867 J y Qf≈1697,133 J | En el original aparece mal el numerador de una fórmula (se muestra T caliente donde corresponde T fría); resultados redondeados no coinciden exactamente con cálculo sin redondear |
 | `problemas de corriente alterna.PDF` (1/10) | B13 | Pulsación 314,16 rad/s ≈50 Hz; Uef=100 V; valor de pico 100√2 V y fase 30° | Modelo sinusoidal comprobado |
 | `problemas de sistemas trifasicos.PDF` (1/14) | B13 | Triángulo equilibrado a 110 V línea con |Z|=5 Ω: I de fase 22 A e I de línea ≈38,105 A. Potencia del modelo expresada en kW | Ángulos de fasores no comprobados exhaustivamente |
@@ -38,7 +39,7 @@
 
 ## Qué certifican y qué no
 
-- **Cerrado:** que las diez familias de contraste documentadas corresponden a problemas identificados en el archivo y que sus modelos numéricos pueden verificarse independientemente; no se han generado ejercicios ficticios ni copias literales para publicar.
+- **Cerrado:** que las doce familias de contraste documentadas corresponden a problemas identificados en el archivo y que sus modelos numéricos pueden verificarse independientemente; no se han generado ejercicios ficticios ni copias literales para publicar.
 - **No cerrado:** correspondencia **ejercicio por ejercicio** de 216 páginas escaneadas y de los restantes 5.027 folios PDF (226 referencias, 144 PDF distintos por SHA-256). Las dos primeras páginas de 50 referencias PDF tienen texto extraíble nulo o casi nulo, por lo que su automatización requeriría inspección visual; la ausencia de OCR no demuestra ausencia de ejercicio.
 - **Licencias:** la posesión del ZIP no equivale a derecho a redistribuir los libros. La búsqueda pública no aportó permisos concretos verificables; se mantienen en biblioteca privada, no en la distribución web.
 - **Funcional:** ningún algoritmo matemático se ha modificado para que reproduzca errores de los libros. Se preservan los 13 bloques, 60 calculadoras, 192 tipos, claves `techcalc.v101.*` y todos los archivos previos. **No se publica ni se declara certificación académica completa.**
