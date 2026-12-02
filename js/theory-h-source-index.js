@@ -23,6 +23,14 @@ export const CAPITULOS_H={
 // No se reproducen dibujos ni enunciados literales protegidos.
 export const EJEMPLOS_COTEJADOS_H={
  13:[{
+  fuente:'Volumen II, p. 206–207 (PDF hoja 104), problema 5',
+  asunto:'RLC serie con reactancia capacitiva, potencia y resonancia',
+  datos:'Tensión eficaz 220 V, frecuencia 50 Hz, R=15 Ω, L=25 mH y C=200 µF.',
+  desarrollo:'X_L=2π·50·0,025≈7,854 Ω; X_C=1/(2π·50·200·10⁻⁶)≈15,915 Ω. Z=15+j(X_L−X_C)≈15−j8,062 Ω, módulo ≈17,029 Ω y φ≈−28,26°. I≈220/17,029≈12,919 A. Frecuencia de resonancia f₀=1/(2π√(LC))≈71,176 Hz.',
+  resultado:'Circuito capacitivo: φ≈−28,26°, I≈12,919 A, P≈2503,5 W, Q≈−1346 var; f₀≈71,18 Hz. El valor máximo de tensión es 220√2≈311,127 V.',
+  advertencia:'No redondear prematuramente X_L y X_C al calcular potencia y fase. La potencia reactiva es negativa porque X_C>X_L.'
+ },{
+
   fuente:'Volumen II, p. 214–215 (PDF hoja 108), problema 9',
   asunto:'Circuito monofásico con rama R y rama RL, condensador en serie',
   datos:'Amperímetro I_R=10 A, R=10 Ω; otra rama R=5 Ω y X_L=5√3 Ω; X_C=10/√3 Ω en serie con el paralelo.',
