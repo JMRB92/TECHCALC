@@ -37,6 +37,10 @@
 | B12 | Caso literal COP y errata; ciclos reales pendientes |
 | B13 | Dos casos literales de AC y trifásica; variantes restantes pendientes |
 
+## Auditoría estructural de las 192 modalidades
+
+El catálogo real de `js/exercises.js` contiene **192 identificadores únicos** en los 13 bloques: **153 modalidades documentales** con `sourcePage`, correspondientes a **53 referencias de problema** diferentes de los volúmenes I/II, y **39 modalidades didácticas propias** sin atribución documental. Se han verificado expresiones y límites de hojas PDF (I: 92, II: 124), inexistencia de IDs repetidos y separación entre ejercicios generados y documentales con `tests/audit-procedencia-192-tipos.test.mjs`. Es **un control de estructura**, no certificación numérica de las 153 variantes. Un problema puede dar lugar a varias modalidades (incógnitas distintas); 153 ≠ 153 problemas independientes.
+
 ## Qué certifican y qué no
 
 - **Cerrado:** que las doce familias de contraste documentadas corresponden a problemas identificados en el archivo y que sus modelos numéricos pueden verificarse independientemente; no se han generado ejercicios ficticios ni copias literales para publicar.
