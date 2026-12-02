@@ -22,6 +22,15 @@ export const CAPITULOS_H={
 // Tres problemas adicionales cotejados directamente en las páginas originales.
 // No se reproducen dibujos ni enunciados literales protegidos.
 export const EJEMPLOS_COTEJADOS_H={
+ 13:[{
+  fuente:'Volumen II, p. 214–215 (PDF hoja 108), problema 9',
+  asunto:'Circuito monofásico con rama R y rama RL, condensador en serie',
+  datos:'Amperímetro I_R=10 A, R=10 Ω; otra rama R=5 Ω y X_L=5√3 Ω; X_C=10/√3 Ω en serie con el paralelo.',
+  desarrollo:'U_AB=10·10=100 V. Z_RL=5+j5√3=10∠60° Ω, por lo que I_RL=10∠−60° A. La corriente total I_T=10+10∠−60°=15−j5√3=10√3∠−30° A. U_CA=I_T·(−j10/√3)=−50−j50√3 V. U_total=U_AB+U_CA=50−j50√3=100∠−60° V.',
+  resultado:'Intensidad total 10√3≈17,3205 A, tensión del generador 100 V, potencia activa 1500 W y reactiva −500√3≈−866,03 var (capacitiva).',
+  advertencia:'El signo de Q es negativo: el circuito global es capacitivo. No confundir la reactancia del condensador en serie con la rama RL del paralelo.'
+ }],
+
  3:[{
   fuente:'Volumen I, p. 78–79 (PDF hoja 40), problema 4',
   asunto:'Ley de Ohm generalizada: circuito cerrado con tres generadores',
