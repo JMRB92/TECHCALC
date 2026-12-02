@@ -34,6 +34,15 @@ Inspección visual directa del escaneo **PDF hoja 40** (páginas impresas 78–7
 
 Ambos se han añadido como **ejemplos no literales en la teoría del bloque 3**. Se verifican con cálculo independiente y `solveSystem` en `tests/cotejos-circuitos-vol1-p78-81.test.mjs`, sin duplicar modalidades ni variar respuestas históricas.
 
+## Hallazgos confirmados por inspección visual de hojas sin referencia (este incremento)
+
+Se ha recuperado directamente el ZIP privado del usuario y abierto sin OCR el libro I (92 hojas escaneadas) y el libro II (124 hojas). El inventario reproducible `tools/inventario_216.mjs` cruza las **216 hojas** con `TYPES[].sourcePage`: **37 hojas tienen al menos una modalidad referenciada y 179 carecen de esa referencia**. Esto NO identifica 179 hojas con ejercicios pendientes: también existen teoría, divisores, formularios y hojas vacías. La revisión de contacto a baja resolución no se equipara a lectura científica individual. Las dos hojas que se han inspeccionado a resolución suficiente y cotejado matemáticamente ahora son:
+
+- **Volumen I, PDF hoja 75, páginas impresas 148–149, problema 13.** Diagrama eutéctico: eutéctico a **300 °C y 40 % A**, puntos de líquidus (100 % A, 625 °C), (70 % A, 430 °C), (40 % A, 300 °C), (20 % A, 380 °C), (0 % A, 500 °C). Por regla de la palanca a **70 % A** inmediatamente por encima de la isoterma eutéctica, la fracción de líquido es **50 %**. Ejemplo reformulado agregado a teoría B5 y cotejado en `tests/cotejo-eutectico-original-p148.test.mjs`.
+- **Volumen II, PDF hoja 108, páginas impresas 214–215, problema 9.** Dos ramas en paralelo (R=10 Ω, y R=5 Ω con X_L=5√3 Ω) y condensador serie X_C=10/√3 Ω, corriente medida de rama 10 A. La suma fasorial da I_total=**10√3 A**, tensión de generador **100 V** y potencia compleja **1500−j500√3 VA**: P=1500 W, Q≈−866,03 var capacitiva. Ejemplo agregado a teoría B13 y cotejado independientemente en `tests/cotejo-ac-original-p214.test.mjs`.
+
+El inventario puede generarse con `node tools/inventario_216.mjs > inventario.csv` o visualizarse como JSON con `node tools/inventario_216.mjs --json`. Solo marca como verificadas en detalle las dos hojas anteriores. **Los nuevos ejemplos no crean modalidades, no alteran las 192 familias ni las respuestas históricas por semilla y no incorporan las páginas originales al repositorio.**
+
 ## Integridad y bloqueo de publicación
 
 No se ha cambiado `js/exercises.js`, ni las 192 modalidades, ni los generadores por semilla, ni el esquema de historial `techcalc.v101.*`. La actualización modifica únicamente teoría/documentación/pruebas/CI. No se han retirado archivos.
