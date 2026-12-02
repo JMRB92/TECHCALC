@@ -30,6 +30,14 @@ export const EJEMPLOS_COTEJADOS_H={
   resultado:'33,33 % líquido y 66,67 % sólido.',
   advertencia:'Composiciones de fases y proporciones másicas no son la misma magnitud.'
  }],
+ 7:[{
+  fuente:'Volumen II, p. 16 (PDF hoja 9), problema 2',
+  asunto:'Poleas coaxiales: equilibrio de momentos y radios mínimos',
+  datos:'Rueda pequeña 0,10 m con fuerza 400 N; rueda grande 0,20 m con fuerza 300 N. Dos modificaciones: elevar 900 N sobre rueda pequeña, o elevar 1200 N cambiando el radio pequeño.',
+  desarrollo:'Momentos iniciales 400·0,10=40 N·m y 300·0,20=60 N·m: domina el momento de la rueda grande. Para elevar 900 N se requiere r_grande>900·0,10/300=0,30 m. Con carga 1200 N y r_grande=0,20 m se requiere r_pequeño<300·0,20/1200=0,05 m.',
+  resultado:'Sentido de giro contrario al producido por la rueda pequeña; radio grande >0,30 m o pequeño <0,05 m, según el caso.',
+  advertencia:'Las desigualdades estrictas garantizan el inicio del giro en el sentido buscado; la igualdad únicamente establece equilibrio ideal.'
+ }],
  12:[{
   fuente:'Volumen II, p. 186 (PDF hoja 94), problema 3',
   asunto:'Bomba de calor doméstica: COP ideal y potencia real',
