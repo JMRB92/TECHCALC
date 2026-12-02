@@ -7,7 +7,7 @@ test('Auditoría de procedencia: 192 tipos únicos y 13 bloques',()=>{
  assert.equal(new Set(TYPES.map(x=>x.id)).size,192,'Identificadores de ejercicios duplicados');
  assert.deepEqual([...new Set(TYPES.map(x=>x.block))].sort((a,b)=>a-b),Array.from({length:13},(_,i)=>i+1));
 });
-test('Auditoría de procedencia: separar 153 variantes referenciadas de 39 ejercicios propios',()=>{
+test('Auditoría de procedencia: separar 153 variantes referenciadas en 53 páginas de 39 ejercicios propios',()=>{
  const source=TYPES.filter(x=>x.sourcePage),own=TYPES.filter(x=>!x.sourcePage);
  assert.equal(source.length,153);assert.equal(own.length,39);
  assert.equal(new Set(source.map(x=>x.sourcePage)).size,53);
