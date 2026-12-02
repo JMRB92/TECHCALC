@@ -103,7 +103,7 @@ const expected={
  'libro-f-b13-rc-impedancia':sq(200),
  'libro-f-b13-rc-intensidad':220/sq(200),
  'libro-f-b13-rc-potencia-activa':220**2*10/200,
- 'libro-f-b13-rc-potencia-reactiva':-220**2*10/200,
+ 'libro-f-b13-rc-potencia-reactiva':-(220**2)*10/200,
  'libro-f-b13-rc-desfase':-Math.atan(1)*180/pi
 };
 test('95 soluciones documentales en 8 bloques, oráculos físicos independientes',()=>{
