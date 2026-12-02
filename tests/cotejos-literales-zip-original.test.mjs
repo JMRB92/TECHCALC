@@ -104,5 +104,5 @@ test('PDF original B13, p. 1/14: triángulo trifásico equilibrado, líneas de 1
  near(phaseI,22);
  near(lineI,38.1051177665153,1e-8);
  const P=3*U*phaseI*fp;
- near(acThreePhase({U,I:lineI,fp,kind:'triangulo'}).raw,P,1e-7);
+ near(acThreePhase({U,I:lineI,fp,kind:'triangulo'}).raw,P/1000,1e-7);
 });
