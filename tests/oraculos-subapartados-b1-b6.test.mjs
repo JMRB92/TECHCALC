@@ -59,6 +59,7 @@ const expected={
  'libro-d-situacion':'ENTRE',
  'libro-d-familia':'PERLITA'
 };
+export const ORACULOS_B1_B6=Object.keys(expected);
 test('58 subapartados B1, B2, B4, B5 y B6: reconstrucción matemática independiente',()=>{
  assert.equal(Object.keys(expected).length,58);
  for(const [id,want] of Object.entries(expected)){
