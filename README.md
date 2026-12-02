@@ -14,7 +14,7 @@ Se han verificado las 53 referencias de páginas que sustentan 153 modalidades. 
 
 ## Ejecutar y probar
 
-- `npm test`: batería completa Node para modelos, ejercicios, integridad científica y seguridad de copias locales. Última regresión integral validada: 2.581/2.581 (GitHub Actions [46843282615](https://github.com/JMRB92/TECHCALC/actions/runs/46843282615)).
+- `npm test`: batería completa Node para modelos, ejercicios, integridad científica y seguridad de copias locales. Última regresión integral validada: 2.585/2.585 (GitHub Actions [46846646291](https://github.com/JMRB92/TECHCALC/actions/runs/46846646291)).
 - `node --test tests/oraculos-13-bloques-independientes.test.mjs tests/matriz-etapa6-contrastes.test.mjs`: 20 grupos de contraste independientes, incluye casos de la matriz documental de etapa 6.
 - `python3 -m http.server 8080`: acceso local `http://localhost:8080`, para pruebas HTTP/PWA con navegador.
 - El flujo `.github/workflows/techcalc-consolidar.yml` ejecuta Node, Chromium móvil/escritorio, examen, historial, importación/exportación, calculadoras y PWA offline local. Incluye una comprobación adicional de accesibilidad automatizada, que no sustituye pruebas humanas.
