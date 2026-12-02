@@ -126,3 +126,20 @@ test('Volumen I escaneado, p. impresa 127 (PDF 64): problema 4, tabla de líneas
   assert.equal(r.raw,'Región sólido + líquido');
  }
 });
+
+
+test('Volumen II escaneado, p. impresa 137 (PDF 69): problema 10, rango de K',()=>{
+ // Lazo unitario negativo del original: P(s)=s³+3s²+13s+(5-K).
+ // Estabilidad asintótica si -34<K<5; el límite no se asume estable.
+ for(const K of [-33.9,-1,0,4.99])
+  assert.equal(controlRouth({mode:'cubico',a:1,b:3,c:13,d:5-K}).raw,'Estable asintóticamente');
+ for(const K of [-35,6])
+  assert.equal(controlRouth({mode:'cubico',a:1,b:3,c:13,d:5-K}).raw,'No estable asintóticamente');
+ for(const K of [-34,5])
+  assert.throws(()=>controlRouth({mode:'cubico',a:1,b:3,c:13,d:5-K}),/frontera/);
+});
+test('Volumen II escaneado, p. impresa 136 (PDF 69): problema 9, fila Routh de ceros',()=>{
+ // P(s)=s³+2s²−s−2 tiene fila de ceros; el original usa polinomio auxiliar.
+ // TECHCALC no debe declarar estabilidad normal sin tratar este caso especial.
+ assert.throws(()=>controlRouth({mode:'cubico',a:1,b:2,c:-1,d:-2}),/frontera/);
+});
