@@ -88,8 +88,18 @@ export function newExercise(type,seed){
    Object.assign(ex,{prompt:`Un motor CC absorbe U=${U} V e I=${I} A. Entrega al eje ${Pout} W. ¿Cuál es su rendimiento en %?`,answer:100*eta,answerType:'number',unit:'%',steps:[`Pabs=${U}·${I}=${U*I} W.`,`η=Pútil/Pabs=${Pout}/${U*I}=${eta}.`,`Rendimiento=${100*eta} %.`]});
  }
  if(type==='palanca5'){
-   const Ca=pick([10,20]),Cb=pick([60,80]),Co=pick([30,40,50]),fa=(Cb-Co)/(Cb-Ca),ans=fa*100;
-   Object.assign(ex,{prompt:`Aleación bifásica en equilibrio: Cα=${Ca} %, Cβ=${Cb} %, composición global C₀=${Co} %. Calcula el porcentaje en masa de fase α.`,answer:ans,answerType:'number',unit:'%',diagram:{kind:'lever',a:Ca,b:Cb,c:Co},steps:['La regla de la palanca emplea el segmento opuesto.',`fα=(${Cb}−${Co})/(${Cb}−${Ca})=${fa}.`,`Porcentaje fase α=${ans} %.`]});
+   // Volumen I, p.126, problema 3: 53 % A (líquido), 63,5 % A (sólido),
+   // composición global 60 % A. No se copia el enunciado ni la figura.
+   const cited=seed%4===0;
+   const Ca=cited?53:pick([10,20]),Cb=cited?63.5:pick([60,80]),Co=cited?60:pick([30,40,50]);
+   const fa=(Cb-Co)/(Cb-Ca),ans=fa*100;
+   Object.assign(ex,{prompt:cited?
+    `Aleación binaria en equilibrio a 850 °C, con C_líquido=53 % A, C_sólido=63,5 % A y composición global C₀=60 % A. Calcula el porcentaje en masa de fase líquida.`:
+    `Aleación bifásica en equilibrio: Cα=${Ca} %, Cβ=${Cb} %, composición global C₀=${Co} %. Calcula el porcentaje en masa de fase α.`,
+    answer:ans,answerType:'number',unit:'%',diagram:{kind:'lever',a:Ca,b:Cb,c:Co},
+    steps:['La regla de la palanca emplea el segmento opuesto.',`fα=(${Cb}−${Co})/(${Cb}−${Ca})=${fa}.`,`Porcentaje ${cited?'líquido':'fase α'}=${ans} %.`]});
+   if(cited){ex.source='Volumen I · p. 126 (PDF, hoja 64) · problema 3. Datos originales, enunciado reformulado y respuesta comprobada.';
+    ex.sourcePage='Volumen I · p. 126 (PDF, hoja 64) · problema 3';ex.sourceType='ORIGINAL_REFORMULADO';}
  }
  if(type==='diagrama5'){
    const x=pick([10,30,50,70,90]),table=[[0,1200],[20,1170],[40,1115],[60,1045],[80,945],[100,835]],i=Math.floor(x/20),ans=table[i][1]+(table[i+1][1]-table[i][1])*(x-table[i][0])/(table[i+1][0]-table[i][0]);
