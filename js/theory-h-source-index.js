@@ -39,6 +39,27 @@ export const EJEMPLOS_COTEJADOS_H={
   advertencia:'Las desigualdades estrictas garantizan el inicio del giro en el sentido buscado; la igualdad únicamente establece equilibrio ideal.'
  }],
  12:[{
+  fuente:'Volumen II, p. 188 (PDF hoja 95), problema 5',
+  asunto:'Tres ciclos frigoríficos frente al límite de Carnot',
+  datos:'Entre 280 K y 290 K (COP reversible 28). Ciclo 1: Q_frío=2000 kJ, trabajo=500 kJ; ciclo 2: Q_caliente=4142,86 kJ, Q_frío=4000 kJ; ciclo 3: Q_caliente=4100 kJ, trabajo=100 kJ.',
+  desarrollo:'Ciclo 1: COP=2000/500=4, posible irreversible. Ciclo 2: trabajo=142,86 kJ y COP≈28 (reversible dentro del redondeo de la tabla). Ciclo 3: Q_frío=4000 kJ, COP=4000/100=40 >28.',
+  resultado:'Ciclo 1 irreversible, ciclo 2 reversible dentro del redondeo, ciclo 3 imposible para esas temperaturas.',
+  advertencia:'El valor 4142,86 kJ está redondeado: COP calculado con todos sus decimales rebasa ligeramente 28; interpretar la tabla según su precisión original.'
+ },{
+  fuente:'Volumen II, p. 189 (PDF hoja 95), problema 6',
+  asunto:'Congelación de 300 g y verificación de coherencia del ciclo',
+  datos:'Agua de 19 °C a hielo de −18 °C: m=300 g, c_agua=1 cal/(g·°C), L_fusión=80 cal/g, c_hielo=0,5 cal/(g·°C). En el diagrama Q_frío=463,98 J, Q_caliente=536,70 J por ciclo y duración total de 28 min.',
+  desarrollo:'Calor a extraer: 5700+24000+2700=32400 cal=135432 J. Trabajo por ciclo=536,70−463,98=72,72 J; unos 291,89 ciclos; potencia media teórica≈12,635 W.',
+  resultado:'Los números del diagrama implican COP≈6,380, pero Carnot a −18 °C y 23 °C limita COP≤6,223: el ciclo representado no es físicamente posible bajo esas hipótesis.',
+  advertencia:'No usar la potencia de 12,635 W como predicción física válida sin corregir la incoherencia termodinámica del material original.'
+ },{
+  fuente:'Volumen II, p. 190-191 (PDF hoja 96), problema 7',
+  asunto:'Refrigeración por cambio de fase y balance del compresor',
+  datos:'Refrigerante 120 g; condensador a 40 °C con L_v=8 cal/g; evaporador a −5 °C con L_v=5,6 cal/g; calidad de vapor del 20 % a la entrada y del 75 % a la salida del evaporador.',
+  desarrollo:'Q_caliente=120·8=960 cal=4012,8 J. En el evaporador se evapora (0,75−0,20)·120=66 g: Q_frío=66·5,6=369,6 cal=1544,928 J. Trabajo=Q_caliente−Q_frío=2467,872 J.',
+  resultado:'Trabajo de compresión ≈2467,87 J por ciclo en el balance simplificado del original.',
+  advertencia:'Balance energético idealizado del esquema; la descripción del expansor no representa un proceso reversible.'
+ },{
   fuente:'Volumen II, p. 186 (PDF hoja 94), problema 3',
   asunto:'Bomba de calor doméstica: COP ideal y potencia real',
   datos:'Exterior 8 °C; interior 22 °C; calor necesario 6000 MJ al día; COP real igual al 25 % del reversible.',
