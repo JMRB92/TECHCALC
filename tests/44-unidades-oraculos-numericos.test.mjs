@@ -56,7 +56,7 @@ test('44 grupos documentales: muestra independiente, sin atribuir adaptaciones a
   const list=groups.get(k)??[];list.push(t.id);groups.set(k,list);
  }
  assert.equal(groups.size,44);
- const seen=new Set();
+ const seen=new Set();let original=0,adapted=0;
  for(const [id,block,volume,problem,expected] of witnesses){
   const k=[block,volume,problem].join('|');
   assert.ok(groups.has(k),'Grupo original inexistente: '+k);
@@ -66,6 +66,7 @@ test('44 grupos documentales: muestra independiente, sin atribuir adaptaciones a
   const ex=newExercise(id,0);
   assert.ok(['ORIGINAL_REFORMULADO','ADAPTADO'].includes(ex.sourceType),'Procedencia no explicitada: '+id);
   assert.ok(ex.sourcePage,'Documento sin referencia: '+id);
+  if(ex.sourceType==='ORIGINAL_REFORMULADO')original++;else adapted++;
   if(typeof expected==='number'){
    assert.equal(typeof ex.answer,'number',id);
    const abs=Math.abs(ex.answer-expected),scale=Math.max(1,Math.abs(expected));
@@ -73,4 +74,6 @@ test('44 grupos documentales: muestra independiente, sin atribuir adaptaciones a
   }else assert.equal(String(ex.answer),expected,id+': oráculo textual');
  }
  assert.equal(seen.size,groups.size);
+ assert.equal(original,34,'Casos con datos originales cotejables');
+ assert.equal(adapted,10,'No atribuir al libro los datos originales de adaptaciones');
 });
