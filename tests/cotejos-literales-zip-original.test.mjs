@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {solveSystem} from '../js/electric3.js';
 import {motorElectrical,motorStart} from '../js/motors4.js';
-import {controlRouth,thermoFridge,acWave} from '../js/blocks8to13.js';
+import {controlRouth,thermoFridge,acWave,dimension,homeUse,homeDrop,acThreePhase} from '../js/blocks8to13.js';
 const near=(actual,want,tol=1e-8)=>assert.ok(Math.abs(Number(actual)-want)<=tol,actual+' no coincide con '+want);
 
 test('PDF original B3, p. 1/12: Kirchhoff con tres incógnitas y balance de potencia',()=>{
@@ -70,4 +70,39 @@ test('PDF original B13, p. 1/10: v(t) sinusoidal, pulsación 314,16 rad/s',()=>{
  near(f,50,0.001);
  const result=acWave({V:Vrms,f,phase,time:0});
  near(result.raw,Vrms*Math.SQRT2*.5,1e-8);
+});
+
+
+test('PDF original B9, p. 1/5: alargamiento de 0,05 mm, errata de factor 10 en solución',()=>{
+ // 8500 kp, E=2,1·10^6 kp/cm², L=400 mm, ΔLmáx=50 milésimas =0,05 mm.
+ // La fuente calcula 0,5 mm y obtiene d≈2,03 cm, contradiciendo el enunciado.
+ const kpToN=9.80665,Fkp=8500,EMod=2.1e6,allowed=5000;
+ const FkN=Fkp*kpToN/1000, E=EMod*kpToN/1000*100, sigmaAdm=allowed*kpToN/1000*100;
+ const L=400,delta=.05,area=Fkp*L/(EMod/100*delta),d=Math.sqrt(4*area/Math.PI);
+ // En cm²: E=2,1e6 kp/cm², σ=E*(0,05/400)=262,5 kp/cm².
+ const expectedCm2=Fkp/(EMod*(delta/L));
+ near(expectedCm2,32.38095238095238,1e-8);
+ const expectedDiameterMm=10*Math.sqrt(4*expectedCm2/Math.PI);
+ near(expectedDiameterMm,64.208,0.03);
+ const model=dimension({F:FkN,L,E:E/1000,delta,stress:sigmaAdm});
+ near(model.raw,expectedDiameterMm,1e-8);
+ assert.ok(Math.abs(model.raw/10-2.03)>4);
+});
+
+test('PDF original B10, p. 1/8: 4000 W a 220 V y caída de tensión cobre ida/vuelta',()=>{
+ const U=220,P=4000,L=10,S=6,rho=.017,I=P/U;
+ near(homeUse({U,P,fp:1,hours:1,days:1}).raw,I);
+ const R=2*rho*L/S,drop=I*R;
+ near(R,0.056666666666666664,1e-10);
+ near(homeDrop({U,L,I,S,rho}).raw,drop,1e-9);
+ near(drop,1.0303030303030303,1e-10);
+ // La solución impresa redondea R a 0,056 Ω y ΔU a 1,02 V.
+});
+
+test('PDF original B13, p. 1/14: triángulo trifásico equilibrado, líneas de 110 V',()=>{
+ const U=110,phaseI=U/5,lineI=Math.sqrt(3)*phaseI,fp=Math.cos(Math.PI/4);
+ near(phaseI,22);
+ near(lineI,38.1051177665153,1e-8);
+ const P=3*U*phaseI*fp;
+ near(acThreePhase({U,I:lineI,fp,kind:'triangulo'}).raw,P,1e-7);
 });
