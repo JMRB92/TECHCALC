@@ -22,7 +22,7 @@ import {GLOSARIO} from './glosario.js';
 import {MAGNITUDES} from './magnitudes.js';
 import {esc,icon,shell,pageHeader,blockCard,toolCard,theoryView,formulaView} from './view.js';
 import {DEFAULTS,renderCalculatorForm,calculate,renderResult} from './calculators.js';
-import {supportsProblemMode,createProblemData,createProblemExample,checkProblemField,renderProblemForm,solveProblem} from './problem-solver.js';
+import {supportsProblemMode,createProblemData,createProblemExample,checkProblemField,getProblemFieldErrors,renderProblemForm,solveProblem} from './problem-solver.js';
 import {TYPES,newExercise,checkAnswer} from './exercises.js';
 import {renderExerciseVisual} from './exercise-visuals.js';
 import {SOURCE_TTT_TABLE} from './repository-exercises-d.js';
@@ -154,29 +154,51 @@ function showFormError(message){
  const summary=document.createElement('div');summary.className='callout error validation-error';summary.id='calc-form-error';summary.setAttribute('role','alert');summary.tabIndex=-1;
  summary.textContent='Revisa los datos: '+message;form.prepend(summary);
  const norm=s=>String(s??'').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
- const visible=[...form.querySelectorAll('[data-field]')].filter(el=>el.getClientRects().length&&!el.disabled);
+ const problemMode=usingProblemMode(route().split('/')[1]);
+ const problems=problemMode?refreshProblemValidation(route().split('/')[1]):null;
+ const visible=[...form.querySelectorAll(problemMode?'[data-problem-field]':'[data-field]')].filter(el=>el.getClientRects().length&&!el.disabled);
  const messageNorm=norm(message);
  const keyMatch=message.match(/(?:Introduce|introduce) ([A-Za-z][A-Za-z0-9]*)[. :]/);
- const field=visible.find(el=>keyMatch&&el.dataset.field.toLowerCase()===keyMatch[1].toLowerCase())||visible.find(el=>!String(el.value??'').trim())||visible.find(el=>{
+ const field=(problemMode&&Object.keys(problems??{}).length?visible.find(el=>problems?.[el.dataset.problemField]):null)||visible.find(el=>keyMatch&&(el.dataset.field??el.dataset.problemField??'').toLowerCase()===keyMatch[1].toLowerCase())||(problemMode?null:visible.find(el=>!String(el.value??'').trim()))||visible.find(el=>{
    const name=el.closest('.field')?.querySelector('label')?.textContent||'';
    return name&&messageNorm.includes(norm(name).split(' (')[0]);
  });
- if(field){const id=field.id||'dato';const target=field.closest('.field')||field.parentElement;const inline=document.createElement('p');inline.className='field-error validation-error';inline.id='error-'+id;inline.textContent=message;target.append(inline);field.setAttribute('aria-invalid','true');field.setAttribute('aria-describedby',inline.id);field.focus({preventScroll:true});field.scrollIntoView({block:'center',behavior:'smooth'});}
+ if(field){if(problemMode){field.closest('.problem-variable')?.classList.add('is-invalid');field.closest('.problem-variable')?.classList.remove('is-valid');}const id=field.id||'dato';const target=field.closest('.field')||field.parentElement;const inline=document.createElement('p');inline.className='field-error validation-error';inline.id='error-'+id;inline.textContent=message;target.append(inline);field.setAttribute('aria-invalid','true');field.setAttribute('aria-describedby',inline.id);field.focus({preventScroll:true});field.scrollIntoView({block:'center',behavior:'smooth'});}
  else{summary.focus({preventScroll:true});summary.scrollIntoView({block:'center',behavior:'smooth'});}
+}
+function refreshProblemValidation(id){
+ const form=document.getElementById('calculator-form');if(!form||!supportsProblemMode(id))return;
+ const values=state.problemForms[id]??createProblemData(id);
+ const issues=getProblemFieldErrors(id,values);
+ for(const input of form.querySelectorAll('[data-problem-field]')){
+  const key=input.dataset.problemField,group=input.closest('.problem-variable');
+  if(!group)continue;
+  const invalid=Boolean(issues[key]),valid=!invalid&&checkProblemField(id,values,key);
+  group.classList.toggle('is-invalid',invalid);
+  group.classList.toggle('is-valid',valid);
+  input.setAttribute('aria-invalid',invalid?'true':'false');
+  let detail=group.querySelector('.problem-field-error');
+  if(invalid){
+   if(!detail){detail=document.createElement('small');detail.className='problem-field-error';detail.setAttribute('role','status');group.append(detail);}
+   detail.textContent=issues[key];
+  }else detail?.remove();
+ }
+ if(!Object.keys(issues).length)document.getElementById('calc-form-error')?.remove();
+ return issues;
 }
 function resetResultPanel(){const panel=document.getElementById('result-panel');if(panel)panel.innerHTML='<div class="result-placeholder">Los datos han cambiado. Pulsa «Calcular y explicar» para actualizar el resultado con los nuevos datos.</div>';}
 function registerEvents(){
  root.addEventListener('toggle',ev=>{const node=ev.target;if(node.matches?.('.block-accordion')){const id=Number(node.dataset.block);if(node.open)state.openBlocks.add(id);else state.openBlocks.delete(id);}},true);
  root.addEventListener('input',ev=>{const e=ev.target;
-   if(e.matches('[data-problem-field]')){const id=route().split('/')[1];if(!supportsProblemMode(id))return;(state.problemForms[id]??=createProblemData(id))[e.dataset.problemField]=e.value;const field=e.closest('.problem-variable');if(field)field.classList.toggle('is-valid',checkProblemField(id,state.problemForms[id],e.dataset.problemField));state.results[id]=null;resetResultPanel();}
+   if(e.matches('[data-problem-field]')){const id=route().split('/')[1];if(!supportsProblemMode(id))return;(state.problemForms[id]??=createProblemData(id))[e.dataset.problemField]=e.value;refreshProblemValidation(id);state.results[id]=null;resetResultPanel();}
    if(e.matches('[data-field]')){const id=route().split('/')[1];if(!getTool(id))return;formOf(id)[e.dataset.field]=e.value;state.results[id]=null;resetResultPanel();e.removeAttribute?.('aria-invalid');e.closest?.('.field')?.querySelector?.('.field-error')?.remove?.();document.getElementById('calc-form-error')?.remove?.();}
    if(e.id==='exercise-answer')state.exerciseAnswer=e.value;
    if(e.matches('[data-exam-answer]')&&state.exam&&!state.exam.submitted){const index=Number(e.dataset.examAnswer);if(Number.isInteger(index)&&index>=0&&index<state.exam.answers.length)state.exam.answers[index]=e.value;}
  });
  root.addEventListener('change',ev=>{const e=ev.target;
    if(e.matches('[data-problem-variant]')){const id=route().split('/')[1];if(!supportsProblemMode(id))return;state.problemForms[id]={...createProblemData(id),__variant:e.value};state.problemRequests[id]=[];state.results[id]=null;render();return;}
-   if(e.matches('[data-problem-unit]')){const id=route().split('/')[1];if(!supportsProblemMode(id))return;(state.problemForms[id]??=createProblemData(id))[e.dataset.problemUnit+'Unit']=e.value;const field=e.closest('.problem-variable');if(field)field.classList.toggle('is-valid',checkProblemField(id,state.problemForms[id],e.dataset.problemUnit));state.results[id]=null;resetResultPanel();return;}
-   if(e.matches('[data-problem-target]')){const id=route().split('/')[1],key=e.dataset.problemTarget;const set=new Set(state.problemRequests[id]??[]);if(e.checked){set.add(key);(state.problemForms[id]??=createProblemData(id))[key]='';const field=document.querySelector('[data-problem-field="'+key+'"]');if(field)field.value='';field?.closest('.problem-variable')?.classList.remove('is-valid');}else set.delete(key);state.problemRequests[id]=[...set];state.results[id]=null;resetResultPanel();return;}
+   if(e.matches('[data-problem-unit]')){const id=route().split('/')[1];if(!supportsProblemMode(id))return;(state.problemForms[id]??=createProblemData(id))[e.dataset.problemUnit+'Unit']=e.value;refreshProblemValidation(id);state.results[id]=null;resetResultPanel();return;}
+   if(e.matches('[data-problem-target]')){const id=route().split('/')[1],key=e.dataset.problemTarget;const set=new Set(state.problemRequests[id]??[]);if(e.checked){set.add(key);(state.problemForms[id]??=createProblemData(id))[key]='';const field=document.querySelector('[data-problem-field="'+key+'"]');if(field)field.value='';field?.closest('.problem-variable')?.classList.remove('is-valid');}else set.delete(key);state.problemRequests[id]=[...set];refreshProblemValidation(id);state.results[id]=null;resetResultPanel();return;}
    if(e.matches('[data-field]')){const id=route().split('/')[1],field=e.dataset.field;if(!getTool(id))return;formOf(id)[field]=e.value;state.results[id]=null;if(field==='mode'&&id==='selectores'&&e.value.endsWith('2')&&Number(formOf(id).selector)>1)formOf(id).selector='0';if(['mode','unknown','n','gate','effUnknown','type','kind','bits','width','variant','model'].includes(field))render();}
    if(e.id==='block-jump'){if(/^([1-9]|1[0-3])$/.test(e.value))go(`bloque/${e.value}/calculadoras`);return;}
    if(e.id==='exercise-collection'){state.exerciseCollection=e.value;if(e.value==='repositorio')state.exerciseSeed=(state.exerciseSeed+3)&~3;state.exerciseResult=null;state.exerciseAnswer='';state.guided=false;state.attempts=0;render();return;}
