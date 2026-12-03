@@ -1,5 +1,6 @@
 // Resolución por magnitudes conocidas: no sustituye los modelos avanzados originales.
 import {esc} from './view.js';
+import {EXAMPLE_DATA} from './problem-examples.js';
 import {parseBoolean,evalAst,truthTable,canonical,parseIndices,minimizeBoolean} from './logic.js';
 import {compileNetwork,evaluateNetwork,tableNetwork} from './network.js';
 import {simulateWave} from './digital2.js';
@@ -1212,14 +1213,45 @@ const variantSchema=(id,form={})=>{
 };
 export const supportsProblemMode=id=>Object.hasOwn(SCHEMAS,id);
 export function createProblemData(id){if(!supportsProblemMode(id))return null;const s=variantSchema(id);return {...Object.fromEntries(Object.keys(s.vars).map(k=>[k,''])),...(s.variantId?{__variant:s.variantId}:{})};}
+export function createProblemExample(id){
+ const sample=EXAMPLE_DATA[id];
+ if(!sample||!supportsProblemMode(id))return null;
+ const template=createProblemData(id);
+ // El ejemplo conserva únicamente campos de la variante seleccionada.
+ const variant=sample.__variant??template.__variant;
+ const schema=variantSchema(id,{__variant:variant});
+ return {...Object.fromEntries(Object.keys(schema.vars).map(k=>[k,String(sample[k]??'')])),...(variant?{__variant:variant}:{})};
+}
+// La validación verde comprueba un dato individual, NO la consistencia del problema completo.
+export function checkProblemField(id,values,key){
+ const schema=variantSchema(id,values);
+ if(!schema?.vars?.[key])return false;
+ const raw=String(values?.[key]??'').trim();
+ if(!raw)return false;
+ const type=schema.types?.[key]??'number';
+ if(type==='binary')return /^[01]{1,256}$/.test(raw);
+ if(type==='text')return raw.length<=2000;
+ const parsed=Number(raw.replace(',','.'));
+ if(!Number.isFinite(parsed))return false;
+ let value;
+ try{value=toModelUnit(parsed,schema.vars[key][1],values[key+'Unit']);}catch{return false;}
+ if(!Number.isFinite(value))return false;
+ if(schema.bits?.includes(key)&&value!==0&&value!==1)return false;
+ if(schema.positive?.includes(key)&&value<=0)return false;
+ if(schema.nonnegative?.includes(key)&&value<0)return false;
+ if(schema.fractions?.includes(key)&&(value<0||value>1))return false;
+ if(schema.integers?.includes(key)&&!Number.isInteger(value))return false;
+ if(schema.bounds?.[key]&&(value<schema.bounds[key][0]||value>schema.bounds[key][1]))return false;
+ return true;
+}
 export function renderProblemForm(id,values,requests=[]){
  const s=variantSchema(id,values);const fields=Object.entries(s.vars).map(([key,[label,unit]])=>
-  '<div class="field"><label for="problem-'+esc(key)+'">'+esc(label)+' ('+esc(unit)+')</label>'+
+  '<div class="field problem-variable'+(checkProblemField(id,values,key)?' is-valid':'')+'"><label for="problem-'+esc(key)+'">'+esc(label)+' ('+esc(unit)+')</label>'+
   '<div class="field-row"><input id="problem-'+esc(key)+'" data-problem-field="'+esc(key)+'" inputmode="decimal" autocomplete="off" placeholder="¿? Dejar vacío si es incógnita" value="'+esc(values[key]??'')+'"/>'+
   (UNIT_CONVERSIONS[unit]?'<select data-problem-unit="'+esc(key)+'" aria-label="Unidad de '+esc(label)+'">'+Object.keys(UNIT_CONVERSIONS[unit]).map(u=>'<option value="'+esc(u)+'" '+(String(values[key+'Unit']??unit)===u?'selected':'')+'>'+esc(u)+'</option>').join('')+'</select>':'')+'</div>'+
-  '<label class="small subtle"><input type="checkbox" data-problem-target="'+esc(key)+'" '+(requests.includes(key)?'checked':'')+'/> Es una incógnita del ejercicio</label></div>').join('');
+  '<label class="problem-target-label"><input type="checkbox" data-problem-target="'+esc(key)+'" '+(requests.includes(key)?'checked':'')+'/> <span>Es una incógnita del ejercicio</span></label></div>').join('');
  const variant=s.variantOptions?'<div class="field"><label for="problem-variant">Modalidad del problema</label><select id="problem-variant" data-problem-variant>'+s.variantOptions.map(([k,label])=>'<option value="'+esc(k)+'" '+(k===s.variantId?'selected':'')+'>'+esc(label)+'</option>').join('')+'</select></div>':'';
- return '<form id="calculator-form" novalidate><p class="small subtle">Introduce los datos conocidos. Deja vacías las magnitudes que no proporciona el ejercicio. No se suponen valores por defecto.</p>'+variant+'<div class="advanced-fields">'+fields+'</div><p class="info">'+esc(s.note)+'</p><div class="form-actions"><button type="submit" class="btn btn-primary">Calcular magnitudes</button><button type="button" class="btn btn-outline" data-action="clear-problem">Limpiar datos</button></div></form>';
+ return '<form id="calculator-form" novalidate><p class="small subtle">Introduce los datos conocidos. Deja vacías las magnitudes que no proporciona el ejercicio. Los datos válidos se resaltan en verde; eso no garantiza que el problema completo sea coherente.</p>'+variant+'<div class="advanced-fields">'+fields+'</div><p class="info">'+esc(s.note)+'</p><div class="form-actions"><button type="submit" class="btn btn-primary">Calcular magnitudes</button><button type="button" class="btn btn-outline" data-action="load-problem-example">Cargar ejemplo</button><button type="button" class="btn btn-outline" data-action="clear-problem">Limpiar datos</button></div></form>';
 }
 function verifyModelDomain(id,s,k){
  const has=(...keys)=>keys.every(key=>Object.hasOwn(k,key));
