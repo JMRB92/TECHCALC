@@ -9,6 +9,55 @@ const eq=(a,b,c, forward, inverseA, inverseB)=>[
 const mul=(a,b,c)=>eq(a,b,c,(x,y)=>x*y,(z,y)=>y===0?null:z/y,(z,x)=>x===0?null:z/x);
 const PI=Math.PI;
 const SCHEMAS={
+
+ caudal8:{
+  title:'Caudal, velocidad y potencia hidráulica',
+  vars:{Q:['Caudal','L/min'],A:['Sección','mm²'],v:['Velocidad media','m/s'],dp:['Diferencia de presión','bar'],Ph:['Potencia hidráulica','W'],eta:['Rendimiento','adimensional'],Pu:['Potencia útil','W']},
+  rules:[
+   ...eq('Q','A','v',(Q,A)=>A===0?null:Q*1000/(60*A),(v,A)=>v*A*60/1000,(v,Q)=>v===0?null:Q*1000/(60*v)),
+   ...eq('Q','dp','Ph',(Q,dp)=>Q*dp*(5/3),(Ph,dp)=>dp===0?null:Ph*3/(5*dp),(Ph,Q)=>Q===0?null:Ph*3/(5*Q)),
+   ...mul('Ph','eta','Pu')],
+  positive:['A'],nonnegative:['Q','v','dp','Ph','Pu'],fractions:['eta'],
+  note:'Fluido incompresible, sección constante y Δp positiva. Q en L/min, área en mm².'
+ },
+ primera12:{
+  title:'Primer principio de termodinámica',
+  vars:{Q:['Calor absorbido','J'],W:['Trabajo realizado por el sistema','J'],dU:['Variación de energía interna','J']},
+  rules:[{out:'Q',need:['W','dU'],fn:([w,u])=>w+u},{out:'W',need:['Q','dU'],fn:([q,u])=>q-u},{out:'dU',need:['Q','W'],fn:([q,w])=>q-w}],
+  note:'Convención: Q > 0 entra en el sistema; W > 0 es trabajo realizado por el sistema. ΔU = Q − W.'
+ },
+ carnot12:{
+  title:'Rendimiento máximo de Carnot',
+  vars:{Th:['Temperatura del foco caliente','K'],Tc:['Temperatura del foco frío','K'],eta:['Rendimiento máximo','adimensional']},
+  rules:[{out:'eta',need:['Th','Tc'],fn:([th,tc])=>1-tc/th},{out:'Tc',need:['Th','eta'],fn:([th,e])=>th*(1-e)},{out:'Th',need:['Tc','eta'],fn:([tc,e])=>e===1?null:tc/(1-e)}],
+  positive:['Th','Tc'],fractions:['eta'],
+  note:'Temperaturas absolutas en kelvin. Solo modelo de Carnot reversible, con foco caliente por encima del frío.'
+ },
+ onda13:{
+  title:'Señal sinusoidal',
+  vars:{f:['Frecuencia','Hz'],T:['Periodo','s'],omega:['Pulsación','rad/s'],Vmax:['Tensión máxima','V'],Vrms:['Tensión eficaz','V']},
+  rules:[{out:'T',need:['f'],fn:([f])=>f===0?null:1/f},{out:'f',need:['T'],fn:([t])=>t===0?null:1/t},
+   {out:'omega',need:['f'],fn:([f])=>2*PI*f},{out:'f',need:['omega'],fn:([w])=>w/(2*PI)},
+   {out:'Vrms',need:['Vmax'],fn:([v])=>v/Math.sqrt(2)},{out:'Vmax',need:['Vrms'],fn:([v])=>v*Math.sqrt(2)}],
+  positive:['T','f','omega'],nonnegative:['Vmax','Vrms'],
+  note:'Senoide ideal sin componente continua. Valor eficaz = amplitud / √2.'
+ },
+ trifasica13:{
+  title:'Potencia trifásica equilibrada',
+  vars:{U:['Tensión de línea','V'],I:['Intensidad de línea','A'],fp:['Factor de potencia cos φ','adimensional'],S:['Potencia aparente','VA'],P:['Potencia activa','W']},
+  rules:[{out:'S',need:['U','I'],fn:([u,i])=>Math.sqrt(3)*u*i},
+   {out:'U',need:['S','I'],fn:([s,i])=>i===0?null:s/(Math.sqrt(3)*i)},
+   {out:'I',need:['S','U'],fn:([s,u])=>u===0?null:s/(Math.sqrt(3)*u)},...mul('S','fp','P')],
+  positive:['U'],nonnegative:['I','S','P'],fractions:['fp'],
+  note:'Sistema trifásico equilibrado: S=√3·U_L·I_L, P=S·cos φ.'
+ },
+ transformador13:{
+  title:'Transformador ideal y rendimiento',
+  vars:{U1:['Tensión primaria','V'],U2:['Tensión secundaria','V'],N1:['Espiras primarias','espiras'],N2:['Espiras secundarias','espiras'],P1:['Potencia de entrada','W'],P2:['Potencia de salida','W'],eta:['Rendimiento','adimensional']},
+  rules:[...mul('U1','N2','ratio'),...mul('U2','N1','ratio'),...mul('P1','eta','P2')],
+  hidden:['ratio'],positive:['N1','N2','U1','U2'],integers:['N1','N2'],nonnegative:['P1','P2'],fractions:['eta'],
+  note:'Relación ideal de tensiones U1/U2=N1/N2. Rendimiento aplicado únicamente a potencias; no confundir con regulación real de tensión.'
+ },
  ohm3:{
   title:'Ley de Ohm, potencia y energía',
   vars:{U:['Tensión','V'],I:['Intensidad','A'],R:['Resistencia','Ω'],P:['Potencia','W'],E:['Energía','J'],t:['Tiempo','s']},
@@ -60,6 +109,7 @@ export function solveProblem(id,form){
   if(!Number.isFinite(n))throw Error('El valor de '+s.vars[key][0]+' debe ser numérico y finito.');
   if(s.positive?.includes(key)&&n<=0)throw Error(s.vars[key][0]+' debe ser mayor que cero.');
   if(s.nonnegative?.includes(key)&&n<0)throw Error(s.vars[key][0]+' no puede ser negativo.');
+  if(s.fractions?.includes(key)&&(n<0||n>1))throw Error(s.vars[key][0]+' debe estar entre cero y uno.');
   if(s.integers?.includes(key)&&!Number.isInteger(n))throw Error(s.vars[key][0]+' debe ser un entero.');
   known[key]=n;
  }
@@ -76,6 +126,7 @@ export function solveProblem(id,form){
    }else{
     if(s.positive?.includes(rule.out)&&candidate<=0)continue;
     if(s.nonnegative?.includes(rule.out)&&candidate<0)continue;
+    if(s.fractions?.includes(rule.out)&&(candidate<0||candidate>1))continue;
     if(s.integers?.includes(rule.out)&&!near(candidate,Math.round(candidate)))continue;
     known[rule.out]=s.integers?.includes(rule.out)?Math.round(candidate):candidate;
     if(s.vars[rule.out])steps.push(s.vars[rule.out][0]+' = '+Number(known[rule.out].toPrecision(10))+' '+s.vars[rule.out][1]);
