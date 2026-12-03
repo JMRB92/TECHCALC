@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {TOOLS} from '../js/catalog.js';
-import {supportsProblemMode,createProblemData,renderProblemForm,solveProblem} from '../js/problem-solver.js';
+import {supportsProblemMode,createProblemData,createProblemExample,checkProblemField,renderProblemForm,solveProblem} from '../js/problem-solver.js';
 
 const table='500;6;350\n600;8;800';
 const data={
@@ -145,4 +145,39 @@ test('cilindro: fuerza y diámetro de pistón recuperan la presión de trabajo',
 test('cilindro: no inventar diámetro con presiones iguales y datos insuficientes',()=>{
  const r=resolve('cilindro8',{Fadv:'0',p:'8',back:'8',spring:'0',eta:'0.85',d:'10'},'D');
  assert.match(r.extra,/Sin determinar/);
+});
+
+test('las 60 calculadoras tienen ejemplos disponibles en su variante y campos compatibles',()=>{
+ for(const t of TOOLS){
+  const example=createProblemExample(t.id);
+  assert.ok(example,t.id+' sin ejemplo');
+  const html=renderProblemForm(t.id,example);
+  assert.match(html,/data-action="load-problem-example"/,t.id);
+  assert.match(html,/problem-target-label/,t.id);
+  const fields=Object.entries(example).filter(([k,v])=>!k.startsWith('__')&&!k.endsWith('Unit')&&String(v).trim());
+  assert.ok(fields.length>0,t.id+' ejemplo vacío');
+  for(const [key] of fields)assert.ok(checkProblemField(t.id,example,key),t.id+' ejemplo inválido: '+key);
+ }
+});
+test('campo válido verde y valores ausentes sin marcar',()=>{
+ const form=createProblemData('cilindro8');
+ assert.equal(checkProblemField('cilindro8',form,'D'),false);
+ form.D='30';
+ assert.equal(checkProblemField('cilindro8',form,'D'),true);
+ assert.match(renderProblemForm('cilindro8',form),/problem-variable is-valid/);
+ form.D='-1';
+ assert.equal(checkProblemField('cilindro8',form,'D'),false);
+ form.D='abc';
+ assert.equal(checkProblemField('cilindro8',form,'D'),false);
+ form.D='30';
+ form.eta='1.2';
+ assert.equal(checkProblemField('cilindro8',form,'eta'),false);
+});
+test('validación adecuada de bits, texto y conversión de unidades',()=>{
+ const gate=createProblemData('gates');
+ gate.A='2';assert.equal(checkProblemField('gates',gate,'A'),false);
+ gate.A='1';assert.equal(checkProblemField('gates',gate,'A'),true);
+ const base=createProblemData('bases');base.number='ABCD';assert.equal(checkProblemField('bases',base,'number'),true);
+ const motor=createProblemData('potencia');motor.n='10';motor.nUnit='rad/s';
+ assert.equal(checkProblemField('potencia',motor,'n'),true);
 });
