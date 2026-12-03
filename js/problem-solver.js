@@ -129,7 +129,7 @@ export function solveProblem(id,form){
     if(s.fractions?.includes(rule.out)&&(candidate<0||candidate>1))continue;
     if(s.integers?.includes(rule.out)&&!near(candidate,Math.round(candidate)))continue;
     known[rule.out]=s.integers?.includes(rule.out)?Math.round(candidate):candidate;
-    if(s.vars[rule.out])steps.push(s.vars[rule.out][0]+' = '+Number(known[rule.out].toPrecision(10))+' '+s.vars[rule.out][1]);
+    if(s.vars[rule.out])steps.push('Con '+rule.need.map(k=>(s.vars[k]?.[0]??k)+' = '+Number(known[k].toPrecision(10))+' '+(s.vars[k]?.[1]??'')).join(' y ')+', se obtiene '+s.vars[rule.out][0]+' = '+Number(known[rule.out].toPrecision(10))+' '+s.vars[rule.out][1]+'.');
     changed=true;
    }
   }
