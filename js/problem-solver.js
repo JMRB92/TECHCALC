@@ -621,6 +621,53 @@ const SCHEMAS={
   positive:['t'],note:'La escala logarítmica requiere t > 0.'
  }
 };
+// Tren compuesto: 1–8 etapas, dientes de cada rueda y velocidades de cada eje.
+// nᵢ·Z_motrizᵢ = nᵢ₊₁·Z_conducidaᵢ. Los ejes consecutivos comparten velocidad.
+const trainVariant=count=>{
+ const vars={n0:['Velocidad entrada eje 0','rpm']},rules=[],positive=[],integers=[],nonnegative=['n0'];
+ for(let i=1;i<=count;i++){
+  const a='Za'+i,b='Zb'+i,n='n'+i,prev='n'+(i-1),link='link'+i;
+  vars[a]=['Dientes motrices etapa '+i,'dientes'];
+  vars[b]=['Dientes conducidos etapa '+i,'dientes'];
+  vars[n]=['Velocidad salida etapa '+i,'rpm'];
+  rules.push(...mul(prev,a,link),...mul(n,b,link));
+  positive.push(a,b);integers.push(a,b);nonnegative.push(n);
+ }
+ return {title:count+' etapa'+(count===1?'':'s'),vars,rules,positive,integers,nonnegative,
+  note:'Tren compuesto de '+count+' etapa(s) de engranajes exteriores con ejes intermedios solidarios. Las velocidades se representan en módulo; el sentido se invierte en cada engrane.'};
+};
+SCHEMAS.trenes={title:'Trenes de engranajes compuestos',defaultVariant:'2',
+ variants:Object.fromEntries(Array.from({length:8},(_,i)=>[String(i+1),trainVariant(i+1)]))};
+SCHEMAS.potencia={
+ title:'Potencia, par y rendimiento',
+ defaultVariant:'par',
+ variants:{
+  par:SCHEMAS.potencia,
+  rendimiento:{
+   title:'Rendimiento de transmisión',
+   vars:{Pin:['Potencia absorbida','W'],Pout:['Potencia útil','W'],eta:['Rendimiento','adimensional'],loss:['Pérdidas','W']},
+   rules:[...mul('Pin','eta','Pout'),
+    {out:'loss',need:['Pin','Pout'],fn:([a,b])=>a-b},
+    {out:'Pin',need:['Pout','loss'],fn:([p,l])=>p+l},
+    {out:'Pout',need:['Pin','loss'],fn:([p,l])=>p-l}],
+   positive:['Pin'],nonnegative:['Pout','loss'],fractions:['eta'],
+   note:'η=Pútil/Pentrada, sin pérdidas negativas ni rendimientos superiores al 100 %.'
+  }
+ }
+};
+const fourStroke=SCHEMAS.motor12;
+const twoStrokeRules=fourStroke.rules.map(rule=>{
+ if(rule.out==='P'&&rule.need.join(',')==='Vd,rpm,pm,eta')return {...rule,fn:([v,n,p,e])=>v*n*p*e/600};
+ if(rule.out==='Vd'&&rule.need.join(',')==='P,rpm,pm,eta')return {...rule,fn:([P,n,p,e])=>n*p*e===0?null:600*P/(n*p*e)};
+ if(rule.out==='rpm'&&rule.need.join(',')==='P,Vd,pm,eta')return {...rule,fn:([P,v,p,e])=>v*p*e===0?null:600*P/(v*p*e)};
+ if(rule.out==='pm'&&rule.need.join(',')==='P,Vd,rpm,eta')return {...rule,fn:([P,v,n,e])=>v*n*e===0?null:600*P/(v*n*e)};
+ if(rule.out==='eta'&&rule.need.join(',')==='P,Vd,rpm,pm')return {...rule,fn:([P,v,n,p])=>v*n*p===0?null:600*P/(v*n*p)};
+ return rule;
+});
+SCHEMAS.motor12={title:'Motor alternativo',defaultVariant:'4',variants:{
+ '4':{...fourStroke,title:'Cuatro tiempos'},
+ '2':{...fourStroke,title:'Dos tiempos',rules:twoStrokeRules,note:'Modelo de DOS tiempos: un ciclo por revolución. No duplicar pérdidas ya incluidas en la presión media efectiva.'}
+}};
 // Factor para pasar a la unidad canónica del modelo, salvo temperaturas afines.
 const UNIT_CONVERSIONS={
  'V':{'V':1,'kV':1000,'mV':0.001},
