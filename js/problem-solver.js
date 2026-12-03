@@ -210,6 +210,19 @@ const SCHEMAS={
    {out:'A',need:['Ar','d'],fn:([r,d])=>r+PI*d*d/4},
    ...eq('A','stroke','Vadv',(a,l)=>a*l/1000,(v,l)=>l===0?null:v*1000/l,(v,a)=>a===0?null:v*1000/a),
    ...eq('Ar','stroke','Vret',(a,l)=>a*l/1000,(v,l)=>l===0?null:v*1000/l,(v,a)=>a===0?null:v*1000/a),
+   // Invertir el empuje sin exigir conocer primero el diámetro: área=A=πD²/4, área anular=A−πd²/4.
+   {out:'A',need:['Fadv','p','back','d','spring','eta'],fn:([F,p,b,d,s,e])=>{
+    const dif=p-b;return e===0||Math.abs(dif)<1e-12?null:(F/e+s-0.1*b*PI*d*d/4)/(0.1*dif);
+   }},
+   // Con contrapresión nula, el vástago no interviene en la fuerza de avance.
+   {out:'A',need:['Fadv','p','back','spring','eta'],fn:([F,p,b,s,e])=>b===0&&p!==0&&e!==0?(F/e+s)/(0.1*p):null},
+   {out:'Ar',need:['Fret','p','back','d','spring','eta'],fn:([F,p,b,d,s,e])=>{
+    const dif=p-b;return e===0||Math.abs(dif)<1e-12?null:(F/e+s+0.1*b*PI*d*d/4)/(0.1*dif);
+   }},
+   {out:'A',need:['Fadv','p','back','Ar','spring','eta'],fn:([F,p,b,Ar,s,e])=>e===0||p===0?null:(F/e+0.1*b*Ar+s)/(0.1*p)},
+   {out:'Ar',need:['Fadv','p','back','A','spring','eta'],fn:([F,p,b,A,s,e])=>e===0||b===0?null:(0.1*p*A-s-F/e)/(0.1*b)},
+   {out:'A',need:['Fret','p','back','Ar','spring','eta'],fn:([F,p,b,Ar,s,e])=>e===0||b===0?null:(0.1*p*Ar-s-F/e)/(0.1*b)},
+   {out:'Ar',need:['Fret','p','back','A','spring','eta'],fn:([F,p,b,A,s,e])=>e===0||p===0?null:(F/e+0.1*b*A+s)/(0.1*p)},
    {out:'Fadv',need:['p','A','back','Ar','spring','eta'],fn:([p,A,b,Ar,f,e])=>e*(.1*p*A-.1*b*Ar-f)},
    {out:'Fret',need:['p','A','back','Ar','spring','eta'],fn:([p,A,b,Ar,f,e])=>e*(.1*p*Ar-.1*b*A-f)},
    {out:'p',need:['Fadv','A','back','Ar','spring','eta'],fn:([F,A,b,Ar,f,e])=>A===0||e===0?null:(F/e+0.1*b*Ar+f)/(.1*A)},
@@ -1221,7 +1234,11 @@ function verifyModelDomain(id,s,k){
   if(has('b','c')&&k.c>k.b)throw Error('La composición global no puede superar a la de fase β.');
   for(const key of ['a','b','c'])if(has(key)&&(k[key]<0||k[key]>100))throw Error('Composición fuera de 0–100 %.');
  }
- if(id==='cilindro8'&&has('D','d')&&k.d>=k.D)throw Error('El vástago debe ser menor que el diámetro del pistón.');
+ if(id==='cilindro8'){
+  if(has('D','d')&&k.d>=k.D)throw Error('El vástago debe ser menor que el diámetro del pistón.');
+  if(has('A','Ar')&&k.Ar>k.A)throw Error('El área anular no puede superar al área del pistón.');
+  if(has('p','back','Fadv','spring','eta')&&k.p===k.back&&k.eta>0&&k.Fadv>0)throw Error('Con presiones iguales la fuerza de avance positiva no puede superar la oposición indicada.');
+}
  if(id==='dureza9'&&s.variantId==='brinell'&&has('D','d')&&k.d>=k.D)throw Error('En Brinell, la huella debe ser menor que la bola.');
  if(id==='comparadores'&&has('width')){
   for(const key of ['A','B'])if(has(key)&&k[key]>=2**k.width)throw Error('El operando supera la anchura del comparador.');
