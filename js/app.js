@@ -22,7 +22,7 @@ import {GLOSARIO} from './glosario.js';
 import {MAGNITUDES} from './magnitudes.js';
 import {esc,icon,shell,pageHeader,blockCard,toolCard,theoryView,formulaView} from './view.js';
 import {DEFAULTS,renderCalculatorForm,calculate,renderResult} from './calculators.js';
-import {supportsProblemMode,createProblemData,renderProblemForm,solveProblem} from './problem-solver.js';
+import {supportsProblemMode,createProblemData,createProblemExample,checkProblemField,renderProblemForm,solveProblem} from './problem-solver.js';
 import {TYPES,newExercise,checkAnswer} from './exercises.js';
 import {renderExerciseVisual} from './exercise-visuals.js';
 import {SOURCE_TTT_TABLE} from './repository-exercises-d.js';
@@ -168,15 +168,15 @@ function resetResultPanel(){const panel=document.getElementById('result-panel');
 function registerEvents(){
  root.addEventListener('toggle',ev=>{const node=ev.target;if(node.matches?.('.block-accordion')){const id=Number(node.dataset.block);if(node.open)state.openBlocks.add(id);else state.openBlocks.delete(id);}},true);
  root.addEventListener('input',ev=>{const e=ev.target;
-   if(e.matches('[data-problem-field]')){const id=route().split('/')[1];if(!supportsProblemMode(id))return;(state.problemForms[id]??=createProblemData(id))[e.dataset.problemField]=e.value;state.results[id]=null;resetResultPanel();}
+   if(e.matches('[data-problem-field]')){const id=route().split('/')[1];if(!supportsProblemMode(id))return;(state.problemForms[id]??=createProblemData(id))[e.dataset.problemField]=e.value;const field=e.closest('.problem-variable');if(field)field.classList.toggle('is-valid',checkProblemField(id,state.problemForms[id],e.dataset.problemField));state.results[id]=null;resetResultPanel();}
    if(e.matches('[data-field]')){const id=route().split('/')[1];if(!getTool(id))return;formOf(id)[e.dataset.field]=e.value;state.results[id]=null;resetResultPanel();e.removeAttribute?.('aria-invalid');e.closest?.('.field')?.querySelector?.('.field-error')?.remove?.();document.getElementById('calc-form-error')?.remove?.();}
    if(e.id==='exercise-answer')state.exerciseAnswer=e.value;
    if(e.matches('[data-exam-answer]')&&state.exam&&!state.exam.submitted){const index=Number(e.dataset.examAnswer);if(Number.isInteger(index)&&index>=0&&index<state.exam.answers.length)state.exam.answers[index]=e.value;}
  });
  root.addEventListener('change',ev=>{const e=ev.target;
    if(e.matches('[data-problem-variant]')){const id=route().split('/')[1];if(!supportsProblemMode(id))return;state.problemForms[id]={...createProblemData(id),__variant:e.value};state.problemRequests[id]=[];state.results[id]=null;render();return;}
-   if(e.matches('[data-problem-unit]')){const id=route().split('/')[1];if(!supportsProblemMode(id))return;(state.problemForms[id]??=createProblemData(id))[e.dataset.problemUnit+'Unit']=e.value;state.results[id]=null;resetResultPanel();return;}
-   if(e.matches('[data-problem-target]')){const id=route().split('/')[1],key=e.dataset.problemTarget;const set=new Set(state.problemRequests[id]??[]);if(e.checked){set.add(key);(state.problemForms[id]??=createProblemData(id))[key]='';const field=document.querySelector('[data-problem-field="'+key+'"]');if(field)field.value='';}else set.delete(key);state.problemRequests[id]=[...set];state.results[id]=null;resetResultPanel();return;}
+   if(e.matches('[data-problem-unit]')){const id=route().split('/')[1];if(!supportsProblemMode(id))return;(state.problemForms[id]??=createProblemData(id))[e.dataset.problemUnit+'Unit']=e.value;const field=e.closest('.problem-variable');if(field)field.classList.toggle('is-valid',checkProblemField(id,state.problemForms[id],e.dataset.problemUnit));state.results[id]=null;resetResultPanel();return;}
+   if(e.matches('[data-problem-target]')){const id=route().split('/')[1],key=e.dataset.problemTarget;const set=new Set(state.problemRequests[id]??[]);if(e.checked){set.add(key);(state.problemForms[id]??=createProblemData(id))[key]='';const field=document.querySelector('[data-problem-field="'+key+'"]');if(field)field.value='';field?.closest('.problem-variable')?.classList.remove('is-valid');}else set.delete(key);state.problemRequests[id]=[...set];state.results[id]=null;resetResultPanel();return;}
    if(e.matches('[data-field]')){const id=route().split('/')[1],field=e.dataset.field;if(!getTool(id))return;formOf(id)[field]=e.value;state.results[id]=null;if(field==='mode'&&id==='selectores'&&e.value.endsWith('2')&&Number(formOf(id).selector)>1)formOf(id).selector='0';if(['mode','unknown','n','gate','effUnknown','type','kind','bits','width','variant','model'].includes(field))render();}
    if(e.id==='block-jump'){if(/^([1-9]|1[0-3])$/.test(e.value))go(`bloque/${e.value}/calculadoras`);return;}
    if(e.id==='exercise-collection'){state.exerciseCollection=e.value;if(e.value==='repositorio')state.exerciseSeed=(state.exerciseSeed+3)&~3;state.exerciseResult=null;state.exerciseAnswer='';state.guided=false;state.attempts=0;render();return;}
@@ -234,6 +234,7 @@ function registerEvents(){
   }
   if(action==='load-ttt-reference'){const tool=route().split('/')[1];if(!['ttt6','estancia6'].includes(tool))return;state.forms[tool]={...formOf(tool),table:SOURCE_TTT_TABLE};if(tool==='estancia6'){state.forms[tool].temperature='600';state.forms[tool].time='3';}state.results[tool]=null;render();notification('Tabla original del problema 2 (pp. 172–173) cargada. Pulsa «Calcular y explicar».');return;}
   if(action==='toggle-problem'){const tool=route().split('/')[1];const next=btn.dataset.mode==='problem';if(state.problemMode[tool]!==next){state.problemMode[tool]=next;state.results[tool]=null;render();}return;}
+  if(action==='load-problem-example'){const tool=route().split('/')[1];const sample=createProblemExample(tool);if(!sample){notification('No hay ejemplo disponible.');return;}state.problemForms[tool]=sample;state.problemRequests[tool]=[];state.results[tool]=null;render();return;}
   if(action==='clear-problem'){const tool=route().split('/')[1];state.problemForms[tool]=createProblemData(tool);state.problemRequests[tool]=[];state.results[tool]=null;render();return;}
   if(action==='reset-tool'){const tool=route().split('/')[1];state.forms[tool]=defaultForm(tool);state.results[tool]=null;render();}
   if(action==='save-result'){saveResult(route().split('/')[1]);}
