@@ -1,0 +1,79 @@
+"""Prueba HTTP Chromium móvil y escritorio del modo multivariable, sin publicar."""
+from pathlib import Path
+import http.server, json, socketserver, threading
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+class H(http.server.SimpleHTTPRequestHandler):
+    def __init__(self,*a,**k):super().__init__(*a,directory=str(ROOT),**k)
+    def log_message(self,*a):pass
+class S(socketserver.TCPServer):allow_reuse_address=True
+httpd=S(("127.0.0.1",0),H)
+thread=threading.Thread(target=httpd.serve_forever,daemon=True);thread.start()
+url="http://127.0.0.1:"+str(httpd.server_address[1])+"/"
+reports=[]
+def fill(page,values):
+    for k,v in values.items():
+        page.locator('[data-problem-field="'+k+'"]').fill(str(v))
+try:
+ with sync_playwright() as pw:
+  browser=pw.chromium.launch(headless=True,executable_path="/usr/bin/chromium",args=["--no-sandbox","--disable-dev-shm-usage"])
+  for width in (390,1440):
+   ctx=browser.new_context(viewport={"width":width,"height":920},is_mobile=width==390,has_touch=width==390)
+   page=ctx.new_page()
+   errors=[]
+   page.on("pageerror",lambda e: errors.append(str(e)))
+   page.goto(url,wait_until="load")
+   catalog=page.evaluate("""async () => {
+    const {TOOLS}=await import('./js/catalog.js');
+    const {supportsProblemMode}=await import('./js/problem-solver.js');
+    return TOOLS.map(t=>[t.id,supportsProblemMode(t.id)]);
+   }""")
+   assert len(catalog)==60,catalog
+   assert all(x[1] for x in catalog),[x for x in catalog if not x[1]]
+   for id,available in catalog:
+    page.goto(url+"#herramienta/"+id,wait_until="load")
+    page.wait_for_selector("#calculator-form",timeout=12000)
+    page.locator('[data-action="toggle-problem"][data-mode="problem"]').click()
+    page.wait_for_selector("#calculator-form [data-problem-field]")
+    fields=page.locator("#calculator-form [data-problem-field]").count()
+    assert fields>0,(width,id)
+    assert page.locator("#calculator-form [data-problem-target]").count()==fields,(width,id,"checklists")
+    assert not page.evaluate("document.documentElement.scrollWidth>innerWidth+3"),(width,id,"horizontal overflow")
+   page.goto(url+"#herramienta/ohm3",wait_until="load")
+   page.locator('[data-mode="problem"]').click()
+   fill(page,{"U":12,"R":6,"t":10})
+   page.locator('[data-problem-target="I"]').check()
+   page.locator("#calculator-form button[type=submit]").click()
+   page.wait_for_selector("#result-panel .result-value",timeout=10000)
+   assert "2" in page.locator("#result-panel .result-value").inner_text()
+   assert "Intensidad" in page.locator("#result-panel").inner_text()
+   page.locator('[data-action="save-result"]').click()
+   page.goto(url+"#historial",wait_until="load")
+   page.wait_for_selector('[data-action="load-history"]')
+   page.locator('[data-action="load-history"]').first.click()
+   page.wait_for_selector('#calculator-form [data-problem-field="U"]')
+   assert page.locator('[data-problem-field="U"]').input_value()=="12"
+   page.goto(url+"#herramienta/bases",wait_until="load")
+   page.locator('[data-mode="problem"]').click()
+   fill(page,{"number":"173","from":"10","to":"2"})
+   page.locator("#calculator-form button[type=submit]").click()
+   assert "10101101" in page.locator("#result-panel").inner_text()
+   page.goto(url+"#herramienta/gates",wait_until="load")
+   page.locator('[data-mode="problem"]').click()
+   page.locator('[data-problem-variant]').select_option('OR')
+   fill(page,{"A":"1","Y":"1"})
+   page.locator("#calculator-form button[type=submit]").click()
+   assert "Sin determinar" in page.locator("#result-panel").inner_text()
+   page.goto(url+"#herramienta/rlc13",wait_until="load")
+   page.locator('[data-mode="problem"]').click()
+   page.locator('[data-problem-variant]').select_option("RL")
+   fill(page,{"U":"230","R":"20","f":"50","L":"100"})
+   page.locator("#calculator-form button[type=submit]").click()
+   assert "Impedancia" in page.locator("#result-panel").inner_text()
+   assert not errors,(width,errors)
+   reports.append({"viewport":width,"forms_checked":len(catalog),"js_errors":len(errors),"functional_cases":4})
+   ctx.close()
+  browser.close()
+finally:
+ httpd.shutdown();httpd.server_close()
+print(json.dumps(reports,ensure_ascii=False))
