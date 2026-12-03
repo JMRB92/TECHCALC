@@ -803,6 +803,73 @@ SCHEMAS['aritmetica-digital']={title:'Aritmética digital y despeje de operandos
  semisum:arithmeticVariant('sumar',false),sumador:arithmeticVariant('sumar',true),
  semiresta:arithmeticVariant('restar',false),restador:arithmeticVariant('restar',true)
 }};
+
+const sequentialValue=(kind,values)=>{
+ const {Q,S,R,A,B,E}=values;
+ if(['NOR','NAND'].includes(kind)){
+  if(kind==='NOR'){
+   if(S===1&&R===1)return null;
+   return S===1?1:R===1?0:Q;
+  }
+  if(S===0&&R===0)return null;
+  return S===0?1:R===0?0:Q;
+ }
+ if(E===0)return Q;
+ if(kind==='D')return A;
+ if(kind==='T')return Q^A;
+ if(kind==='JK')return A===0&&B===0?Q:A===1&&B===0?1:A===0&&B===1?0:1-Q;
+ return null;
+};
+const seqVariant=kind=>{
+ const rs=['NOR','NAND'].includes(kind);
+ const vars={Q:['Estado anterior Q','bit']};
+ if(rs){vars.S=['Entrada de SET','bit'];vars.R=['Entrada de RESET','bit'];}
+ else {vars.A=['Dato D/J/T','bit'];if(kind==='JK')vars.B=['Entrada K','bit'];vars.E=['Hay flanco activo','bit'];}
+ vars.Y=['Estado siguiente Q+','bit'];
+ const inputKeys=Object.keys(vars).filter(k=>k!=='Y'),rules=[];
+ rules.push({out:'Y',need:inputKeys,fn:vals=>sequentialValue(kind,Object.fromEntries(inputKeys.map((k,i)=>[k,vals[i]])))});
+ for(const key of inputKeys){
+  const needs=[...inputKeys.filter(k=>k!==key),'Y'];
+  rules.push({out:key,need:needs,fn:vals=>{
+   const y=vals.at(-1),rest=Object.fromEntries(needs.slice(0,-1).map((k,i)=>[k,vals[i]]));
+   const candidates=[0,1].filter(bit=>sequentialValue(kind,{...rest,[key]:bit})===y);
+   return candidates.length===1?candidates[0]:null;
+  }});
+ }
+ return {title:rs?'RS '+kind:'Biestable '+kind+' disparado',
+  vars,rules,bits:Object.keys(vars),
+  note:rs?'RS '+kind+' ideal: el estado prohibido no tiene solución determinista.':'E=1 significa flanco configurado detectado; E=0 mantiene Q. Las entradas no observables no se deducen si hay varias posibilidades.'};
+};
+SCHEMAS.biestables={title:'Biestables: invertir tabla de transición',defaultVariant:'D',variants:
+ Object.fromEntries(['D','JK','T','NOR','NAND'].map(k=>[k,seqVariant(k)]))};
+const counterVariant=direction=>{
+ const dir=direction==='asc'?1:-1;
+ return {title:direction==='asc'?'Contador ascendente':'Contador descendente',
+  vars:{width:['Número de biestables','bits'],M:['Módulo de cuenta','entero'],Q0:['Estado inicial','entero'],steps:['Número de impulsos','impulsos'],Qf:['Estado final','entero']},
+  rules:[
+   {out:'Qf',need:['M','Q0','steps'],fn:([m,q,n])=>m>=2?((q+dir*n)%m+m)%m:null},
+   {out:'Q0',need:['M','Qf','steps'],fn:([m,q,n])=>m>=2?((q-dir*n)%m+m)%m:null}],
+  positive:['width','M'],nonnegative:['Q0','Qf','steps'],integers:['width','M','Q0','Qf','steps'],bounds:{width:[1,8],M:[2,256],steps:[0,100000]},
+  note:'Cuenta módulo M y sentido definido; Qf=(Q0±impulsos) mod M. El número de impulsos NO se puede deducir de un estado final sin ambigüedad de vueltas.'
+ };
+};
+const registerVariant=direction=>{
+ const right=direction==='derecha';
+ return {title:'Registro de desplazamiento hacia la '+(right?'derecha':'izquierda'),
+  vars:{Q0:['Estado inicial','bits'],serial:['Secuencia de entrada','bits'],Qf:['Estado final','bits']},
+  types:{Q0:'binary',serial:'binary',Qf:'binary'},
+  rules:[{out:'Qf',need:['Q0','serial'],fn:([q,seq])=>{
+   if(q.length<2||q.length>8||seq.length>32)return null;
+   let state=q;for(const bit of seq)state=right?bit+state.slice(0,-1):state.slice(1)+bit;
+   return state;
+  }}],
+  note:'Registro sin memoria de los bits expulsados; generalmente NO se puede recuperar el estado inicial de una secuencia larga.'
+ };
+};
+SCHEMAS.contadores={title:'Contadores y registros',defaultVariant:'asc',variants:{
+ asc:counterVariant('asc'),desc:counterVariant('desc'),
+ derecha:registerVariant('derecha'),izquierda:registerVariant('izquierda')
+}};
 // Factor para pasar a la unidad canónica del modelo, salvo temperaturas afines.
 const UNIT_CONVERSIONS={
  'V':{'V':1,'kV':1000,'mV':0.001},
