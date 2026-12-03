@@ -172,6 +172,7 @@ function registerEvents(){
    if(e.matches('[data-exam-answer]')&&state.exam&&!state.exam.submitted){const index=Number(e.dataset.examAnswer);if(Number.isInteger(index)&&index>=0&&index<state.exam.answers.length)state.exam.answers[index]=e.value;}
  });
  root.addEventListener('change',ev=>{const e=ev.target;
+   if(e.matches('[data-problem-variant]')){const id=route().split('/')[1];if(!supportsProblemMode(id))return;state.problemForms[id]={...createProblemData(id),__variant:e.value};state.problemRequests[id]=[];state.results[id]=null;render();return;}
    if(e.matches('[data-problem-unit]')){const id=route().split('/')[1];if(!supportsProblemMode(id))return;(state.problemForms[id]??=createProblemData(id))[e.dataset.problemUnit+'Unit']=e.value;state.results[id]=null;resetResultPanel();return;}
    if(e.matches('[data-problem-target]')){const id=route().split('/')[1],key=e.dataset.problemTarget;const set=new Set(state.problemRequests[id]??[]);if(e.checked)set.add(key);else set.delete(key);state.problemRequests[id]=[...set];state.results[id]=null;resetResultPanel();return;}
    if(e.matches('[data-field]')){const id=route().split('/')[1],field=e.dataset.field;if(!getTool(id))return;formOf(id)[field]=e.value;state.results[id]=null;if(field==='mode'&&id==='selectores'&&e.value.endsWith('2')&&Number(formOf(id).selector)>1)formOf(id).selector='0';if(['mode','unknown','n','gate','effUnknown','type','kind','bits','width','variant','model'].includes(field))render();}
