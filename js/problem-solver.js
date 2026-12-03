@@ -308,10 +308,10 @@ export function solveProblem(id,form,requests=[]){
    if(Object.hasOwn(known,rule.out)){
     if(!near(known[rule.out],candidate))throw Error('Datos incompatibles: las relaciones físicas no se cumplen ('+rule.out+').');
    }else{
-    if(s.positive?.includes(rule.out)&&candidate<=0)continue;
-    if(s.nonnegative?.includes(rule.out)&&candidate<0)continue;
-    if(s.fractions?.includes(rule.out)&&(candidate<0||candidate>1))continue;
-    if(s.integers?.includes(rule.out)&&!near(candidate,Math.round(candidate)))continue;
+    if(s.positive?.includes(rule.out)&&candidate<=0)throw Error('Datos incompatibles: '+(s.vars[rule.out]?.[0]??rule.out)+' debe ser positiva.');
+    if(s.nonnegative?.includes(rule.out)&&candidate<0)throw Error('Datos incompatibles: '+(s.vars[rule.out]?.[0]??rule.out)+' no puede ser negativa.');
+    if(s.fractions?.includes(rule.out)&&(candidate<0||candidate>1))throw Error('Datos incompatibles: '+(s.vars[rule.out]?.[0]??rule.out)+' debe estar entre 0 y 1.');
+    if(s.integers?.includes(rule.out)&&!near(candidate,Math.round(candidate)))throw Error('Datos incompatibles: '+(s.vars[rule.out]?.[0]??rule.out)+' debe ser un entero.');
     known[rule.out]=s.integers?.includes(rule.out)?Math.round(candidate):candidate;
     if(s.vars[rule.out])steps.push('Con '+rule.need.map(k=>(s.vars[k]?.[0]??k)+' = '+Number(known[k].toPrecision(10))+' '+(s.vars[k]?.[1]??'')).join(' y ')+', se obtiene '+s.vars[rule.out][0]+' = '+Number(known[rule.out].toPrecision(10))+' '+s.vars[rule.out][1]+'.');
     changed=true;
