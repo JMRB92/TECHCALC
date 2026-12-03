@@ -73,3 +73,18 @@ test('potencia trifásica y transformador',()=>{
  assert.match(solve('transformador13',{U1:'230',N1:'1000',N2:'100',P1:'1000',eta:'0.95'}).extra,/23 V/);
  assert.match(solve('transformador13',{U1:'230',N1:'1000',N2:'100',P1:'1000',eta:'0.95'}).extra,/950 W/);
 });
+
+test('unidades convertidas a canónicas antes del cálculo',()=>{
+ const r=solve('potencia',{M:'10',n:'125.6637061436',nUnit:'rad/s'});
+ assert.ok(Math.abs(Number(r.value)-1256.637061)<1e-3);
+ assert.match(solve('gas8',{p1:'200',p1Unit:'kPa',V1:'10',T1:'26.85',T1Unit:'°C',p2:'4',T2:'300'}).extra,/5 L/);
+});
+test('incógnitas elegidas tienen prioridad en resultado',()=>{
+ const r=solveProblem('ohm3',{U:'12',R:'6',t:'10'},['P','E']);
+ assert.equal(r.value,'24');
+ assert.match(r.extra,/Incógnitas solicitadas/);
+});
+test('física: no aceptar Carnot invertido ni pérdidas negativas',()=>{
+ assert.throws(()=>solve('carnot12',{Th:'250',Tc:'300'}),/incompatibles/);
+ assert.throws(()=>solve('rendimiento4',{Pin:'100',Pout:'120'}),/incompatibles/);
+});
