@@ -38,7 +38,24 @@ try:
     fields=page.locator("#calculator-form [data-problem-field]").count()
     assert fields>0,(width,id)
     assert page.locator("#calculator-form [data-problem-target]").count()==fields,(width,id,"checklists")
-    assert not page.evaluate("document.documentElement.scrollWidth>innerWidth+3"),(width,id,"horizontal overflow")
+    tick=page.locator("#calculator-form .problem-tick").first
+   box=tick.bounding_box()
+   assert box and 14<=box["width"]<=18 and 14<=box["height"]<=18,(width,id,"checkbox demasiado grande",box)
+   label=page.locator("#calculator-form .problem-target-label").first
+   lbox=label.bounding_box()
+   assert lbox and lbox["height"]<38,(width,id,"texto y casilla separados",lbox)
+   assert not page.evaluate("document.documentElement.scrollWidth>innerWidth+3"),(width,id,"horizontal overflow")
+   page.goto(url+"#herramienta/cilindro8",wait_until="load")
+   page.locator('[data-action="load-problem-example"]').click()
+   assert page.locator('[data-problem-field="D"]').input_value()=="30"
+   assert page.locator('[data-problem-field="D"]').evaluate("(el)=>el.closest('.problem-variable').classList.contains('is-valid')")
+   page.locator('[data-problem-field="D"]').fill("texto")
+   assert not page.locator('[data-problem-field="D"]').evaluate("(el)=>el.closest('.problem-variable').classList.contains('is-valid')")
+   page.locator('[data-problem-field="D"]').fill("30")
+   assert page.locator('[data-problem-field="D"]').evaluate("(el)=>el.closest('.problem-variable').classList.contains('is-valid')")
+   page.locator('[data-problem-target="D"]').check()
+   assert page.locator('[data-problem-field="D"]').input_value()==""
+   assert not page.locator('[data-problem-field="D"]').evaluate("(el)=>el.closest('.problem-variable').classList.contains('is-valid')")
    page.goto(url+"#herramienta/ohm3",wait_until="load")
    page.locator('[data-mode="problem"]').click()
    fill(page,{"U":12,"R":6,"t":10})
