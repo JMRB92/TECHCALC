@@ -21,6 +21,89 @@ const balance=(left,right,factor=1)=>{
 const PI=Math.PI;
 const SCHEMAS={
 
+ cilindro8:{
+  title:'Cilindro neumático o hidráulico de doble efecto',
+  vars:{D:['Diámetro de pistón','mm'],d:['Diámetro de vástago','mm'],A:['Área de pistón','mm²'],Ar:['Área anular','mm²'],stroke:['Carrera','mm'],p:['Presión de alimentación','bar'],back:['Contrapresión','bar'],spring:['Fuerza opuesta de muelle','N'],eta:['Rendimiento','adimensional'],Fadv:['Fuerza neta de avance','N'],Fret:['Fuerza neta de retroceso','N'],Vadv:['Volumen de avance','cm³'],Vret:['Volumen de retroceso','cm³']},
+  rules:[
+   {out:'A',need:['D'],fn:([d])=>PI*d*d/4},
+   {out:'D',need:['A'],fn:([a])=>a>=0?Math.sqrt(4*a/PI):null},
+   {out:'Ar',need:['A','d'],fn:([a,d])=>a-PI*d*d/4},
+   {out:'d',need:['A','Ar'],fn:([a,r])=>a>=r?Math.sqrt(4*(a-r)/PI):null},
+   {out:'A',need:['Ar','d'],fn:([r,d])=>r+PI*d*d/4},
+   ...eq('A','stroke','Vadv',(a,l)=>a*l/1000,(v,l)=>l===0?null:v*1000/l,(v,a)=>a===0?null:v*1000/a),
+   ...eq('Ar','stroke','Vret',(a,l)=>a*l/1000,(v,l)=>l===0?null:v*1000/l,(v,a)=>a===0?null:v*1000/a),
+   {out:'Fadv',need:['p','A','back','Ar','spring','eta'],fn:([p,A,b,Ar,f,e])=>e*(.1*p*A-.1*b*Ar-f)},
+   {out:'Fret',need:['p','A','back','Ar','spring','eta'],fn:([p,A,b,Ar,f,e])=>e*(.1*p*Ar-.1*b*A-f)},
+   {out:'p',need:['Fadv','A','back','Ar','spring','eta'],fn:([F,A,b,Ar,f,e])=>A===0||e===0?null:(F/e+0.1*b*Ar+f)/(.1*A)},
+   {out:'back',need:['Fadv','A','p','Ar','spring','eta'],fn:([F,A,p,Ar,f,e])=>Ar===0||e===0?null:(.1*p*A-f-F/e)/(.1*Ar)},
+   {out:'spring',need:['Fadv','A','p','Ar','back','eta'],fn:([F,A,p,Ar,b,e])=>e===0?null:.1*p*A-.1*b*Ar-F/e},
+   {out:'eta',need:['Fadv','A','p','Ar','back','spring'],fn:([F,A,p,Ar,b,f])=>.1*p*A-.1*b*Ar-f===0?null:F/(.1*p*A-.1*b*Ar-f)}
+  ],positive:['D','A','Ar','stroke','eta'],nonnegative:['d','p','back','spring','Vadv','Vret'],fractions:['eta'],
+  note:'Áreas circulares, presiones manométricas, eficacia aplicada a fuerza neta; exige diámetro vástago menor que pistón.'
+ },
+ motorcc4:{
+  title:'Motor de corriente continua',
+  variants:{
+   serie:{
+    title:'Excitación serie',
+    vars:{U:['Tensión inducido','V'],Ia:['Corriente inducido y línea','A'],Ra:['Resistencia inducido','Ω'],Rs:['Resistencia serie','Ω'],Rt:['Resistencia total','Ω'],brush:['Caída en escobillas','V'],E:['F.c.e.m.','V'],Pconv:['Potencia convertida','W'],Pcu:['Pérdidas de cobre','W']},
+    rules:[
+     {out:'Rt',need:['Ra','Rs'],fn:([a,b])=>a+b},
+     {out:'Ra',need:['Rt','Rs'],fn:([a,b])=>a-b},{out:'Rs',need:['Rt','Ra'],fn:([a,b])=>a-b},
+     {out:'U',need:['E','brush','Ia','Rt'],fn:([e,b,i,r])=>e+b+i*r},
+     {out:'E',need:['U','brush','Ia','Rt'],fn:([u,b,i,r])=>u-b-i*r},
+     {out:'brush',need:['U','E','Ia','Rt'],fn:([u,e,i,r])=>u-e-i*r},
+     {out:'Ia',need:['U','E','brush','Rt'],fn:([u,e,b,r])=>r===0?null:(u-e-b)/r},
+     {out:'Rt',need:['U','E','brush','Ia'],fn:([u,e,b,i])=>i===0?null:(u-e-b)/i},
+     ...mul('E','Ia','Pconv'),
+     {out:'Pcu',need:['Ia','Rt'],fn:([i,r])=>i*i*r},
+     {out:'Rt',need:['Ia','Pcu'],fn:([i,p])=>i===0?null:p/(i*i)}],
+    positive:['Ra','Rs','Rt','U','E'],nonnegative:['Ia','brush','Pconv','Pcu'],
+    note:'Modelo serie con E>0, pérdidas I²(Ra+Rs); no se infieren pérdidas mecánicas.'
+   },
+   derivacion:{
+    title:'Excitación derivación',
+    vars:{U:['Tensión alimentación','V'],I:['Intensidad línea','A'],Ia:['Intensidad inducido','A'],If:['Intensidad de campo','A'],Rf:['Resistencia de campo','Ω'],Ra:['Resistencia inducido','Ω'],brush:['Caída escobillas','V'],E:['F.c.e.m.','V'],Pconv:['Potencia convertida','W']},
+    rules:[{out:'I',need:['Ia','If'],fn:([a,b])=>a+b},{out:'Ia',need:['I','If'],fn:([a,b])=>a-b},{out:'If',need:['I','Ia'],fn:([a,b])=>a-b},
+     ...mul('If','Rf','U'),
+     {out:'E',need:['U','brush','Ia','Ra'],fn:([u,b,i,r])=>u-b-i*r},
+     {out:'U',need:['E','brush','Ia','Ra'],fn:([e,b,i,r])=>e+b+i*r},
+     {out:'brush',need:['U','E','Ia','Ra'],fn:([u,e,i,r])=>u-e-i*r},
+     {out:'Ia',need:['U','E','brush','Ra'],fn:([u,e,b,r])=>r===0?null:(u-e-b)/r},
+     {out:'Ra',need:['U','E','brush','Ia'],fn:([u,e,b,i])=>i===0?null:(u-e-b)/i},...mul('E','Ia','Pconv')],
+    positive:['U','Rf','Ra','E'],nonnegative:['I','Ia','If','brush','Pconv'],
+    note:'Excitación en derivación If=U/Rf; Ia=I−If, E=U−escobillas−Ia Ra.'
+   },
+   independiente:{
+    title:'Excitación independiente · armadura',
+    vars:{U:['Tensión armadura','V'],Ia:['Intensidad armadura','A'],Ra:['Resistencia armadura','Ω'],brush:['Caída escobillas','V'],E:['F.c.e.m.','V'],Pconv:['Potencia convertida','W']},
+    rules:[{out:'U',need:['E','Ia','Ra','brush'],fn:([e,i,r,b])=>e+i*r+b},
+     {out:'E',need:['U','Ia','Ra','brush'],fn:([u,i,r,b])=>u-i*r-b},
+     {out:'Ia',need:['U','E','Ra','brush'],fn:([u,e,r,b])=>r===0?null:(u-e-b)/r},
+     {out:'Ra',need:['U','E','Ia','brush'],fn:([u,e,i,b])=>i===0?null:(u-e-b)/i},
+     {out:'brush',need:['U','E','Ia','Ra'],fn:([u,e,i,r])=>u-e-i*r},
+     ...mul('E','Ia','Pconv')],
+    positive:['U','Ra','E'],nonnegative:['Ia','brush','Pconv'],
+    note:'La alimentación independiente del campo no figura en el balance de armadura; requiere datos externos para rendimiento.'
+   }
+  },defaultVariant:'derivacion'
+ },
+ lazo11:{
+  title:'Realimentación de ganancia estática',
+  variants:{
+   negativa:{title:'Realimentación negativa',vars:{G:['Ganancia directa G','adimensional'],H:['Ganancia de realimentación H','adimensional'],T:['Ganancia en lazo cerrado','adimensional']},
+    rules:[{out:'T',need:['G','H'],fn:([g,h])=>1+g*h===0?null:g/(1+g*h)},
+     {out:'G',need:['T','H'],fn:([t,h])=>1-t*h===0?null:t/(1-t*h)},
+     {out:'H',need:['G','T'],fn:([g,t])=>g===0||t===0?null:(g/t-1)/g}],
+    note:'T=G/(1+GH), ganancia estática. Se necesita estudiar polos para afirmar estabilidad.'},
+   positiva:{title:'Realimentación positiva',vars:{G:['Ganancia directa G','adimensional'],H:['Ganancia de realimentación H','adimensional'],T:['Ganancia en lazo cerrado','adimensional']},
+    rules:[{out:'T',need:['G','H'],fn:([g,h])=>1-g*h===0?null:g/(1-g*h)},
+     {out:'G',need:['T','H'],fn:([t,h])=>1+t*h===0?null:t/(1+t*h)},
+     {out:'H',need:['G','T'],fn:([g,t])=>g===0||t===0?null:(1-g/t)/g}],
+    note:'T=G/(1−GH), ganancia estática. No implica estabilidad y puede tener singularidad en GH=1.'}
+  },defaultVariant:'negativa'
+ },
+
  palanca5:{
   title:'Regla de la palanca',
   vars:{a:['Composición de fase α','%'],b:['Composición de fase β','%'],c:['Composición global','%'],fa:['Fracción másica de α','adimensional'],fb:['Fracción másica de β','adimensional'],mass:['Masa de la aleación','kg'],ma:['Masa de fase α','kg'],mb:['Masa de fase β','kg']},
@@ -235,14 +318,6 @@ const SCHEMAS={
    ...eq('drop','U','pct',(d,u)=>u===0?null:d*100/u,(pct,u)=>pct*u/100,(pct,d)=>pct===0?null:d*100/pct)],
   positive:['A','rho','L','U'],nonnegative:['drop','I','pct'],
   note:'Sección TEÓRICA por criterio resistivo; no sustituye selección de sección comercial, capacidad térmica ni protecciones.'
- },
- lazo11:{
-  title:'Realimentación negativa',
-  vars:{G:['Ganancia directa G','adimensional'],H:['Ganancia de realimentación H','adimensional'],T:['Ganancia en lazo cerrado','adimensional']},
-  rules:[{out:'T',need:['G','H'],fn:([g,h])=>1+g*h===0?null:g/(1+g*h)},
-   {out:'G',need:['T','H'],fn:([t,h])=>1-t*h===0?null:t/(1-t*h)},
-   {out:'H',need:['G','T'],fn:([g,t])=>g===0||t===0?null:(g/t-1)/g}],
-  note:'Realimentación negativa estática T = G/(1+GH). No implica estabilidad dinámica; no se usa el modelo de realimentación positiva.'
  },
  error11:{
   title:'Error estático de realimentación negativa',
