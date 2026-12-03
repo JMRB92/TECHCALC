@@ -352,3 +352,28 @@ body[data-theme="oscuro"] :where(a,button,input,select,textarea,summary,[tabinde
  background:#153626!important;color:#c6f5d6!important;border-color:#6bce8e!important;
  }
 }
+
+
+/* TECHCALC AQ+: una marca visual pequeña y accesible, independiente del estilo del checkbox nativo. */
+#calculator-form .problem-target-label{display:inline-flex!important;align-items:center!important;flex-direction:row!important;justify-content:flex-start!important;gap:8px!important;width:auto!important;margin:8px 0 0!important;line-height:1.35!important}
+#calculator-form .problem-target-label .problem-target-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;clip-path:inset(50%)!important;pointer-events:none!important}
+#calculator-form .problem-target-label .problem-tick{
+ display:inline-flex!important;flex:0 0 16px!important;width:16px!important;min-width:16px!important;max-width:16px!important;
+ height:16px!important;min-height:16px!important;max-height:16px!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important;
+ border:1.5px solid #7283a0!important;border-radius:4px!important;background:var(--surface2)!important;position:relative;
+}
+#calculator-form .problem-target-native:checked + .problem-tick{background:#1768c0!important;border-color:#1768c0!important}
+#calculator-form .problem-target-native:checked + .problem-tick::after{
+ content:"";display:block;width:7px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-1px) rotate(-45deg)
+}
+#calculator-form .problem-target-native:focus-visible + .problem-tick{outline:2px solid #1768c0!important;outline-offset:3px}
+#calculator-form .problem-target-copy{display:inline!important;font-size:12px!important;font-weight:600;white-space:normal!important;margin:0!important}
+#calculator-form .problem-top-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#calculator-form .problem-top-actions .btn{font-size:12px;min-height:36px}
+/* Confirmación inmediata del dato, no del resultado físico global. */
+#calculator-form .problem-variable.is-valid>.field-row>input[data-problem-field]{
+ border:2px solid #22834f!important;background:#e6f7ed!important;color:#145732!important;box-shadow:0 0 0 1px rgba(34,131,79,.14)!important
+}
+body[data-theme="oscuro"] #calculator-form .problem-variable.is-valid>.field-row>input[data-problem-field]{
+ background:#153626!important;color:#c6f5d6!important;border-color:#6bce8e!important;
+}
