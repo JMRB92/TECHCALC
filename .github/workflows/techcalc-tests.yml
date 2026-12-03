@@ -25,7 +25,7 @@ jobs:
           assert.match(html,/manifest\.webmanifest/);
           const sw=fs.readFileSync('sw.js','utf8');
           const assets=[...sw.matchAll(/"\.\/([^"\n]+)"/g)].map(m=>m[1]);
-          for (const a of assets) assert.ok(fs.existsSync(a), 'Recurso offline ausente: '+a);
+          for (const a of assets) assert.ok(fs.existsSync(a.split('?')[0]), 'Recurso offline ausente: '+a);
           console.log('Estructura y', assets.length, 'recursos PWA correctos');
           JS
       - name: Ejecutar todas las pruebas Node
