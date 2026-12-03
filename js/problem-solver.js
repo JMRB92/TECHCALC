@@ -721,14 +721,19 @@ export function renderProblemForm(id,values,requests=[]){
  const variant=s.variantOptions?'<div class="field"><label for="problem-variant">Modalidad del problema</label><select id="problem-variant" data-problem-variant>'+s.variantOptions.map(([k,label])=>'<option value="'+esc(k)+'" '+(k===s.variantId?'selected':'')+'>'+esc(label)+'</option>').join('')+'</select></div>':'';
  return '<form id="calculator-form" novalidate><p class="small subtle">Introduce los datos conocidos. Deja vacías las magnitudes que no proporciona el ejercicio. No se suponen valores por defecto.</p>'+variant+'<div class="advanced-fields">'+fields+'</div><p class="info">'+esc(s.note)+'</p><div class="form-actions"><button type="submit" class="btn btn-primary">Calcular magnitudes</button><button type="button" class="btn btn-outline" data-action="clear-problem">Limpiar datos</button></div></form>';
 }
-const near=(x,y)=>Math.abs(x-y)<=1e-7*Math.max(1,Math.abs(x),Math.abs(y));
+const near=(x,y)=>typeof x==='number'&&typeof y==='number'?Math.abs(x-y)<=1e-7*Math.max(1,Math.abs(x),Math.abs(y)):String(x)===String(y);
+const printed=x=>typeof x==='number'?String(Number(x.toPrecision(10))):String(x);
 export function solveProblem(id,form,requests=[]){
  const s=variantSchema(id,form);if(!s)throw Error('Esta calculadora no dispone todavía de resolución multivariable.');
  const known={};for(const key of Object.keys(s.vars)){
   const raw=String(form[key]??'').trim();if(!raw)continue;
-  const rawNumber=Number(raw.replace(',','.'));
-  const n=toModelUnit(rawNumber,s.vars[key][1],form[key+'Unit']);
-  if(!Number.isFinite(n))throw Error('El valor de '+s.vars[key][0]+' debe ser numérico y finito.');
+  const type=s.types?.[key]??'number';
+  const rawNumber=type==='text'||type==='binary'?raw:Number(raw.replace(',','.'));
+  if(type==='binary'&&!/^[01]{1,256}$/.test(raw))throw Error('La magnitud '+s.vars[key][0]+' debe contener únicamente ceros y unos (hasta 256 bits).');
+  const n=type==='number'?toModelUnit(rawNumber,s.vars[key][1],form[key+'Unit']):rawNumber;
+  if(type==='number'&&!Number.isFinite(n))throw Error('El valor de '+s.vars[key][0]+' debe ser numérico y finito.');
+  if(type==='text'&&raw.length>2000)throw Error('El texto introducido supera 2000 caracteres.');
+  if(type==='number'&&s.bounds?.[key]&&(n<s.bounds[key][0]||n>s.bounds[key][1]))throw Error('La magnitud '+s.vars[key][0]+' debe estar entre '+s.bounds[key].join(' y ')+'.');
   if(s.positive?.includes(key)&&n<=0)throw Error(s.vars[key][0]+' debe ser mayor que cero.');
   if(s.nonnegative?.includes(key)&&n<0)throw Error(s.vars[key][0]+' no puede ser negativo.');
   if(s.fractions?.includes(key)&&(n<0||n>1))throw Error(s.vars[key][0]+' debe estar entre cero y uno.');
@@ -742,7 +747,8 @@ export function solveProblem(id,form,requests=[]){
   for(const rule of s.rules){
    if(!rule.need.every(k=>Object.hasOwn(known,k)))continue;
    const candidate=rule.fn(rule.need.map(k=>known[k]));
-   if(candidate===null||candidate===undefined||!Number.isFinite(candidate))continue;
+   if(candidate===null||candidate===undefined||(typeof candidate==='number'&&!Number.isFinite(candidate)))continue;
+   if(s.types?.[rule.out]==='binary'&&!/^[01]{1,256}$/.test(String(candidate)))throw Error('El resultado binario no tiene un formato válido.');
    if(Object.hasOwn(known,rule.out)){
     if(!near(known[rule.out],candidate))throw Error('Datos incompatibles: las relaciones físicas no se cumplen ('+rule.out+').');
    }else{
@@ -751,16 +757,16 @@ export function solveProblem(id,form,requests=[]){
     if(s.fractions?.includes(rule.out)&&(candidate<0||candidate>1))throw Error('Datos incompatibles: '+(s.vars[rule.out]?.[0]??rule.out)+' debe estar entre 0 y 1.');
     if(s.integers?.includes(rule.out)&&!near(candidate,Math.round(candidate)))throw Error('Datos incompatibles: '+(s.vars[rule.out]?.[0]??rule.out)+' debe ser un entero.');
     known[rule.out]=s.integers?.includes(rule.out)?Math.round(candidate):candidate;
-    if(s.vars[rule.out])steps.push('Con '+rule.need.map(k=>(s.vars[k]?.[0]??k)+' = '+Number(known[k].toPrecision(10))+' '+(s.vars[k]?.[1]??'')).join(' y ')+', se obtiene '+s.vars[rule.out][0]+' = '+Number(known[rule.out].toPrecision(10))+' '+s.vars[rule.out][1]+'.');
+    if(s.vars[rule.out])steps.push('Con '+rule.need.map(k=>(s.vars[k]?.[0]??k)+' = '+printed(known[k])+' '+(s.vars[k]?.[1]??'')).join(' y ')+', se obtiene '+s.vars[rule.out][0]+' = '+printed(known[rule.out])+' '+s.vars[rule.out][1]+'.');
     changed=true;
    }
   }
   if(!changed)break;
  }
  const keys=Object.keys(s.vars),found=keys.filter(k=>Object.hasOwn(known,k)&&!original.has(k)),missing=keys.filter(k=>!Object.hasOwn(known,k));
- const fmt=k=>s.vars[k][0]+': '+Number(known[k].toPrecision(10))+' '+s.vars[k][1];
+ const fmt=k=>s.vars[k][0]+': '+printed(known[k])+' '+s.vars[k][1];
  const targetInfo=requests.length?'<p class="info"><strong>Incógnitas solicitadas:</strong> '+esc(requests.map(k=>s.vars[k]?.[0]??k).join(', '))+'. '+esc(requests.filter(k=>missing.includes(k)).length?'Algunas no se pueden resolver con los datos aportados.':'Todas las incógnitas solicitadas con datos suficientes están resueltas.')+'</p>':'';
- const extra=targetInfo+'<h3>Magnitudes del problema</h3><div class="table-wrap"><table class="result-table"><thead><tr><th>Magnitud</th><th>Valor</th><th>Origen</th></tr></thead><tbody>'+keys.map(k=>'<tr><td>'+esc(s.vars[k][0])+'</td><td>'+ (Object.hasOwn(known,k)?esc(String(Number(known[k].toPrecision(10)))+' '+s.vars[k][1]):'Sin determinar')+'</td><td>'+(original.has(k)?'Dato':Object.hasOwn(known,k)?'Calculado':'Faltan datos')+'</td></tr>').join('')+'</tbody></table></div>'+(missing.length?'<p class="info">No se pueden determinar con los datos aportados: '+esc(missing.map(k=>s.vars[k][0]).join(', '))+'. Introduce otra relación independiente o más datos.</p>':'');
+ const extra=targetInfo+'<h3>Magnitudes del problema</h3><div class="table-wrap"><table class="result-table"><thead><tr><th>Magnitud</th><th>Valor</th><th>Origen</th></tr></thead><tbody>'+keys.map(k=>'<tr><td>'+esc(s.vars[k][0])+'</td><td>'+ (Object.hasOwn(known,k)?esc(printed(known[k])+' '+s.vars[k][1]):'Sin determinar')+'</td><td>'+(original.has(k)?'Dato':Object.hasOwn(known,k)?'Calculado':'Faltan datos')+'</td></tr>').join('')+'</tbody></table></div>'+(missing.length?'<p class="info">No se pueden determinar con los datos aportados: '+esc(missing.map(k=>s.vars[k][0]).join(', '))+'. Introduce otra relación independiente o más datos.</p>':'');
  const main=requests.find(k=>found.includes(k))??found[0]??keys.find(k=>original.has(k));
- return {value:found.length?String(Number(known[main].toPrecision(10))):'Sin nuevas incógnitas',unit:found.length?s.vars[main][1]:'',formula:s.title,steps:steps.length?steps:['Con los datos introducidos no es posible deducir nuevas magnitudes.'],extra,warning:missing.length?'Resolución parcial: faltan relaciones o datos.':'',raw:found.length?known[main]:null};
+ return {value:found.length?printed(known[main]):'Sin nuevas incógnitas',unit:found.length?s.vars[main][1]:'',formula:s.title,steps:steps.length?steps:['Con los datos introducidos no es posible deducir nuevas magnitudes.'],extra,warning:missing.length?'Resolución parcial: faltan relaciones o datos.':'',raw:found.length?known[main]:null};
 }
