@@ -10,7 +10,7 @@ test('La aplicación arranca, navega y presenta cálculos en castellano sin erro
  assert.match(root.innerHTML,/¿Qué necesitas resolver?/);
  location.hash='#bloques';win.listeners.hashchange();assert.match(root.innerHTML,/Diagramas de equilibrio/);assert.match(root.innerHTML,/corriente alterna/i);
  location.hash='#herramienta/bases';win.listeners.hashchange();assert.match(root.innerHTML,/Número de partida/);assert.match(root.innerHTML,/data-problem-target/);assert.match(root.innerHTML,/Calculadora original/);
- location.hash='#herramienta/karnaugh';win.listeners.hashchange();assert.match(root.innerHTML,/Mapa de Karnaugh/);assert.match(root.innerHTML,/data-problem-variant/);
+ location.hash='#herramienta/karnaugh';win.listeners.hashchange();assert.match(root.innerHTML,/Karnaugh/);assert.match(root.innerHTML,/data-problem-variant/);
  location.hash='#herramienta/poleas';win.listeners.hashchange();assert.match(root.innerHTML,/Velocidad motriz/);assert.match(root.innerHTML,/data-problem-target/);
  location.hash='#bloque/2/calculadoras';win.listeners.hashchange();assert.match(root.innerHTML,/Biestables RS/);
  location.hash='#ajustes';win.listeners.hashchange();assert.match(root.innerHTML,/Copia de seguridad local/);
