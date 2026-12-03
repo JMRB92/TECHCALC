@@ -668,6 +668,34 @@ SCHEMAS.motor12={title:'Motor alternativo',defaultVariant:'4',variants:{
  '4':{...fourStroke,title:'Cuatro tiempos'},
  '2':{...fourStroke,title:'Dos tiempos',rules:twoStrokeRules,note:'Modelo de DOS tiempos: un ciclo por revolución. No duplicar pérdidas ya incluidas en la presión media efectiva.'}
 }};
+// Funciones lógicas con despeje únicamente cuando la preimagen es única.
+const bitOp=(type,a,b)=>{
+ if(![0,1].includes(a)||![0,1].includes(b))return null;
+ const x=a&b,y=a|b,z=a^b;
+ return ({AND:x,OR:y,XOR:z,NAND:1-x,NOR:1-y,XNOR:1-z})[type];
+};
+const logicVariant=(kind)=>{
+ if(kind==='NOT')return {title:'Negación de una entrada',
+   vars:{A:['Entrada A','bit'],Y:['Salida lógica','bit']},
+   rules:[{out:'Y',need:['A'],fn:([a])=>1-a},{out:'A',need:['Y'],fn:([y])=>1-y}],
+   bits:['A','Y'],note:'Salida Y=¬A; entrada y salida se determinan mutuamente.'};
+ const inverse=(known,output)=>{const values=[0,1].filter(x=>bitOp(kind,x,known)===output);return values.length===1?values[0]:null};
+ return {title:kind,vars:{A:['Entrada A','bit'],B:['Entrada B','bit'],Y:['Salida lógica','bit']},
+  rules:[{out:'Y',need:['A','B'],fn:([a,b])=>bitOp(kind,a,b)},
+   {out:'A',need:['B','Y'],fn:([b,y])=>inverse(b,y)},
+   {out:'B',need:['A','Y'],fn:([a,y])=>inverse(a,y)}],
+  bits:['A','B','Y'],
+  note:'Despeje lógico por tabla de verdad. Si varios valores satisfacen el enunciado, NO se inventa una entrada única.'};
+};
+SCHEMAS.gates={title:'Puertas digitales: resolver entradas y salidas',defaultVariant:'AND',
+ variants:Object.fromEntries(['AND','OR','XOR','NAND','NOR','NOT'].map(k=>[k,logicVariant(k)]))};
+SCHEMAS.valvulas8={title:'Válvulas lógicas neumáticas',defaultVariant:'OR',
+ variants:Object.fromEntries(['OR','AND'].map(k=>[k,logicVariant(k)]))};
+SCHEMAS.interruptores10={title:'Interruptores y conmutadores lógicos',defaultVariant:'XOR',
+ variants:{XOR:{...logicVariant('XOR'),title:'Dos conmutadores XOR'},
+ simple:{...logicVariant('NOT'),title:'Interruptor simple (la salida sigue a A)',
+  rules:[{out:'Y',need:['A'],fn:([a])=>a},{out:'A',need:['Y'],fn:([y])=>y}],
+  note:'Modelo lógico sin indicar cableado físico a tensión de red.'}}};
 // Factor para pasar a la unidad canónica del modelo, salvo temperaturas afines.
 const UNIT_CONVERSIONS={
  'V':{'V':1,'kV':1000,'mV':0.001},
@@ -733,6 +761,7 @@ export function solveProblem(id,form,requests=[]){
   const n=type==='number'?toModelUnit(rawNumber,s.vars[key][1],form[key+'Unit']):rawNumber;
   if(type==='number'&&!Number.isFinite(n))throw Error('El valor de '+s.vars[key][0]+' debe ser numérico y finito.');
   if(type==='text'&&raw.length>2000)throw Error('El texto introducido supera 2000 caracteres.');
+  if(s.bits?.includes(key)&&![0,1].includes(n))throw Error(s.vars[key][0]+' debe valer 0 o 1.');
   if(type==='number'&&s.bounds?.[key]&&(n<s.bounds[key][0]||n>s.bounds[key][1]))throw Error('La magnitud '+s.vars[key][0]+' debe estar entre '+s.bounds[key].join(' y ')+'.');
   if(s.positive?.includes(key)&&n<=0)throw Error(s.vars[key][0]+' debe ser mayor que cero.');
   if(s.nonnegative?.includes(key)&&n<0)throw Error(s.vars[key][0]+' no puede ser negativo.');
@@ -752,6 +781,7 @@ export function solveProblem(id,form,requests=[]){
    if(Object.hasOwn(known,rule.out)){
     if(!near(known[rule.out],candidate))throw Error('Datos incompatibles: las relaciones físicas no se cumplen ('+rule.out+').');
    }else{
+    if(s.bits?.includes(rule.out)&&![0,1].includes(candidate))throw Error('El resultado lógico debe ser 0 o 1.');
     if(s.positive?.includes(rule.out)&&candidate<=0)throw Error('Datos incompatibles: '+(s.vars[rule.out]?.[0]??rule.out)+' debe ser positiva.');
     if(s.nonnegative?.includes(rule.out)&&candidate<0)throw Error('Datos incompatibles: '+(s.vars[rule.out]?.[0]??rule.out)+' no puede ser negativa.');
     if(s.fractions?.includes(rule.out)&&(candidate<0||candidate>1))throw Error('Datos incompatibles: '+(s.vars[rule.out]?.[0]??rule.out)+' debe estar entre 0 y 1.');
