@@ -696,6 +696,113 @@ SCHEMAS.interruptores10={title:'Interruptores y conmutadores lógicos',defaultVa
  simple:{...logicVariant('NOT'),title:'Interruptor simple (la salida sigue a A)',
   rules:[{out:'Y',need:['A'],fn:([a])=>a},{out:'A',need:['Y'],fn:([y])=>y}],
   note:'Modelo lógico sin indicar cableado físico a tensión de red.'}}};
+
+SCHEMAS.comparadores={
+ title:'Comparación binaria sin signo',
+ vars:{A:['Operando A decimal','entero'],B:['Operando B decimal','entero'],width:['Anchura','bits'],gt:['A mayor que B','bit'],eq:['A igual a B','bit'],lt:['A menor que B','bit']},
+ rules:[
+  {out:'gt',need:['A','B'],fn:([a,b])=>Number(a>b)},
+  {out:'eq',need:['A','B'],fn:([a,b])=>Number(a===b)},
+  {out:'lt',need:['A','B'],fn:([a,b])=>Number(a<b)},
+  {out:'B',need:['A','eq'],fn:([a,e])=>e===1?a:null},
+  {out:'A',need:['B','eq'],fn:([b,e])=>e===1?b:null},
+  {out:'gt',need:['eq','lt'],fn:([e,l])=>1-e-l},
+  {out:'lt',need:['eq','gt'],fn:([e,g])=>1-e-g},
+  {out:'eq',need:['gt','lt'],fn:([g,l])=>1-g-l}],
+ bits:['gt','eq','lt'],integers:['A','B','width'],positive:['width'],nonnegative:['A','B'],bounds:{width:[1,8]},
+ note:'Las comparaciones de números no permiten recuperar un operando único solo con A>B. La anchura se utiliza para validar rango.'
+};
+const selectorVariant=(mode,size)=>{
+ const mux=mode==='mux';
+ const vars={S:['Selector decimal','entero']},rules=[],bits=[],integers=['S'],bounds={S:[0,size-1]};
+ if(mux){
+  for(let j=0;j<size;j++){
+   const k='I'+j;vars[k]=['Entrada '+k,'bit'];bits.push(k);
+   rules.push({out:'Y',need:['S',k],fn:([s,x])=>s===j?x:null});
+   rules.push({out:k,need:['S','Y'],fn:([s,y])=>s===j?y:null});
+  }
+  vars.Y=['Salida seleccionada','bit'];bits.push('Y');
+ }else{
+  vars.D=['Dato de entrada','bit'];bits.push('D');
+  for(let j=0;j<size;j++){
+   const k='Y'+j;vars[k]=['Salida '+k,'bit'];bits.push(k);
+   rules.push({out:k,need:['S','D'],fn:([s,d])=>s===j?d:0});
+   rules.push({out:'D',need:['S',k],fn:([s,y])=>s===j?y:null});
+  }
+ }
+ return {title:(mux?'Multiplexor ':'Demultiplexor ')+size+':1',vars,rules,bits,integers,bounds,
+  note:'Selector decimal (0 a '+(size-1)+'). Las entradas no seleccionadas en multiplexor NO se deducen de la salida; las salidas inactivas de demultiplexor sí valen cero.'};
+};
+SCHEMAS.selectores={title:'Multiplexores y demultiplexores',defaultVariant:'mux4',variants:{
+ mux2:selectorVariant('mux',2),mux4:selectorVariant('mux',4),
+ demux2:selectorVariant('demux',2),demux4:selectorVariant('demux',4)
+}};
+SCHEMAS.bcd={
+ title:'Codificación BCD 8421',
+ defaultVariant:'bcd',
+ variants:{
+  bcd:{
+   title:'Decimal y código BCD',
+   vars:{digit:['Dígito decimal','entero'],code:['Código BCD de cuatro bits','bits']},
+   types:{code:'binary'},integers:['digit'],nonnegative:['digit'],bounds:{digit:[0,9]},
+   rules:[{out:'code',need:['digit'],fn:([d])=>d.toString(2).padStart(4,'0')},
+    {out:'digit',need:['code'],fn:([code])=>code.length===4&&parseInt(code,2)<=9?parseInt(code,2):null}],
+   note:'BCD 8421 para UN dígito 0–9; 1010–1111 no son dígitos decimales válidos.'
+  },
+  display:{
+   title:'BCD y display de siete segmentos convencional',
+   vars:{digit:['Dígito decimal','entero'],code:['Código BCD','bits'],segments:['Segmentos iluminados abcdefg','bits']},
+   types:{code:'binary',segments:'binary'},integers:['digit'],nonnegative:['digit'],bounds:{digit:[0,9]},
+   rules:[{out:'code',need:['digit'],fn:([d])=>d.toString(2).padStart(4,'0')},
+    {out:'digit',need:['code'],fn:([s])=>s.length===4&&parseInt(s,2)<=9?parseInt(s,2):null},
+    {out:'segments',need:['digit'],fn:([d])=>['1111110','0110000','1101101','1111001','0110011','1011011','1011111','1110000','1111111','1111011'][d]},
+    {out:'digit',need:['segments'],fn:([s])=>{const arr=['1111110','0110000','1101101','1111001','0110011','1011011','1011111','1110000','1111111','1111011'];const i=arr.indexOf(s);return i<0?null:i}}],
+   note:'Orden abcdefg, segmentos encendidos a nivel alto. No confundir con variante gráfica del libro para dígitos 6/9.'
+  },
+  libro:{
+   title:'BCD y display según representación del libro',
+   vars:{digit:['Dígito decimal','entero'],code:['Código BCD','bits'],segments:['Segmentos iluminados abcdefg','bits']},
+   types:{code:'binary',segments:'binary'},integers:['digit'],nonnegative:['digit'],bounds:{digit:[0,9]},
+   rules:[{out:'code',need:['digit'],fn:([d])=>d.toString(2).padStart(4,'0')},
+    {out:'digit',need:['code'],fn:([s])=>s.length===4&&parseInt(s,2)<=9?parseInt(s,2):null},
+    {out:'segments',need:['digit'],fn:([d])=>['1111110','0110000','1101101','1111001','0110011','1011011','0011111','1110000','1111111','1110011'][d]},
+    {out:'digit',need:['segments'],fn:([s])=>{const arr=['1111110','0110000','1101101','1111001','0110011','1011011','0011111','1110000','1111111','1110011'];const i=arr.indexOf(s);return i<0?null:i}}],
+   note:'Secuencia de segmentos abcdefg según el libro; se mantiene separada de la representación convencional.'
+  }
+ }
+};
+const arithmeticVariant=(mode,full)=>{
+ const sub=mode==='restar';const vars={A:['Bit A','bit'],B:['Bit B','bit'],S:['Bit de resultado','bit'],Cout:[sub?'Préstamo saliente':'Acarreo saliente','bit']};
+ if(full)vars.Cin=[sub?'Préstamo entrante':'Acarreo entrante','bit'];
+ const need=full?['A','B','Cin']:['A','B'];
+ const carry=(a,b,c)=>sub?((1-a)&b)|((1-(a^b))&c):((a&b)|(a&c)|(b&c));
+ return {title:(full?'Completo':'Medio')+' '+(sub?'restador':'sumador'),
+  vars,rules:[
+   {out:'S',need,fn:([a,b,z=0])=>a^b^z},
+   {out:'Cout',need,fn:([a,b,z=0])=>carry(a,b,z)},
+   {out:'A',need:full?['B','Cin','S']:['B','S'],fn:([b,z,s])=>full?(b^z^s):(b^z)},
+   {out:'B',need:full?['A','Cin','S']:['A','S'],fn:([a,z,s])=>full?(a^z^s):(a^z)},
+   ...(full?[{out:'Cin',need:['A','B','S'],fn:([a,b,s])=>a^b^s}]:[])
+  ],bits:Object.keys(vars),
+  note:'Lógica bit a bit. La suma o resta tiene salida y acarreo/préstamo separados; si los datos son contradictorios se rechazan.'};
+};
+const binaryArithmetic=(mode)=>{
+ const sub=mode==='restar';return {title:sub?'Resta binaria sin signo':'Suma binaria sin signo',
+ vars:{A:['Operando A (decimal)','entero'],B:['Operando B (decimal)','entero'],Cin:[sub?'Préstamo entrante':'Acarreo entrante','bit'],width:['Número de bits','bits'],Y:['Resultado exacto firmado','entero'],Ybits:['Resultado truncado al ancho','bits'],Cout:[sub?'Préstamo saliente':'Acarreo saliente','bit']},
+ rules:[
+  {out:'Y',need:['A','B','Cin'],fn:([a,b,c])=>sub?a-b-c:a+b+c},
+  {out:'A',need:['Y','B','Cin'],fn:([y,b,c])=>sub?y+b+c:y+b-c},
+  {out:'B',need:['A','Cin','Y'],fn:([a,c,y])=>sub?a-c-y:y-a-c},
+  {out:'Ybits',need:['Y','width'],fn:([y,w])=>((y%(2**w)+2**w)%(2**w)).toString(2).padStart(w,'0')},
+  {out:'Cout',need:['Y','width'],fn:([y,w])=>sub?Number(y<0):Number(y>=2**w)}
+ ],bits:['Cin','Cout'],types:{Ybits:'binary'},integers:['A','B','width','Y'],nonnegative:['A','B'],positive:['width'],bounds:{width:[1,8]},
+ note:'Operandos no negativos. Y exacto conserva acarreo o préstamo; Ybits usa anchura declarada y puede diferir en caso de desbordamiento.'};
+};
+SCHEMAS['aritmetica-digital']={title:'Aritmética digital y despeje de operandos',defaultVariant:'sumar',variants:{
+ sumar:binaryArithmetic('sumar'),restar:binaryArithmetic('restar'),
+ semisum:arithmeticVariant('sumar',false),sumador:arithmeticVariant('sumar',true),
+ semiresta:arithmeticVariant('restar',false),restador:arithmeticVariant('restar',true)
+}};
 // Factor para pasar a la unidad canónica del modelo, salvo temperaturas afines.
 const UNIT_CONVERSIONS={
  'V':{'V':1,'kV':1000,'mV':0.001},
