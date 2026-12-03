@@ -969,6 +969,170 @@ SCHEMAS.nudos3={
  rules:[{out:'result',need:['circuit'],fn:([c])=>dcNodes({circuit:c}).value}],
  note:'El netlist permite resolver las tensiones de todos los nudos mediante Kirchhoff. Invertir valores de resistencias desde tensiones aisladas no es generalmente único; usa el modelo original para la tabla de corrientes y potencias.'
 };
+
+const chronologyVariant=(type,trigger='subida')=>{
+ const rs=['NOR','NAND'].includes(type);
+ const vars={Q0:['Estado inicial Q','bit']};
+ if(rs){vars.S=['Secuencia S','bits'];vars.R=['Secuencia R','bits'];}
+ else {
+  vars.clock=['Secuencia de reloj CLK','bits'];
+  vars.prevClock=['Nivel de reloj antes del primer punto','bit'];
+  vars.A=['Entrada D/J/T','bits'];
+  if(type==='JK')vars.B=['Entrada K','bits'];
+ }
+ vars.Qseq=['Secuencia de estados Q','texto'];vars.Qend=['Estado final Q','texto'];
+ const need=Object.keys(vars).filter(k=>!['Qseq','Qend'].includes(k));
+ const calculate=(vals)=>{
+  const model=Object.fromEntries(need.map((k,i)=>[k,vals[i]]));
+  const result=simulateWave({type,clock:model.clock,S:model.S,R:model.R,A:model.A,B:model.B,
+    initialQ:model.Q0,previousClock:model.prevClock,trigger});
+  return result;
+ };
+ return {title:rs?'Cronograma RS '+type:'Cronograma '+type+' flanco '+(trigger==='subida'?'↑':'↓'),
+  vars,types:{...Object.fromEntries(need.filter(k=>['S','R','A','B','clock'].includes(k)).map(k=>[k,'binary'])),Qseq:'text',Qend:'text'},
+  bits:['Q0',...(rs?[]:['prevClock'])],
+  rules:[{out:'Qseq',need,fn:vals=>calculate(vals).rows.map(r=>r.q===null?'X':String(r.q)).join('')},
+   {out:'Qend',need,fn:vals=>String(calculate(vals).finalQ??'X')}],
+  note:'Cronograma de muestras discretas. El sentido inverso de una secuencia de estados no es generalmente único; se conservan los estados X prohibidos.'};
+};
+SCHEMAS.cronogramas={title:'Cronogramas secuenciales',defaultVariant:'D_up',variants:{
+ D_up:chronologyVariant('D','subida'),D_down:chronologyVariant('D','bajada'),
+ JK_up:chronologyVariant('JK','subida'),JK_down:chronologyVariant('JK','bajada'),
+ T_up:chronologyVariant('T','subida'),T_down:chronologyVariant('T','bajada'),
+ RS_NOR:chronologyVariant('NOR'),RS_NAND:chronologyVariant('NAND')
+}};
+const numericTable=(raw,columns,minRows=2,maxRows=40)=>{
+ const lines=String(raw).trim().split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if(lines.length<minRows||lines.length>maxRows)throw Error('La tabla necesita de '+minRows+' a '+maxRows+' filas.');
+ return lines.map((row,i)=>{
+  const parts=row.split(';').map(x=>x.trim());
+  if(parts.length!==columns)throw Error('Fila '+(i+1)+': escribe '+columns+' columnas separadas por punto y coma.');
+  const vals=parts.map(x=>Number(x.replace(',','.')));
+  if(vals.some(x=>!Number.isFinite(x)||x===Infinity))throw Error('Fila '+(i+1)+': datos no numéricos.');
+  return vals;
+ });
+};
+const interpolateRows=(rows,x,which)=>{
+ const sorted=[...rows].sort((a,b)=>a[0]-b[0]);
+ if(sorted.some((row,i)=>i>0&&row[0]===sorted[i-1][0]))throw Error('Tabla con coordenadas repetidas.');
+ if(x<sorted[0][0]||x>sorted.at(-1)[0])throw Error('El valor queda fuera de la tabla: no se permite extrapolar.');
+ if(x===sorted.at(-1)[0])return sorted.at(-1)[which];
+ for(let i=1;i<sorted.length;i++)if(x<=sorted[i][0]){
+  const a=sorted[i-1],b=sorted[i];
+  return a[which]+(b[which]-a[which])*(x-a[0])/(b[0]-a[0]);
+ }
+ return null;
+};
+SCHEMAS.diagrama5={
+ title:'Diagrama binario tabulado',
+ vars:{table:['Tabla composición;líquidus;sólidus','texto'],C:['Composición consultada','%'],T:['Temperatura de consulta','°C'],TL:['Temperatura de líquidus','°C'],TS:['Temperatura de sólidus','°C'],region:['Región del diagrama','texto']},
+ types:{table:'text',region:'text'},
+ rules:[
+  {out:'TL',need:['table','C'],fn:([s,x])=>{
+   const rows=numericTable(s,3);if(rows.some(r=>r[1]<r[2]||r[0]<0||r[0]>100))throw Error('Diagrama incompatible: líquidus inferior a sólidus o composición fuera de 0–100 %.');
+   return interpolateRows(rows,x,1);
+  }},
+  {out:'TS',need:['table','C'],fn:([s,x])=>{
+   const rows=numericTable(s,3);return interpolateRows(rows,x,2);
+  }},
+  {out:'region',need:['T','TL','TS'],fn:([t,l,s])=>t>l?'Líquido':t<s?'Sólido':t===l?'Límite líquidus':t===s?'Límite sólidus':'Región sólido + líquido'}
+ ],bounds:{C:[0,100]},
+ note:'Interpola datos explícitos, no extrapola y no deduce fracciones de fase sin las intersecciones de la isoterma.'
+};
+SCHEMAS.enfriamiento5={
+ title:'Curva de enfriamiento tabulada',
+ vars:{table:['Puntos tiempo(s);temperatura(°C)','texto'],Ti:['Temperatura inicial','°C'],Tf:['Temperatura final','°C'],duration:['Duración total','s'],dT:['Variación térmica firmada','°C'],rate:['Tasa térmica media','°C/s']},
+ types:{table:'text'},
+ rules:[
+  {out:'Ti',need:['table'],fn:([s])=>numericTable(s,2)[0][1]},
+  {out:'Tf',need:['table'],fn:([s])=>numericTable(s,2).at(-1)[1]},
+  {out:'duration',need:['table'],fn:([s])=>{const r=numericTable(s,2);if(r.some((v,i)=>i&&v[0]<=r[i-1][0]))throw Error('Los tiempos deben aumentar estrictamente.');return r.at(-1)[0]-r[0][0]}},
+  {out:'dT',need:['Ti','Tf'],fn:([a,b])=>b-a},
+  {out:'Tf',need:['Ti','dT'],fn:([a,b])=>a+b},
+  {out:'Ti',need:['Tf','dT'],fn:([b,d])=>b-d},
+  {out:'rate',need:['dT','duration'],fn:([d,t])=>t===0?null:d/t},
+  {out:'dT',need:['rate','duration'],fn:([r,t])=>r*t},
+  {out:'duration',need:['dT','rate'],fn:([d,r])=>r===0?null:d/r}
+ ],positive:['duration'],
+ note:'Tasa media y variación a partir de la curva. Las mesetas no identifican una fase sin diagrama de equilibrio.'
+};
+SCHEMAS.curva9={
+ title:'Curva de tracción',
+ variants:{
+  tabla:{
+   title:'Pendiente inicial de tabla tensión-deformación',
+   vars:{table:['Datos deformación;tensión(MPa)','texto'],E:['Módulo secante de primer tramo','GPa']},
+   types:{table:'text'},positive:['E'],
+   rules:[{out:'E',need:['table'],fn:([s])=>{const r=numericTable(s,2,2,30);
+    if(r.some((v,i)=>i&&v[0]<=r[i-1][0]))throw Error('Las deformaciones deben crecer.');
+    const d=r[1][0]-r[0][0];return d===0?null:(r[1][1]-r[0][1])/d/1000;}}],
+   note:'La pendiente es E solo si el tramo inicial es verdaderamente elástico y lineal.'
+  },
+  hooke:{
+   title:'Ley de Hooke en región elástica',
+   vars:{sigma:['Tensión mecánica','MPa'],eps:['Deformación unitaria','adimensional'],E:['Módulo de Young','GPa']},
+   rules:[...balance(['sigma'],['E','eps'],1000)],
+   positive:['E'],nonnegative:['sigma','eps'],
+   note:'σ=1000·E·ε; aplicable solo dentro del rango elástico lineal, no extrapolar hasta rotura.'
+  }
+ },defaultVariant:'tabla'
+};
+const tttRows=s=>{
+ const rows=numericTable(s,3,2,32);
+ if(rows.some(r=>r[1]<=0||r[2]<=r[1]))throw Error('Cada isoterma debe tener fin posterior al inicio y tiempos positivos.');
+ return rows;
+};
+const tttRules=[
+ {out:'tStart',need:['table','T'],fn:([s,t])=>10**interpolateRows(tttRows(s).map(r=>[r[0],Math.log10(r[1])]),t,1)},
+ {out:'tEnd',need:['table','T'],fn:([s,t])=>10**interpolateRows(tttRows(s).map(r=>[r[0],Math.log10(r[2])]),t,1)},
+ {out:'status',need:['tStart','tEnd','hold'],fn:([a,b,t])=>t<a?'Antes de inicio tabulado':t>=b?'Después del final tabulado':'Entre inicio y final tabulados'}
+];
+SCHEMAS.ttt6={
+ title:'Diagrama TTT tabulado',
+ vars:{table:['Isotermas T(°C);inicio(s);fin(s)','texto'],T:['Temperatura de consulta','°C'],tStart:['Tiempo interpolado de inicio','s'],tEnd:['Tiempo interpolado de fin','s']},
+ types:{table:'text'},rules:tttRules.slice(0,2),positive:['tStart','tEnd'],
+ note:'Interpolación lineal de log₁₀(t) por temperatura; no extrapolar y no deducir porcentajes transformados.'
+};
+SCHEMAS.estancia6={
+ title:'Permanencia isotérmica TTT',
+ vars:{table:['Isotermas T(°C);inicio(s);fin(s)','texto'],T:['Temperatura de permanencia','°C'],hold:['Tiempo de permanencia','s'],tStart:['Tiempo inicio estimado','s'],tEnd:['Tiempo fin estimado','s'],status:['Estado del proceso','texto']},
+ types:{table:'text',status:'text'},rules:tttRules,positive:['hold','tStart','tEnd'],
+ note:'Estado relativo a inicio y fin tabulados. Una permanencia intermedia no determina fracción transformada.'
+};
+SCHEMAS.secuencia8={
+ title:'Secuencia neumática espacio-fase',
+ vars:{sequence:['Secuencia A+ B+ B- A-','texto'],phases:['Número de fases','fases'],Afinal:['Estado final de A','bit'],Bfinal:['Estado final de B','bit'],history:['Evolución de A y B','texto']},
+ types:{sequence:'text',history:'text'},bits:['Afinal','Bfinal'],
+ rules:[
+  ...['phases','Afinal','Bfinal','history'].map(out=>({out,need:['sequence'],fn:([s])=>{
+   const moves=s.trim().toUpperCase().split(/[,;\s]+/).filter(Boolean);
+   if(moves.length<2||moves.length>14)throw Error('Introduce de 2 a 14 maniobras.');
+   const state={A:0,B:0},rows=[];
+   for(const cmd of moves){
+    if(!/^[AB][+-]$/.test(cmd))throw Error('Acción inválida '+cmd);
+    const v=cmd.endsWith('+')?1:0,k=cmd[0];
+    if(state[k]===v)throw Error('Movimiento repetido sin cambio de estado: '+cmd);
+    state[k]=v;rows.push(cmd+': A='+state.A+' B='+state.B);
+   }
+   return {phases:moves.length,Afinal:state.A,Bfinal:state.B,history:rows.join(' | ')}[out];
+  }}))
+ ],note:'Secuencia didáctica ideal desde A=B=0. Los estados finales NO determinan una secuencia de maniobras única.'
+};
+SCHEMAS.tratamientos6={
+ title:'Guía de tratamientos térmicos',
+ defaultVariant:'temple',
+ variants:Object.fromEntries([
+  ['recocido','Recocido: enfriamiento generalmente lento; no se puede predecir la dureza sin material, ciclo y microestructura.'],
+  ['normalizado','Normalizado: enfriamiento habitual al aire; estructura depende del material y proceso.'],
+  ['temple','Temple: enfriamiento rápido; posible martensita según templabilidad, sección y medio.'],
+  ['revenido','Revenido: ciclo tras temple para ajustar propiedades; requiere conocer microestructura previa.']
+ ].map(([kind,info])=>[kind,{
+  title:kind.charAt(0).toUpperCase()+kind.slice(1),
+  vars:{T:['Temperatura prevista','°C'],time:['Tiempo de permanencia','s'],material:['Material y composición','texto'],guide:['Limitación y finalidad','texto']},
+  types:{material:'text',guide:'text'},nonnegative:['time'],
+  rules:[{out:'guide',need:['material','T','time'],fn:()=>info}],
+  note:'Orientación cualitativa: no existe despeje físico de dureza, fases ni temperatura óptima sin información metalúrgica adicional.'}]))
+};
 // Factor para pasar a la unidad canónica del modelo, salvo temperaturas afines.
 const UNIT_CONVERSIONS={
  'V':{'V':1,'kV':1000,'mV':0.001},
