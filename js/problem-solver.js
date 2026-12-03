@@ -796,7 +796,7 @@ const binaryArithmetic=(mode)=>{
  vars:{A:['Operando A (decimal)','entero'],B:['Operando B (decimal)','entero'],Cin:[sub?'Préstamo entrante':'Acarreo entrante','bit'],width:['Número de bits','bits'],Y:['Resultado exacto firmado','entero'],Ybits:['Resultado truncado al ancho','bits'],Cout:[sub?'Préstamo saliente':'Acarreo saliente','bit']},
  rules:[
   {out:'Y',need:['A','B','Cin'],fn:([a,b,c])=>sub?a-b-c:a+b+c},
-  {out:'A',need:['Y','B','Cin'],fn:([y,b,c])=>sub?y+b+c:y+b-c},
+  {out:'A',need:['Y','B','Cin'],fn:([y,b,c])=>sub?y+b+c:y-b-c},
   {out:'B',need:['A','Cin','Y'],fn:([a,c,y])=>sub?a-c-y:y-a-c},
   {out:'Ybits',need:['Y','width'],fn:([y,w])=>((y%(2**w)+2**w)%(2**w)).toString(2).padStart(w,'0')},
   {out:'Cout',need:['Y','width'],fn:([y,w])=>sub?Number(y<0):Number(y>=2**w)}
