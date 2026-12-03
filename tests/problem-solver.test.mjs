@@ -46,3 +46,30 @@ test('formulario accesible y escapado',()=>{
  assert.ok(x.includes('&lt;script&gt;'));
  assert.ok(x.includes('data-problem-field="U"'));
 });
+
+test('hidráulica: caudal, velocidad y potencia',()=>{
+ const r=solve('caudal8',{Q:'12',A:'100',dp:'5',eta:'0.8'});
+ assert.match(r.extra,/2 m\/s/);
+ assert.match(r.extra,/100 W/);
+ assert.match(r.extra,/80 W/);
+});
+test('primer principio: calor, trabajo y variación de energía',()=>{
+ const r=solve('primera12',{Q:'2600',W:'900'});
+ assert.match(r.extra,/1700 J/);
+ assert.match(solve('primera12',{W:'900',dU:'1700'}).extra,/2600 J/);
+});
+test('Carnot: Kelvin y rendimiento físico',()=>{
+ assert.ok(Number(solve('carnot12',{Th:'298.15',Tc:'263.15'}).value)>0.11);
+ assert.throws(()=>solve('carnot12',{Th:'-1'}),/mayor que cero/);
+ assert.throws(()=>solve('carnot12',{eta:'1.2'}),/entre cero y uno/);
+});
+test('alterna: magnitudes independientes',()=>{
+ const r=solve('onda13',{f:'50',Vmax:'311.12698'});
+ assert.match(r.extra,/0.02 s/);
+ assert.match(r.extra,/314.1592654 rad\/s/);
+});
+test('potencia trifásica y transformador',()=>{
+ assert.match(solve('trifasica13',{U:'380',I:'10',fp:'0.8'}).extra,/Potencia activa/);
+ assert.match(solve('transformador13',{U1:'230',N1:'1000',N2:'100',P1:'1000',eta:'0.95'}).extra,/23 V/);
+ assert.match(solve('transformador13',{U1:'230',N1:'1000',N2:'100',P1:'1000',eta:'0.95'}).extra,/950 W/);
+});
