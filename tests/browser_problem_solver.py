@@ -69,7 +69,7 @@ try:
    page.locator('[data-problem-variant]').select_option("RL")
    fill(page,{"U":"230","R":"20","f":"50","L":"100"})
    page.locator("#calculator-form button[type=submit]").click()
-   assert "Impedancia" in page.locator("#result-panel").inner_text()
+   assert "módulo de impedancia" in page.locator("#result-panel").inner_text().lower(),page.locator("#result-panel").inner_text()
    assert not errors,(width,errors)
    reports.append({"viewport":width,"forms_checked":len(catalog),"js_errors":len(errors),"functional_cases":4})
    ctx.close()
