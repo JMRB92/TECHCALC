@@ -1,0 +1,129 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {TOOLS} from '../js/catalog.js';
+import {supportsProblemMode,createProblemData,renderProblemForm,solveProblem} from '../js/problem-solver.js';
+
+const table='500;6;350\n600;8;800';
+const data={
+ bases:{number:'173',from:'10',to:'2'},
+ boolean:{expr:'A(B+C)',A:'1',B:'1',C:'0'},
+ karnaugh:{n:'3',ones:'1,3,5,7'},
+ gates:{__variant:'NAND',A:'1',B:'1'},
+ redes:{script:'T1 = NAND(A,B)\nF = NAND(T1,C)',A:'1',B:'1',C:'0'},
+ bcd:{digit:'6'},
+ selectores:{__variant:'mux4',S:'2',I2:'1'},
+ 'aritmetica-digital':{__variant:'sumar',A:'17',B:'27',Cin:'0',width:'5'},
+ comparadores:{A:'11',B:'9',width:'4'},
+ biestables:{__variant:'JK',Q:'0',A:'1',B:'1',E:'1'},
+ cronogramas:{__variant:'D_up',Q0:'0',clock:'01010101',prevClock:'0',A:'11111111'},
+ contadores:{__variant:'asc',width:'4',M:'16',Q0:'3',steps:'5'},
+ ohm3:{U:'12',R:'6',t:'10'},
+ resistencias3:{__variant:'serie',R1:'10',R2:'20',R3:'30',U:'24'},
+ nudos3:{circuit:'R 1 0 10\nI 0 1 2'},
+ mallas3:{R1:'10',R2:'15',Rc:'5',E1:'12',E2:'6'},
+ equivalentes3:{__variant:'estrella',Ra:'3',Rb:'6',Rc:'9'},
+ motorcc4:{__variant:'derivacion',U:'230',I:'20',Rf:'230',Ra:'0.6',brush:'2'},
+ arranque4:{U:'230',brush:'2',I:'50',R:'0.6'},
+ rendimiento4:{U:'230',I:'20',Pfield:'0',M:'20',n:'1200'},
+ equilibrio4:{M0:'80',km:'0.03',L0:'20',kl:'0.01'},
+ raices4:{a:'0.3',b:'-150',c:'2400'},
+ palanca5:{a:'20',b:'70',c:'40',mass:'10'},
+ diagrama5:{table:'0;1200;1200\n20;1170;1080\n40;1115;1005',C:'10',T:'1150'},
+ hierro5:{__variant:'libro',C:'0.4'},
+ enfriamiento5:{table:'0;900\n10;820\n20;740'},
+ ttt6:{table,T:'550'},
+ estancia6:{table,T:'550',hold:'100'},
+ tratamientos6:{__variant:'temple',material:'Acero al carbono',T:'850',time:'1800'},
+ tiempo6:{t:'100'},
+ poleas:{n1:'1200',D1:'100',D2:'250'},
+ engranajes:{n1:'1200',Z1:'20',n2:'400'},
+ trenes:{__variant:'2',n0:'1200',Za1:'20',Zb1:'60',Za2:'15',Zb2:'45'},
+ potencia:{__variant:'par',M:'10',n:'1200'},
+ gas8:{p1:'2',V1:'10',T1:'300',p2:'4',T2:'300'},
+ cilindro8:{D:'30',d:'10',stroke:'50',p:'8',back:'0',spring:'50',eta:'0.85'},
+ caudal8:{Q:'12',A:'100',dp:'5',eta:'0.8'},
+ valvulas8:{__variant:'OR',A:'1',B:'0'},
+ secuencia8:{sequence:'A+ B+ B- A-'},
+ traccion9:{F:'10',d:'20',E:'200',L:'1000'},
+ dimension9:{F:'10',d:'20',E:'200',L:'1000'},
+ dureza9:{__variant:'brinell',F:'2942',D:'10',d:'4'},
+ curva9:{__variant:'tabla',table:'0;0\n0.0005;100\n0.001;200'},
+ consumo10:{U:'230',I:'10',fp:'0.8',h:'2'},
+ caida10:{rho:'0.017',L:'10',I:'18',A:'6',U:'230'},
+ seccion10:{rho:'0.017',L:'10',I:'18',drop:'1.02',U:'230'},
+ interruptores10:{__variant:'XOR',A:'1',B:'0'},
+ bloques11:{__variant:'serie',G1:'2',G2:'3',G3:'4'},
+ lazo11:{__variant:'negativa',G:'3',H:'0.2'},
+ routh11:{__variant:'cubico',a:'2',b:'7',c:'3',d:'1.8'},
+ error11:{K:'4',H:'1'},
+ primera12:{Q:'2600',W:'900'},
+ carnot12:{Th:'298.15',Tc:'263.15'},
+ frigorifica12:{Qh:'2600',Qc:'1600',W:'1000'},
+ motor12:{__variant:'4',N:'4',D:'80',stroke:'90',rpm:'3000',pm:'8',eta:'1'},
+ onda13:{f:'50',Vmax:'311.12698',phi:'0',t:'0.005'},
+ rlc13:{__variant:'RL',U:'230',f:'50',R:'20',L:'100'},
+ trifasica13:{U:'380',I:'11.3123',fp:'0.83'},
+ asincrono13:{f:'50',poles:'2',n:'2850'},
+ transformador13:{U1:'230',N1:'1000',N2:'100',P1:'1000',eta:'0.95'}
+};
+test('inventario: 60 herramientas con modo multivariable y ejemplo representativo',()=>{
+ assert.equal(TOOLS.length,60);
+ assert.deepEqual(TOOLS.map(x=>x.id).sort(),Object.keys(data).sort());
+});
+for(const {id} of TOOLS){
+ test('problema multivariable: '+id,()=>{
+  assert.equal(supportsProblemMode(id),true);
+  const initial=createProblemData(id);
+  assert.ok(initial&&typeof initial==='object');
+  const html=renderProblemForm(id,{...initial,...data[id]});
+  assert.match(html,/data-problem-field/);
+  const result=solveProblem(id,{...initial,...data[id]});
+  assert.ok(result.value&&result.formula&&Array.isArray(result.steps));
+  assert.ok(result.extra.includes('Magnitudes del problema'));
+ });
+}
+const resolve=(id,known,request)=>solveProblem(id,{...createProblemData(id),...known},[request]);
+const close=(a,b)=>assert.ok(Math.abs(Number(a)-b)<=1e-7*Math.max(1,Math.abs(b)),String(a)+' != '+b);
+test('Ohm resuelve todos los despejes de las tres variables',()=>{
+ close(resolve('ohm3',{U:'12',I:'2'},'R').value,6);
+ close(resolve('ohm3',{R:'6',I:'2'},'U').value,12);
+ close(resolve('ohm3',{R:'6',U:'12'},'I').value,2);
+});
+test('aritmética binaria suma y resta deshace correctamente operandos',()=>{
+ close(resolve('aritmetica-digital',{__variant:'sumar',Y:'44',B:'27',Cin:'0',width:'6'},'A').value,17);
+ close(resolve('aritmetica-digital',{__variant:'restar',A:'27',Y:'10',Cin:'0',width:'6'},'B').value,17);
+});
+test('contadores módulo 16 invierten el estado inicial, no deducen vueltas',()=>{
+ close(resolve('contadores',{__variant:'asc',M:'16',Qf:'8',steps:'5'},'Q0').value,3);
+ const partial=resolve('contadores',{__variant:'asc',M:'16',Q0:'3',Qf:'8'},'steps');
+ assert.match(partial.warning,/parcial/);
+});
+test('RLC serie conserva signo de Q capacitivo y reconoce ausencia de C',()=>{
+ const r=resolve('rlc13',{__variant:'RC',U:'230',f:'50',R:'20',C:'100'},'Q');
+ assert.ok(Number(r.value)<0);
+ assert.throws(()=>resolve('rlc13',{__variant:'RLC',C:'0'},'Z'),/mayor que cero/);
+});
+test('condiciones físicas: no inventar fracciones, polos ni valores del libro',()=>{
+ assert.throws(()=>resolve('palanca5',{a:'70',b:'20',c:'40'},'fa'),/Cα/);
+ assert.throws(()=>resolve('hierro5',{C:'3'},'pearl'),/fuera/);
+ assert.throws(()=>resolve('bcd',{code:'1010'},'digit'),/BCD/);
+ assert.throws(()=>resolve('contadores',{__variant:'asc',width:'3',M:'16'},'Qf'),/módulo/);
+});
+test('lógica no deduce entradas si existen varias soluciones',()=>{
+ const r=resolve('gates',{__variant:'OR',A:'1',Y:'1'},'B');
+ assert.match(r.extra,/Sin determinar/);
+ const xor=resolve('gates',{__variant:'XOR',A:'1',Y:'0'},'B');
+ close(xor.value,1);
+});
+test('trenes entre uno y ocho engranes sin escoger un único tipo',()=>{
+ for(let stages=1;stages<=8;stages++){
+  const input={__variant:String(stages),n0:'1200'};
+  for(let i=1;i<=stages;i++){input['Za'+i]='20';input['Zb'+i]='40';}
+  close(resolve('trenes',input,'n'+stages).value,1200/2**stages);
+ }
+});
+test('historial y formularios: HTML escapado y varias incógnitas',()=>{
+ const html=renderProblemForm('bases',{number:'"><script>',from:'10',to:'2'},['converted']);
+ assert.match(html,/&lt;script&gt;/);
+ assert.match(html,/checked/);
+});

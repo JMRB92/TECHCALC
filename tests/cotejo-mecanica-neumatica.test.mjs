@@ -69,5 +69,5 @@ test('Bloques y herramientas preservados y nueva fuente incluida en precaché',(
  assert.equal(new Set(assets).size,assets.length);
  for(const a of assets)if(a!=='./')assert.ok(existsSync(new URL('../'+a.slice(2),import.meta.url)),a);
  assert.match(s,/const PREVIOUS_VERSION='techcalc-v115al-20261201'/);
- assert.match(s,/const VERSION='techcalc-v115am-20261203'/);
+ assert.match(s,/const VERSION='techcalc-v115an-20261203'/);
 });

@@ -18,6 +18,14 @@ Se han verificado las 53 referencias de páginas que sustentan 153 modalidades. 
 
 El comando `node tools/inventario_216.mjs > inventario.csv` genera las **216 hojas** de los libros (92 del volumen I y 124 del II), con bloque aproximado, referencias y estado de revisión. **37 hojas** contienen al menos una modalidad ya referenciada y **179 no tienen esa vinculación**, lo que NO significa que contengan 179 ejercicios pendientes. En este incremento se han cotejado a resolución legible tres hojas previamente sin referencia: volumen I hoja 75 (eutéctico), volumen II hoja 104 (RLC serie) y hoja 108 (mallas R/RL con condensador); sus ejemplos están incorporados a teoría y tienen oráculos independientes. [Evidencia científica y límites](auditorias/CIERRE_SUBAPARTADOS_153_20261202.md).
 
+## Resolver problemas por datos conocidos (60 calculadoras)
+
+Las **60 calculadoras** incorporan, además de su funcionamiento original, un botón **«Resolver problema por datos conocidos»**. El nuevo formulario comienza vacío: selecciona la modalidad (cuando proceda), introduce las magnitudes proporcionadas por el enunciado, escoge sus unidades y marca una o varias **incógnitas del ejercicio**. TECHCALC calcula las variables que quedan matemáticamente determinadas y muestra los datos, los resultados y el procedimiento, avisando si detecta contradicciones, falta información o una restricción del modelo físico.
+
+**Una incógnita no siempre tiene solución única**. En lógica y electrónica digital se deduce una entrada únicamente si los datos la determinan; las redes nodales, cronogramas, tablas de equilibrio/TTT, curvas y guías de tratamiento conservan sus modelos propios y no extrapolan datos ausentes. No debe interpretarse la existencia de un nuevo formulario como prueba de que cualquier variable puede despejarse de cualquier conjunto de datos, ni como validación científica exhaustiva. La calculadora original continúa disponible en cada herramienta.
+
+El historial de cálculos multivariable utiliza el esquema y las claves locales históricas `techcalc.v101.*`, sin reemplazar los registros existentes. Se han añadido pruebas automáticas por cada una de las 60 herramientas y una prueba de integración Chromium en móvil/escritorio; véanse `tests/problem-solver-60.test.mjs`, `tests/browser_problem_solver.py` y `.github/workflows/calculadoras-multivariable.yml`.
+
 ## Ejecutar y probar
 
 - `npm test`: batería completa Node para modelos, ejercicios, integridad científica y seguridad de copias locales. Última regresión integral validada: 2.602/2.602 (GitHub Actions [46855301722](https://github.com/JMRB92/TECHCALC/actions/runs/46855301722)).
@@ -37,7 +45,7 @@ El comando `node tools/inventario_216.mjs > inventario.csv` genera las **216 hoj
 
 ## Publicación y actualización segura
 
-GitHub Pages sirve la aplicación desde `main`. No se redistribuye el ZIP de 492 archivos: la biblioteca lo abre únicamente desde el dispositivo del usuario. La versión de caché del service worker avanza de `techcalc-v115al-20261201` a `techcalc-v115am-20261203`; no cambian claves ni estructuras del historial local. Si una versión instalada sigue mostrando la interfaz antigua, recarga la página con conexión para activar el service worker actualizado, sin borrar datos del navegador.
+GitHub Pages sirve la aplicación desde `main`. No se redistribuye el ZIP de 492 archivos: la biblioteca lo abre únicamente desde el dispositivo del usuario. La versión de caché del service worker avanza de `techcalc-v115am-20261203` a `techcalc-v115an-20261203`; no cambian claves ni estructuras del historial local. Si una versión instalada sigue mostrando la interfaz antigua, recarga la página con conexión para activar el service worker actualizado, sin borrar datos del navegador.
 
 ## Límites importantes
 
