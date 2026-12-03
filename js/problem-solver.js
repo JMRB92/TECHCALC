@@ -21,6 +21,57 @@ const balance=(left,right,factor=1)=>{
 const PI=Math.PI;
 const SCHEMAS={
 
+ arranque4:{
+  title:'Corriente y resistencia de arranque de motor CC',
+  vars:{U:['Tensión de alimentación','V'],brush:['Caída total en escobillas','V'],I:['Intensidad de arranque','A'],R:['Resistencia propia','Ω'],Rs:['Resistencia adicional de arranque','Ω'],Rt:['Resistencia total','Ω']},
+  rules:[{out:'Rt',need:['R','Rs'],fn:([r,s])=>r+s},
+   {out:'R',need:['Rt','Rs'],fn:([r,s])=>r-s},{out:'Rs',need:['Rt','R'],fn:([r,s])=>r-s},
+   {out:'U',need:['I','Rt','brush'],fn:([i,r,b])=>i*r+b},
+   {out:'brush',need:['U','I','Rt'],fn:([u,i,r])=>u-i*r},
+   {out:'I',need:['U','Rt','brush'],fn:([u,r,b])=>r===0?null:(u-b)/r},
+   {out:'Rt',need:['U','I','brush'],fn:([u,i,b])=>i===0?null:(u-b)/i}],
+  positive:['Rt'],nonnegative:['I','U','brush','R','Rs'],
+  note:'E≈0 en el instante de arranque, U=I(R+Rs)+caída TOTAL de escobillas. No dimensiona el calentamiento del reóstato.'
+ },
+ rendimiento4:{
+  title:'Rendimiento global del motor',
+  vars:{U:['Tensión de alimentación','V'],I:['Corriente absorbida','A'],Pe:['Potencia eléctrica primaria','W'],Pfield:['Potencia de campo adicional','W'],Pin:['Potencia total de entrada','W'],M:['Par útil','N·m'],n:['Velocidad de eje','rpm'],Pout:['Potencia útil de eje','W'],eta:['Rendimiento global','adimensional'],loss:['Pérdidas totales','W']},
+  rules:[...mul('U','I','Pe'),
+   {out:'Pin',need:['Pe','Pfield'],fn:([a,b])=>a+b},
+   {out:'Pe',need:['Pin','Pfield'],fn:([a,b])=>a-b},
+   {out:'Pfield',need:['Pin','Pe'],fn:([a,b])=>a-b},
+   ...eq('M','n','Pout',(m,n)=>m*n*2*PI/60,(p,n)=>n===0?null:p*60/(2*PI*n),(p,m)=>m===0?null:p*60/(2*PI*m)),
+   ...mul('Pin','eta','Pout'),
+   {out:'loss',need:['Pin','Pout'],fn:([a,b])=>a-b},
+   {out:'Pin',need:['loss','Pout'],fn:([a,b])=>a+b},
+   {out:'Pout',need:['Pin','loss'],fn:([a,b])=>a-b}],
+  positive:['U','Pin'],nonnegative:['I','Pe','Pfield','M','n','Pout','loss'],fractions:['eta'],
+  note:'La potencia de campo adicional es SOLO externa; no duplicar el consumo del campo alimentado desde la fuente primaria.'
+ },
+ equilibrio4:{
+  title:'Equilibrio de par de motor y carga lineales',
+  vars:{M0:['Par motor a n=0','N·m'],km:['Pendiente decreciente motor','N·m/rpm'],L0:['Par resistente a n=0','N·m'],kl:['Pendiente creciente carga','N·m/rpm'],n:['Velocidad de equilibrio','rpm']},
+  rules:[
+   {out:'n',need:['M0','km','L0','kl'],fn:([m,k,l,j])=>k+j===0?null:(m-l)/(k+j)},
+   {out:'M0',need:['n','km','L0','kl'],fn:([n,k,l,j])=>l+(k+j)*n},
+   {out:'L0',need:['M0','n','km','kl'],fn:([m,n,k,j])=>m-(k+j)*n},
+   {out:'km',need:['M0','n','L0','kl'],fn:([m,n,l,j])=>n===0?null:(m-l)/n-j},
+   {out:'kl',need:['M0','n','L0','km'],fn:([m,n,l,k])=>n===0?null:(m-l)/n-k}],
+  nonnegative:['n','km','kl','M0','L0'],
+  note:'Modelo estático Mmotor=M0−km·n; Mcarga=L0+kl·n. La estabilidad necesita análisis dinámico independiente.'
+ },
+ motor12:{
+  title:'Cilindrada de motor de cilindros circulares',
+  vars:{N:['Número de cilindros','cilindros'],D:['Diámetro interior','mm'],stroke:['Carrera','mm'],Vd:['Cilindrada total','cm³']},
+  rules:[
+   {out:'Vd',need:['N','D','stroke'],fn:([n,d,l])=>n*PI*d*d*l/4000},
+   {out:'N',need:['Vd','D','stroke'],fn:([v,d,l])=>d===0||l===0?null:4000*v/(PI*d*d*l)},
+   {out:'D',need:['Vd','N','stroke'],fn:([v,n,l])=>n===0||l===0?null:Math.sqrt(4000*v/(PI*n*l))},
+   {out:'stroke',need:['Vd','N','D'],fn:([v,n,d])=>n===0||d===0?null:4000*v/(PI*n*d*d)}],
+  positive:['N','D','stroke','Vd'],integers:['N'],
+  note:'Solo cilindrada geométrica, sin deducir potencia de motor sin presión media, régimen y tipo de ciclo.'
+ },
+
  gas8:{
   title:'Transformación de una masa fija de gas ideal',
   vars:{p1:['Presión inicial absoluta','bar'],V1:['Volumen inicial','L'],T1:['Temperatura inicial','K'],p2:['Presión final absoluta','bar'],V2:['Volumen final','L'],T2:['Temperatura final','K']},
