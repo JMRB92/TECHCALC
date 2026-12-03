@@ -1133,6 +1133,26 @@ SCHEMAS.tratamientos6={
   rules:[{out:'guide',need:['material','T','time'],fn:()=>info}],
   note:'Orientación cualitativa: no existe despeje físico de dureza, fases ni temperatura óptima sin información metalúrgica adicional.'}]))
 };
+// Magnitudes sinusoidales adicionales: el inverso de una senoide no da una fase única.
+SCHEMAS.onda13.vars.phi=['Fase inicial','rad'];
+SCHEMAS.onda13.vars.t=['Instante','s'];
+SCHEMAS.onda13.vars.vInstant=['Tensión instantánea','V'];
+SCHEMAS.onda13.rules.push(
+ {out:'vInstant',need:['Vmax','omega','phi','t'],fn:([v,w,p,t])=>v*Math.sin(w*t+p)},
+ {out:'Vmax',need:['vInstant','omega','phi','t'],fn:([v,w,p,t])=>{
+   const s=Math.sin(w*t+p);return Math.abs(s)<1e-12?null:v/s;
+ }}
+);
+SCHEMAS.onda13.note+=' La fase/instante no se despejan desde una sola muestra: hay infinitas soluciones periódicas.';
+for(const variant of Object.values(SCHEMAS.rlc13.variants)){
+ if(variant.vars.I2)continue;
+ variant.vars.I2=['Intensidad al cuadrado','A²'];
+ variant.hidden=[...(variant.hidden??[]),'I2'];
+ variant.rules.push(
+  {out:'I2',need:['I'],fn:([i])=>i*i},
+  {out:'I',need:['I2'],fn:([i2])=>i2>=0?Math.sqrt(i2):null}
+ );
+}
 // Factor para pasar a la unidad canónica del modelo, salvo temperaturas afines.
 const UNIT_CONVERSIONS={
  'V':{'V':1,'kV':1000,'mV':0.001},
@@ -1156,7 +1176,10 @@ const UNIT_CONVERSIONS={
  'kWh':{'kWh':1,'Wh':0.001,'J':1/3.6e6},
  'Hz':{'Hz':1,'kHz':1000},
  'cm³':{'cm³':1,'L':1000},
- 'K':{'K':1,'°C':null}
+ 'K':{'K':1,'°C':null},
+ 'rad':{'rad':1,'°':Math.PI/180},
+ 'µF':{'µF':1,'mF':1000,'F':1e6},
+ 'mH':{'mH':1,'H':1000}
 };
 function toModelUnit(value,canonical,chosen){
  if(chosen===canonical||!chosen)return value;
