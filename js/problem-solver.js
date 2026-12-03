@@ -273,19 +273,30 @@ function toModelUnit(value,canonical,chosen){
  if(!Number.isFinite(factor))throw Error('Unidad no admitida para '+canonical+'.');
  return value*factor;
 }
+
+const variantSchema=(id,form={})=>{
+ const model=SCHEMAS[id];
+ if(!model)return null;
+ if(!model.variants)return model;
+ const idVariant=String(form.__variant??model.defaultVariant??Object.keys(model.variants)[0]);
+ const choice=model.variants[idVariant];
+ if(!choice)throw Error('Variante del modelo desconocida.');
+ return {...choice,title:model.title+' · '+(choice.title??idVariant),variantId:idVariant,variantOptions:Object.entries(model.variants).map(([v,obj])=>[v,obj.title??v])};
+};
 export const supportsProblemMode=id=>Object.hasOwn(SCHEMAS,id);
-export function createProblemData(id){if(!supportsProblemMode(id))return null;return Object.fromEntries(Object.keys(SCHEMAS[id].vars).map(k=>[k,'']));}
+export function createProblemData(id){if(!supportsProblemMode(id))return null;const s=variantSchema(id);return {...Object.fromEntries(Object.keys(s.vars).map(k=>[k,''])),...(s.variantId?{__variant:s.variantId}:{})};}
 export function renderProblemForm(id,values,requests=[]){
- const s=SCHEMAS[id];const fields=Object.entries(s.vars).map(([key,[label,unit]])=>
+ const s=variantSchema(id,values);const fields=Object.entries(s.vars).map(([key,[label,unit]])=>
   '<div class="field"><label for="problem-'+esc(key)+'">'+esc(label)+' ('+esc(unit)+')</label>'+
   '<div class="field-row"><input id="problem-'+esc(key)+'" data-problem-field="'+esc(key)+'" inputmode="decimal" autocomplete="off" placeholder="¿? Dejar vacío si es incógnita" value="'+esc(values[key]??'')+'"/>'+
   (UNIT_CONVERSIONS[unit]?'<select data-problem-unit="'+esc(key)+'" aria-label="Unidad de '+esc(label)+'">'+Object.keys(UNIT_CONVERSIONS[unit]).map(u=>'<option value="'+esc(u)+'" '+(String(values[key+'Unit']??unit)===u?'selected':'')+'>'+esc(u)+'</option>').join('')+'</select>':'')+'</div>'+
   '<label class="small subtle"><input type="checkbox" data-problem-target="'+esc(key)+'" '+(requests.includes(key)?'checked':'')+'/> Es una incógnita del ejercicio</label></div>').join('');
- return '<form id="calculator-form" novalidate><p class="small subtle">Introduce los datos conocidos. Deja vacías las magnitudes que no proporciona el ejercicio. No se suponen valores por defecto.</p><div class="advanced-fields">'+fields+'</div><p class="info">'+esc(s.note)+'</p><div class="form-actions"><button type="submit" class="btn btn-primary">Calcular magnitudes</button><button type="button" class="btn btn-outline" data-action="clear-problem">Limpiar datos</button></div></form>';
+ const variant=s.variantOptions?'<div class="field"><label for="problem-variant">Modalidad del problema</label><select id="problem-variant" data-problem-variant>'+s.variantOptions.map(([k,label])=>'<option value="'+esc(k)+'" '+(k===s.variantId?'selected':'')+'>'+esc(label)+'</option>').join('')+'</select></div>':'';
+ return '<form id="calculator-form" novalidate><p class="small subtle">Introduce los datos conocidos. Deja vacías las magnitudes que no proporciona el ejercicio. No se suponen valores por defecto.</p>'+variant+'<div class="advanced-fields">'+fields+'</div><p class="info">'+esc(s.note)+'</p><div class="form-actions"><button type="submit" class="btn btn-primary">Calcular magnitudes</button><button type="button" class="btn btn-outline" data-action="clear-problem">Limpiar datos</button></div></form>';
 }
 const near=(x,y)=>Math.abs(x-y)<=1e-7*Math.max(1,Math.abs(x),Math.abs(y));
 export function solveProblem(id,form,requests=[]){
- const s=SCHEMAS[id];if(!s)throw Error('Esta calculadora no dispone todavía de resolución multivariable.');
+ const s=variantSchema(id,form);if(!s)throw Error('Esta calculadora no dispone todavía de resolución multivariable.');
  const known={};for(const key of Object.keys(s.vars)){
   const raw=String(form[key]??'').trim();if(!raw)continue;
   const rawNumber=Number(raw.replace(',','.'));
