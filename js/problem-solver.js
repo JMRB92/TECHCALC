@@ -21,6 +21,99 @@ const balance=(left,right,factor=1)=>{
 const PI=Math.PI;
 const SCHEMAS={
 
+ resistencias3:{
+  title:'Asociación de resistencias y potencia',
+  variants:{
+   serie:{
+    title:'Tres resistencias en serie',
+    vars:{R1:['Resistencia 1','Ω'],R2:['Resistencia 2','Ω'],R3:['Resistencia 3','Ω'],Req:['Resistencia equivalente','Ω'],U:['Tensión total','V'],I:['Intensidad común','A'],P:['Potencia total','W']},
+    rules:[
+     {out:'Req',need:['R1','R2','R3'],fn:([a,b,c])=>a+b+c},
+     {out:'R1',need:['Req','R2','R3'],fn:([r,b,c])=>r-b-c},
+     {out:'R2',need:['Req','R1','R3'],fn:([r,a,c])=>r-a-c},
+     {out:'R3',need:['Req','R1','R2'],fn:([r,a,b])=>r-a-b},
+     ...mul('Req','I','U'),...mul('U','I','P')],
+    positive:['R1','R2','R3','Req'],nonnegative:['I','U','P'],
+    note:'Tres resistencias idealmente en serie; pueden combinarse otros grupos con una resistencia equivalente conocida.'
+   },
+   paralelo:{
+    title:'Tres resistencias en paralelo',
+    vars:{R1:['Resistencia 1','Ω'],R2:['Resistencia 2','Ω'],R3:['Resistencia 3','Ω'],Req:['Resistencia equivalente','Ω'],U:['Tensión común','V'],I:['Intensidad total','A'],P:['Potencia total','W']},
+    rules:[
+     {out:'Req',need:['R1','R2','R3'],fn:([a,b,c])=>1/(1/a+1/b+1/c)},
+     {out:'R1',need:['Req','R2','R3'],fn:([r,b,c])=>1/r-1/b-1/c>0?1/(1/r-1/b-1/c):null},
+     {out:'R2',need:['Req','R1','R3'],fn:([r,a,c])=>1/r-1/a-1/c>0?1/(1/r-1/a-1/c):null},
+     {out:'R3',need:['Req','R1','R2'],fn:([r,a,b])=>1/r-1/a-1/b>0?1/(1/r-1/a-1/b):null},
+     ...mul('Req','I','U'),...mul('U','I','P')],
+    positive:['R1','R2','R3','Req'],nonnegative:['I','U','P'],
+    note:'Tres resistencias en paralelo. Se asumen resistencias positivas y alimentación ideal.'
+   }
+  },defaultVariant:'serie'
+ },
+ mallas3:{
+  title:'Dos mallas acopladas con resistencia común',
+  vars:{R1:['Resistencia propia malla 1','Ω'],R2:['Resistencia propia malla 2','Ω'],Rc:['Resistencia común','Ω'],E1:['FEM firmada malla 1','V'],E2:['FEM firmada malla 2','V'],I1:['Intensidad malla 1','A'],I2:['Intensidad malla 2','A'],Ic:['Intensidad rama común','A']},
+  rules:[
+   {out:'I1',need:['R1','R2','Rc','E1','E2'],fn:([r,s,c,e,f])=>{const det=(r+c)*(s+c)-c*c;return det===0?null:(e*(s+c)+c*f)/det}},
+   {out:'I2',need:['R1','R2','Rc','E1','E2'],fn:([r,s,c,e,f])=>{const det=(r+c)*(s+c)-c*c;return det===0?null:(f*(r+c)+c*e)/det}},
+   {out:'E1',need:['R1','Rc','I1','I2'],fn:([r,c,i,j])=>(r+c)*i-c*j},
+   {out:'E2',need:['R2','Rc','I1','I2'],fn:([r,c,i,j])=>(r+c)*j-c*i},
+   {out:'R1',need:['E1','Rc','I1','I2'],fn:([e,c,i,j])=>i===0?null:(e-c*(i-j))/i},
+   {out:'R2',need:['E2','Rc','I1','I2'],fn:([e,c,i,j])=>j===0?null:(e-c*(j-i))/j},
+   {out:'Rc',need:['E1','R1','I1','I2'],fn:([e,r,i,j])=>i===j?null:(e-r*i)/(i-j)},
+   {out:'Rc',need:['E2','R2','I1','I2'],fn:([e,r,i,j])=>j===i?null:(e-r*j)/(j-i)},
+   {out:'Ic',need:['I1','I2'],fn:([i,j])=>i-j},
+   {out:'I1',need:['Ic','I2'],fn:([c,i])=>c+i},
+   {out:'I2',need:['Ic','I1'],fn:([c,i])=>i-c}],
+  nonnegative:['R1','R2','Rc'],
+  note:'Mallas horarias: (R1+Rc)I1−RcI2=E1 y (R2+Rc)I2−RcI1=E2. FEM y corrientes son firmadas.'
+ },
+ equivalentes3:{
+  title:'Redes estrella-triángulo y Thévenin',
+  variants:{
+   estrella:{
+    title:'Estrella (Y) → triángulo (Δ)',
+    vars:{Ra:['Brazo estrella A','Ω'],Rb:['Brazo estrella B','Ω'],Rc:['Brazo estrella C','Ω'],Rab:['Lado triángulo AB','Ω'],Rbc:['Lado triángulo BC','Ω'],Rca:['Lado triángulo CA','Ω']},
+    rules:[
+     {out:'Rab',need:['Ra','Rb','Rc'],fn:([a,b,c])=>a+b+a*b/c},
+     {out:'Rbc',need:['Ra','Rb','Rc'],fn:([a,b,c])=>b+c+b*c/a},
+     {out:'Rca',need:['Ra','Rb','Rc'],fn:([a,b,c])=>c+a+c*a/b},
+     ...[
+       {out:'Ra',need:['Rab','Rbc','Rca'],fn:([a,b,c])=>a*c/(a+b+c)},
+       {out:'Rb',need:['Rab','Rbc','Rca'],fn:([a,b,c])=>a*b/(a+b+c)},
+       {out:'Rc',need:['Rab','Rbc','Rca'],fn:([a,b,c])=>b*c/(a+b+c)}
+     ]],
+    positive:['Ra','Rb','Rc','Rab','Rbc','Rca'],
+    note:'Transformación exacta de red resistiva con tres nodos A, B y C.'
+   },
+   triangulo:{
+    title:'Triángulo (Δ) → estrella (Y)',
+    vars:{Ra:['Brazo estrella A','Ω'],Rb:['Brazo estrella B','Ω'],Rc:['Brazo estrella C','Ω'],Rab:['Lado triángulo AB','Ω'],Rbc:['Lado triángulo BC','Ω'],Rca:['Lado triángulo CA','Ω']},
+    rules:[
+     {out:'Ra',need:['Rab','Rbc','Rca'],fn:([a,b,c])=>a*c/(a+b+c)},
+     {out:'Rb',need:['Rab','Rbc','Rca'],fn:([a,b,c])=>a*b/(a+b+c)},
+     {out:'Rc',need:['Rab','Rbc','Rca'],fn:([a,b,c])=>b*c/(a+b+c)},
+     {out:'Rab',need:['Ra','Rb','Rc'],fn:([a,b,c])=>a+b+a*b/c},
+     {out:'Rbc',need:['Ra','Rb','Rc'],fn:([a,b,c])=>b+c+b*c/a},
+     {out:'Rca',need:['Ra','Rb','Rc'],fn:([a,b,c])=>c+a+c*a/b}],
+    positive:['Ra','Rb','Rc','Rab','Rbc','Rca'],
+    note:'Las tres resistencias del triángulo o estrella determinan unívocamente las otras tres.'
+   },
+   thevenin:{
+    title:'Carga sobre equivalente Thévenin',
+    vars:{Vth:['Tensión de Thévenin','V'],Rth:['Resistencia de Thévenin','Ω'],Rl:['Resistencia de carga','Ω'],I:['Corriente de carga','A'],Vload:['Tensión de carga','V'],Pload:['Potencia en carga','W']},
+    rules:[
+     {out:'Vth',need:['I','Rth','Rl'],fn:([i,r,l])=>i*(r+l)},
+     {out:'I',need:['Vth','Rth','Rl'],fn:([v,r,l])=>r+l===0?null:v/(r+l)},
+     {out:'Rth',need:['Vth','I','Rl'],fn:([v,i,l])=>i===0?null:v/i-l},
+     {out:'Rl',need:['Vth','I','Rth'],fn:([v,i,r])=>i===0?null:v/i-r},
+     ...mul('I','Rl','Vload'),...mul('I','Vload','Pload')],
+    positive:['Rth','Rl'],nonnegative:['Vth','I','Vload','Pload'],
+    note:'Solo una red previamente reducida a Thévenin, no un cálculo automático desde una red arbitraria.'
+   }
+  },defaultVariant:'thevenin'
+ },
+
  cilindro8:{
   title:'Cilindro neumático o hidráulico de doble efecto',
   vars:{D:['Diámetro de pistón','mm'],d:['Diámetro de vástago','mm'],A:['Área de pistón','mm²'],Ar:['Área anular','mm²'],stroke:['Carrera','mm'],p:['Presión de alimentación','bar'],back:['Contrapresión','bar'],spring:['Fuerza opuesta de muelle','N'],eta:['Rendimiento','adimensional'],Fadv:['Fuerza neta de avance','N'],Fret:['Fuerza neta de retroceso','N'],Vadv:['Volumen de avance','cm³'],Vret:['Volumen de retroceso','cm³']},
