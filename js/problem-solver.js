@@ -1,5 +1,10 @@
 // Resolución por magnitudes conocidas: no sustituye los modelos avanzados originales.
 import {esc} from './view.js';
+import {parseBoolean,evalAst,truthTable,canonical,parseIndices,minimizeBoolean} from './logic.js';
+import {compileNetwork,evaluateNetwork,tableNetwork} from './network.js';
+import {simulateWave} from './digital2.js';
+import {dcNodes} from './electric3.js';
+
 
 const eq=(a,b,c, forward, inverseA, inverseB)=>[
   {out:c,need:[a,b],fn:([x,y])=>forward(x,y)},
@@ -870,6 +875,100 @@ SCHEMAS.contadores={title:'Contadores y registros',defaultVariant:'asc',variants
  asc:counterVariant('asc'),desc:counterVariant('desc'),
  derecha:registerVariant('derecha'),izquierda:registerVariant('izquierda')
 }};
+// Bases exactas con BigInt, sin redondeo en enteros grandes.
+const parseBigBase=(v,b)=>{
+ if(!Number.isInteger(b)||b<2||b>16)throw Error('La base debe estar entre 2 y 16.');
+ const s=String(v).trim().toUpperCase(),negative=s.startsWith('-'),digits=negative?s.slice(1):s;
+ if(!digits||digits.length>120||!/^[0-9A-F]+$/.test(digits))throw Error('Introduce un entero de hasta 120 dígitos en la base indicada.');
+ let n=0n;for(const digit of digits){const val=parseInt(digit,16);if(val>=b)throw Error('Dígito no válido en base '+b+'.');n=n*BigInt(b)+BigInt(val);}
+ return negative?-n:n;
+};
+SCHEMAS.bases={
+ title:'Conversión exacta entre bases',
+ vars:{number:['Número de partida','texto'],from:['Base de origen','entero'],to:['Base de destino','entero'],converted:['Resultado convertido','texto']},
+ types:{number:'text',converted:'text'},integers:['from','to'],bounds:{from:[2,16],to:[2,16]},
+ rules:[{out:'converted',need:['number','from','to'],fn:([s,b,t])=>parseBigBase(s,b).toString(t).toUpperCase()},
+  {out:'number',need:['converted','to','from'],fn:([s,t,b])=>parseBigBase(s,t).toString(b).toUpperCase()}],
+ note:'Representación de un número entero exacto entre bases 2 y 16. La base no se puede deducir de una cadena ambigua sin información adicional.'
+};
+SCHEMAS.boolean={
+ title:'Álgebra de Boole · tabla y evaluación',
+ vars:{expr:['Expresión booleana F','texto'],A:['Entrada A','bit'],B:['Entrada B','bit'],C:['Entrada C','bit'],D:['Entrada D','bit'],Y:['Salida para entradas conocidas','bit'],ones:['Índices donde F vale 1','texto'],canonical:['Forma canónica SOP','texto']},
+ types:{expr:'text',ones:'text',canonical:'text'},bits:['A','B','C','D','Y'],
+ rules:[
+  {out:'Y',need:['expr'],fn:([expr],known)=>{
+   const p=parseBoolean(expr);
+   if(p.vars.some(v=>!Object.hasOwn(known,v)))return null;
+   return evalAst(p.ast,known);
+  }},
+  {out:'ones',need:['expr'],fn:([expr])=>canonical(truthTable(expr)).ones.join(', ')||'ninguno'},
+  {out:'canonical',need:['expr'],fn:([expr])=>canonical(truthTable(expr)).sum},
+  ...['A','B','C','D'].map(key=>({out:key,need:['expr','Y'],fn:([expr,y],known)=>{
+   const p=parseBoolean(expr);if(!p.vars.includes(key))return null;
+   const unresolved=p.vars.filter(k=>k!==key&&!Object.hasOwn(known,k));
+   const candidates=[0,1].filter(bit=>{
+    const total=2**unresolved.length;
+    return Array.from({length:total},(_,i)=>{
+     const vals={...known,[key]:bit};
+     unresolved.forEach((v,j)=>vals[v]=(i>>j)&1);
+     return evalAst(p.ast,vals)===y;
+    }).some(Boolean);
+   });
+   return candidates.length===1?candidates[0]:null;
+  }}))],
+ note:'Las variables no presentes en F no intervienen. Cuando la salida admite más de una combinación, se presentan incógnitas sin determinar.'
+};
+SCHEMAS.karnaugh={
+ title:'Mapa de Karnaugh',
+ defaultVariant:'sin-x',
+ variants:{
+  'sin-x':{
+   title:'Minterminos sin estados indiferentes',
+   vars:{n:['Número de variables','entero'],ones:['Índices con salida 1','texto'],min:['Expresión mínima','texto']},
+   types:{ones:'text',min:'text'},integers:['n'],bounds:{n:[2,4]},
+   rules:[{out:'min',need:['n','ones'],fn:([n,s])=>minimizeBoolean(n,parseIndices(s,n)).expression}],
+   note:'Mapa de 2 a 4 variables sin estados X; se minimiza sin inventar estados adicionales.'
+  },
+  'con-x':{
+   title:'Minterminos con estados indiferentes',
+   vars:{n:['Número de variables','entero'],ones:['Índices con salida 1','texto'],dcs:['Índices indiferentes X','texto'],min:['Expresión mínima','texto']},
+   types:{ones:'text',dcs:'text',min:'text'},integers:['n'],bounds:{n:[2,4]},
+   rules:[{out:'min',need:['n','ones','dcs'],fn:([n,s,x])=>minimizeBoolean(n,parseIndices(s,n),parseIndices(x,n,'indiferentes')).expression}],
+   note:'X solo para estados expresamente declarados indiferentes. Los índices se separan por coma.'
+  }
+ }
+};
+const netCandidate=(net,out,name,known)=>{
+ const inputs=net.inputs,free=inputs.filter(k=>k!==name&&!Object.hasOwn(known,k)),candidate=[];
+ for(const val of [0,1]){
+  const exists=Array.from({length:2**free.length},(_,j)=>{
+   const values={...known,[name]:val};free.forEach((k,i)=>values[k]=(j>>i)&1);
+   return evaluateNetwork(net,values).value===out;
+  }).some(Boolean);
+  if(exists)candidate.push(val);
+ }
+ return candidate.length===1?candidate[0]:null;
+};
+SCHEMAS.redes={
+ title:'Red de puertas combinacionales',
+ vars:{script:['Definición de la red','texto'],A:['Entrada A','bit'],B:['Entrada B','bit'],C:['Entrada C','bit'],D:['Entrada D','bit'],F:['Salida F','bit'],ones:['Minterminos activos','texto'],min:['Expresión mínima','texto']},
+ types:{script:'text',ones:'text',min:'text'},bits:['A','B','C','D','F'],
+ rules:[
+  {out:'F',need:['script'],fn:([text],known)=>{const net=compileNetwork(text);return net.inputs.every(k=>Object.hasOwn(known,k))?evaluateNetwork(net,known).value:null}},
+  {out:'ones',need:['script'],fn:([text])=>tableNetwork(compileNetwork(text)).ones.join(', ')||'ninguno'},
+  {out:'min',need:['script'],fn:([text])=>tableNetwork(compileNetwork(text)).minimum},
+  ...['A','B','C','D'].map(name=>({out:name,need:['script','F'],fn:([script,y],known)=>{
+   const net=compileNetwork(script);return net.inputs.includes(name)?netCandidate(net,y,name,known):null;
+  }}))],
+ note:'Redes combinacionales de hasta 12 puertas (A–D). Una salida no determina siempre todas las entradas: se enumeran combinaciones compatibles.'
+};
+SCHEMAS.nudos3={
+ title:'Red de corriente continua por nudos',
+ vars:{circuit:['Netlist de resistencias y fuentes','texto'],result:['Tensiones nodales resueltas','texto']},
+ types:{circuit:'text',result:'text'},
+ rules:[{out:'result',need:['circuit'],fn:([c])=>dcNodes({circuit:c}).value}],
+ note:'El netlist permite resolver las tensiones de todos los nudos mediante Kirchhoff. Invertir valores de resistencias desde tensiones aisladas no es generalmente único; usa el modelo original para la tabla de corrientes y potencias.'
+};
 // Factor para pasar a la unidad canónica del modelo, salvo temperaturas afines.
 const UNIT_CONVERSIONS={
  'V':{'V':1,'kV':1000,'mV':0.001},
@@ -949,7 +1048,7 @@ export function solveProblem(id,form,requests=[]){
   let changed=false;
   for(const rule of s.rules){
    if(!rule.need.every(k=>Object.hasOwn(known,k)))continue;
-   const candidate=rule.fn(rule.need.map(k=>known[k]));
+   const candidate=rule.fn(rule.need.map(k=>known[k]),known);
    if(candidate===null||candidate===undefined||(typeof candidate==='number'&&!Number.isFinite(candidate)))continue;
    if(s.types?.[rule.out]==='binary'&&!/^[01]{1,256}$/.test(String(candidate)))throw Error('El resultado binario no tiene un formato válido.');
    if(Object.hasOwn(known,rule.out)){
