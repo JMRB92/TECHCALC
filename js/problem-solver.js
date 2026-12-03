@@ -21,6 +21,86 @@ const balance=(left,right,factor=1)=>{
 const PI=Math.PI;
 const SCHEMAS={
 
+ raices4:{
+  title:'Ecuación cuadrática y raíces reales',
+  vars:{a:['Coeficiente cuadrático a','adimensional'],b:['Coeficiente lineal b','adimensional'],c:['Término independiente c','adimensional'],D:['Discriminante','adimensional'],x1:['Raíz real menor','adimensional'],x2:['Raíz real mayor','adimensional']},
+  rules:[
+   {out:'D',need:['a','b','c'],fn:([a,b,c])=>b*b-4*a*c},
+   {out:'b',need:['a','x1','x2'],fn:([a,x,y])=>-a*(x+y)},
+   {out:'c',need:['a','x1','x2'],fn:([a,x,y])=>a*x*y},
+   {out:'a',need:['b','x1','x2'],fn:([b,x,y])=>x+y===0?null:-b/(x+y)},
+   {out:'a',need:['c','x1','x2'],fn:([c,x,y])=>x*y===0?null:c/(x*y)},
+   {out:'c',need:['a','b','x1'],fn:([a,b,x])=>-a*x*x-b*x},
+   {out:'c',need:['a','b','x2'],fn:([a,b,x])=>-a*x*x-b*x},
+   {out:'b',need:['a','c','x1'],fn:([a,c,x])=>x===0?null:-(a*x*x+c)/x},
+   {out:'b',need:['a','c','x2'],fn:([a,c,x])=>x===0?null:-(a*x*x+c)/x},
+   {out:'a',need:['b','c','x1'],fn:([b,c,x])=>x===0?null:-(b*x+c)/(x*x)},
+   {out:'a',need:['b','c','x2'],fn:([b,c,x])=>x===0?null:-(b*x+c)/(x*x)},
+   {out:'x1',need:['a','b','D'],fn:([a,b,d])=>a===0||d<0?null:Math.min((-b-Math.sqrt(d))/(2*a),(-b+Math.sqrt(d))/(2*a))},
+   {out:'x2',need:['a','b','D'],fn:([a,b,d])=>a===0||d<0?null:Math.max((-b-Math.sqrt(d))/(2*a),(-b+Math.sqrt(d))/(2*a))}],
+  note:'Ecuación a·x²+b·x+c=0 con a≠0. D<0 no permite raíces reales; una raíz aislada no siempre determina los coeficientes.'
+ },
+ rlc13:{
+  title:'Circuito RLC serie ideal',
+  variants:{
+   RLC:{
+    title:'RLC serie con bobina y condensador',
+    vars:{U:['Tensión eficaz','V'],I:['Intensidad eficaz','A'],R:['Resistencia','Ω'],f:['Frecuencia','Hz'],L:['Inductancia','mH'],C:['Capacidad','µF'],XL:['Reactancia inductiva','Ω'],XC:['Reactancia capacitiva','Ω'],X:['Reactancia neta firmada','Ω'],Z:['Módulo de impedancia','Ω'],phi:['Ángulo de fase','rad'],P:['Potencia activa','W'],Q:['Potencia reactiva firmada','var'],S:['Potencia aparente','VA']},
+    rules:[
+     ...eq('f','L','XL',(f,l)=>2*PI*f*l/1000,(x,l)=>l===0?null:x*1000/(2*PI*l),(x,f)=>f===0?null:x*1000/(2*PI*f)),
+     {out:'XC',need:['f','C'],fn:([f,c])=>f*c===0?null:1e6/(2*PI*f*c)},
+     {out:'f',need:['XC','C'],fn:([x,c])=>x*c===0?null:1e6/(2*PI*x*c)},
+     {out:'C',need:['XC','f'],fn:([x,f])=>x*f===0?null:1e6/(2*PI*x*f)},
+     {out:'X',need:['XL','XC'],fn:([l,c])=>l-c},
+     {out:'XL',need:['X','XC'],fn:([x,c])=>x+c},
+     {out:'XC',need:['XL','X'],fn:([l,x])=>l-x},
+     {out:'Z',need:['R','X'],fn:([r,x])=>Math.hypot(r,x)},
+     {out:'R',need:['Z','X'],fn:([z,x])=>z*z>=x*x?Math.sqrt(z*z-x*x):null},
+     {out:'phi',need:['R','X'],fn:([r,x])=>Math.atan2(x,r)},
+     {out:'X',need:['R','phi'],fn:([r,p])=>r*Math.tan(p)},
+     ...mul('Z','I','U'),...mul('I','I','I2'),...mul('I2','R','P'),...mul('I2','X','Q'),...mul('U','I','S')],
+    hidden:['I2'],positive:['R','f','L','C','XL','XC','Z'],nonnegative:['I','U','S','P'],
+    note:'Serie con bobina y condensador presentes y C>0; Q firmada, Z=√(R²+X²). No tratar C=0 como condensador cortocircuitado.'
+   },
+   RL:{
+    title:'RL serie sin condensador',
+    vars:{U:['Tensión eficaz','V'],I:['Intensidad eficaz','A'],R:['Resistencia','Ω'],f:['Frecuencia','Hz'],L:['Inductancia','mH'],XL:['Reactancia inductiva','Ω'],Z:['Módulo de impedancia','Ω'],phi:['Ángulo de fase','rad'],P:['Potencia activa','W'],Q:['Potencia reactiva','var'],S:['Potencia aparente','VA']},
+    rules:[
+     ...eq('f','L','XL',(f,l)=>2*PI*f*l/1000,(x,l)=>l===0?null:x*1000/(2*PI*l),(x,f)=>f===0?null:x*1000/(2*PI*f)),
+     {out:'Z',need:['R','XL'],fn:([r,x])=>Math.hypot(r,x)},
+     {out:'R',need:['Z','XL'],fn:([z,x])=>z*z>=x*x?Math.sqrt(z*z-x*x):null},
+     {out:'XL',need:['Z','R'],fn:([z,r])=>z*z>=r*r?Math.sqrt(z*z-r*r):null},
+     {out:'phi',need:['R','XL'],fn:([r,x])=>Math.atan2(x,r)},
+     {out:'XL',need:['R','phi'],fn:([r,p])=>r*Math.tan(p)},
+     ...mul('Z','I','U'),{out:'P',need:['I','R'],fn:([i,r])=>i*i*r},{out:'R',need:['P','I'],fn:([p,i])=>i===0?null:p/(i*i)},
+     {out:'Q',need:['I','XL'],fn:([i,x])=>i*i*x},{out:'XL',need:['Q','I'],fn:([q,i])=>i===0?null:q/(i*i)},
+     ...mul('U','I','S')],
+    positive:['R','f','L','Z'],nonnegative:['XL','I','U','S','P','Q'],
+    note:'RL serie ideal: impedancia R+jXL, sin componente capacitiva.'
+   },
+   RC:{
+    title:'RC serie sin bobina',
+    vars:{U:['Tensión eficaz','V'],I:['Intensidad eficaz','A'],R:['Resistencia','Ω'],f:['Frecuencia','Hz'],C:['Capacidad','µF'],XC:['Reactancia capacitiva','Ω'],Z:['Módulo de impedancia','Ω'],phi:['Ángulo de fase','rad'],P:['Potencia activa','W'],Q:['Potencia reactiva firmada','var'],S:['Potencia aparente','VA']},
+    rules:[
+     {out:'XC',need:['f','C'],fn:([f,c])=>f*c===0?null:1e6/(2*PI*f*c)},
+     {out:'f',need:['XC','C'],fn:([x,c])=>x*c===0?null:1e6/(2*PI*x*c)},
+     {out:'C',need:['XC','f'],fn:([x,f])=>x*f===0?null:1e6/(2*PI*x*f)},
+     {out:'Z',need:['R','XC'],fn:([r,x])=>Math.hypot(r,x)},
+     {out:'R',need:['Z','XC'],fn:([z,x])=>z*z>=x*x?Math.sqrt(z*z-x*x):null},
+     {out:'XC',need:['Z','R'],fn:([z,r])=>z*z>=r*r?Math.sqrt(z*z-r*r):null},
+     {out:'phi',need:['R','XC'],fn:([r,x])=>-Math.atan2(x,r)},
+     {out:'XC',need:['R','phi'],fn:([r,p])=>-r*Math.tan(p)},
+     ...mul('Z','I','U'),{out:'P',need:['I','R'],fn:([i,r])=>i*i*r},
+     {out:'R',need:['P','I'],fn:([p,i])=>i===0?null:p/(i*i)},
+     {out:'Q',need:['I','XC'],fn:([i,x])=>-i*i*x},
+     {out:'XC',need:['Q','I'],fn:([q,i])=>i===0?null:-q/(i*i)},
+     ...mul('U','I','S')],
+    positive:['R','f','C','XC','Z'],nonnegative:['I','U','S','P'],
+    note:'RC serie ideal: impedancia R−jXC, Q<0. C=0 no representa un condensador presente.'
+   }
+  },defaultVariant:'RLC'
+ },
+
  resistencias3:{
   title:'Asociación de resistencias y potencia',
   variants:{
