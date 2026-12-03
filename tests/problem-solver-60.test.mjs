@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {TOOLS} from '../js/catalog.js';
-import {supportsProblemMode,createProblemData,createProblemExample,checkProblemField,renderProblemForm,solveProblem} from '../js/problem-solver.js';
+import {supportsProblemMode,createProblemData,createProblemExample,checkProblemField,getProblemFieldErrors,renderProblemForm,solveProblem} from '../js/problem-solver.js';
 
 const table='500;6;350\n600;8;800';
 const data={
@@ -180,4 +180,27 @@ test('validación adecuada de bits, texto y conversión de unidades',()=>{
  const base=createProblemData('bases');base.number='ABCD';assert.equal(checkProblemField('bases',base,'number'),true);
  const motor=createProblemData('potencia');motor.n='10';motor.nUnit='rad/s';
  assert.equal(checkProblemField('potencia',motor,'n'),true);
+});
+
+test('cilindro: destacar en rojo datos incompatibles, no darles verificación verde',()=>{
+ const values={...createProblemData('cilindro8'),D:'56',d:'56',A:'56',Ar:'56'};
+ const errors=getProblemFieldErrors('cilindro8',values);
+ for(const key of ['D','d','A','Ar'])assert.ok(errors[key],key+' no está marcado en rojo');
+ const html=renderProblemForm('cilindro8',values);
+ assert.match(html,/is-invalid/);
+ assert.match(html,/aria-invalid="true"/);
+ values.d='10';values.A=String(Math.PI*56*56/4);values.Ar=String(Math.PI*(56*56-10*10)/4);
+ assert.deepEqual(getProblemFieldErrors('cilindro8',values),{});
+});
+test('errores individuales: campos inválidos en rojo y restablecimiento tras corregir',()=>{
+ const values={...createProblemData('cilindro8'),D:'texto',d:'10'};
+ assert.ok(getProblemFieldErrors('cilindro8',values).D);
+ assert.equal(getProblemFieldErrors('cilindro8',values).d,undefined);
+ values.D='30';
+ assert.deepEqual(getProblemFieldErrors('cilindro8',values),{});
+});
+test('control cruzado de temperaturas y anchos binarios',()=>{
+ assert.ok(getProblemFieldErrors('carnot12',{Th:'250',Tc:'300'}).Th);
+ assert.ok(getProblemFieldErrors('comparadores',{width:'3',A:'11'}).A);
+ assert.equal(getProblemFieldErrors('comparadores',{width:'4',A:'11'}).A,undefined);
 });
