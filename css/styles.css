@@ -377,3 +377,25 @@ body[data-theme="oscuro"] :where(a,button,input,select,textarea,summary,[tabinde
 body[data-theme="oscuro"] #calculator-form .problem-variable.is-valid>.field-row>input[data-problem-field]{
  background:#153626!important;color:#c6f5d6!important;border-color:#6bce8e!important;
 }
+
+
+/* Validación cruzada: rojo prevalece sobre verde cuando los datos no son compatibles. */
+#calculator-form .problem-variable.is-invalid>.field-row>input[data-problem-field],
+body[data-theme="oscuro"] #calculator-form .problem-variable.is-invalid>.field-row>input[data-problem-field]{
+ border:2px solid #c33243!important;background:#fff0f1!important;color:#9e1d32!important;
+ box-shadow:0 0 0 1px rgba(195,50,67,.16)!important;
+}
+#calculator-form .problem-variable.is-invalid>.field-row>select[data-problem-unit]{
+ border-color:#c33243!important;color:#9e1d32!important;
+}
+#calculator-form .problem-variable.is-invalid>.field-row>input[data-problem-field]:focus-visible{
+ outline:2px solid #c33243!important;outline-offset:2px;
+}
+#calculator-form .problem-variable .problem-field-error{
+ display:block;color:#a62339;font-size:12px;line-height:1.35;margin-top:5px;width:100%;
+}
+#calculator-form .problem-variable.is-invalid>.field-row{flex-wrap:wrap}
+body[data-theme="oscuro"] #calculator-form .problem-variable.is-invalid>.field-row>input[data-problem-field]{
+ background:#461d27!important;color:#ffbec7!important;border-color:#ff7f8e!important;
+}
+body[data-theme="oscuro"] #calculator-form .problem-variable .problem-field-error{color:#ff929e}
