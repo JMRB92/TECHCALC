@@ -1,0 +1,32 @@
+name: TECHCALC — calculadoras multivariable
+on:
+  push:
+    branches:
+      - feature/calculadoras-multivariable
+    paths:
+      - 'js/**'
+      - 'tests/**'
+      - 'sw.js'
+      - '.github/workflows/calculadoras-multivariable.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  calculadoras:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Comprobar sintaxis
+        run: |
+          node --check js/app.js
+          node --check js/problem-solver.js
+          node --check js/calculators.js
+          node --check sw.js
+      - name: Regresión completa Node
+        run: npm test
+      - name: Inventario de calculadoras y modelos
+        run: node --input-type=module -e "import {TOOLS} from './js/catalog.js';import {supportsProblemMode} from './js/problem-solver.js';const supported=TOOLS.filter(x=>supportsProblemMode(x.id));console.log('Calculadoras',TOOLS.length,'multivariable',supported.length);if(TOOLS.length!==60)process.exit(1);"
