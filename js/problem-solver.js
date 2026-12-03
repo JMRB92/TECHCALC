@@ -1186,6 +1186,51 @@ export function renderProblemForm(id,values,requests=[]){
  const variant=s.variantOptions?'<div class="field"><label for="problem-variant">Modalidad del problema</label><select id="problem-variant" data-problem-variant>'+s.variantOptions.map(([k,label])=>'<option value="'+esc(k)+'" '+(k===s.variantId?'selected':'')+'>'+esc(label)+'</option>').join('')+'</select></div>':'';
  return '<form id="calculator-form" novalidate><p class="small subtle">Introduce los datos conocidos. Deja vacías las magnitudes que no proporciona el ejercicio. No se suponen valores por defecto.</p>'+variant+'<div class="advanced-fields">'+fields+'</div><p class="info">'+esc(s.note)+'</p><div class="form-actions"><button type="submit" class="btn btn-primary">Calcular magnitudes</button><button type="button" class="btn btn-outline" data-action="clear-problem">Limpiar datos</button></div></form>';
 }
+function verifyModelDomain(id,s,k){
+ const has=(...keys)=>keys.every(key=>Object.hasOwn(k,key));
+ if(id==='carnot12'&&has('Th','Tc')&&k.Th<=k.Tc)throw Error('Datos incompatibles: el foco caliente debe superar al frío en kelvin.');
+ if(id==='hierro5'&&has('C')){
+  const low=s.variantId==='tradicional'?.022:.02;
+  if(k.C<low||k.C>2.11)throw Error('Carbono fuera del modelo Fe–Fe₃C seleccionado ('+low+' a 2,11 %).');
+ }
+ if(id==='palanca5'){
+  if(has('a','b')&&k.a>=k.b)throw Error('Debe cumplirse Cα < Cβ.');
+  if(has('a','c')&&k.c<k.a)throw Error('La composición global no puede ser menor que la de fase α.');
+  if(has('b','c')&&k.c>k.b)throw Error('La composición global no puede superar a la de fase β.');
+  for(const key of ['a','b','c'])if(has(key)&&(k[key]<0||k[key]>100))throw Error('Composición fuera de 0–100 %.');
+ }
+ if(id==='cilindro8'&&has('D','d')&&k.d>=k.D)throw Error('El vástago debe ser menor que el diámetro del pistón.');
+ if(id==='dureza9'&&s.variantId==='brinell'&&has('D','d')&&k.d>=k.D)throw Error('En Brinell, la huella debe ser menor que la bola.');
+ if(id==='comparadores'&&has('width')){
+  for(const key of ['A','B'])if(has(key)&&k[key]>=2**k.width)throw Error('El operando supera la anchura del comparador.');
+ }
+ if(id==='aritmetica-digital'){
+  if(has('width'))for(const key of ['A','B'])if(has(key)&&k[key]>=2**k.width)throw Error('El operando '+key+' supera '+k.width+' bits.');
+  if(has('Ybits','width')&&k.Ybits.length!==k.width)throw Error('Resultado binario incompatible con la anchura.');
+ }
+ if(id==='bcd'){
+  if(has('code')&&(k.code.length!==4||parseInt(k.code,2)>9))throw Error('Código BCD incorrecto: son cuatro bits que representan 0–9.');
+  if(has('segments')&&k.segments.length!==7)throw Error('El display necesita siete segmentos (abcdefg).');
+ }
+ if(id==='contadores'&&['asc','desc'].includes(s.variantId)){
+  if(has('width','M')&&k.M>2**k.width)throw Error('El módulo supera los biestables disponibles.');
+  for(const key of ['Q0','Qf'])if(has(key,'M')&&k[key]>=k.M)throw Error('El estado '+key+' está fuera del módulo.');
+ }
+ if(id==='diagrama5'&&has('table')){
+  const rows=numericTable(k.table,3);
+  if(rows.some(r=>r[0]<0||r[0]>100||r[1]<r[2]))throw Error('Diagrama con composición fuera de 0–100 % o líquidus inferior a sólidus.');
+  const sorted=[...rows].sort((a,b)=>a[0]-b[0]);if(sorted.some((r,i)=>i&&r[0]===sorted[i-1][0]))throw Error('Composiciones repetidas en el diagrama.');
+ }
+ if(id==='enfriamiento5'&&has('table')){
+  const rows=numericTable(k.table,2);if(rows.some((r,i)=>r[0]<0||i>0&&r[0]<=rows[i-1][0]))throw Error('La serie temporal debe ser no negativa y estrictamente creciente.');
+ }
+ if(['ttt6','estancia6'].includes(id)&&has('table')){
+  const rows=[...tttRows(k.table)].sort((a,b)=>a[0]-b[0]);
+  if(rows.some((r,i)=>i&&r[0]===rows[i-1][0]))throw Error('La tabla TTT tiene temperaturas repetidas.');
+ }
+ if(id==='motor12'&&has('N')&&k.N>24)throw Error('Motor con más de 24 cilindros fuera del modelo.');
+ if(id==='raices4'&&has('a')&&k.a===0)throw Error('Una ecuación cuadrática requiere a distinto de cero.');
+}
 const near=(x,y)=>typeof x==='number'&&typeof y==='number'?Math.abs(x-y)<=1e-7*Math.max(1,Math.abs(x),Math.abs(y)):String(x)===String(y);
 const printed=x=>typeof x==='number'?String(Number(x.toPrecision(10))):String(x);
 export function solveProblem(id,form,requests=[]){
@@ -1207,6 +1252,7 @@ export function solveProblem(id,form,requests=[]){
   known[key]=n;
  }
  if(Object.keys(known).length===0)throw Error('Introduce algún dato del enunciado.');
+ verifyModelDomain(id,s,known);
  const original=new Set(Object.keys(known)),steps=[];
  for(let pass=0;pass<15;pass++){
   let changed=false;
@@ -1224,6 +1270,7 @@ export function solveProblem(id,form,requests=[]){
     if(s.fractions?.includes(rule.out)&&(candidate<0||candidate>1))throw Error('Datos incompatibles: '+(s.vars[rule.out]?.[0]??rule.out)+' debe estar entre 0 y 1.');
     if(s.integers?.includes(rule.out)&&!near(candidate,Math.round(candidate)))throw Error('Datos incompatibles: '+(s.vars[rule.out]?.[0]??rule.out)+' debe ser un entero.');
     known[rule.out]=s.integers?.includes(rule.out)?Math.round(candidate):candidate;
+    verifyModelDomain(id,s,known);
     if(s.vars[rule.out])steps.push('Con '+rule.need.map(k=>(s.vars[k]?.[0]??k)+' = '+printed(known[k])+' '+(s.vars[k]?.[1]??'')).join(' y ')+', se obtiene '+s.vars[rule.out][0]+' = '+printed(known[rule.out])+' '+s.vars[rule.out][1]+'.');
     changed=true;
    }
