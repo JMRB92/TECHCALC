@@ -63,6 +63,8 @@ try:
     assert field.evaluate("(el)=>el.closest('.problem-variable').classList.contains('is-invalid')"),(width,key,"no aparece rojo")
     assert field.get_attribute("aria-invalid")=="true",(width,key,"aria-invalid")
     assert field.evaluate("(el)=>getComputedStyle(el).borderTopColor") in ("rgb(195, 50, 67)","rgb(255, 127, 142)"),(width,key,"borde no rojo")
+   page.locator("#calculator-form button[type=submit]").click()
+   assert page.locator('[data-problem-field="d"]').evaluate("(el)=>el.closest('.problem-variable').classList.contains('is-invalid')"),(width,"rojo debe continuar tras calcular")
    page.locator('[data-problem-field="d"]').fill("10")
    page.locator('[data-problem-field="A"]').fill("2463.0086404143976")
    page.locator('[data-problem-field="Ar"]').fill("2384.4688240746525")
