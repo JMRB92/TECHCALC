@@ -1237,7 +1237,6 @@ function verifyModelDomain(id,s,k){
  if(id==='cilindro8'){
   if(has('D','d')&&k.d>=k.D)throw Error('El vástago debe ser menor que el diámetro del pistón.');
   if(has('A','Ar')&&k.Ar>k.A)throw Error('El área anular no puede superar al área del pistón.');
-  if(has('p','back','Fadv','spring','eta')&&k.p===k.back&&k.eta>0&&k.Fadv>0)throw Error('Con presiones iguales la fuerza de avance positiva no puede superar la oposición indicada.');
 }
  if(id==='dureza9'&&s.variantId==='brinell'&&has('D','d')&&k.d>=k.D)throw Error('En Brinell, la huella debe ser menor que la bola.');
  if(id==='comparadores'&&has('width')){
