@@ -44,7 +44,7 @@ try:
    for tool in catalog["tools"]:
     page.evaluate("(t)=>location.hash='#herramienta/'+t",tool)
     page.wait_for_selector("#calculator-form",timeout=10000)
-    assert page.locator("#calculator-form [data-field]").count()>0,(width,tool,"formulario sin campos")
+    assert page.locator("#calculator-form [data-field], #calculator-form [data-problem-field]").count()>0,(width,tool,"formulario sin campos")
     page.locator("#calculator-form button[type=submit]").click()
     assert page.locator("#result-panel").count()==1,(width,tool,"no hay panel")
     checked+=1
