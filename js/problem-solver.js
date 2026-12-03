@@ -241,12 +241,45 @@ const SCHEMAS={
   positive:['t'],note:'La escala logarítmica requiere t > 0.'
  }
 };
+// Factor para pasar a la unidad canónica del modelo, salvo temperaturas afines.
+const UNIT_CONVERSIONS={
+ 'V':{'V':1,'kV':1000,'mV':0.001},
+ 'A':{'A':1,'mA':0.001},
+ 'Ω':{'Ω':1,'kΩ':1000},
+ 'W':{'W':1,'kW':1000},
+ 'J':{'J':1,'kJ':1000},
+ 's':{'s':1,'min':60,'h':3600},
+ 'h':{'h':1,'min':1/60,'s':1/3600},
+ 'rpm':{'rpm':1,'rad/s':60/(2*PI)},
+ 'mm':{'mm':1,'cm':10,'m':1000},
+ 'm':{'m':1,'km':1000},
+ 'mm²':{'mm²':1,'cm²':100,'m²':1e6},
+ 'N·m':{'N·m':1,'N·cm':0.01},
+ 'bar':{'bar':1,'kPa':0.01,'Pa':1e-5},
+ 'L/min':{'L/min':1,'m³/s':60000},
+ 'm/s':{'m/s':1,'km/h':1/3.6},
+ 'kN':{'kN':1,'N':0.001},
+ 'GPa':{'GPa':1,'MPa':0.001},
+ 'MPa':{'MPa':1,'Pa':1e-6},
+ 'kWh':{'kWh':1,'Wh':0.001,'J':1/3.6e6},
+ 'Hz':{'Hz':1,'kHz':1000},
+ 'cm³':{'cm³':1,'L':1000},
+ 'K':{'K':1,'°C':null}
+};
+function toModelUnit(value,canonical,chosen){
+ if(chosen===canonical||!chosen)return value;
+ if(canonical==='K'&&chosen==='°C')return value+273.15;
+ const factor=UNIT_CONVERSIONS[canonical]?.[chosen];
+ if(!Number.isFinite(factor))throw Error('Unidad no admitida para '+canonical+'.');
+ return value*factor;
+}
 export const supportsProblemMode=id=>Object.hasOwn(SCHEMAS,id);
 export function createProblemData(id){if(!supportsProblemMode(id))return null;return Object.fromEntries(Object.keys(SCHEMAS[id].vars).map(k=>[k,'']));}
 export function renderProblemForm(id,values,requests=[]){
  const s=SCHEMAS[id];const fields=Object.entries(s.vars).map(([key,[label,unit]])=>
   '<div class="field"><label for="problem-'+esc(key)+'">'+esc(label)+' ('+esc(unit)+')</label>'+
-  '<input id="problem-'+esc(key)+'" data-problem-field="'+esc(key)+'" inputmode="decimal" autocomplete="off" placeholder="¿? Dejar vacío si es incógnita" value="'+esc(values[key]??'')+'"/>'+
+  '<div class="field-row"><input id="problem-'+esc(key)+'" data-problem-field="'+esc(key)+'" inputmode="decimal" autocomplete="off" placeholder="¿? Dejar vacío si es incógnita" value="'+esc(values[key]??'')+'"/>'+
+  (UNIT_CONVERSIONS[unit]?'<select data-problem-unit="'+esc(key)+'" aria-label="Unidad de '+esc(label)+'">'+Object.keys(UNIT_CONVERSIONS[unit]).map(u=>'<option value="'+esc(u)+'" '+(String(values[key+'Unit']??unit)===u?'selected':'')+'>'+esc(u)+'</option>').join('')+'</select>':'')+'</div>'+
   '<label class="small subtle"><input type="checkbox" data-problem-target="'+esc(key)+'" '+(requests.includes(key)?'checked':'')+'/> Es una incógnita del ejercicio</label></div>').join('');
  return '<form id="calculator-form" novalidate><p class="small subtle">Introduce los datos conocidos. Deja vacías las magnitudes que no proporciona el ejercicio. No se suponen valores por defecto.</p><div class="advanced-fields">'+fields+'</div><p class="info">'+esc(s.note)+'</p><div class="form-actions"><button type="submit" class="btn btn-primary">Calcular magnitudes</button><button type="button" class="btn btn-outline" data-action="clear-problem">Limpiar datos</button></div></form>';
 }
@@ -255,7 +288,8 @@ export function solveProblem(id,form,requests=[]){
  const s=SCHEMAS[id];if(!s)throw Error('Esta calculadora no dispone todavía de resolución multivariable.');
  const known={};for(const key of Object.keys(s.vars)){
   const raw=String(form[key]??'').trim();if(!raw)continue;
-  const n=Number(raw.replace(',','.'));
+  const rawNumber=Number(raw.replace(',','.'));
+  const n=toModelUnit(rawNumber,s.vars[key][1],form[key+'Unit']);
   if(!Number.isFinite(n))throw Error('El valor de '+s.vars[key][0]+' debe ser numérico y finito.');
   if(s.positive?.includes(key)&&n<=0)throw Error(s.vars[key][0]+' debe ser mayor que cero.');
   if(s.nonnegative?.includes(key)&&n<0)throw Error(s.vars[key][0]+' no puede ser negativo.');
