@@ -56,6 +56,19 @@ try:
    page.locator('[data-problem-target="D"]').evaluate("(el)=>el.closest('label').click()")
    assert page.locator('[data-problem-field="D"]').input_value()==""
    assert not page.locator('[data-problem-field="D"]').evaluate("(el)=>el.closest('.problem-variable').classList.contains('is-valid')")
+   page.goto(url+"#herramienta/cilindro8",wait_until="load")
+   fill(page,{"D":"56","d":"56","A":"56","Ar":"56"})
+   for key in ("D","d","A","Ar"):
+    field=page.locator('[data-problem-field="'+key+'"]')
+    assert field.evaluate("(el)=>el.closest('.problem-variable').classList.contains('is-invalid')"),(width,key,"no aparece rojo")
+    assert field.get_attribute("aria-invalid")=="true",(width,key,"aria-invalid")
+    assert field.evaluate("(el)=>getComputedStyle(el).borderTopColor") in ("rgb(195, 50, 67)","rgb(255, 127, 142)"),(width,key,"borde no rojo")
+   page.locator('[data-problem-field="d"]').fill("10")
+   page.locator('[data-problem-field="A"]').fill("2463.0086404143976")
+   page.locator('[data-problem-field="Ar"]').fill("2384.4688240746525")
+   for key in ("D","d","A","Ar"):
+    field=page.locator('[data-problem-field="'+key+'"]')
+    assert not field.evaluate("(el)=>el.closest('.problem-variable').classList.contains('is-invalid')"),(width,key,"no se limpia rojo")
    page.goto(url+"#herramienta/ohm3",wait_until="load")
    page.locator('[data-mode="problem"]').click()
    fill(page,{"U":12,"R":6,"t":10})
