@@ -127,3 +127,22 @@ test('historial y formularios: HTML escapado y varias incógnitas',()=>{
  assert.match(html,/&lt;script&gt;/);
  assert.match(html,/checked/);
 });
+
+test('cilindro: desde fuerza conocida se obtiene diámetro de pistón de 30 mm',()=>{
+ const r=resolve('cilindro8',{Fadv:'438.1636836',p:'8',back:'0',spring:'50',eta:'0.85',d:'10',stroke:'50'},'D');
+ close(r.value,30);
+ assert.match(r.extra,/Diámetro de pistón/);
+});
+test('cilindro: avance con contrapresión cero permite despejar D sin conocer el vástago',()=>{
+ const r=resolve('cilindro8',{Fadv:'438.1636836',p:'8',back:'0',spring:'50',eta:'0.85'},'D');
+ close(r.value,30);
+ assert.match(r.extra,/Diámetro de vástago/);
+});
+test('cilindro: fuerza y diámetro de pistón recuperan la presión de trabajo',()=>{
+ const r=resolve('cilindro8',{D:'30',d:'10',Fadv:'438.1636836',back:'0',spring:'50',eta:'0.85'},'p');
+ close(r.value,8);
+});
+test('cilindro: no inventar diámetro con presiones iguales y datos insuficientes',()=>{
+ const r=resolve('cilindro8',{Fadv:'0',p:'8',back:'8',spring:'0',eta:'0.85',d:'10'},'D');
+ assert.match(r.extra,/Sin determinar/);
+});
