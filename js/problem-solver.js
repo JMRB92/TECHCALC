@@ -260,21 +260,27 @@ const SCHEMAS={
  },
  motor12:{
   title:'Cilindrada de motor de cilindros circulares',
-  vars:{N:['Número de cilindros','cilindros'],D:['Diámetro interior','mm'],stroke:['Carrera','mm'],Vd:['Cilindrada total','cm³']},
+  vars:{N:['Número de cilindros','cilindros'],D:['Diámetro interior','mm'],stroke:['Carrera','mm'],Vd:['Cilindrada total','cm³'],rpm:['Velocidad motor','rpm'],pm:['Presión media','bar'],eta:['Factor adicional de rendimiento','adimensional'],P:['Potencia útil aproximada','W'],M:['Par útil','N·m']},
   rules:[
    {out:'Vd',need:['N','D','stroke'],fn:([n,d,l])=>n*PI*d*d*l/4000},
    {out:'N',need:['Vd','D','stroke'],fn:([v,d,l])=>d===0||l===0?null:4000*v/(PI*d*d*l)},
    {out:'D',need:['Vd','N','stroke'],fn:([v,n,l])=>n===0||l===0?null:Math.sqrt(4000*v/(PI*n*l))},
-   {out:'stroke',need:['Vd','N','D'],fn:([v,n,d])=>n===0||d===0?null:4000*v/(PI*n*d*d)}],
-  positive:['N','D','stroke','Vd'],integers:['N'],
-  note:'Solo cilindrada geométrica, sin deducir potencia de motor sin presión media, régimen y tipo de ciclo.'
+   {out:'stroke',need:['Vd','N','D'],fn:([v,n,d])=>n===0||d===0?null:4000*v/(PI*n*d*d)},
+   {out:'P',need:['Vd','rpm','pm','eta'],fn:([v,n,p,e])=>v*n*p*e/1200},
+   {out:'Vd',need:['P','rpm','pm','eta'],fn:([P,n,p,e])=>n*p*e===0?null:1200*P/(n*p*e)},
+   {out:'rpm',need:['P','Vd','pm','eta'],fn:([P,v,p,e])=>v*p*e===0?null:1200*P/(v*p*e)},
+   {out:'pm',need:['P','Vd','rpm','eta'],fn:([P,v,n,e])=>v*n*e===0?null:1200*P/(v*n*e)},
+   {out:'eta',need:['P','Vd','rpm','pm'],fn:([P,v,n,p])=>v*n*p===0?null:1200*P/(v*n*p)},
+   ...eq('M','rpm','P',(M,n)=>M*2*PI*n/60,(P,n)=>n===0?null:60*P/(2*PI*n),(P,M)=>M===0?null:60*P/(2*PI*M))],
+  positive:['N','D','stroke','Vd','rpm','pm'],nonnegative:['P','M'],fractions:['eta'],integers:['N'],
+  note:'Modelo de MOTOR DE CUATRO TIEMPOS: p_media·cilindrada·rpm/(2·60)·η; la presión media no debe contar pérdidas duplicadas.'
  },
 
  gas8:{
   title:'Transformación de una masa fija de gas ideal',
-  vars:{p1:['Presión inicial absoluta','bar'],V1:['Volumen inicial','L'],T1:['Temperatura inicial','K'],p2:['Presión final absoluta','bar'],V2:['Volumen final','L'],T2:['Temperatura final','K']},
-  rules:balance(['p1','V1','T2'],['p2','V2','T1']),
-  positive:['p1','V1','T1','p2','V2','T2'],
+  vars:{p1:['Presión inicial absoluta','bar'],pg:['Presión inicial manométrica','bar'],patm:['Presión atmosférica absoluta','bar'],V1:['Volumen inicial','L'],T1:['Temperatura inicial','K'],p2:['Presión final absoluta','bar'],V2:['Volumen final','L'],T2:['Temperatura final','K']},
+  rules:[...balance(['p1','V1','T2'],['p2','V2','T1']),{out:'p1',need:['pg','patm'],fn:([g,a])=>g+a},{out:'pg',need:['p1','patm'],fn:([p,a])=>p-a},{out:'patm',need:['p1','pg'],fn:([p,g])=>p-g}],
+  positive:['p1','patm','V1','T1','p2','V2','T2'],
   note:'p₁V₁/T₁=p₂V₂/T₂. Presiones ABSOLUTAS, temperaturas en kelvin y cantidad de gas constante.'
  },
  traccion9:{
@@ -367,9 +373,17 @@ const SCHEMAS={
  },
  carnot12:{
   title:'Rendimiento máximo de Carnot',
-  vars:{Th:['Temperatura del foco caliente','K'],Tc:['Temperatura del foco frío','K'],eta:['Rendimiento máximo','adimensional']},
-  rules:[{out:'eta',need:['Th','Tc'],fn:([th,tc])=>1-tc/th},{out:'Tc',need:['Th','eta'],fn:([th,e])=>th*(1-e)},{out:'Th',need:['Tc','eta'],fn:([tc,e])=>e===1?null:tc/(1-e)}],
-  positive:['Th','Tc'],fractions:['eta'],
+  vars:{Th:['Temperatura del foco caliente','K'],Tc:['Temperatura del foco frío','K'],eta:['Rendimiento máximo','adimensional'],COPc:['COP frigorífico ideal','adimensional'],COPh:['COP bomba de calor ideal','adimensional']},
+  rules:[{out:'eta',need:['Th','Tc'],fn:([th,tc])=>1-tc/th},{out:'Tc',need:['Th','eta'],fn:([th,e])=>th*(1-e)},{out:'Th',need:['Tc','eta'],fn:([tc,e])=>e===1?null:tc/(1-e)},
+   {out:'COPc',need:['Th','Tc'],fn:([th,tc])=>th===tc?null:tc/(th-tc)},
+   {out:'COPh',need:['Th','Tc'],fn:([th,tc])=>th===tc?null:th/(th-tc)},
+   {out:'COPc',need:['eta'],fn:([e])=>e===0?null:(1-e)/e},
+   {out:'COPh',need:['eta'],fn:([e])=>e===0?null:1/e},
+   {out:'eta',need:['COPc'],fn:([c])=>1/(c+1)},
+   {out:'eta',need:['COPh'],fn:([c])=>c===0?null:1/c},
+   {out:'COPh',need:['COPc'],fn:([c])=>c+1},
+   {out:'COPc',need:['COPh'],fn:([c])=>c-1}],
+  positive:['Th','Tc','COPh'],nonnegative:['COPc'],fractions:['eta'],
   note:'Temperaturas absolutas en kelvin. Solo modelo de Carnot reversible, con foco caliente por encima del frío.'
  },
  onda13:{
@@ -383,18 +397,21 @@ const SCHEMAS={
  },
  trifasica13:{
   title:'Potencia trifásica equilibrada',
-  vars:{U:['Tensión de línea','V'],I:['Intensidad de línea','A'],fp:['Factor de potencia cos φ','adimensional'],S:['Potencia aparente','VA'],P:['Potencia activa','W']},
+  vars:{U:['Tensión de línea','V'],I:['Intensidad de línea','A'],fp:['Factor de potencia cos φ','adimensional'],S:['Potencia aparente','VA'],P:['Potencia activa','W'],Q:['Potencia reactiva en valor absoluto','var']},
   rules:[{out:'S',need:['U','I'],fn:([u,i])=>Math.sqrt(3)*u*i},
    {out:'U',need:['S','I'],fn:([s,i])=>i===0?null:s/(Math.sqrt(3)*i)},
-   {out:'I',need:['S','U'],fn:([s,u])=>u===0?null:s/(Math.sqrt(3)*u)},...mul('S','fp','P')],
-  positive:['U'],nonnegative:['I','S','P'],fractions:['fp'],
+   {out:'I',need:['S','U'],fn:([s,u])=>u===0?null:s/(Math.sqrt(3)*u)},...mul('S','fp','P'),
+   {out:'Q',need:['S','P'],fn:([s,p])=>s>=p?Math.sqrt(s*s-p*p):null},
+   {out:'S',need:['P','Q'],fn:([p,q])=>Math.hypot(p,q)},
+   {out:'P',need:['S','Q'],fn:([s,q])=>s>=q?Math.sqrt(s*s-q*q):null}],
+  positive:['U'],nonnegative:['I','S','P','Q'],fractions:['fp'],
   note:'Sistema trifásico equilibrado: S=√3·U_L·I_L, P=S·cos φ.'
  },
  transformador13:{
   title:'Transformador ideal y rendimiento',
-  vars:{U1:['Tensión primaria','V'],U2:['Tensión secundaria','V'],N1:['Espiras primarias','espiras'],N2:['Espiras secundarias','espiras'],P1:['Potencia de entrada','W'],P2:['Potencia de salida','W'],eta:['Rendimiento','adimensional']},
-  rules:[...mul('U1','N2','ratio'),...mul('U2','N1','ratio'),...mul('P1','eta','P2')],
-  hidden:['ratio'],positive:['N1','N2','U1','U2'],integers:['N1','N2'],nonnegative:['P1','P2'],fractions:['eta'],
+  vars:{U1:['Tensión primaria','V'],U2:['Tensión secundaria','V'],N1:['Espiras primarias','espiras'],N2:['Espiras secundarias','espiras'],I1:['Intensidad primaria','A'],I2:['Intensidad secundaria','A'],P1:['Potencia de entrada','W'],P2:['Potencia de salida','W'],eta:['Rendimiento','adimensional']},
+  rules:[...mul('U1','N2','ratio'),...mul('U2','N1','ratio'),...mul('P1','eta','P2'),...mul('U1','I1','P1'),...mul('U2','I2','P2')],
+  hidden:['ratio'],positive:['N1','N2','U1','U2'],integers:['N1','N2'],nonnegative:['P1','P2','I1','I2'],fractions:['eta'],
   note:'Relación ideal de tensiones U1/U2=N1/N2. Rendimiento aplicado únicamente a potencias; no confundir con regulación real de tensión.'
  },
  ohm3:{
