@@ -243,14 +243,15 @@ const SCHEMAS={
 };
 export const supportsProblemMode=id=>Object.hasOwn(SCHEMAS,id);
 export function createProblemData(id){if(!supportsProblemMode(id))return null;return Object.fromEntries(Object.keys(SCHEMAS[id].vars).map(k=>[k,'']));}
-export function renderProblemForm(id,values){
+export function renderProblemForm(id,values,requests=[]){
  const s=SCHEMAS[id];const fields=Object.entries(s.vars).map(([key,[label,unit]])=>
   '<div class="field"><label for="problem-'+esc(key)+'">'+esc(label)+' ('+esc(unit)+')</label>'+
-  '<input id="problem-'+esc(key)+'" data-problem-field="'+esc(key)+'" inputmode="decimal" autocomplete="off" placeholder="¿? Dejar vacío si es incógnita" value="'+esc(values[key]??'')+'"/></div>').join('');
+  '<input id="problem-'+esc(key)+'" data-problem-field="'+esc(key)+'" inputmode="decimal" autocomplete="off" placeholder="¿? Dejar vacío si es incógnita" value="'+esc(values[key]??'')+'"/>'+
+  '<label class="small subtle"><input type="checkbox" data-problem-target="'+esc(key)+'" '+(requests.includes(key)?'checked':'')+'/> Es una incógnita del ejercicio</label></div>').join('');
  return '<form id="calculator-form" novalidate><p class="small subtle">Introduce los datos conocidos. Deja vacías las magnitudes que no proporciona el ejercicio. No se suponen valores por defecto.</p><div class="advanced-fields">'+fields+'</div><p class="info">'+esc(s.note)+'</p><div class="form-actions"><button type="submit" class="btn btn-primary">Calcular magnitudes</button><button type="button" class="btn btn-outline" data-action="clear-problem">Limpiar datos</button></div></form>';
 }
 const near=(x,y)=>Math.abs(x-y)<=1e-7*Math.max(1,Math.abs(x),Math.abs(y));
-export function solveProblem(id,form){
+export function solveProblem(id,form,requests=[]){
  const s=SCHEMAS[id];if(!s)throw Error('Esta calculadora no dispone todavía de resolución multivariable.');
  const known={};for(const key of Object.keys(s.vars)){
   const raw=String(form[key]??'').trim();if(!raw)continue;
@@ -286,7 +287,8 @@ export function solveProblem(id,form){
  }
  const keys=Object.keys(s.vars),found=keys.filter(k=>Object.hasOwn(known,k)&&!original.has(k)),missing=keys.filter(k=>!Object.hasOwn(known,k));
  const fmt=k=>s.vars[k][0]+': '+Number(known[k].toPrecision(10))+' '+s.vars[k][1];
- const extra='<h3>Magnitudes del problema</h3><div class="table-wrap"><table class="result-table"><thead><tr><th>Magnitud</th><th>Valor</th><th>Origen</th></tr></thead><tbody>'+keys.map(k=>'<tr><td>'+esc(s.vars[k][0])+'</td><td>'+ (Object.hasOwn(known,k)?esc(String(Number(known[k].toPrecision(10)))+' '+s.vars[k][1]):'Sin determinar')+'</td><td>'+(original.has(k)?'Dato':Object.hasOwn(known,k)?'Calculado':'Faltan datos')+'</td></tr>').join('')+'</tbody></table></div>'+(missing.length?'<p class="info">No se pueden determinar con los datos aportados: '+esc(missing.map(k=>s.vars[k][0]).join(', '))+'. Introduce otra relación independiente o más datos.</p>':'');
- const main=found[0]??keys.find(k=>original.has(k));
+ const targetInfo=requests.length?'<p class="info"><strong>Incógnitas solicitadas:</strong> '+esc(requests.map(k=>s.vars[k]?.[0]??k).join(', '))+'. '+esc(requests.filter(k=>missing.includes(k)).length?'Algunas no se pueden resolver con los datos aportados.':'Todas las incógnitas solicitadas con datos suficientes están resueltas.')+'</p>':'';
+ const extra=targetInfo+'<h3>Magnitudes del problema</h3><div class="table-wrap"><table class="result-table"><thead><tr><th>Magnitud</th><th>Valor</th><th>Origen</th></tr></thead><tbody>'+keys.map(k=>'<tr><td>'+esc(s.vars[k][0])+'</td><td>'+ (Object.hasOwn(known,k)?esc(String(Number(known[k].toPrecision(10)))+' '+s.vars[k][1]):'Sin determinar')+'</td><td>'+(original.has(k)?'Dato':Object.hasOwn(known,k)?'Calculado':'Faltan datos')+'</td></tr>').join('')+'</tbody></table></div>'+(missing.length?'<p class="info">No se pueden determinar con los datos aportados: '+esc(missing.map(k=>s.vars[k][0]).join(', '))+'. Introduce otra relación independiente o más datos.</p>':'');
+ const main=requests.find(k=>found.includes(k))??found[0]??keys.find(k=>original.has(k));
  return {value:found.length?String(Number(known[main].toPrecision(10))):'Sin nuevas incógnitas',unit:found.length?s.vars[main][1]:'',formula:s.title,steps:steps.length?steps:['Con los datos introducidos no es posible deducir nuevas magnitudes.'],extra,warning:missing.length?'Resolución parcial: faltan relaciones o datos.':'',raw:found.length?known[main]:null};
 }
