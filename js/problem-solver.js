@@ -21,6 +21,121 @@ const balance=(left,right,factor=1)=>{
 const PI=Math.PI;
 const SCHEMAS={
 
+ palanca5:{
+  title:'Regla de la palanca',
+  vars:{a:['Composición de fase α','%'],b:['Composición de fase β','%'],c:['Composición global','%'],fa:['Fracción másica de α','adimensional'],fb:['Fracción másica de β','adimensional'],mass:['Masa de la aleación','kg'],ma:['Masa de fase α','kg'],mb:['Masa de fase β','kg']},
+  rules:[
+   {out:'c',need:['a','b','fa'],fn:([a,b,f])=>a*f+b*(1-f)},
+   {out:'fa',need:['a','b','c'],fn:([a,b,cc])=>a===b?null:(b-cc)/(b-a)},
+   {out:'a',need:['b','c','fa'],fn:([b,cc,f])=>f===0?null:(cc-b*(1-f))/f},
+   {out:'b',need:['a','c','fa'],fn:([a,cc,f])=>f===1?null:(cc-a*f)/(1-f)},
+   {out:'fb',need:['fa'],fn:([f])=>1-f},
+   {out:'fa',need:['fb'],fn:([f])=>1-f},
+   ...mul('fa','mass','ma'),...mul('fb','mass','mb'),
+   {out:'mass',need:['ma','mb'],fn:([a,b])=>a+b},
+   {out:'ma',need:['mass','mb'],fn:([s,b])=>s-b},
+   {out:'mb',need:['mass','ma'],fn:([s,a])=>s-a}],
+  positive:['mass'],nonnegative:['ma','mb'],fractions:['fa','fb'],
+  note:'Equilibrio bifásico con línea de empate conocida: a < b, a ≤ c ≤ b. Las fracciones son másicas y suman 1.'
+ },
+ hierro5:{
+  title:'Fracciones del acero en equilibrio Fe–Fe₃C',
+  variants:{
+   libro:{
+    title:'Convención del libro (0,02–0,77 % C)',
+    vars:{C:['Carbono global','%'],pearl:['Perlita','%'],ferrite:['Ferrita total','%'],cementite:['Cementita total','%']},
+    rules:[
+     {out:'pearl',need:['C'],fn:([C])=>C<=.77?100*(C-.02)/(.77-.02):100*(6.67-C)/(6.67-.77)},
+     {out:'ferrite',need:['C'],fn:([C])=>100*(6.67-C)/(6.67-.02)},
+     {out:'cementite',need:['C'],fn:([C])=>100*(C-.02)/(6.67-.02)},
+     {out:'C',need:['ferrite'],fn:([f])=>6.67-(f/100)*(6.67-.02)},
+     {out:'C',need:['cementite'],fn:([f])=>.02+(f/100)*(6.67-.02)},
+     {out:'ferrite',need:['cementite'],fn:([f])=>100-f},
+     {out:'cementite',need:['ferrite'],fn:([f])=>100-f}],
+    nonnegative:['C','pearl','ferrite','cementite'],
+    note:'Modelo por debajo de la temperatura eutectoide y en intervalo 0,02 ≤ C ≤ 2,11 %. La perlita no es fase independiente.'
+   },
+   tradicional:{
+    title:'Convención anterior (0,022–0,76 % C)',
+    vars:{C:['Carbono global','%'],pearl:['Perlita','%'],ferrite:['Ferrita total','%'],cementite:['Cementita total','%']},
+    rules:[
+     {out:'pearl',need:['C'],fn:([C])=>C<=.76?100*(C-.022)/(.76-.022):100*(6.67-C)/(6.67-.76)},
+     {out:'ferrite',need:['C'],fn:([C])=>100*(6.67-C)/(6.67-.022)},
+     {out:'cementite',need:['C'],fn:([C])=>100*(C-.022)/(6.67-.022)},
+     {out:'C',need:['ferrite'],fn:([f])=>6.67-(f/100)*(6.67-.022)},
+     {out:'C',need:['cementite'],fn:([f])=>.022+(f/100)*(6.67-.022)},
+     {out:'ferrite',need:['cementite'],fn:([f])=>100-f},
+     {out:'cementite',need:['ferrite'],fn:([f])=>100-f}],
+    nonnegative:['C','pearl','ferrite','cementite'],
+    note:'Convención educativa anterior de TECHCALC; no confundir con los valores del libro.'
+   }
+  },defaultVariant:'libro'
+ },
+ dureza9:{
+  title:'Ensayos de dureza y resiliencia',
+  variants:{
+   charpy:{
+    title:'Charpy · resiliencia',
+    vars:{E:['Energía absorbida','J'],A:['Sección bajo entalla','cm²'],K:['Resiliencia','J/cm²']},
+    rules:[...mul('K','A','E')],positive:['A'],nonnegative:['E','K'],
+    note:'Energía absorbida por unidad de sección; depende de las condiciones del ensayo y la entalla.'
+   },
+   vickers:{
+    title:'Vickers · dureza aproximada',
+    vars:{F:['Carga','N'],d:['Diagonal media','mm'],HV:['Dureza Vickers','HV']},
+    rules:[{out:'HV',need:['F','d'],fn:([f,d])=>d===0?null:.1891*f/d**2},
+     {out:'F',need:['HV','d'],fn:([h,d])=>h*d*d/.1891},
+     {out:'d',need:['F','HV'],fn:([f,h])=>h===0?null:Math.sqrt(.1891*f/h)}],
+    positive:['F','d','HV'],note:'Fórmula docente aproximada con carga en N; validar condiciones normalizadas.'
+   },
+   brinell:{
+    title:'Brinell · dureza aproximada',
+    vars:{F:['Carga','N'],D:['Diámetro de la bola','mm'],d:['Diámetro de la huella','mm'],HB:['Dureza Brinell','HBW']},
+    rules:[{out:'HB',need:['F','D','d'],fn:([f,D,d])=>d>=D?null:.204*f/(PI*D*(D-Math.sqrt(D*D-d*d)))},
+     {out:'F',need:['HB','D','d'],fn:([h,D,d])=>d>=D?null:h*PI*D*(D-Math.sqrt(D*D-d*d))/.204},
+     {out:'d',need:['HB','D','F'],fn:([h,D,f])=>h===0?null:(()=>{const z=.204*f/(PI*D*h);return z>0&&z<D?Math.sqrt(D*D-(D-z)**2):null})()}],
+    positive:['F','D','d','HB'],note:'Bola de carburo y fórmula HBW aproximada; se exige diámetro de huella menor que bola.'
+   }
+  },defaultVariant:'brinell'
+ },
+ bloques11:{
+  title:'Reducción de bloques',
+  variants:{
+   serie:{title:'Tres bloques en serie',vars:{G1:['Ganancia G1','adimensional'],G2:['Ganancia G2','adimensional'],G3:['Ganancia G3','adimensional'],T:['Ganancia total','adimensional']},rules:balance(['T'],['G1','G2','G3']),note:'Tres ganancias escalares multiplicadas. Los casos con ceros pueden no tener despeje único.'},
+   mixto:{title:'Dos en serie, tercera rama en paralelo',vars:{G1:['Ganancia G1','adimensional'],G2:['Ganancia G2','adimensional'],G3:['Ganancia G3','adimensional'],T:['Ganancia total','adimensional']},
+    rules:[{out:'T',need:['G1','G2','G3'],fn:([a,b,c])=>a*b+c},
+     {out:'G1',need:['T','G2','G3'],fn:([t,b,c])=>b===0?null:(t-c)/b},
+     {out:'G2',need:['T','G1','G3'],fn:([t,a,c])=>a===0?null:(t-c)/a},
+     {out:'G3',need:['T','G1','G2'],fn:([t,a,b])=>t-a*b}],note:'T=G1·G2+G3, esquema mixto estático.'}
+  },defaultVariant:'mixto'
+ },
+ routh11:{
+  title:'Routh–Hurwitz · cálculo de coeficiente faltante',
+  variants:{
+   cuadratico:{title:'Orden 2: a·s²+b·s+c',
+    vars:{a:['Coeficiente a','adimensional'],b:['Coeficiente b','adimensional'],c:['Coeficiente c','adimensional'],sum:['Suma de raíces','adimensional'],prod:['Producto de raíces','adimensional']},
+    rules:[
+     {out:'sum',need:['a','b'],fn:([a,b])=>a===0?null:-b/a},
+     {out:'prod',need:['a','c'],fn:([a,c])=>a===0?null:c/a},
+     {out:'b',need:['a','sum'],fn:([a,s])=>-a*s},
+     {out:'a',need:['b','sum'],fn:([b,s])=>s===0?null:-b/s},
+     {out:'c',need:['a','prod'],fn:([a,p])=>a*p},
+     {out:'a',need:['c','prod'],fn:([c,p])=>p===0?null:c/p}],
+    positive:['a'],note:'Viète para orden 2. Estabilidad requiere a>0, b>0 y c>0; el solver no infiere raíces reales cuando son complejas.'
+   },
+   cubico:{title:'Orden 3: a·s³+b·s²+c·s+d',
+    vars:{a:['Coeficiente a','adimensional'],b:['Coeficiente b','adimensional'],c:['Coeficiente c','adimensional'],d:['Coeficiente d','adimensional'],k:['Primer término de fila s¹','adimensional']},
+    rules:[
+     {out:'k',need:['a','b','c','d'],fn:([a,b,c,d])=>b===0?null:(b*c-a*d)/b},
+     {out:'c',need:['a','b','d','k'],fn:([a,b,d,k])=>b===0?null:k+a*d/b},
+     {out:'d',need:['a','b','c','k'],fn:([a,b,c,k])=>a===0?null:b*(c-k)/a},
+     {out:'a',need:['b','c','d','k'],fn:([b,c,d,k])=>d===0?null:b*(c-k)/d},
+     {out:'b',need:['a','c','d','k'],fn:([a,c,d,k])=>{if(k===c)return null;return a*d/(c-k)}}],
+    positive:['a'],note:'Routh para polinomio cúbico no singular. Estabilidad requiere primera columna positiva: a,b,k,d > 0.'
+   }
+  },defaultVariant:'cubico'
+ },
+
  arranque4:{
   title:'Corriente y resistencia de arranque de motor CC',
   vars:{U:['Tensión de alimentación','V'],brush:['Caída total en escobillas','V'],I:['Intensidad de arranque','A'],R:['Resistencia propia','Ω'],Rs:['Resistencia adicional de arranque','Ω'],Rt:['Resistencia total','Ω']},
