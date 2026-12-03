@@ -59,7 +59,7 @@ try:
    page.goto(url+"#herramienta/ohm3",wait_until="load")
    page.locator('[data-mode="problem"]').click()
    fill(page,{"U":12,"R":6,"t":10})
-   page.locator('[data-problem-target="I"]').check()
+   page.locator('[data-problem-target="I"]').evaluate("(el)=>el.closest('label').click()")
    page.locator("#calculator-form button[type=submit]").click()
    page.wait_for_selector("#result-panel .result-value",timeout=10000)
    assert "2" in page.locator("#result-panel .result-value").inner_text()
