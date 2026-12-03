@@ -30,3 +30,23 @@ jobs:
         run: npm test
       - name: Inventario de calculadoras y modelos
         run: node --input-type=module -e "import {TOOLS} from './js/catalog.js';import {supportsProblemMode} from './js/problem-solver.js';const supported=TOOLS.filter(x=>supportsProblemMode(x.id));console.log('Calculadoras',TOOLS.length,'multivariable',supported.length);if(TOOLS.length!==60)process.exit(1);"
+
+  navegador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          CHROME_PATH="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          test -x "$CHROME_PATH"
+          sudo ln -sf "$CHROME_PATH" /usr/bin/chromium
+      - name: Modo multivariable en 60 herramientas, móvil y escritorio
+        run: python tests/browser_problem_solver.py
+      - name: Regresión integral del navegador y PWA sin conexión
+        run: python tests/browser_integral_live.py
