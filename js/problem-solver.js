@@ -2,9 +2,9 @@
 import {esc} from './view.js';
 
 const eq=(a,b,c, forward, inverseA, inverseB)=>[
-  {out:c,need:[a,b],fn:forward},
-  {out:a,need:[c,b],fn:inverseA},
-  {out:b,need:[c,a],fn:inverseB},
+  {out:c,need:[a,b],fn:([x,y])=>forward(x,y)},
+  {out:a,need:[c,b],fn:([z,y])=>inverseA(z,y)},
+  {out:b,need:[c,a],fn:([z,x])=>inverseB(z,x)},
 ];
 const mul=(a,b,c)=>eq(a,b,c,(x,y)=>x*y,(z,y)=>y===0?null:z/y,(z,x)=>x===0?null:z/x);
 const PI=Math.PI;
@@ -13,7 +13,7 @@ const SCHEMAS={
   title:'Ley de Ohm, potencia y energía',
   vars:{U:['Tensión','V'],I:['Intensidad','A'],R:['Resistencia','Ω'],P:['Potencia','W'],E:['Energía','J'],t:['Tiempo','s']},
   rules:[...mul('I','R','U'),...mul('U','I','P'),...mul('P','t','E'),
-   ...eq('I','I','I2',x=>x*x,(z)=>z<0?null:Math.sqrt(z),(z)=>z<0?null:Math.sqrt(z)),
+   {out:'I2',need:['I'],fn:([i])=>i*i},
    ...mul('I2','R','P')],
   hidden:['I2'],positive:['R'],nonnegative:['t','P','E'],
   note:'Modelo óhmico ideal con resistencia constante y potencia disipada. Se supone tiempo en segundos.'
@@ -43,7 +43,6 @@ const SCHEMAS={
   positive:['t'],note:'La escala logarítmica requiere t > 0.'
  }
 };
-SCHEMAS.ohm3.rules=SCHEMAS.ohm3.rules.filter(r=>!(r.out==='I'&&r.need.includes('I2')));
 export const supportsProblemMode=id=>Object.hasOwn(SCHEMAS,id);
 export function createProblemData(id){if(!supportsProblemMode(id))return null;return Object.fromEntries(Object.keys(SCHEMAS[id].vars).map(k=>[k,'']));}
 export function renderProblemForm(id,values){
