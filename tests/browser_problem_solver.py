@@ -53,7 +53,7 @@ try:
    assert not page.locator('[data-problem-field="D"]').evaluate("(el)=>el.closest('.problem-variable').classList.contains('is-valid')")
    page.locator('[data-problem-field="D"]').fill("30")
    assert page.locator('[data-problem-field="D"]').evaluate("(el)=>el.closest('.problem-variable').classList.contains('is-valid')")
-   page.locator('[data-problem-target="D"]').check()
+   page.locator('[data-problem-target="D"]').evaluate("(el)=>el.closest('label').click()")
    assert page.locator('[data-problem-field="D"]').input_value()==""
    assert not page.locator('[data-problem-field="D"]').evaluate("(el)=>el.closest('.problem-variable').classList.contains('is-valid')")
    page.goto(url+"#herramienta/ohm3",wait_until="load")
