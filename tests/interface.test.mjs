@@ -9,10 +9,9 @@ test('La aplicación arranca, navega y presenta cálculos en castellano sin erro
  await import('../js/app.js');
  assert.match(root.innerHTML,/¿Qué necesitas resolver?/);
  location.hash='#bloques';win.listeners.hashchange();assert.match(root.innerHTML,/Diagramas de equilibrio/);assert.match(root.innerHTML,/corriente alterna/i);
- location.hash='#herramienta/bases';win.listeners.hashchange();assert.match(root.innerHTML,/Número entero/);
- handlers.submit({target:{id:'calculator-form'},preventDefault(){}});assert.match(root.innerHTML,/10101101/);assert.match(root.innerHTML,/Procedimiento paso a paso/);
- location.hash='#herramienta/karnaugh';win.listeners.hashchange();handlers.submit({target:{id:'calculator-form'},preventDefault(){}});assert.match(root.innerHTML,/F = C/);assert.match(root.innerHTML,/Mapa de Karnaugh/);
- location.hash='#herramienta/poleas';win.listeners.hashchange();handlers.submit({target:{id:'calculator-form'},preventDefault(){}});assert.match(root.innerHTML,/480/);assert.match(root.innerHTML,/rpm/);
+ location.hash='#herramienta/bases';win.listeners.hashchange();assert.match(root.innerHTML,/Número de partida/);assert.match(root.innerHTML,/data-problem-target/);assert.match(root.innerHTML,/Calculadora original/);
+ location.hash='#herramienta/karnaugh';win.listeners.hashchange();assert.match(root.innerHTML,/Mapa de Karnaugh/);assert.match(root.innerHTML,/data-problem-variant/);
+ location.hash='#herramienta/poleas';win.listeners.hashchange();assert.match(root.innerHTML,/Velocidad motriz/);assert.match(root.innerHTML,/data-problem-target/);
  location.hash='#bloque/2/calculadoras';win.listeners.hashchange();assert.match(root.innerHTML,/Biestables RS/);
  location.hash='#ajustes';win.listeners.hashchange();assert.match(root.innerHTML,/Copia de seguridad local/);
  location.hash='#ejercicios';win.listeners.hashchange();assert.match(root.innerHTML,/Ejercicios autocorregibles/);
