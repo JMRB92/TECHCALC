@@ -7,8 +7,106 @@ const eq=(a,b,c, forward, inverseA, inverseB)=>[
   {out:b,need:[c,a],fn:([z,x])=>inverseB(z,x)},
 ];
 const mul=(a,b,c)=>eq(a,b,c,(x,y)=>x*y,(z,y)=>y===0?null:z/y,(z,x)=>x===0?null:z/x);
+// Relación general: producto(izquierda) = factor × producto(derecha).
+const balance=(left,right,factor=1)=>{
+ const product=(values)=>values.reduce((p,v)=>p*v,1);
+ return [...left.map(key=>({out:key,need:[...left.filter(k=>k!==key),...right],fn:(values)=>{
+  const leftOthers=product(values.slice(0,left.length-1));
+  return leftOthers===0?null:factor*product(values.slice(left.length-1))/leftOthers;
+ }})),...right.map(key=>({out:key,need:[...left,...right.filter(k=>k!==key)],fn:(values)=>{
+  const others=product(values.slice(left.length));
+  return others===0?null:product(values.slice(0,left.length))/(factor*others);
+ }}))];
+};
 const PI=Math.PI;
 const SCHEMAS={
+
+ gas8:{
+  title:'Transformación de una masa fija de gas ideal',
+  vars:{p1:['Presión inicial absoluta','bar'],V1:['Volumen inicial','L'],T1:['Temperatura inicial','K'],p2:['Presión final absoluta','bar'],V2:['Volumen final','L'],T2:['Temperatura final','K']},
+  rules:balance(['p1','V1','T2'],['p2','V2','T1']),
+  positive:['p1','V1','T1','p2','V2','T2'],
+  note:'p₁V₁/T₁=p₂V₂/T₂. Presiones ABSOLUTAS, temperaturas en kelvin y cantidad de gas constante.'
+ },
+ traccion9:{
+  title:'Tracción elástica y deformación axial',
+  vars:{F:['Fuerza axial','kN'],A:['Sección','mm²'],d:['Diámetro circular','mm'],sigma:['Tensión mecánica','MPa'],E:['Módulo de Young','GPa'],eps:['Deformación unitaria','adimensional'],L:['Longitud inicial','mm'],delta:['Alargamiento','mm']},
+  rules:[...balance(['sigma','A'],['F'],1000),...balance(['sigma'],['E','eps'],1000),...mul('eps','L','delta'),
+   {out:'A',need:['d'],fn:([d])=>PI*d*d/4},
+   {out:'d',need:['A'],fn:([a])=>a>=0?Math.sqrt(4*a/PI):null}],
+  positive:['A','d','E','L'],nonnegative:['F','sigma','eps','delta'],
+  note:'Barra circular uniforme a tracción en régimen elástico lineal. F en kN, tensión en MPa y E en GPa; verificar siempre el límite elástico.'
+ },
+ dimension9:{
+  title:'Dimensionamiento de barra circular en régimen elástico',
+  vars:{F:['Fuerza axial','kN'],A:['Sección','mm²'],d:['Diámetro circular','mm'],sigma:['Tensión mecánica','MPa'],E:['Módulo de Young','GPa'],eps:['Deformación unitaria','adimensional'],L:['Longitud inicial','mm'],delta:['Alargamiento','mm']},
+  rules:[...balance(['sigma','A'],['F'],1000),...balance(['sigma'],['E','eps'],1000),...mul('eps','L','delta'),
+   {out:'A',need:['d'],fn:([d])=>PI*d*d/4},
+   {out:'d',need:['A'],fn:([a])=>a>=0?Math.sqrt(4*a/PI):null}],
+  positive:['A','d','E','L'],nonnegative:['F','sigma','eps','delta'],
+  note:'Se calcula la geometría y deformación de una barra elástica; para diseño real se deben contrastar TODOS los límites admisibles.'
+ },
+ consumo10:{
+  title:'Potencia, corriente y energía eléctrica',
+  vars:{U:['Tensión eficaz','V'],I:['Intensidad eficaz','A'],fp:['Factor de potencia','adimensional'],P:['Potencia activa','W'],h:['Tiempo','h'],E:['Energía consumida','kWh']},
+  rules:[...balance(['P'],['U','I','fp']),
+   ...eq('P','h','E',(p,h)=>p*h/1000,(e,h)=>h===0?null:e*1000/h,(e,p)=>p===0?null:e*1000/p)],
+  positive:['U'],nonnegative:['I','P','h','E'],fractions:['fp'],
+  note:'Monofásica: P=U·I·cos φ; E=P·t/1000. Potencia activa y tiempo en horas.'
+ },
+ caida10:{
+  title:'Caída de tensión monofásica resistiva',
+  vars:{drop:['Caída de tensión','V'],rho:['Resistividad','Ω·mm²/m'],L:['Longitud de ida','m'],I:['Intensidad','A'],A:['Sección','mm²'],U:['Tensión de origen','V'],pct:['Caída porcentual','%']},
+  rules:[...balance(['drop','A'],['rho','L','I'],2),
+   ...eq('drop','U','pct',(d,u)=>u===0?null:d*100/u,(pct,u)=>pct*u/100,(pct,d)=>pct===0?null:d*100/pct)],
+  positive:['A','rho','L','U'],nonnegative:['drop','I','pct'],
+  note:'Circuito monofásico de ida y vuelta, resistivo; ΔU = 2ρLI/S. No contempla reactancia ni temperatura variable.'
+ },
+ seccion10:{
+  title:'Sección por caída de tensión monofásica',
+  vars:{drop:['Caída de tensión','V'],rho:['Resistividad','Ω·mm²/m'],L:['Longitud de ida','m'],I:['Intensidad','A'],A:['Sección','mm²'],U:['Tensión de origen','V'],pct:['Caída porcentual','%']},
+  rules:[...balance(['drop','A'],['rho','L','I'],2),
+   ...eq('drop','U','pct',(d,u)=>u===0?null:d*100/u,(pct,u)=>pct*u/100,(pct,d)=>pct===0?null:d*100/pct)],
+  positive:['A','rho','L','U'],nonnegative:['drop','I','pct'],
+  note:'Sección TEÓRICA por criterio resistivo; no sustituye selección de sección comercial, capacidad térmica ni protecciones.'
+ },
+ lazo11:{
+  title:'Realimentación negativa',
+  vars:{G:['Ganancia directa G','adimensional'],H:['Ganancia de realimentación H','adimensional'],T:['Ganancia en lazo cerrado','adimensional']},
+  rules:[{out:'T',need:['G','H'],fn:([g,h])=>1+g*h===0?null:g/(1+g*h)},
+   {out:'G',need:['T','H'],fn:([t,h])=>1-t*h===0?null:t/(1-t*h)},
+   {out:'H',need:['G','T'],fn:([g,t])=>g===0||t===0?null:(g/t-1)/g}],
+  note:'Realimentación negativa estática T = G/(1+GH). No implica estabilidad dinámica; no se usa el modelo de realimentación positiva.'
+ },
+ error11:{
+  title:'Error estático de realimentación negativa',
+  vars:{K:['Ganancia directa','adimensional'],H:['Ganancia de realimentación','adimensional'],e:['Error relativo ante escalón','adimensional']},
+  rules:[{out:'e',need:['K','H'],fn:([k,h])=>1+k*h===0?null:1/(1+k*h)},
+   {out:'K',need:['e','H'],fn:([e,h])=>h===0||e===0?null:(1/e-1)/h},
+   {out:'H',need:['e','K'],fn:([e,k])=>k===0||e===0?null:(1/e-1)/k}],
+  fractions:['e'],note:'Modelo de control estático con realimentación negativa, e = 1/(1+KH). Requiere que el sistema sea estable.'
+ },
+ frigorifica12:{
+  title:'Máquina frigorífica y coeficiente de operación',
+  vars:{Qh:['Calor entregado al foco caliente','J'],Qc:['Calor extraído del foco frío','J'],W:['Trabajo aportado','J'],COP:['COP frigorífico','adimensional'],COPb:['COP bomba de calor','adimensional']},
+  rules:[{out:'Qh',need:['Qc','W'],fn:([q,w])=>q+w},
+   {out:'Qc',need:['Qh','W'],fn:([q,w])=>q-w},
+   {out:'W',need:['Qh','Qc'],fn:([qh,qc])=>qh-qc},
+   ...eq('COP','W','Qc',(c,w)=>c*w,(q,w)=>w===0?null:q/w,(q,c)=>c===0?null:q/c),
+   ...eq('COPb','W','Qh',(c,w)=>c*w,(q,w)=>w===0?null:q/w,(q,c)=>c===0?null:q/c)],
+  positive:['W'],nonnegative:['Qh','Qc','COP','COPb'],
+  note:'Balance energético Qh=Qc+W; COP frigorífico=Qc/W y COP de bomba=Qh/W. Es normal que COP sea mayor que 1.'
+ },
+ asincrono13:{
+  title:'Velocidad y deslizamiento de motor asíncrono',
+  vars:{f:['Frecuencia de red','Hz'],poles:['Número de polos','polos'],ns:['Velocidad síncrona','rpm'],n:['Velocidad del rotor','rpm'],s:['Deslizamiento','adimensional']},
+  rules:[...eq('f','poles','ns',(f,p)=>p===0?null:120*f/p,(ns,p)=>ns*p/120,(ns,f)=>ns===0?null:120*f/ns),
+   {out:'s',need:['ns','n'],fn:([ns,n])=>ns===0?null:(ns-n)/ns},
+   {out:'n',need:['ns','s'],fn:([ns,s])=>ns*(1-s)},
+   {out:'ns',need:['n','s'],fn:([n,s])=>s===1?null:n/(1-s)}],
+  positive:['f','poles','ns'],integers:['poles'],nonnegative:['n'],fractions:['s'],
+  note:'Régimen motor ideal con 0≤s≤1, número de polos entero positivo. No calcula potencia ni rendimiento a partir solo de velocidad.'
+ },
 
  caudal8:{
   title:'Caudal, velocidad y potencia hidráulica',
