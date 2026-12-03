@@ -1,4 +1,6 @@
-# TECHCALC v1.15 — rama de validación técnica
+# TECHCALC — aplicación web de Tecnología de Bachillerato
+
+**Aplicación pública:** https://jmrb92.github.io/TECHCALC/ (una vez fusionado el despliegue aprobado en `main`).
 
 Aplicación gratuita y local de Tecnología de Bachillerato: **13 bloques, 60 calculadoras, 192 tipos de ejercicios**. No requiere cuenta y el historial de usuario permanece en su navegador mediante las claves `techcalc.v101.*`.
 
@@ -32,6 +34,10 @@ El comando `node tools/inventario_216.mjs > inventario.csv` genera las **216 hoj
 - `auditorias/AUDITORIAS_HISTORICAS.pdf`: 31 informes PDF fusionados con índice.
 - `auditorias/REGISTROS_HISTORICOS.zip`: 58 registros originales, hashes SHA-256 en `auditorias/MANIFIESTO_CONSOLIDACION.json`.
 - `auditorias/datos/`: evidencias únicas de 15 antiguas carpetas, conservadas byte a byte; los archivos históricos también se recuperan mediante Git.
+
+## Publicación y actualización segura
+
+GitHub Pages sirve la aplicación desde `main`. No se redistribuye el ZIP de 492 archivos: la biblioteca lo abre únicamente desde el dispositivo del usuario. La versión de caché del service worker avanza de `techcalc-v115al-20261201` a `techcalc-v115am-20261203`; no cambian claves ni estructuras del historial local. Si una versión instalada sigue mostrando la interfaz antigua, recarga la página con conexión para activar el service worker actualizado, sin borrar datos del navegador.
 
 ## Límites importantes
 
