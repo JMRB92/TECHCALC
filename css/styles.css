@@ -320,3 +320,7 @@ body[data-theme="oscuro"] :where(a,button,input,select,textarea,summary,[tabinde
 .archive-image{max-width:100%;height:auto;border-radius:8px}
 .archive-text{white-space:pre-wrap;overflow-wrap:anywhere;max-height:70vh;overflow:auto;background:var(--surface2);padding:12px;border:1px solid var(--line)}
 @media(max-width:600px){.archive-pdf{height:60vh}}
+
+/* TECHCALC: casilla compacta de incógnita; evitar regla global .field input {width:100%}. */
+.field label:has(> input[data-problem-target]){display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;line-height:1.4;margin-top:8px;}
+.field input[type="checkbox"][data-problem-target]{appearance:auto;flex:0 0 16px;width:16px;min-width:16px;max-width:16px;height:16px;margin:0;padding:0;border-radius:3px;accent-color:var(--blueDeep);vertical-align:middle;}
