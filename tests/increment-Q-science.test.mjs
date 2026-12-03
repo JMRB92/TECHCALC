@@ -4,7 +4,7 @@ import {readFileSync,existsSync} from 'node:fs';
 import {TYPES,newExercise,checkAnswer} from '../js/exercises.js';
 import {BLOCKS,TOOLS} from '../js/catalog.js';
 import {COTEJO_Q,renderEvidenceQ} from '../js/trazabilidad-q.js';
-const base=new URL('../auditoria_Q/',import.meta.url);
+const base=new URL('../auditorias/datos/auditoria_Q/',import.meta.url);
 const oracle=JSON.parse(readFileSync(new URL('ORACULOS_INDEPENDIENTES_66_Q.json',base),'utf-8'));
 const summary=JSON.parse(readFileSync(new URL('RESUMEN_AUDITORIA_Q.json',base),'utf-8'));
 const close=(a,b)=>Math.abs(a-b)<=1e-8*Math.max(1,Math.abs(b));

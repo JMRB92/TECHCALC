@@ -6,7 +6,7 @@ import {BLOCKS,TOOLS} from '../js/catalog.js';
 import {PROFUNDIZACION_G} from '../js/theory-g-data.js';
 import {COTEJO_M} from '../js/trazabilidad-m.js';
 import {COTEJO_N,renderEvidenceN} from '../js/trazabilidad-n.js';
-const read=name=>readFileSync(new URL('../auditoria_N/'+name,import.meta.url),'utf8').replace(/^\ufeff/,'');
+const read=name=>readFileSync(new URL('../auditorias/datos/auditoria_N/'+name,import.meta.url),'utf8').replace(/^\ufeff/,'');
 const snapshot=JSON.parse(read('SEMILLAS0_192_N.json'));
 const summary=JSON.parse(read('RESUMEN_N.json'));
 const library=JSON.parse(read('LIBROS_ORIGINALES_N.json'));

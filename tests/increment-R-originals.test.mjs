@@ -4,7 +4,7 @@ import {existsSync,readFileSync} from 'node:fs';
 import {newExercise,checkAnswer,TYPES} from '../js/exercises.js';
 import {BLOCKS,TOOLS} from '../js/catalog.js';
 import {COTEJO_R,renderEvidenceR} from '../js/trazabilidad-r.js';
-const cases=JSON.parse(readFileSync(new URL('../auditoria_R/ORACULOS_35_R.json',import.meta.url),'utf8'));
+const cases=JSON.parse(readFileSync(new URL('../auditorias/datos/auditoria_R/ORACULOS_35_R.json',import.meta.url),'utf8'));
 const close=(a,b)=>Math.abs(a-b)<=1e-8*Math.max(1,Math.abs(b));
 for(const [id,src] of Object.entries(cases)){
  test(`R cotejo individual desde origen: ${id}`,()=>{
@@ -27,7 +27,7 @@ test('R alcance limitado y preservación de la colección, sin añadir licencias
  assert.equal(Object.keys(cases).length,35);assert.equal(Object.keys(COTEJO_R).length,35);
  assert.ok(!renderEvidenceR('libro-f-b13-rc-desfase',s=>s));
  assert.ok(Object.values(cases).every(c=>c.certificacion_literal_integral==='NO'));
- const csv=readFileSync(new URL('../auditoria_R/COTEJOS_INDEPENDIENTES_35_R.csv',import.meta.url),'utf8');
+ const csv=readFileSync(new URL('../auditorias/datos/auditoria_R/COTEJOS_INDEPENDIENTES_35_R.csv',import.meta.url),'utf8');
  assert.equal(csv.trim().split(/\r?\n/).length,36);
 });
 test('R neumática: potencia neumática ηpQ no incluye el trabajo contra muelle',()=>{
@@ -65,14 +65,14 @@ test('R actualización PWA Q→R: precarga, archivos y persistencia',()=>{
 });
 test('R manifiestos de alcance: 192 tipos, 216 hojas, 68 ejemplos, 492 SHA-256',()=>{
  const paths=[['ESTADO_192_R.csv',193],['MAPA_216_R.csv',217],['BIBLIOGRAFIA_68_R.csv',69],['INTEGRIDAD_492_R.csv',493],['COTEJOS_INDEPENDIENTES_35_R.csv',36]];
- for(const [name,n] of paths){const value=readFileSync(new URL('../auditoria_R/'+name,import.meta.url),'utf8').trim();assert.equal(value.split(/\r?\n/).length,n,name)}
- const summary=JSON.parse(readFileSync(new URL('../auditoria_R/RESUMEN_AUDITORIA_R.json',import.meta.url),'utf8'));
+ for(const [name,n] of paths){const value=readFileSync(new URL('../auditorias/datos/auditoria_R/'+name,import.meta.url),'utf8').trim();assert.equal(value.split(/\r?\n/).length,n,name)}
+ const summary=JSON.parse(readFileSync(new URL('../auditorias/datos/auditoria_R/RESUMEN_AUDITORIA_R.json',import.meta.url),'utf8'));
  assert.equal(summary.types_referenced,153);assert.equal(summary.scientific_independent_checks_R,35);
  assert.equal(summary.literal_exercises_fully_certified_R,0);
  assert.equal(summary.historical_publication_licenses_verified,0);
 });
 test('R autoría y derechos: ninguna afirmación de licencia implícita de archivos de terceros',()=>{
- const s=readFileSync(new URL('../auditoria_R/INTEGRIDAD_492_R.csv',import.meta.url),'utf8');
+ const s=readFileSync(new URL('../auditorias/datos/auditoria_R/INTEGRIDAD_492_R.csv',import.meta.url),'utf8');
  assert.equal((s.match(/,SI,NO,NO,NO/g)||[]).length,492);
  assert.ok(!readFileSync(new URL('../AUDITORIAS_CONSOLIDADAS.md',import.meta.url),'utf8').includes('licencia acreditada para todos'));
 });

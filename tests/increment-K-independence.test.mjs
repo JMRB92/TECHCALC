@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {TYPES,newExercise,checkAnswer} from '../js/exercises.js';
-const refs=JSON.parse(readFileSync(new URL('../auditoria_K/ORACULOS_INDEPENDIENTES_K.json',import.meta.url)));
-const gen=JSON.parse(readFileSync(new URL('../auditoria_K/GENERADOS_39_ORACULOS_K.json',import.meta.url)));
+const refs=JSON.parse(readFileSync(new URL('../auditorias/datos/auditoria_K/ORACULOS_INDEPENDIENTES_K.json',import.meta.url)));
+const gen=JSON.parse(readFileSync(new URL('../auditorias/datos/auditoria_K/GENERADOS_39_ORACULOS_K.json',import.meta.url)));
 const close=(v,x)=>typeof x==='number'?typeof v==='number'&&Number.isFinite(v)&&Math.abs(v-x)<=Math.max(.02,Math.abs(x)*3e-5):String(v)===String(x);
 for(const c of refs){
  test(`K valor independiente a semilla 0: ${c.id}`,()=>{

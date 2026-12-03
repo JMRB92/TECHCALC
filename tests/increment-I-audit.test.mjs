@@ -7,8 +7,8 @@ import {BLOCKS,TOOLS} from '../js/catalog.js';
 import {data} from '../js/storage.js';
 import {buildPrintSheet} from '../js/print.js';
 
-const metadata=JSON.parse(readFileSync(new URL('../auditoria_I/RESUMEN_INVENTARIO_I.json',import.meta.url)));
-const deep=JSON.parse(readFileSync(new URL('../auditoria_I/RESUMEN_CORPUS_PROFUNDO_I.json',import.meta.url)));
+const metadata=JSON.parse(readFileSync(new URL('../auditorias/datos/auditoria_I/RESUMEN_INVENTARIO_I.json',import.meta.url)));
+const deep=JSON.parse(readFileSync(new URL('../auditorias/datos/auditoria_I/RESUMEN_CORPUS_PROFUNDO_I.json',import.meta.url)));
 const blocks=Array.from({length:13},(_,i)=>i+1);
 
 test('I: conservación del producto y del banco de ejercicios, sin reconstrucción',()=>{
@@ -22,7 +22,7 @@ test('I: inventario íntegro SHA-256 de 492 archivos y 216 hojas escaneadas',()=
  assert.equal(deep.lectura_pdf_texto+deep.pdf_sin_texto_muestras,226);
  assert.equal(deep.docs_legibles+deep.docs_no_legibles,111);
  for(const a of ['INVENTARIO_492_ENTRADAS_I.csv','AUDITORIA_216_HOJAS_I.csv','AUDITORIA_TECNICA_492_I.csv','TRAZABILIDAD_192_TIPOS_I.csv'])
-  assert.ok(existsSync(new URL('../auditoria_I/'+a,import.meta.url)),a);
+  assert.ok(existsSync(new URL('../auditorias/datos/auditoria_I/'+a,import.meta.url)),a);
 });
 for(const block of blocks){
  test(`I: corrección de ancla PDF/impreso y alcance documental del bloque ${block}`,()=>{

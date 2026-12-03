@@ -1,6 +1,0 @@
-TECHCALC v1.15 — Incremento R
-Regresión desde directorio de desarrollo: node --test tests/*.test.mjs
-Pruebas: 1.897; aprobadas: 1.897; fallidas: 0
-Cotejo de 35 variantes base realizado mediante oráculos matemáticos Python independientes; equivalencia literal integral y derechos: NO certificados.
-Navegador Chromium localhost 390/1440: ERR_BLOCKED_BY_ADMINISTRATOR en ambos tamaños.
-La validación de paquete limpio figura en RESULTADOS_PRUEBAS_DESDE_ZIP_R.log.

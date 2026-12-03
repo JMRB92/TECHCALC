@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-const dir=new URL('../auditoria_Q/',import.meta.url);
+const dir=new URL('../auditorias/datos/auditoria_Q/',import.meta.url);
 const get=n=>readFileSync(new URL(n,dir),'utf-8').replace(/^\ufeff/,'').trim().split(/\r?\n/);
 test('Q mapa técnico 216 hojas, 13 con cotejo puntual Q, 0 certificadas íntegramente',()=>{
  const rows=get('MAPA_216_HOJAS_Q.csv');assert.equal(rows.length,217);

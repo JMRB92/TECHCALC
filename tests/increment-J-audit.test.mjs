@@ -6,10 +6,10 @@ import {BLOCKS,TOOLS} from '../js/catalog.js';
 import {PROFUNDIZACION_G} from '../js/theory-g-data.js';
 import {BIBLIO_J,bibliografiaTemaJ} from '../js/bibliografia-j.js';
 import {theoryView,theoryDeepG} from '../js/view.js';
-const read=name=>JSON.parse(readFileSync(new URL('../auditoria_J/'+name,import.meta.url)));
+const read=name=>JSON.parse(readFileSync(new URL('../auditorias/datos/auditoria_J/'+name,import.meta.url)));
 const audit=read('RESUMEN_AUDITORIA_J.json');
 const oracle=read('CASOS_INDEPENDIENTES_13_J.json');
-const csv=name=>readFileSync(new URL('../auditoria_J/'+name,import.meta.url),'utf8').replace(/^\uFEFF/,'').trim().split(/\r?\n/);
+const csv=name=>readFileSync(new URL('../auditorias/datos/auditoria_J/'+name,import.meta.url),'utf8').replace(/^\uFEFF/,'').trim().split(/\r?\n/);
 const result=(id,seed=0)=>newExercise(id,seed);
 
 test('J preservación acumulativa 13 bloques, 60 calculadoras, 192 tipos y 68 apartados',()=>{

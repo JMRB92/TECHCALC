@@ -6,8 +6,8 @@ import {BLOCKS,TOOLS} from '../js/catalog.js';
 import {PROFUNDIZACION_G} from '../js/theory-g-data.js';
 import {EVIDENCIA_L,renderEvidenceL} from '../js/trazabilidad-l.js';
 import {BIBLIO_J,bibliografiaTemaJ} from '../js/bibliografia-j.js';
-const base=JSON.parse(readFileSync(new URL('../auditoria_L/RESUMEN_AUDITORIA_L.json',import.meta.url)));
-const rd=(s)=>readFileSync(new URL('../auditoria_L/'+s,import.meta.url),'utf8').replace(/^\ufeff/,'');
+const base=JSON.parse(readFileSync(new URL('../auditorias/datos/auditoria_L/RESUMEN_AUDITORIA_L.json',import.meta.url)));
+const rd=(s)=>readFileSync(new URL('../auditorias/datos/auditoria_L/'+s,import.meta.url),'utf8').replace(/^\ufeff/,'');
 const lines=(s)=>rd(s).trim().split(/\r?\n/);
 const checked={
  'libro-or':'0111','libro-and':'0001','libro-sumador-s':'1','libro-sumador-c':'1',

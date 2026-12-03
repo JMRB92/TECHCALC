@@ -2,7 +2,7 @@
   {
     "ancho": 390,
     "tipos_cotejados": 16,
-    "PDF_A4": "/mnt/data/TECHCALC_CIERRE_FAMILIAS_WORK/evidencias/cierre-logica-digital/suma_resuelta_390.pdf",
+    "PDF_A4": "/home/runner/work/TECHCALC/TECHCALC/evidencias/cierre-logica-digital/suma_resuelta_390.pdf",
     "errores_JS": 0,
     "desbordamientos": 0,
     "soluciones_ocultas": true,
@@ -11,7 +11,7 @@
   {
     "ancho": 1440,
     "tipos_cotejados": 16,
-    "PDF_A4": "/mnt/data/TECHCALC_CIERRE_FAMILIAS_WORK/evidencias/cierre-logica-digital/suma_resuelta_1440.pdf",
+    "PDF_A4": "/home/runner/work/TECHCALC/TECHCALC/evidencias/cierre-logica-digital/suma_resuelta_1440.pdf",
     "errores_JS": 0,
     "desbordamientos": 0,
     "soluciones_ocultas": true,

@@ -1,0 +1,96 @@
+name: TECHCALC — consolidación y regresión integral
+on:
+  push:
+    branches: [techcalc-consolidacion-auditoria-20261201]
+    paths:
+      - 'js/**'
+      - 'css/**'
+      - 'tests/**'
+      - 'index.html'
+      - 'sw.js'
+      - 'manifest.webmanifest'
+      - 'tools/consolidar_repositorio.py'
+      - '.github/workflows/techcalc-consolidar.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  consolidar-y-verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar herramientas PDF y navegador
+        run: |
+          python -m pip install pymupdf playwright
+          # Evitar chromium-browser distribuido como Snap: el registro Snapcraft
+          # devolvió errores HTTP 408 y rompió una regresión ajena al producto.
+          python -m playwright install --with-deps chromium
+          CHROME_PATH="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          test -x "$CHROME_PATH"
+          sudo ln -sf "$CHROME_PATH" /usr/bin/chromium
+          /usr/bin/chromium --version
+      - name: Unificar y reubicar documentación conservando hashes
+        run: python tools/consolidar_repositorio.py
+      - name: Pruebas automáticas de módulos
+        run: npm test
+      - name: Integración real Chromium — móvil y escritorio
+        run: |
+          python tests/browser_funcional_n.py
+          python tests/browser_incremento_y.py
+          python tests/browser_incremento_z.py
+          python tests/browser_cierre_logica_digital.py
+          python tests/browser_integral_live.py
+          python tests/browser_accessibility_release.py
+          python tests/browser_archive_local.py
+      - name: Verificar estructura y registrar consolidación sin publicar
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,fitz
+          p=Path("auditorias/MANIFIESTO_CONSOLIDACION.json")
+          assert p.exists()
+          d=json.loads(p.read_text())
+          assert d["archivos_pdf_fusionados"]>=25
+          assert fitz.open("auditorias/AUDITORIAS_HISTORICAS.pdf").page_count>25
+          assert len(list(Path("auditorias/datos").glob("auditoria_*")))>10
+          assert len(list(Path("js").glob("*.js")))==60
+          print("Verificación positiva:",d["archivos_pdf_fusionados"],"PDF fusionados")
+          PY
+      - name: Guardar los cambios solamente en la rama de trabajo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- auditorias tools js tests/*.mjs tests/*.py README.md AUDITORIAS_CONSOLIDADAS.md DOCUMENTACION_CONSOLIDADA.md
+          git diff --cached --quiet && exit 0
+          git commit -m "docs: consolidar PDFs, registros y carpetas de auditoría con regresión"
+          git push origin HEAD:techcalc-consolidacion-auditoria-20261201
+
+      - name: Generar paquete local sin redistribuir el ZIP de terceros
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile,ZIP_DEFLATED
+          root=Path('.')
+          sources=[Path('index.html'),Path('sw.js'),Path('manifest.webmanifest'),Path('README.md')]
+          for folder in ('js','css','assets'):
+              sources.extend(p for p in Path(folder).rglob('*') if p.is_file())
+          target=Path('/tmp/TECHCALC_Biblioteca_Privada.zip')
+          with ZipFile(target,'w',compression=ZIP_DEFLATED,compresslevel=7) as z:
+              for path in sources:z.write(path,arcname=path.as_posix())
+          assert len(list(Path('js').glob('*.js')))==60
+          print('Paquete de app sin documentos originales:',target.stat().st_size,'bytes',len(sources),'archivos')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TECHCALC_Biblioteca_Privada
+          path: /tmp/TECHCALC_Biblioteca_Privada.zip
+          retention-days: 30

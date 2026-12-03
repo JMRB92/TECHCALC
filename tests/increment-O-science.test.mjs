@@ -5,7 +5,7 @@ import {TYPES,newExercise,checkAnswer} from '../js/exercises.js';
 import {BLOCKS,TOOLS} from '../js/catalog.js';
 import {COTEJO_N} from '../js/trazabilidad-n.js';
 import {COTEJO_O,renderEvidenceO} from '../js/trazabilidad-o.js';
-const read=(file)=>readFileSync(new URL('../auditoria_O/'+file,import.meta.url),'utf-8').replace(/^\ufeff/,'');
+const read=(file)=>readFileSync(new URL('../auditorias/datos/auditoria_O/'+file,import.meta.url),'utf-8').replace(/^\ufeff/,'');
 const manifest=read('PRIORITARIOS_14_COTEJO_O.csv');
 const summary=JSON.parse(read('RESUMEN_O.json'));
 const ids=['libro-mux2','libro-mux4','libro-d-fem','libro-d-raiz13','libro-d-e13','libro-d-eta13','libro-d-par13','libro-d-tiempo-inicio','libro-d-situacion','libro-d-familia','libro-e-b7-ratio','libro-e-b8-single-force-ideal','libro-e-b9-area','libro-f-b12-prony-peso'];

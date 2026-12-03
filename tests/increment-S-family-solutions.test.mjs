@@ -6,8 +6,8 @@ import {TYPES,newExercise,checkAnswer} from '../js/exercises.js';
 import {BLOCKS,TOOLS} from '../js/catalog.js';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const close=(a,b,tol=1e-9)=>Math.abs(a-b)<=tol*Math.max(1,Math.abs(b));
-const source=JSON.parse(readFileSync(new URL('../auditoria_S/SOLUCIONES_COMPLETAS_4_FAMILIAS_S.json',import.meta.url),'utf8'));
-const summary=JSON.parse(readFileSync(new URL('../auditoria_S/RESUMEN_AUDITORIA_S.json',import.meta.url),'utf8'));
+const source=JSON.parse(readFileSync(new URL('../auditorias/datos/auditoria_S/SOLUCIONES_COMPLETAS_4_FAMILIAS_S.json',import.meta.url),'utf8'));
+const summary=JSON.parse(readFileSync(new URL('../auditorias/datos/auditoria_S/RESUMEN_AUDITORIA_S.json',import.meta.url),'utf8'));
 const find=(id)=>source.flatMap(f=>f.subresults).find(r=>r.id===id);
 for(const f of source){
  test(`S familia fuente identificada: ${f.id} (${f.source_pdf_sheets.join(',')})`,()=>{
@@ -96,7 +96,7 @@ test('S auditor√≠a y licencias: mantener 216 hojas, 492 ficheros, 68 bibliograf√
  assert.equal(summary.families_with_unresolved_model_discrepancy,1);
  assert.equal(summary.certifications_literal,0);
  assert.equal(summary.scientific_licences_verified,0);
- const checks=[['auditoria_R/MAPA_216_R.csv',217],['auditoria_R/INTEGRIDAD_492_R.csv',493],['auditoria_R/BIBLIOGRAFIA_68_R.csv',69]];
+ const checks=[['auditorias/datos/auditoria_R/MAPA_216_R.csv',217],['auditorias/datos/auditoria_R/INTEGRIDAD_492_R.csv',493],['auditorias/datos/auditoria_R/BIBLIOGRAFIA_68_R.csv',69]];
  for(const [file,count] of checks){assert.equal(readFileSync(new URL('../'+file,import.meta.url),'utf8').trim().split(/\r?\n/).length,count)}
  assert.ok(!existsSync(new URL('../Libro_volumen_1.pdf',import.meta.url)));
 });

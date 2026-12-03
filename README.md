@@ -1,17 +1,46 @@
-# TECHCALC v1.15
+# TECHCALC — aplicación web de Tecnología de Bachillerato
 
-Aplicación de Tecnología de Bachillerato con **13 bloques, 60 calculadoras y 192 tipos de ejercicios**. Gratuita, en español, sin registro; almacena los datos en el navegador.
+**Aplicación pública:** https://jmrb92.github.io/TECHCALC/ (una vez fusionado el despliegue aprobado en `main`).
 
-## Acceso rápido
+Aplicación gratuita y local de Tecnología de Bachillerato: **13 bloques, 60 calculadoras, 192 tipos de ejercicios**. No requiere cuenta y el historial de usuario permanece en su navegador mediante las claves `techcalc.v101.*`.
 
-- [Documentación unificada](DOCUMENTACION_CONSOLIDADA.md): uso, registros históricos y cambios.
-- [Auditoría unificada](AUDITORIAS_CONSOLIDADAS.md): revisión funcional estática, evidencia previa, límites y pendientes.
-- [Control maestro](CONTROL_TAREAS_v1.15.md): seguimiento detallado de tareas.
+## Biblioteca documental de los 492 archivos aportados
 
-## Pruebas
+La sección **Biblioteca** (ruta `#biblioteca`) permite seleccionar el ZIP original del usuario, consultar los **492 archivos** en local, buscar por nombres, carpetas, formatos o bloques sugeridos, abrir PDF e imágenes y descargar otros formatos. Al pulsar «Consultar documentos relacionados» en cualquiera de los 13 bloques se aplica un filtro orientativo. Abre `http://localhost:8080/#biblioteca` y selecciona tu ZIP original `++EJERCICIOS-20261201T214819Z-1-001.zip`. El ZIP de 328 MiB se almacena en IndexedDB si el navegador dispone de cuota; en otro caso permanece durante esa sesión. **No se publica el archivo en GitHub**, no modifica el historial de entrenamientos académicos de los alumnos y no convierte automáticamente documentos ajenos en ejercicios autocorregibles. Las 192 familias previas permanecen intactas.
 
-Ejecutar `npm test` con Node.js; para desarrollo local, `python3 -m http.server 8080` y abrir `http://localhost:8080`. La última suite documentada antes de la limpieza fue **2.531/2.531**, pero no se ha repetido en esta reorganización. Las verificaciones HTTPS/PWA real, accesibilidad y cotejo científico integral siguen pendientes. **No declarar el 100 % ni publicar como versión certificada.**
+[Inventario verificable del ZIP y condiciones de uso](auditorias/INVENTARIO_ARCHIVO_ENTREGADO.md).
 
-## Limpieza documental
+## Cierre académico parcial de originales
 
-Los informes Markdown repetidos se retiraron del árbol activo, conservándose completos en el historial Git del commit anterior. Los módulos de la aplicación, tests y datos estructurados se mantienen sin cambios. La simplificación de los PDF, CSV y registros de versiones requiere comprobar sus diferencias antes de reducirlos sin pérdida de evidencia.
+Se han verificado las 53 referencias de páginas que sustentan 153 modalidades. **Nueva comprobación**: una muestra numérica o lógica independiente de cada una de las 44 agrupaciones (34 originales reformuladas y 10 adaptaciones identificadas). **Representan 44 problemas distintos**, porque ocho continúan en varias páginas; las otras 39 modalidades son de diseño propio. La batería rápida comprueba 4.896 variantes de las modalidades documentales, sin sustituir el cotejo científico de cada solución. Los datos de otros tres problemas originales contrastados figuran como ejemplos resueltos en las páginas de teoría de los bloques 5 y 11; **no cambian los ejercicios preexistentes ni sus semillas**. Se han localizado y documentado dos problemas antes no representados (Vol. II, p. 16 y p. 186) y **cinco adicionales**: tres en las páginas impresas **188–191** del volumen II y dos en las páginas **78–81** del volumen I, integrados en teoría sin modificar respuestas por semilla. Los **153 tipos documentales disponen ahora de un oráculo independiente de cálculo para su caso de referencia** (95+58 resultados), sin que ello demuestre la revisión exhaustiva de todas las páginas y variantes. En el problema de la página 189 se ha señalado expresamente que el COP del dibujo supera el límite de Carnot. Las pruebas verifican la cobertura exacta, sin repetir identificadores, de las 153 modalidades. [Informe final de esta revisión](auditorias/CIERRE_SUBAPARTADOS_153_20261202.md). Véanse [cotejo de 44 unidades y cobertura de hojas](auditorias/CIERRE44_COTEJOS_Y_HOJAS_20261202.md) y [evidencias previas](auditorias/CIERRE_ACADEMICO_REFERENCIAS_20261202.md).
+
+## Inventario reproducible de los dos escaneos
+
+El comando `node tools/inventario_216.mjs > inventario.csv` genera las **216 hojas** de los libros (92 del volumen I y 124 del II), con bloque aproximado, referencias y estado de revisión. **37 hojas** contienen al menos una modalidad ya referenciada y **179 no tienen esa vinculación**, lo que NO significa que contengan 179 ejercicios pendientes. En este incremento se han cotejado a resolución legible tres hojas previamente sin referencia: volumen I hoja 75 (eutéctico), volumen II hoja 104 (RLC serie) y hoja 108 (mallas R/RL con condensador); sus ejemplos están incorporados a teoría y tienen oráculos independientes. [Evidencia científica y límites](auditorias/CIERRE_SUBAPARTADOS_153_20261202.md).
+
+## Ejecutar y probar
+
+- `npm test`: batería completa Node para modelos, ejercicios, integridad científica y seguridad de copias locales. Última regresión integral validada: 2.602/2.602 (GitHub Actions [46855301722](https://github.com/JMRB92/TECHCALC/actions/runs/46855301722)).
+- `node --test tests/oraculos-13-bloques-independientes.test.mjs tests/matriz-etapa6-contrastes.test.mjs`: 20 grupos de contraste independientes, incluye casos de la matriz documental de etapa 6.
+- `python3 -m http.server 8080`: acceso local `http://localhost:8080`, para pruebas HTTP/PWA con navegador.
+- El flujo `.github/workflows/techcalc-consolidar.yml` ejecuta Node, Chromium móvil/escritorio, examen, historial, importación/exportación, calculadoras y PWA offline local. Incluye una comprobación adicional de accesibilidad automatizada, que no sustituye pruebas humanas.
+
+## Documentación y auditoría
+
+- [Uso y documentación consolidada](DOCUMENTACION_CONSOLIDADA.md).
+- [Auditorías y trazabilidad](AUDITORIAS_CONSOLIDADAS.md).
+- [Estado científico, licencias y verificaciones externas](auditorias/ESTADO_CIENTIFICO_Y_LIMITES.md).
+- [Control maestro](CONTROL_TAREAS_v1.15.md).
+- `auditorias/AUDITORIAS_HISTORICAS.pdf`: 31 informes PDF fusionados con índice.
+- `auditorias/REGISTROS_HISTORICOS.zip`: 58 registros originales, hashes SHA-256 en `auditorias/MANIFIESTO_CONSOLIDACION.json`.
+- `auditorias/datos/`: evidencias únicas de 15 antiguas carpetas, conservadas byte a byte; los archivos históricos también se recuperan mediante Git.
+
+## Publicación y actualización segura
+
+GitHub Pages sirve la aplicación desde `main`. No se redistribuye el ZIP de 492 archivos: la biblioteca lo abre únicamente desde el dispositivo del usuario. La versión de caché del service worker avanza de `techcalc-v115al-20261201` a `techcalc-v115am-20261203`; no cambian claves ni estructuras del historial local. Si una versión instalada sigue mostrando la interfaz antigua, recarga la página con conexión para activar el service worker actualizado, sin borrar datos del navegador.
+
+## Límites importantes
+
+**No está certificado el 100 %.** Quedan abiertos el cotejo íntegro de las 216 páginas escaneadas originales y la correspondencia de los 192 tipos de ejercicio, los derechos de uso del corpus histórico, pruebas públicas HTTPS de *esta rama* y auditoría humana con lectores de pantalla/dispositivos. No confundir la prueba satisfactoria de PWA con HTTP local con instalación de un despliegue nuevo. Ninguna evidencia de terceras partes se considera licenciada automáticamente.
+
+**No desplegar ni fusionar esta rama hasta resolver los bloqueos obligatorios.** La rama `main` conserva la última versión pública anterior, sin sobrescribir historial local.
