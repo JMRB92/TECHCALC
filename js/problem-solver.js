@@ -1145,11 +1145,10 @@ SCHEMAS.onda13.rules.push(
 );
 SCHEMAS.onda13.note+=' La fase/instante no se despejan desde una sola muestra: hay infinitas soluciones periódicas.';
 for(const variant of Object.values(SCHEMAS.rlc13.variants)){
- if(variant.vars.I2)continue;
- variant.vars.I2=['Intensidad al cuadrado','A²'];
  variant.hidden=[...(variant.hidden??[]),'I2'];
  variant.rules.push(
   {out:'I2',need:['I'],fn:([i])=>i*i},
+  {out:'I2',need:['P','R'],fn:([p,r])=>r===0?null:p/r},
   {out:'I',need:['I2'],fn:([i2])=>i2>=0?Math.sqrt(i2):null}
  );
 }
