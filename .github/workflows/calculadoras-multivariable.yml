@@ -3,8 +3,10 @@ on:
   push:
     branches:
       - feature/calculadoras-multivariable
+      - main
     paths:
       - 'js/**'
+      - 'css/**'
       - 'tests/**'
       - 'sw.js'
       - '.github/workflows/calculadoras-multivariable.yml'
