@@ -1,4 +1,5 @@
 // Datos de ejemplo contrastados con oráculos del catálogo (uno por cada herramienta).
+const table='500;6;350\n600;8;800';
 export const EXAMPLE_DATA={
  bases:{number:'173',from:'10',to:'2'},
  boolean:{expr:'A(B+C)',A:'1',B:'1',C:'0'},
