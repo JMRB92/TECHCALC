@@ -6,7 +6,7 @@ const solve=(id,known)=>solveProblem(id,{...createProblemData(id),...known});
 test('disponibilidad por modelo sin afectar las calculadoras digitales',()=>{
  assert.equal(supportsProblemMode('ohm3'),true);
  assert.equal(supportsProblemMode('engranajes'),true);
- assert.equal(supportsProblemMode('boolean'),false);
+ assert.equal(supportsProblemMode('boolean'),true);
 });
 test('ley de Ohm: variables derivadas',()=>{
  const r=solve('ohm3',{U:'12',R:'6',t:'10'});
