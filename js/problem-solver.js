@@ -1244,11 +1244,75 @@ export function checkProblemField(id,values,key){
  if(schema.bounds?.[key]&&(value<schema.bounds[key][0]||value>schema.bounds[key][1]))return false;
  return true;
 }
+// Validación cruzada de los datos proporcionados (sin deducir valores ausentes).
+// Retorna claves de magnitudes a destacar y su explicación, nunca señala datos vacíos.
+export function getProblemFieldErrors(id,values={}){
+ const schema=variantSchema(id,values);
+ if(!schema)return {};
+ const errors={},known={};
+ for(const [key,[label,unit]] of Object.entries(schema.vars)){
+  const raw=String(values[key]??'').trim();
+  if(!raw)continue;
+  if(!checkProblemField(id,values,key)){
+   errors[key]='Revisa '+label.toLowerCase()+': el dato o su unidad no es válido.';
+   continue;
+  }
+  if((schema.types?.[key]??'number')==='number'){
+   known[key]=toModelUnit(Number(raw.replace(',','.')),unit,values[key+'Unit']);
+  }else known[key]=raw;
+ }
+ const has=(...keys)=>keys.every(k=>Object.hasOwn(known,k));
+ const invalid=(keys,message)=>keys.filter(k=>has(k)).forEach(k=>{errors[k]??=message;});
+ const near=(a,b)=>Math.abs(a-b)<=1e-7*Math.max(1,Math.abs(a),Math.abs(b));
+ if(id==='cilindro8'){
+  if(has('D','d')&&known.d>=known.D)invalid(['D','d'],'El vástago debe tener un diámetro menor que el pistón.');
+  if(has('A','Ar')&&known.Ar>=known.A)invalid(['A','Ar'],'El área anular debe ser menor que el área del pistón.');
+  if(has('D','A')&&!near(known.A,Math.PI*known.D**2/4))invalid(['D','A'],'El área del pistón no corresponde al diámetro indicado.');
+  if(has('D','d','Ar')&&!near(known.Ar,Math.PI*(known.D**2-known.d**2)/4))invalid(['D','d','Ar'],'El área anular no corresponde a los diámetros indicados.');
+ }
+ if(id==='carnot12'&&has('Th','Tc')&&known.Tc>=known.Th)invalid(['Th','Tc'],'El foco caliente debe superar al frío.');
+ if(id==='palanca5'){
+  if(has('a','b')&&known.a>=known.b)invalid(['a','b'],'La composición α debe ser menor que β.');
+  if(has('a','c')&&known.c<known.a)invalid(['a','c'],'La composición global no puede ser menor que α.');
+  if(has('b','c')&&known.c>known.b)invalid(['b','c'],'La composición global no puede superar a β.');
+  for(const key of ['a','b','c'])if(has(key)&&(known[key]<0||known[key]>100))invalid([key],'La composición debe estar entre 0 y 100 %.');
+ }
+ if(id==='hierro5'&&has('C')&&(known.C<(schema.variantId==='tradicional'?.022:.02)||known.C>2.11))invalid(['C'],'El carbono está fuera del intervalo del modelo seleccionado.');
+ if(id==='dureza9'&&schema.variantId==='brinell'&&has('D','d')&&known.d>=known.D)invalid(['D','d'],'La huella debe ser menor que la bola de Brinell.');
+ if(id==='comparadores'&&has('width'))for(const k of ['A','B'])if(has(k)&&known[k]>=2**known.width)invalid([k,'width'],'El operando supera los bits seleccionados.');
+ if(id==='aritmetica-digital'){
+  if(has('width'))for(const k of ['A','B'])if(has(k)&&known[k]>=2**known.width)invalid([k,'width'],'El operando supera la anchura seleccionada.');
+  if(has('width','Ybits')&&known.Ybits.length!==known.width)invalid(['width','Ybits'],'El resultado binario no tiene la longitud indicada.');
+ }
+ if(id==='bcd'){
+  if(has('code')&&(known.code.length!==4||parseInt(known.code,2)>9))invalid(['code'],'El BCD debe contener cuatro bits y representar un dígito 0–9.');
+  if(has('segments')&&known.segments.length!==7)invalid(['segments'],'El display debe contener siete segmentos.');
+ }
+ if(id==='contadores'&&['asc','desc'].includes(schema.variantId)){
+  if(has('width','M')&&known.M>2**known.width)invalid(['width','M'],'El módulo es mayor que la capacidad del contador.');
+  for(const k of ['Q0','Qf'])if(has(k,'M')&&known[k]>=known.M)invalid([k,'M'],'El estado no puede alcanzar el módulo.');
+ }
+ if(id==='motor12'&&has('N')&&known.N>24)invalid(['N'],'El modelo admite un máximo de 24 cilindros.');
+ if(id==='raices4'&&has('a')&&known.a===0)invalid(['a'],'Una ecuación cuadrática requiere a distinto de cero.');
+ // Evaluar únicamente ecuaciones cuyos miembros son datos originales conocidos;
+ // las incógnitas aún no calculadas no se consideran errores.
+ for(const rule of schema.rules??[]){
+  if(!Object.hasOwn(known,rule.out)||!rule.need.every(k=>Object.hasOwn(known,k)))continue;
+  if(typeof known[rule.out]!=='number')continue;
+  try{
+   const expected=rule.fn(rule.need.map(k=>known[k]),known);
+   if(typeof expected==='number'&&Number.isFinite(expected)&&!near(known[rule.out],expected)){
+    invalid([rule.out,...rule.need],'Los datos proporcionados no cumplen la relación de esta calculadora.');
+   }
+  }catch{ /* Las fórmulas parciales pueden ser no evaluables; el solucionador dará el detalle. */ }
+ }
+ return errors;
+}
 export function renderProblemForm(id,values,requests=[]){
- const s=variantSchema(id,values);const fields=Object.entries(s.vars).map(([key,[label,unit]])=>
-  '<div class="field problem-variable'+(checkProblemField(id,values,key)?' is-valid':'')+'"><label for="problem-'+esc(key)+'">'+esc(label)+' ('+esc(unit)+')</label>'+
-  '<div class="field-row"><input id="problem-'+esc(key)+'" data-problem-field="'+esc(key)+'" inputmode="decimal" autocomplete="off" placeholder="'+esc(EXAMPLE_DATA[id]&&(!s.variantId||EXAMPLE_DATA[id].__variant===s.variantId)&&String(EXAMPLE_DATA[id][key]??'').trim()?'Ej.: '+String(EXAMPLE_DATA[id][key]).slice(0,55):'¿? Incógnita')+'" value="'+esc(values[key]??'')+'"/>'+
-  (UNIT_CONVERSIONS[unit]?'<select data-problem-unit="'+esc(key)+'" aria-label="Unidad de '+esc(label)+'">'+Object.keys(UNIT_CONVERSIONS[unit]).map(u=>'<option value="'+esc(u)+'" '+(String(values[key+'Unit']??unit)===u?'selected':'')+'>'+esc(u)+'</option>').join('')+'</select>':'')+'</div>'+
+ const s=variantSchema(id,values);const fieldErrors=getProblemFieldErrors(id,values);const fields=Object.entries(s.vars).map(([key,[label,unit]])=>
+  '<div class="field problem-variable'+(fieldErrors[key]?' is-invalid':checkProblemField(id,values,key)?' is-valid':'')+'"><label for="problem-'+esc(key)+'">'+esc(label)+' ('+esc(unit)+')</label>'+
+  '<div class="field-row"><input id="problem-'+esc(key)+'" data-problem-field="'+esc(key)+'" inputmode="decimal" autocomplete="off" aria-invalid="'+(fieldErrors[key]?'true':'false')+'" placeholder="'+esc(EXAMPLE_DATA[id]&&(!s.variantId||EXAMPLE_DATA[id].__variant===s.variantId)&&String(EXAMPLE_DATA[id][key]??'').trim()?'Ej.: '+String(EXAMPLE_DATA[id][key]).slice(0,55):'¿? Incógnita')+'" value="'+esc(values[key]??'')+'"/>'+
+  (fieldErrors[key]?'<small class="problem-field-error" role="status">'+esc(fieldErrors[key])+'</small>':'')+(UNIT_CONVERSIONS[unit]?'<select data-problem-unit="'+esc(key)+'" aria-label="Unidad de '+esc(label)+'">'+Object.keys(UNIT_CONVERSIONS[unit]).map(u=>'<option value="'+esc(u)+'" '+(String(values[key+'Unit']??unit)===u?'selected':'')+'>'+esc(u)+'</option>').join('')+'</select>':'')+'</div>'+
   '<label class="problem-target-label" style="display:inline-flex!important;align-items:center!important;gap:8px!important;width:auto!important;max-width:100%;margin:8px 0 0!important;cursor:pointer">'+
   '<input type="checkbox" class="problem-target-native" data-problem-target="'+esc(key)+'" '+(requests.includes(key)?'checked':'')+' style="position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important"/>'+
   '<span class="problem-tick" aria-hidden="true" style="display:inline-flex!important;flex:0 0 16px!important;width:16px!important;height:16px!important;align-items:center;justify-content:center;box-sizing:border-box;border:1.5px solid #7283a0;border-radius:4px;background:var(--surface2)"></span>'+
