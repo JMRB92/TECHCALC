@@ -59,6 +59,34 @@ const CURATED={
  'primera12|W|Q,dU':['ΔU = Q − W','W = Q − ΔU','Q - dU'],
  'traccion9|A|d':['A = π·d²/4','A = π·d²/4','π * d ^ 2 / 4'],
  'dimension9|d|A':['A = π·d²/4','d = √(4·A/π)','√(4 * A / π)'],
+
+ 'consumo10|E|P,h':['E = P·h/1000','E = P·h/1000','P * h / 1000'],
+ 'consumo10|P|E,h':['E = P·h/1000','P = 1000·E/h','1000 * E / h'],
+ 'consumo10|h|E,P':['E = P·h/1000','h = 1000·E/P','1000 * E / P'],
+ 'caudal8|v|Q,A':['v = 1000·Q/(60·A)','v = 1000·Q/(60·A)','1000 * Q / (60 * A)'],
+ 'caudal8|Q|v,A':['v = 1000·Q/(60·A)','Q = 60·v·A/1000','60 * v * A / 1000'],
+ 'caudal8|A|v,Q':['v = 1000·Q/(60·A)','A = 1000·Q/(60·v)','1000 * Q / (60 * v)'],
+ 'caudal8|Ph|Q,dp':['P_h = (5/3)·Q·Δp','P_h = (5/3)·Q·Δp','5 * Q * dp / 3'],
+ 'caudal8|Q|Ph,dp':['P_h = (5/3)·Q·Δp','Q = 3·P_h/(5·Δp)','3 * Ph / (5 * dp)'],
+ 'caudal8|dp|Ph,Q':['P_h = (5/3)·Q·Δp','Δp = 3·P_h/(5·Q)','3 * Ph / (5 * Q)'],
+ 'traccion9|d|A':['A = π·d²/4','d = √(4·A/π)','√(4 * A / π)'],
+ 'dimension9|A|d':['A = π·d²/4','A = π·d²/4','π * d ^ 2 / 4'],
+ 'frigorifica12|Qh|Qc,W':['Q_caliente = Q_frío + W','Q_caliente = Q_frío + W','Qc + W'],
+ 'frigorifica12|Qc|Qh,W':['Q_caliente = Q_frío + W','Q_frío = Q_caliente − W','Qh - W'],
+ 'frigorifica12|W|Qh,Qc':['Q_caliente = Q_frío + W','W = Q_caliente − Q_frío','Qh - Qc'],
+ 'asincrono13|ns|f,poles':['n_s = 120·f/polos','n_s = 120·f/polos','120 * f / poles'],
+ 'asincrono13|f|ns,poles':['n_s = 120·f/polos','f = n_s·polos/120','ns * poles / 120'],
+ 'asincrono13|poles|ns,f':['n_s = 120·f/polos','polos = 120·f/n_s','120 * f / ns'],
+ 'asincrono13|s|ns,n':['s = (n_s − n)/n_s','s = (n_s − n)/n_s','(ns - n) / ns'],
+ 'asincrono13|n|ns,s':['s = (n_s − n)/n_s','n = n_s·(1 − s)','ns * (1 - s)'],
+ 'asincrono13|ns|n,s':['s = (n_s − n)/n_s','n_s = n/(1 − s)','n / (1 - s)'],
+ 'onda13|f|T':['T = 1/f','f = 1/T','1 / T'],
+ 'onda13|f|omega':['ω = 2·π·f','f = ω/(2·π)','omega / (2 * π)'],
+ 'onda13|Vmax|Vrms':['V_ef = V_máx/√2','V_máx = V_ef·√2','Vrms * √2'],
+ 'resistencias3|R1|Req,R2,R3':['R_eq = R₁ + R₂ + R₃','R₁ = R_eq − R₂ − R₃','Req - R2 - R3'],
+ 'resistencias3|R2|Req,R1,R3':['R_eq = R₁ + R₂ + R₃','R₂ = R_eq − R₁ − R₃','Req - R1 - R3'],
+ 'resistencias3|R3|Req,R1,R2':['R_eq = R₁ + R₂ + R₃','R₃ = R_eq − R₁ − R₂','Req - R1 - R2'],
+ 'resistencias3|Req|R1,R2,R3|parallel':['1/R_eq = 1/R₁ + 1/R₂ + 1/R₃','R_eq = 1/(1/R₁ + 1/R₂ + 1/R₃)','1 / (1 / R1 + 1 / R2 + 1 / R3)'],
  'resistencias3|Req|R1,R2,R3':['R_eq = R₁ + R₂ + R₃','R_eq = R₁ + R₂ + R₃','R1 + R2 + R3']
 };
 const subst=(expression,inputs)=>{
@@ -95,8 +123,9 @@ export function renderTeaching(steps,schema){
  '<article class="pedagogy-step"><div class="pedagogy-step-head"><span class="pedagogy-number">'+(i+1)+'</span><strong>'+esc(e.description)+'</strong></div>'+
  '<div class="pedagogy-detail"><span>1 · Fórmula general</span><code>'+esc(e.law)+'</code></div>'+
  '<div class="pedagogy-detail"><span>2 · Despeje de la incógnita</span><code>'+esc(e.isolated)+'</code></div>'+
- '<div class="pedagogy-detail"><span>3 · Sustitución de datos</span><code>'+esc(e.substitution)+'</code></div>'+
- '<div class="pedagogy-detail pedagogy-answer"><span>4 · Operación y resultado</span><code>'+esc(e.calculation)+'</code></div>'+
+ '<div class="pedagogy-detail"><span>3 · Datos utilizados (unidades del modelo)</span><code>'+esc(Object.entries(e.inputs).map(([k,v])=>k+' = '+fmtUnit(v,schema.vars[k]?.[1]??'')).join('; '))+'</code></div>'+
+ '<div class="pedagogy-detail"><span>4 · Sustitución numérica</span><code>'+esc(e.substitution)+'</code></div>'+
+ '<div class="pedagogy-detail pedagogy-answer"><span>5 · Operación y resultado</span><code>'+esc(e.calculation)+'</code></div>'+
  (e.hasSymbolicFormula?'':'<p class="small subtle">Fórmula simbólica pendiente de documentar para esta operación: se ha aplicado el modelo programado sin inventar un despeje.</p>')+
  '</article>').join('')+
  '<p class="small subtle">Comprobación: las magnitudes deducidas han superado los límites y relaciones del solucionador. Esto no sustituye la comprobación de las hipótesis físicas del problema.</p></section>';
