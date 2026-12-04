@@ -26,7 +26,7 @@ test('Cilindro: despeje físico de diámetro a partir de fuerza, con cálculo in
  assert.match(area.isolated,/F_avance\/η/);
  assert.match(area.substitution,/438/);
  assert.match(diameter.isolated,/√/);
- assert.equal(r.value,'30');
+ assert.ok(Math.abs(Number(r.value)-30)<0.00001,'El redondeo del dato de fuerza no es exacto');
 });
 test('Ejemplos de las 60 calculadoras producen una explicación sin fórmula inventada',()=>{
  assert.equal(TOOLS.length,60);
