@@ -1,3 +1,13 @@
+## Banco de Ejercicios AY — agrupación documental y dos problemas recuperados
+
+**Integrado:** 192 modalidades registradas (153 con referencia a dos volúmenes y 39 generadas), la ficha piloto del cilindro y **2 fichas documentales desarrolladas por separado**: `TC-DOC-II-07-02` (ruedas coaxiales y condiciones estrictas de giro) y `TC-DOC-II-12-03` (bomba de calor doméstica con COP real y balance energético). El índice tiene **195 entradas**, no 195 problemas independientes.
+
+Las 153 modalidades documentales se agrupan navegablemente en **44 problemas** por volumen/bloque/número del problema, para consultar sus apartados con enlaces a las fichas y evitar confundir un subapartado con una obra distinta. Se incluyen pasos, pistas, autocorrección, enunciados reformulados y fichas de impresión según el estado de cada caso. El problema de poleas distingue los radios umbral (`0,30 m` y `0,05 m`) del giro real: hace falta superar estrictamente el par resistente. La bomba de calor usa COP sin redondeo prematuro, `13,17597 kW`, y explica el redondeo de la respuesta impresa.
+
+**Qué NO se ha incorporado:** todo el contenido de los 492 archivos privados de origen. Se confirmó en la Biblioteca un ZIP `++EJERCICIOS-20261201T214819Z-1-001.zip` y un inventario de 492 archivos (326 huellas de contenido distintas, 5.027 páginas PDF en total y 216 páginas de los dos libros escaneados). La materialización de los bytes fue denegada por la capa de archivos, por lo que no se pudieron abrir los enunciados íntegros que no figuran ya en el código. Las 44 agrupaciones cubren referencias situadas en 37 de las 216 hojas; el resto no ha sido leído exhaustivamente y puede contener ejercicios faltantes. **No se publica una falsa certificación de completitud**, ni contenido literal o PDF privados sin autorización. Para completar la extracción es necesaria una copia accesible de los documentos.
+
+No se sustituyen las semillas ni el historial histórico de TECHCALC. Ejecutar `tests/bank-documental-2-plus-44.test.mjs`, `tests/bank-corpus-192.test.mjs` y `tests/browser_bank.py` para comprobar los tipos, la navegación y los cálculos.
+
 ## Banco de Ejercicios AX — migración de 192 modalidades existentes
 
 La sección `#banco` incorpora a su índice las **192 modalidades de ejercicios ya programadas en TECHCALC**, además de la ficha didáctica piloto `TC-08-014`. Incluye búsqueda, filtros de bloque, procedencia y favoritos, paginación (24 fichas por tanda), enunciados, pasos originales disponibles, modos Aprender/Practicar/Examen, autocorrección mediante el motor preexistente e impresión sin mostrar respuestas antes de su revelación.

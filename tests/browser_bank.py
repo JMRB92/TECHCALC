@@ -23,7 +23,7 @@ try:
    page.wait_for_selector('#bank-search')
    assert 'Banco de Ejercicios' in page.locator('#contenido-principal').inner_text()
    assert page.locator('.bank-card').count()==24
-   assert '193 modalidades/fichas' in page.locator('#bank-results').inner_text()
+   assert '195 modalidades/fichas' in page.locator('#bank-results').inner_text()
    assert page.locator('[data-action="bank-more"]').count()==1
    page.locator('#bank-search').fill('piston')
    assert page.locator('.bank-card').count()==1
@@ -56,7 +56,7 @@ try:
    page.wait_for_selector('#bank-block')
    page.locator('#bank-search').fill('')
    page.locator('#bank-origin').select_option('documentales')
-   assert '153 modalidades/fichas' in page.locator('#bank-results').inner_text(),(width,page.locator('#bank-origin').input_value(),page.locator('#bank-results').inner_text()[:150])
+   assert '155 modalidades/fichas' in page.locator('#bank-results').inner_text(),(width,page.locator('#bank-origin').input_value(),page.locator('#bank-results').inner_text()[:150])
    page.locator('#bank-search').fill('resistencia')
    assert page.locator('.bank-card').count()>0
    page.locator('#bank-block').select_option('3')
@@ -71,6 +71,19 @@ try:
    assert page.locator('#bank-answer-form').is_visible()
    page.locator('[data-action="bank-hint"]').click()
    assert 'Pista 1' in page.locator('.bank-workspace').inner_text()
+   page.goto(url+'#banco',wait_until='load')
+   assert page.locator('.bank-groups').count()==1
+   page.goto(url+'#banco/grupo/3-I-1',wait_until='load')
+   page.wait_for_selector('.bank-group')
+   assert 'Apartados disponibles' in page.locator('.bank-group').inner_text()
+   page.goto(url+'#banco/caso/TC-DOC-II-12-03',wait_until='load')
+   page.wait_for_selector('.bank-layout')
+   page.locator('[data-action="bank-next"]').click()
+   assert page.locator('.bank-step').count()==1
+   page.locator('[data-action="bank-mode"][data-mode="practicar"]').click()
+   page.locator('#bank-answer').fill('13,176')
+   page.locator('#bank-answer-form button[type=submit]').click()
+   assert 'Resultado correcto' in page.locator('.bank-workspace').inner_text()
    page.goto(url+'#banco/tc-08-014',wait_until='load')
    page.locator('[data-action="bank-load-calculator"]').click()
    page.wait_for_selector('[data-problem-field="Fadv"]')
