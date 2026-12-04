@@ -5,6 +5,7 @@ import {printCotejoCC} from './cotejo-cc-consolidado.js';
 import {printCotejoMecanica} from './cotejo-mecanica-neumatica.js';
 import {esc} from './view.js';
 import {renderExerciseVisual} from './exercise-visuals.js';
+import {renderExerciseLearning} from './practice-pedagogy.js';
 const LABELS={unknown:'Incógnita',effUnknown:'Incógnita de rendimiento',mode:'Tipo de cálculo',U:'Tensión',I:'Intensidad',R:'Resistencia',P:'Potencia',E:'Energía',time:'Tiempo',n1:'Velocidad motriz',n2:'Velocidad conducida',D1:'Diámetro o dientes motrices',D2:'Diámetro o dientes conducidos',F:'Fuerza',L:'Longitud',d:'Diámetro',D:'Diámetro mayor',eta:'Rendimiento',limit:'Límite admisible',fp:'Factor de potencia',f:'Frecuencia',rpm:'Velocidad de giro',Th:'Temperatura del foco caliente',Tc:'Temperatura del foco frío',Q:'Calor',W:'Trabajo',phase:'Fase inicial',pm:'Presión media',T1:'Temperatura inicial',T2:'Temperatura final',V1:'Volumen inicial',V2:'Volumen final'};
 const tidy=key=>LABELS[key]||key.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^./,c=>c.toUpperCase());
 export function buildPrintSheet(tool,form,result,block,fields=[],date=new Date()){
@@ -42,7 +43,7 @@ export function buildExercisePrintSheet(ex,{reveal=false,block=null,date=new Dat
  const time=date.toLocaleString('es-ES',{dateStyle:'long',timeStyle:'short'});
  const source=ex.collection==='repositorio'?`Referencia bibliográfica: ${esc(ex.sourcePage||'no acreditada')}. Enunciado redactado por TECHCALC; puede incluir valores adaptados.`:'Enunciado original generado por TECHCALC.';
  const diagram=printExerciseDiagram(ex);
- const steps=reveal?`<section class="exercise-print-solution"><h2>Resolución guiada</h2><ol>${ex.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p><strong>Resultado:</strong> ${esc(ex.answer)} ${esc(ex.unit||'')}</p></section>`:'';
+ const steps=reveal?`<section class="exercise-print-solution"><h2>Resolución guiada</h2>${renderExerciseLearning(ex)}<p><strong>Resultado:</strong> ${esc(ex.answer)} ${esc(ex.unit||'')}</p></section>`:'';
  const scientificEvidence=reveal?printSourceComparisonAC(ex,esc)+printSourceComparisonAD(ex,esc)+printCotejoCC(ex,esc)+printCotejoMecanica(ex,esc)+printDigitalCotejo(ex,esc):'';
  return `<header class="print-head"><h1>TECHCALC · Ficha de práctica</h1><p class="print-muted">${esc(time)} · Bloque ${esc(block||ex.block)} · Nivel ${esc(ex.level||'no indicado')}</p></header>
   <section><h2>Problema</h2><p>${esc(ex.prompt)}</p>${diagram}<p class="print-muted">${source}</p></section>
