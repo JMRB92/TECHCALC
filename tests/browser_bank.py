@@ -54,6 +54,7 @@ try:
    assert 'Todavía no coincide' in page.locator('.bank-workspace').inner_text()
    page.goto(url+'#banco',wait_until='load')
    page.wait_for_selector('#bank-block')
+   page.locator('#bank-search').fill('')
    page.locator('#bank-origin').select_option('documentales')
    assert '153 modalidades/fichas' in page.locator('#bank-results').inner_text(),(width,page.locator('#bank-origin').input_value(),page.locator('#bank-results').inner_text()[:150])
    page.locator('#bank-search').fill('resistencia')
