@@ -1,3 +1,9 @@
+## Resolución didáctica AU: fórmulas, despejes y sustitución
+
+TECHCALC incorpora una presentación formativa para las 60 calculadoras multivariable. Cada magnitud calculada conserva los datos y la operación utilizados; el panel incluye: **ley general**, **despeje**, **datos con unidades** (conversión cuando proceda), **sustitución numérica**, **resultado**, y **supuestos del modelo**. La impresión y el PDF reproducen el desarrollo. Los ejercicios de práctica muestran sus pasos documentados con el mismo estilo en modo «Aprender», y la ficha imprimible respeta la regla de no mostrar soluciones antes de revelarlas.
+
+**Límite importante:** no todas las reglas complejas de las 60 herramientas ni todas las modalidades de los ejercicios de libro disponen todavía de una fórmula simbólica contrastada. En esos casos TECHCALC indica expresamente que falta documentar el despeje, preserva el cálculo existente y no fabrica ecuaciones ni datos. El sistema pedagógico es una base para completar el contraste matemático individual de cada fórmula.
+
 # TECHCALC — aplicación web de Tecnología de Bachillerato
 
 **Aplicación pública:** https://jmrb92.github.io/TECHCALC/ (una vez fusionado el despliegue aprobado en `main`).
