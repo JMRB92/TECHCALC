@@ -16,7 +16,7 @@ const matchOurCache=request=>caches.open(VERSION).then(cache=>typeof cache.match
 self.addEventListener('install',event=>event.waitUntil(caches.open(VERSION).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 // El mismo dominio puede alojar pruebas u otras aplicaciones; no borrar sus cachés.
 // Solo se purgan las versiones históricas conocidas de este proyecto.
-const OUR_CACHE=/^techcalc-v115(?:[a-z]{1,2})-(?:202611(?:29|30)|202612(?:01|03))$/;
+const OUR_CACHE=/^techcalc-v115(?:[a-z]{1,2})-(?:202611(?:29|30)|202612(?:01|03|04))$/;
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>OUR_CACHE.test(k)&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
  const url=new URL(event.request.url);
