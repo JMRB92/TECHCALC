@@ -34,7 +34,7 @@ test('poleas: los radios 0,30 y 0,05 son umbrales de equilibrio, desigualdades e
  assert.equal(300*.2,60);
  assert.equal(900*.1/300,.3);
  assert.ok(Math.abs(300*.2/1200-.05)<1e-12);
- assert.ok(wheels.steps.some(s=>s.substitution.includes('> 0,30')));
+ assert.ok(wheels.steps.some(s=>s.substitution.includes('= 0,30')&&s.formula.includes('>')));
  assert.ok(wheels.steps.some(s=>s.substitution.includes('< 60/1200')));
  assert.match(wheels.answerNote,/estrictamente mayor/);
 });
