@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {solveProblem,createProblemData} from '../js/problem-solver.js';
+import {renderResult} from '../js/calculators.js';
+import {buildPrintSheet} from '../js/print.js';
+import {TOOLS} from '../js/catalog.js';
+import {EXAMPLE_DATA} from '../js/problem-examples.js';
+const solve=(id,known,request=[])=>solveProblem(id,{...createProblemData(id),...known},request);
+test('Ohm: ley, despeje, números sustituidos y unidades',()=>{
+ const r=solve('ohm3',{U:'12',R:'6'},['I']);
+ const t=r.teachingSteps.find(x=>x.output==='I');
+ assert.ok(t,'No se ha calculado intensidad');
+ assert.match(t.law,/U = I · R/);
+ assert.match(t.isolated,/I = U \/ R/);
+ assert.match(t.substitution,/12/);
+ assert.match(t.substitution,/6/);
+ assert.match(t.calculation,/2 A/);
+ assert.match(renderResult(r),/Desarrollo matemático guiado/);
+ assert.match(renderResult(r),/Sustitución de datos/);
+});
+test('Cilindro: despeje físico de diámetro a partir de fuerza, con cálculo intermedio de área',()=>{
+ const r=solve('cilindro8',{Fadv:'438.1636836',p:'8',back:'0',spring:'50',eta:'0.85',d:'10'},['D']);
+ const area=r.teachingSteps.find(x=>x.output==='A');
+ const diameter=r.teachingSteps.find(x=>x.output==='D');
+ assert.ok(area&&diameter,'Se necesitan ambos pasos para hallar el diámetro');
+ assert.match(area.isolated,/F_avance\/η/);
+ assert.match(area.substitution,/438/);
+ assert.match(diameter.isolated,/√/);
+ assert.equal(r.value,'30');
+});
+test('Ejemplos de las 60 calculadoras producen una explicación sin fórmula inventada',()=>{
+ assert.equal(TOOLS.length,60);
+ for(const tool of TOOLS){
+  const result=solve(tool.id,EXAMPLE_DATA[tool.id]);
+  assert.ok(Array.isArray(result.teachingSteps),tool.id);
+  for(const stage of result.teachingSteps){
+   assert.ok(stage.law&&stage.isolated&&stage.substitution&&stage.calculation,tool.id+': desarrollo incompleto');
+   if(!stage.hasSymbolicFormula)assert.match(stage.law,/todavía no documentada/);
+  }
+  assert.ok(typeof result.teachingHtml==='string',tool.id);
+ }
+});
+test('Exportación a PDF incluye las fases de aprendizaje',()=>{
+ const r=solve('ohm3',{U:'12',R:'6'});
+ const t=TOOLS.find(x=>x.id==='ohm3');
+ const html=buildPrintSheet(t,{U:'12',R:'6'},r,{id:3,title:'Electricidad',source:'Modelo educativo'});
+ assert.match(html,/Desarrollo matemático/);
+ assert.match(html,/Despeje de la incógnita/);
+ assert.match(html,/12/);
+});
+test('No muestra como ecuación demostrada la fórmula desconocida',()=>{
+ const r=solve('raices4',{a:'2',b:'-3',c:'1'});
+ assert.ok(r.teachingSteps.some(x=>x.output==='x1'));
+ assert.ok(r.teachingSteps.some(x=>!x.hasSymbolicFormula));
+ assert.match(r.teachingHtml,/pendiente de documentar/);
+});
