@@ -16,7 +16,7 @@ test('Ohm: ley, despeje, números sustituidos y unidades',()=>{
  assert.match(t.substitution,/6/);
  assert.match(t.calculation,/2 A/);
  assert.match(renderResult(r),/Desarrollo matemático guiado/);
- assert.match(renderResult(r),/Sustitución de datos/);
+ assert.match(renderResult(r),/Sustitución numérica/);
 });
 test('Cilindro: despeje físico de diámetro a partir de fuerza, con cálculo intermedio de área',()=>{
  const r=solve('cilindro8',{Fadv:'438.1636836',p:'8',back:'0',spring:'50',eta:'0.85',d:'10'},['D']);
