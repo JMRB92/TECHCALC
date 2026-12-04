@@ -2,6 +2,7 @@ import {BANK_EXERCISES,bankById,solveBankCylinder,checkBankAnswer} from './bank-
 import {esc,icon,pageHeader} from './view.js';
 import {CORPUS,corpusMeta,corpusExercise,renderCorpusDetail,checkCorpusResponse,corpusPrintHTML} from './bank-corpus.js';
 import {DOCUMENT_GROUPS,EXTRA_CASES,extraById,checkExtraAnswer,renderVerifiedExtra,renderDocumentGroup,extraPrintHTML} from './bank-originals.js';
+import {blockName,blockLabel,blockInfo,getBankBlocks} from './bank-labels.js';
 
 const FAV_KEY='techcalc.bank.v1.favorites';
 const initial=()=>({query:'',mode:'aprender',visibleSteps:0,hints:0,answer:'',evaluation:null,filter:'todos',block:'todos',origin:'todos',limit:24,currentCorpusType:null,currentExtraId:null,activeEntry:null});
@@ -14,22 +15,58 @@ function toggleFavorite(id){
 }
 const matching=(q,x)=>{const normalize=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return normalize([x.id,x.title,x.subject,x.topic,...x.keywords].join(' ')).includes(normalize(q.trim()));};
 export function getBankState(){return {...state};}
+// Recoger el índice completo una sola vez. Las fichas y los grupos no duplican problemas originales.
+const allBankItems=[
+ ...BANK_EXERCISES.map(x=>({...x,kind:'pilot'})),
+ ...EXTRA_CASES.map(x=>({...x,minutes:15,topic:x.subject})),
+ ...CORPUS.map(x=>({...x,keywords:[x.title,x.subject,x.id,x.sourcePage??''],topic:x.subject,minutes:10,statement:x.sourcePage?'Modalidad con referencia documental: '+x.sourcePage:'Ejercicio generado con datos reproducibles.'}))
+];
+const sourceBadge=x=>x.kind==='corpus'?(x.provenance==='REFERENCIA_DOCUMENTAL'?'Con referencia al libro':'Ejercicio generado'):'Ficha desarrollada';
+const sourceHelp=x=>x.kind==='corpus'&&x.provenance==='REFERENCIA_DOCUMENTAL'?'Apartado con datos reformulados o adaptados; no es un problema original distinto.':
+ x.kind==='corpus'?'Variante generada por TECHCALC con solución registrada.':
+ x.kind==='verified-case'?'Problema del documento reformulado y comprobado.':'Ficha original con explicación completa.';
 export function bankCards(){
- const catalog=[...BANK_EXERCISES,...EXTRA_CASES.map(x=>({...x,minutes:15,topic:x.subject})),...CORPUS.map(x=>({...x,keywords:[x.title,x.subject,x.id,x.sourcePage??''],topic:x.subject,minutes:10,statement:x.sourcePage?'Modalidad con referencia: '+x.sourcePage+'. Abre para ver el enunciado y los pasos registrados.':'Ejercicio generado de TECHCALC con solución reproducible.'}))];
- const filtered=catalog.filter(x=>matching(state.query,x)&&(state.filter!=='guardados'||favorites().includes(x.id))&&(state.block==='todos'||x.block===Number(state.block))&&(state.origin==='todos'||(state.origin==='documentales'&&x.provenance==='REFERENCIA_DOCUMENTAL')||(state.origin==='generados'&&x.provenance!=='REFERENCIA_DOCUMENTAL')));
- return '<div class="bank-result-count" role="status">'+filtered.length+' modalidades/fichas disponibles'+'</div>'+
- (filtered.length?'<div class="bank-cards">'+filtered.slice(0,state.limit).map(x=>'<article class="bank-card"><div class="bank-card-top"><span class="tag">Bloque '+x.block+'</span><span class="tag">'+esc(x.level)+'</span><span class="tag">'+(x.kind==='corpus'?(x.provenance==='REFERENCIA_DOCUMENTAL'?'Con referencia':'Generado'):'Ficha completa')+'</span></div><h3>'+esc(x.title)+'</h3><p class="small subtle">'+esc(x.id)+' · '+esc(x.subject)+' · '+x.minutes+' min</p><p>'+esc((x.kind==='corpus'?(corpusExercise(x.id)?.prompt??x.statement):x.statement).slice(0,200))+'…</p><div class="form-actions"><a class="btn btn-primary" href="#banco/'+esc(x.slug)+'">'+(x.kind==='corpus'?'Ver modalidad y pasos':'Abrir ficha completa')+'</a><button type="button" class="btn btn-outline" data-action="bank-favorite" data-id="'+esc(x.id)+'" aria-label="'+(favorites().includes(x.id)?'Quitar de guardados':'Guardar ejercicio')+'">'+(favorites().includes(x.id)?'★ Guardado':'☆ Guardar')+'</button></div></article>').join('')+'</div>'+(filtered.length>state.limit?'<button class="btn btn-outline bank-more" type="button" data-action="bank-more">Mostrar más ('+(filtered.length-state.limit)+' pendientes)</button>':''):'<div class="empty">No hay ejercicios con esos filtros.</div>');
+ const filtered=allBankItems.filter(x=>
+  matching(state.query,{...x,keywords:[...(x.keywords??[]),blockName(x.block)]}) &&
+  (state.filter!=='guardados'||favorites().includes(x.id)) &&
+  (state.block==='todos'||x.block===Number(state.block)) &&
+  (state.origin==='todos'||(state.origin==='documentales'&&x.provenance==='REFERENCIA_DOCUMENTAL')||
+   (state.origin==='generados'&&x.provenance!=='REFERENCIA_DOCUMENTAL'))
+ );
+ const total=filtered.length;
+ const suffix=state.block!=='todos'?' de '+blockName(state.block):'';
+ return '<div class="bank-results-header"><div class="bank-result-count" role="status"><strong>'+total+' modalidades/fichas disponibles</strong>'+esc(suffix)+'</div>'+
+ (state.query||state.block!=='todos'||state.origin!=='todos'||state.filter!=='todos'?'<button type="button" class="btn btn-outline bank-clear" data-action="bank-clear">Limpiar filtros</button>':'')+'</div>'+
+ (total?'<div class="bank-cards">'+filtered.slice(0,state.limit).map(x=>{
+  const preview=(x.kind==='corpus'?(corpusExercise(x.id)?.prompt??x.statement):x.statement??'').trim();
+  const status=sourceBadge(x);
+  return '<article class="bank-card"><div class="bank-card-top"><span class="bank-category">'+esc(blockLabel(x.block))+'</span></div>'+
+   '<h3>'+esc(x.title)+'</h3><div class="bank-card-meta"><span>'+esc(x.level??'Nivel variable')+'</span><span>'+esc(status)+'</span></div>'+
+   '<p class="bank-card-excerpt">'+esc(preview.slice(0,170))+(preview.length>170?'…':'')+'</p>'+
+   '<p class="bank-card-source">'+esc(sourceHelp(x))+'</p>'+
+   '<div class="bank-card-actions"><a class="btn btn-primary" href="#banco/'+esc(x.slug)+'">'+(x.kind==='corpus'?'Abrir ejercicio':'Ver ficha y resolución')+'</a>'+
+   '<button type="button" class="btn btn-outline" data-action="bank-favorite" data-id="'+esc(x.id)+'" aria-label="'+(favorites().includes(x.id)?'Quitar de guardados':'Guardar ejercicio')+'">'+(favorites().includes(x.id)?'★ Guardado':'☆ Guardar')+'</button></div></article>';
+ }).join('')+'</div>'+
+ (total>state.limit?'<button class="btn btn-outline bank-more" type="button" data-action="bank-more">Mostrar más ejercicios ('+(total-state.limit)+' restantes)</button>':''):
+ '<div class="bank-empty"><strong>No hay ejercicios con esos filtros.</strong><p>Prueba otro tema o borra la búsqueda para volver a ver el banco completo.</p><button class="btn btn-primary" type="button" data-action="bank-clear">Ver todos los ejercicios</button></div>');
 }
 export function renderBankIndex(){
- return pageHeader('BIBLIOTECA DIDÁCTICA','Banco de Ejercicios','Explora las modalidades registradas y la ficha piloto, conservando el origen y los límites de verificación de cada solución.')+
- '<section class="panel bank-index"><div class="bank-controls">'+
- '<div class="field"><label for="bank-search">Buscar por concepto o identificador</label><input id="bank-search" type="search" value="'+esc(state.query)+'" placeholder="Ej.: neumática, fuerza, diámetro…"></div>'+
- '<div class="field"><label for="bank-block">Bloque temático</label><select id="bank-block"><option value="todos">Todos los bloques</option>'+Array.from({length:13},(_,i)=>'<option value="'+(i+1)+'" '+(state.block===String(i+1)?'selected':'')+'>Bloque '+String(i+1).padStart(2,'0')+'</option>').join('')+'</select></div>'+
- '<div class="field"><label for="bank-origin">Procedencia</label><select id="bank-origin"><option value="todos">Todas</option><option value="documentales" '+(state.origin==='documentales'?'selected':'')+'>Referencia documental</option><option value="generados" '+(state.origin==='generados'?'selected':'')+'>Generados/TECHCALC</option></select></div>'+
- '<div class="field"><label for="bank-filter">Guardados</label><select id="bank-filter"><option value="todos" '+(state.filter==='todos'?'selected':'')+'>Todas las fichas</option><option value="guardados" '+(state.filter==='guardados'?'selected':'')+'>Solo guardadas</option></select></div></div>'+
- '<p class="small subtle">192 modalidades programadas, 2 problemas documentales recuperados y 1 ficha piloto. Las 153 modalidades con referencia pertenecen a 44 problemas agrupados.</p>'+
- '<details class="bank-groups"><summary>Explorar los 44 problemas documentales agrupados</summary><div class="bank-group-grid">'+DOCUMENT_GROUPS.map(g=>'<a class="bank-group-link" href="#banco/'+esc(g.slug)+'"><strong>'+esc(g.title)+'</strong><span>Bloque '+g.block+' · '+g.types.length+' apartados</span></a>').join('')+'</div></details><div id="bank-results">'+bankCards()+'</div></section>';
+ const byBlock=new Map(getBankBlocks().map(b=>[b.id,0]));
+ for(const item of allBankItems)byBlock.set(item.block,(byBlock.get(item.block)??0)+1);
+ return pageHeader('BIBLIOTECA DIDÁCTICA','Banco de Ejercicios','Busca un tema, elige un bloque por su nombre y abre un ejercicio para aprender, practicar o preparar un examen.')+
+ '<section class="panel bank-index">'+
+ '<div class="bank-guide"><h2>¿Qué quieres estudiar?</h2><p>Elige una materia o busca directamente un concepto. Puedes ver las soluciones paso a paso o intentar resolver los ejercicios sin ayudas.</p>'+
+ '<div class="bank-topic-grid">'+getBankBlocks().map(b=>'<button type="button" data-action="bank-select-block" data-block="'+b.id+'" class="bank-topic '+(state.block===String(b.id)?'is-selected':'')+'" aria-pressed="'+(state.block===String(b.id)?'true':'false')+'"><span class="bank-topic-title">'+esc(b.title)+'</span><span class="bank-topic-info">'+(byBlock.get(b.id)??0)+' ejercicios · '+esc(b.group)+'</span></button>').join('')+'</div></div>'+
+ '<div class="bank-filters" aria-label="Buscar y filtrar ejercicios"><div class="field bank-search-field"><label for="bank-search">Buscar ejercicios</label><input id="bank-search" type="search" value="'+esc(state.query)+'" placeholder="Ej.: ley de Ohm, poleas, neumática…" autocomplete="off"></div>'+
+ '<div class="bank-filter-row"><div class="field"><label for="bank-block">Tema</label><select id="bank-block"><option value="todos">Todos los temas</option>'+getBankBlocks().map(b=>'<option value="'+b.id+'" '+(state.block===String(b.id)?'selected':'')+'>'+esc(blockLabel(b.id))+'</option>').join('')+'</select></div>'+
+ '<div class="field"><label for="bank-origin">Tipo de contenido</label><select id="bank-origin"><option value="todos" '+(state.origin==='todos'?'selected':'')+'>Todos los ejercicios</option><option value="documentales" '+(state.origin==='documentales'?'selected':'')+'>Basados en documentos</option><option value="generados" '+(state.origin==='generados'?'selected':'')+'>Creados por TECHCALC</option></select></div>'+
+ '<div class="field"><label for="bank-filter">Mi selección</label><select id="bank-filter"><option value="todos" '+(state.filter==='todos'?'selected':'')+'>Todos</option><option value="guardados" '+(state.filter==='guardados'?'selected':'')+'>Mis guardados</option></select></div></div></div>'+
+ '<details class="bank-groups"><summary>Ver problemas originales agrupados por documento (44 grupos)</summary><p class="small subtle">Los apartados de un mismo problema se presentan juntos para no confundirlos con ejercicios distintos.</p>'+
+ '<div class="bank-group-grid">'+DOCUMENT_GROUPS.map(g=>'<a class="bank-group-link" href="#banco/'+esc(g.slug)+'"><strong>'+esc(blockName(g.block))+'</strong><span>Problema '+esc(g.number)+' · Volumen '+esc(g.volume)+' · '+g.types.length+' apartados</span></a>').join('')+'</div></details>'+
+ '<div id="bank-results">'+bankCards()+'</div>'+
+ '<p class="bank-disclaimer">195 entradas disponibles: 192 modalidades registradas, 2 problemas adicionales y 1 ficha didáctica piloto. No equivalen a 195 problemas originales diferentes. La revisión de todos los archivos originales sigue pendiente.</p></section>';
 }
+
 const units=x=>x.value.toLocaleString('es-ES',{maximumFractionDigits:4})+(x.unit?' '+x.unit:'');
 const formulas=(step,i)=>'<article class="pedagogy-step bank-step"><div class="pedagogy-step-head"><span class="pedagogy-number">'+(i+1)+'</span><strong>'+esc(step.title)+'</strong></div><p>'+esc(step.description)+'</p><div class="bank-formula">'+esc(step.formula)+'</div>'+(step.substitution?'<div class="bank-formula bank-substitution">'+esc(step.substitution)+'</div>':'')+'</article>';
 const diagram='<svg class="bank-diagram" viewBox="0 0 360 148" role="img" aria-label="Esquema de cilindro: aire presurizado empuja pistón y vástago hacia la derecha" xmlns="http://www.w3.org/2000/svg"><rect x="26" y="36" width="226" height="76" rx="8" fill="#dbe7f3" stroke="#60758b" stroke-width="2"/><rect x="30" y="39" width="128" height="70" rx="3" fill="#99ccee"/><rect x="164" y="39" width="84" height="70" fill="#edd9bc"/><rect x="158" y="38" width="15" height="72" rx="2" fill="#64748b"/><rect x="173" y="65" width="145" height="15" rx="3" fill="#94a3b8" stroke="#64748b"/><path d="M56 75h65l-10 -9m10 9l-10 9" stroke="#176ba0" stroke-width="3" fill="none"/><path d="M265 53h65l-10 -9m10 9l-10 9" stroke="#15803d" stroke-width="3" fill="none"/><text x="44" y="55" font-size="12" fill="#195d8d">p = 8 bar</text><text x="267" y="38" font-size="11" fill="#15803d">F avance</text><text x="27" y="22" font-size="12" fill="currentColor">Cilindro de doble efecto: avance</text><text x="156" y="132" font-size="11" fill="currentColor">Pistón</text></svg>';
@@ -88,6 +125,8 @@ export function bankAction(btn,render,notify,go,fillCalculator,print){
  const action=btn.dataset.action;
  if(!action.startsWith('bank-'))return false;
  if(action==='bank-more'){state.limit+=24;render();return true;}
+ if(action==='bank-clear'){state.query='';state.block='todos';state.origin='todos';state.filter='todos';state.limit=24;render();return true;}
+ if(action==='bank-select-block'){state.block=String(btn.dataset.block);state.limit=24;render();if(typeof document!=='undefined')document.getElementById('bank-results')?.scrollIntoView({behavior:'smooth',block:'start'});return true;}
  if(action==='bank-mode'){state.mode=btn.dataset.mode;state.visibleSteps=0;state.hints=0;state.answer='';state.evaluation=null;render();}
  else if(action==='bank-next'){state.visibleSteps=Math.min(state.currentExtraId?(extraById(state.currentExtraId)?.steps.length??0):state.currentCorpusType?(corpusExercise(state.currentCorpusType)?.steps.length??0):7,state.visibleSteps+1);render();if(typeof document!=='undefined')document.getElementById('bank-steps')?.scrollIntoView({block:'nearest'});}
  else if(action==='bank-all'){state.visibleSteps=state.currentExtraId?(extraById(state.currentExtraId)?.steps.length??0):state.currentCorpusType?(corpusExercise(state.currentCorpusType)?.steps.length??0):7;render();}
