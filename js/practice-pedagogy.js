@@ -3,14 +3,15 @@
 import {esc} from './view.js';
 const isEquation=s=>/[=≈]|(?:f[oó]rmula|ley de|relaci[oó]n|expresi[oó]n|despej)/i.test(s);
 const hasNumbers=s=>(String(s).match(/\d+(?:[.,]\d+)?/g)||[]).length>=2;
+const isSubstitution=s=>/(?:sustitu|reemplaza|insertar los datos)/i.test(s)||isEquation(s)&&hasNumbers(s);
 export function getExerciseTeaching(ex){
  const steps=(ex?.steps??[]).map(x=>String(x).trim()).filter(Boolean);
  if(!steps.length)return {steps:[],hasLaw:false,hasSubstitution:false};
  const hasLaw=steps.some(isEquation);
- const hasSubstitution=steps.some(s=>isEquation(s)&&hasNumbers(s));
+ const hasSubstitution=steps.some(s=>isSubstitution(s)&&hasNumbers(s));
  return {steps:steps.map((text,i)=>{
   const last=i===steps.length-1, formula=isEquation(text);
-  let title=last?'Resultado y conclusión':formula?(hasNumbers(text)?'Sustitución y cálculo':'Fórmula, planteamiento o despeje'):'Interpretación y desarrollo';
+  let title=last?'Resultado y conclusión':isSubstitution(text)?'Sustitución y cálculo':formula?'Fórmula, planteamiento o despeje':'Interpretación y desarrollo';
   return {title,text};
  }),hasLaw,hasSubstitution};
 }
