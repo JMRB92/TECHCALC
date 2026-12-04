@@ -1,8 +1,9 @@
 import {BANK_EXERCISES,bankById,solveBankCylinder,checkBankAnswer} from './bank-data.js';
 import {esc,icon,pageHeader} from './view.js';
+import {CORPUS,corpusMeta,corpusExercise,renderCorpusDetail,checkCorpusResponse,corpusPrintHTML} from './bank-corpus.js';
 
 const FAV_KEY='techcalc.bank.v1.favorites';
-const initial=()=>({query:'',mode:'aprender',visibleSteps:0,hints:0,answer:'',evaluation:null,filter:'todos'});
+const initial=()=>({query:'',mode:'aprender',visibleSteps:0,hints:0,answer:'',evaluation:null,filter:'todos',currentCorpusType:null});
 let state=initial();
 function favorites(){
  try{const a=JSON.parse(localStorage.getItem(FAV_KEY)||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'):[];}catch{return [];}
@@ -13,12 +14,13 @@ function toggleFavorite(id){
 const matching=(q,x)=>{const normalize=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return normalize([x.id,x.title,x.subject,x.topic,...x.keywords].join(' ')).includes(normalize(q.trim()));};
 export function getBankState(){return {...state};}
 export function bankCards(){
- const filtered=BANK_EXERCISES.filter(x=>matching(state.query,x)&&(state.filter!=='guardados'||favorites().includes(x.id)));
- return '<div class="bank-result-count" role="status">'+filtered.length+' ficha'+(filtered.length===1?'':'s')+' disponible'+(filtered.length===1?'':'s')+'</div>'+
- (filtered.length?'<div class="bank-cards">'+filtered.map(x=>'<article class="bank-card"><div class="bank-card-top"><span class="tag">Bloque '+x.block+'</span><span class="tag">'+esc(x.level)+'</span></div><h3>'+esc(x.title)+'</h3><p class="small subtle">'+esc(x.id)+' · '+esc(x.subject)+' · '+x.minutes+' min</p><p>'+esc(x.statement.slice(0,200))+'…</p><div class="form-actions"><a class="btn btn-primary" href="#banco/'+esc(x.slug)+'">Abrir ficha completa</a><button type="button" class="btn btn-outline" data-action="bank-favorite" data-id="'+esc(x.id)+'" aria-label="'+(favorites().includes(x.id)?'Quitar de guardados':'Guardar ejercicio')+'">'+(favorites().includes(x.id)?'★ Guardado':'☆ Guardar')+'</button></div></article>').join('')+'</div>':'<div class="empty">No hay ejercicios con esos filtros. El banco está en fase piloto: actualmente contiene una ficha completa.</div>');
+ const catalog=[...BANK_EXERCISES,...CORPUS.map(x=>({...x,keywords:[x.title,x.subject,x.id,x.sourcePage??''],topic:x.subject,minutes:10,statement:x.sourcePage?'Modalidad con referencia: '+x.sourcePage+'. Abre para ver el enunciado y los pasos registrados.':'Ejercicio generado de TECHCALC con solución reproducible.'}))];
+ const filtered=catalog.filter(x=>matching(state.query,x)&&(state.filter!=='guardados'||favorites().includes(x.id)));
+ return '<div class="bank-result-count" role="status">'+filtered.length+' modalidades/fichas disponibles'+'</div>'+
+ (filtered.length?'<div class="bank-cards">'+filtered.map(x=>'<article class="bank-card"><div class="bank-card-top"><span class="tag">Bloque '+x.block+'</span><span class="tag">'+esc(x.level)+'</span><span class="tag">'+(x.kind==='corpus'?(x.provenance==='REFERENCIA_DOCUMENTAL'?'Documentado':'Generado'):'Ficha completa')+'</span></div><h3>'+esc(x.title)+'</h3><p class="small subtle">'+esc(x.id)+' · '+esc(x.subject)+' · '+x.minutes+' min</p><p>'+esc(x.statement.slice(0,200))+'…</p><div class="form-actions"><a class="btn btn-primary" href="#banco/'+esc(x.slug)+'">Abrir ficha completa</a><button type="button" class="btn btn-outline" data-action="bank-favorite" data-id="'+esc(x.id)+'" aria-label="'+(favorites().includes(x.id)?'Quitar de guardados':'Guardar ejercicio')+'">'+(favorites().includes(x.id)?'★ Guardado':'☆ Guardar')+'</button></div></article>').join('')+'</div>':'<div class="empty">No hay ejercicios con esos filtros.</div>');
 }
 export function renderBankIndex(){
- return pageHeader('BIBLIOTECA DIDÁCTICA','Banco de Ejercicios','Problemas explicados con datos, incógnitas, desarrollo matemático, práctica y verificación. Primera ficha piloto para validar el diseño.')+
+ return pageHeader('BIBLIOTECA DIDÁCTICA','Banco de Ejercicios','Problemas explicados con datos, incógnitas, desarrollo matemático, práctica y verificación. Incluye las modalidades registradas y la ficha piloto, con su procedencia y limitaciones de comprobación.')+
  '<section class="panel bank-index"><div class="bank-controls"><div class="field"><label for="bank-search">Buscar por contenido o identificador</label><input id="bank-search" type="search" value="'+esc(state.query)+'" placeholder="Ej.: neumática, fuerza, diámetro…"></div><div class="field"><label for="bank-filter">Mostrar</label><select id="bank-filter"><option value="todos" '+(state.filter==='todos'?'selected':'')+'>Todas las fichas</option><option value="guardados" '+(state.filter==='guardados'?'selected':'')+'>Guardadas</option></select></div></div><div id="bank-results">'+bankCards()+'</div></section>';
 }
 const units=x=>x.value.toLocaleString('es-ES',{maximumFractionDigits:4})+(x.unit?' '+x.unit:'');
@@ -26,6 +28,8 @@ const formulas=(step,i)=>'<article class="pedagogy-step bank-step"><div class="p
 const diagram='<svg class="bank-diagram" viewBox="0 0 360 148" role="img" aria-label="Esquema de cilindro: aire presurizado empuja pistón y vástago hacia la derecha" xmlns="http://www.w3.org/2000/svg"><rect x="26" y="36" width="226" height="76" rx="8" fill="#dbe7f3" stroke="#60758b" stroke-width="2"/><rect x="30" y="39" width="128" height="70" rx="3" fill="#99ccee"/><rect x="164" y="39" width="84" height="70" fill="#edd9bc"/><rect x="158" y="38" width="15" height="72" rx="2" fill="#64748b"/><rect x="173" y="65" width="145" height="15" rx="3" fill="#94a3b8" stroke="#64748b"/><path d="M56 75h65l-10 -9m10 9l-10 9" stroke="#176ba0" stroke-width="3" fill="none"/><path d="M265 53h65l-10 -9m10 9l-10 9" stroke="#15803d" stroke-width="3" fill="none"/><text x="44" y="55" font-size="12" fill="#195d8d">p = 8 bar</text><text x="267" y="38" font-size="11" fill="#15803d">F avance</text><text x="27" y="22" font-size="12" fill="currentColor">Cilindro de doble efecto: avance</text><text x="156" y="132" font-size="11" fill="currentColor">Pistón</text></svg>';
 
 export function renderBankDetail(slug){
+ if(slug.startsWith('tipo/')){const type=slug.slice(5);state.currentCorpusType=corpusMeta(type)?type:null;return renderCorpusDetail(type,state);}
+ state.currentCorpusType=null;
  const ex=BANK_EXERCISES.find(x=>x.slug===slug||x.id===slug);if(!ex)return renderBankIndex()+'<p class="callout error">No se ha encontrado esa ficha.</p>';
  const sol=solveBankCylinder(ex),reveal=state.mode==='aprender';
  const stepCount=reveal?Math.min(state.visibleSteps,sol.steps.length):state.evaluation?.correct?sol.steps.length:0;
@@ -51,7 +55,8 @@ export function renderBankDetail(slug){
  '<div class="bank-related"><h3>Errores habituales</h3><ul>'+ex.commonErrors.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h3>Actividades de ampliación</h3><ol>'+ex.extensions.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><div class="form-actions"><a class="btn btn-outline" href="#herramienta/'+esc(ex.calculator)+'">Abrir calculadora vinculada</a><button type="button" class="btn btn-outline" data-action="bank-load-calculator">Enviar datos a la calculadora</button></div></div></section></div>';
 }
 export function renderBank(route){
- return route==='banco'?renderBankIndex():renderBankDetail(route.split('/')[1]||'');
+ if(route==='banco'){state.currentCorpusType=null;return renderBankIndex();}
+ return renderBankDetail(route.startsWith('banco/')?route.slice(6):'');
 }
 export function bankInput(el){
  if(el.id==='bank-search'){state.query=el.value;const target=document.getElementById('bank-results');if(target)target.innerHTML=bankCards();return true;}
@@ -64,19 +69,19 @@ export function bankChange(el,render){
 }
 export function bankSubmit(form,render){
  if(form.id!=='bank-answer-form')return false;
- state.evaluation=checkBankAnswer(state.answer);render();return true;
+ state.evaluation=state.currentCorpusType?checkCorpusResponse(state.currentCorpusType,state.answer):checkBankAnswer(state.answer);render();return true;
 }
 export function bankAction(btn,render,notify,go,fillCalculator,print){
  const action=btn.dataset.action;
  if(!action.startsWith('bank-'))return false;
  if(action==='bank-mode'){state.mode=btn.dataset.mode;state.visibleSteps=0;state.hints=0;state.answer='';state.evaluation=null;render();}
- else if(action==='bank-next'){state.visibleSteps=Math.min(7,state.visibleSteps+1);render();if(typeof document!=='undefined')document.getElementById('bank-steps')?.scrollIntoView({block:'nearest'});}
- else if(action==='bank-all'){state.visibleSteps=7;render();}
+ else if(action==='bank-next'){state.visibleSteps=Math.min(state.currentCorpusType?(corpusExercise(state.currentCorpusType)?.steps.length??0):7,state.visibleSteps+1);render();if(typeof document!=='undefined')document.getElementById('bank-steps')?.scrollIntoView({block:'nearest'});}
+ else if(action==='bank-all'){state.visibleSteps=state.currentCorpusType?(corpusExercise(state.currentCorpusType)?.steps.length??0):7;render();}
  else if(action==='bank-reset'){state.visibleSteps=0;render();}
- else if(action==='bank-hint'){state.hints=Math.min(3,state.hints+1);render();}
- else if(action==='bank-reveal'){state.mode='aprender';state.visibleSteps=7;render();}
+ else if(action==='bank-hint'){state.hints=Math.min(state.currentCorpusType?Math.min(3,corpusExercise(state.currentCorpusType)?.steps.length??0):3,state.hints+1);render();}
+ else if(action==='bank-reveal'){state.mode='aprender';state.visibleSteps=state.currentCorpusType?(corpusExercise(state.currentCorpusType)?.steps.length??0):7;render();}
  else if(action==='bank-favorite'){notify(toggleFavorite(btn.dataset.id)?'Lista de guardados actualizada.':'No se han podido guardar las preferencias locales.');render();}
- else if(action==='bank-print'){print(getBankPrintHTML('TC-08-014',state.mode==='aprender'&&state.visibleSteps>0||Boolean(state.evaluation?.correct)));}
+ else if(action==='bank-print'){print(state.currentCorpusType?corpusPrintHTML(state.currentCorpusType,state.mode==='aprender'&&state.visibleSteps>0||Boolean(state.evaluation?.correct)):getBankPrintHTML('TC-08-014',state.mode==='aprender'&&state.visibleSteps>0||Boolean(state.evaluation?.correct)));}
  else if(action==='bank-load-calculator'){fillCalculator(bankById('TC-08-014'));go('herramienta/cilindro8');}
  return true;
 }
