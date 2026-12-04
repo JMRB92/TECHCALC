@@ -20,8 +20,8 @@ test('cada una de las modalidades produce una ficha con enunciado, respuesta y p
   assert.ok(ex.answer!==undefined,meta.id+' sin respuesta');
   assert.ok(Array.isArray(ex.steps)&&ex.steps.length>0,meta.id+' sin pasos');
   const rendered=renderCorpusDetail(meta.id,{mode:'aprender',visibleSteps:1,hints:0,answer:'',evaluation:null});
-  assert.match(rendered,/Enunciado/,meta.id);
-  assert.match(rendered,/Procedencia/,meta.id);
+  assert.match(rendered,/Enunciado del ejercicio/,meta.id);
+  assert.match(rendered,/Origen del ejercicio/,meta.id);
   assert.match(rendered,/Paso 1/,meta.id);
   assert.match(rendered,/Aprender/,meta.id);
   assert.ok(corpusSolution(ex).sourceType,meta.id);

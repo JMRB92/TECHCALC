@@ -41,9 +41,9 @@ test('biblioteca y ficha accesibles, con calculadora vinculada',()=>{
  const index=renderBank('banco');
  assert.match(index,/TC-08-014/);
  assert.match(index,/bank-search/);
- assert.match(index,/Abrir ficha completa/);
+ assert.match(index,/Ver ficha y resolución/);
  const sheet=renderBank('banco/tc-08-014');
- for(const word of ['Enunciado','Datos conocidos','Incógnitas','Hipótesis','Aprender','Practicar','Examen','Abrir calculadora vinculada','Imprimir ficha','Pedir']) {
+ for(const word of ['Enunciado','Datos conocidos','Incógnitas','Condiciones del ejercicio','Aprender','Practicar','Examen','Abrir calculadora vinculada','Imprimir ficha','Pedir']) {
   if(word==='Pedir')continue;
   assert.ok(sheet.includes(word),word);
  }
@@ -56,6 +56,7 @@ test('biblioteca y ficha accesibles, con calculadora vinculada',()=>{
  assert.match(exam,/Espacio para resolver/);
 });
 test('interacciones: revelación progresiva, pistas y modo examen',()=>{
+ renderBank('banco/tc-08-014');
  const render=()=>{};
  const notify=()=>{},go=()=>{},fill=()=>{},print=()=>{};
  const button=(action,mode)=>({dataset:{action,mode,id:'TC-08-014'}});

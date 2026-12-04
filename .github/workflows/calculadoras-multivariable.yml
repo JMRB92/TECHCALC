@@ -8,6 +8,7 @@ on:
       - feature/banco-ejercicios-piloto
       - feature/banco-corpus-192
       - feature/banco-corpus-ampliacion-documental
+      - feature/banco-ux-bloques-nombres
       - main
     paths:
       - 'js/**'

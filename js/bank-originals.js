@@ -3,12 +3,13 @@ documentales y 2 problemas adicionales ya cotejados en la auditoría histórica.
 No incluye copias de PDF/DOC, ni afirma inventariar todas las páginas del ZIP. */
 import {CORPUS,corpusExercise} from './bank-corpus.js';
 import {esc} from './view.js';
+import {blockLabel,blockName} from './bank-labels.js';
 const parsed=meta=>{const m=String(meta.sourcePage??'').match(/^Volumen (I|II) · p\. (\d+) \(PDF, hoja (\d+)\) · problema (.+)$/);return m?{volume:m[1],page:Number(m[2]),pdf:Number(m[3]),number:m[4]}:null;};
 const groups=new Map();
 for(const item of CORPUS.filter(x=>x.provenance==='REFERENCIA_DOCUMENTAL')){
  const source=parsed(item);if(!source)continue;
  const key=[item.block,source.volume,source.number].join('-');
- if(!groups.has(key))groups.set(key,{id:'grupo-'+key,slug:'grupo/'+key,kind:'group',title:'Problema '+source.number+' · Volumen '+source.volume,block:item.block,volume:source.volume,number:source.number,pages:[],types:[],subject:item.subject,level:'Varios',provenance:'GRUPO_DOCUMENTAL',keywords:['problema',source.number,'volumen',source.volume]});
+ if(!groups.has(key))groups.set(key,{id:'grupo-'+key,slug:'grupo/'+key,kind:'group',title:'Problema '+source.number+' · '+item.subject,block:item.block,volume:source.volume,number:source.number,pages:[],types:[],subject:item.subject,level:'Varios',provenance:'GRUPO_DOCUMENTAL',keywords:['problema',source.number,'volumen',source.volume]});
  const group=groups.get(key);
  if(!group.pages.some(p=>p.page===source.page&&p.pdf===source.pdf))group.pages.push({page:source.page,pdf:source.pdf});
  group.types.push(item);
@@ -60,7 +61,7 @@ export function renderVerifiedExtra(id,state){
  const ex=extraById(id);if(!ex)return '<p class="callout notice">Ficha no disponible.</p>';
  const n=state.mode==='aprender'?Math.min(state.visibleSteps,ex.steps.length):state.evaluation?.correct?ex.steps.length:0;
  return '<div class="form-actions bank-topbar"><a href="#banco" class="btn btn-outline">← Volver a la biblioteca</a><button type="button" class="btn btn-outline" data-action="bank-favorite" data-id="'+esc(ex.id)+'">☆ Guardar</button><button type="button" class="btn btn-outline" data-action="bank-print">Imprimir ficha</button></div><div class="bank-layout">'+
- '<section class="panel bank-problem"><div class="bank-tags"><span class="tag">Bloque '+ex.block+'</span><span class="tag">'+esc(ex.level)+'</span><span class="tag">Problema documental reformulado</span></div><h2>'+esc(ex.title)+'</h2><h3>1. Enunciado</h3><p>'+esc(ex.statement)+'</p><h3>2. Fuente y procedencia</h3><p>'+esc(ex.sourcePage)+'</p><div class="callout notice">Ficha redactada por TECHCALC a partir de datos contrastados del documento. No reproduce literalmente su texto ni sus diagramas.</div><h3>3. Condiciones del modelo</h3><ul>'+ex.assumptions.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>'+
+ '<section class="panel bank-problem"><div class="bank-tags"><span class="tag">'+esc(blockLabel(ex.block))+'</span><span class="tag">'+esc(ex.level)+'</span><span class="tag">Problema documental reformulado</span></div><h2>'+esc(ex.title)+'</h2><h3>1. Enunciado</h3><p>'+esc(ex.statement)+'</p><h3>2. Fuente y procedencia</h3><p>'+esc(ex.sourcePage)+'</p><div class="callout notice">Ficha redactada por TECHCALC a partir de datos contrastados del documento. No reproduce literalmente su texto ni sus diagramas.</div><h3>3. Condiciones del modelo</h3><ul>'+ex.assumptions.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>'+
  '<section class="panel bank-workspace"><h2>4. Solución o práctica</h2><div class="bank-mode-selector">'+['aprender','practicar','examen'].map(mode=>'<button type="button" data-action="bank-mode" data-mode="'+mode+'" class="btn '+(state.mode===mode?'btn-primary':'btn-outline')+'">'+({aprender:'Aprender',practicar:'Practicar',examen:'Examen'}[mode])+'</button>').join('')+'</div>'+
  (state.mode==='aprender'?'<div class="bank-progress" role="status">Pasos '+n+' de '+ex.steps.length+'</div><div id="bank-steps">'+(n?ex.steps.slice(0,n).map(formatted).join(''):'<p class="callout notice">Muestra el primer paso para comenzar la explicación.</p>')+'</div><div class="form-actions"><button type="button" class="btn btn-primary" data-action="bank-next" '+(n===ex.steps.length?'disabled':'')+'>Mostrar siguiente paso</button><button type="button" class="btn btn-outline" data-action="bank-all">Ver toda la resolución</button><button type="button" class="btn btn-outline" data-action="bank-reset">Reiniciar</button></div>':
  '<p><strong>'+esc(ex.question)+'</strong></p><form id="bank-answer-form" novalidate><div class="field"><label for="bank-answer">Respuesta en '+esc(ex.unit)+'</label><input id="bank-answer" inputmode="decimal" value="'+esc(state.answer)+'" placeholder="Introduce el valor numérico"></div><button type="submit" class="btn btn-primary">Comprobar respuesta</button></form>'+
@@ -73,7 +74,7 @@ export function renderVerifiedExtra(id,state){
 export function renderDocumentGroup(id){
  const group=DOCUMENT_GROUPS.find(x=>x.id===id);if(!group)return '<div class="empty">Grupo documental no localizado.</div>';
  return '<div class="form-actions bank-topbar"><a class="btn btn-outline" href="#banco">← Volver al banco</a></div>'+
- '<section class="panel bank-group"><h2>'+esc(group.title)+'</h2><p>Bloque '+group.block+' · '+esc(group.subject)+'</p><p><strong>Referencia:</strong> '+esc(group.pages.map(p=>'p. '+p.page+' (PDF hoja '+p.pdf+')').join('; '))+'.</p>'+
+ '<section class="panel bank-group"><h2>'+esc(group.title)+'</h2><p>'+esc(blockLabel(group.block))+' · '+esc(group.subject)+'</p><p><strong>Referencia:</strong> '+esc(group.pages.map(p=>'p. '+p.page+' (PDF hoja '+p.pdf+')').join('; '))+'.</p>'+
  '<p class="callout notice">Este es un único problema agrupado con '+group.types.length+' modalidades o apartados programados. No implica que se hayan leído todos los apartados de las páginas originales ni que los datos de las adaptaciones sean literales.</p>'+
  '<h3>Apartados disponibles en TECHCALC</h3><div class="bank-cards">'+group.types.map((t,i)=>'<article class="bank-card"><span class="tag">Apartado '+(i+1)+'</span><h3>'+esc(t.title)+'</h3><p class="small subtle">'+esc(t.id)+'</p><p>'+esc((corpusExercise(t.id)?.prompt??'').slice(0,200))+'</p><a class="btn btn-primary" href="#banco/tipo/'+esc(t.id)+'">Ver enunciado y resolución</a></article>').join('')+'</div></section>';
 }
