@@ -3,12 +3,13 @@ documentales y 2 problemas adicionales ya cotejados en la auditoría histórica.
 No incluye copias de PDF/DOC, ni afirma inventariar todas las páginas del ZIP. */
 import {CORPUS,corpusExercise} from './bank-corpus.js';
 import {esc} from './view.js';
+import {blockLabel,blockName} from './bank-labels.js';
 const parsed=meta=>{const m=String(meta.sourcePage??'').match(/^Volumen (I|II) · p\. (\d+) \(PDF, hoja (\d+)\) · problema (.+)$/);return m?{volume:m[1],page:Number(m[2]),pdf:Number(m[3]),number:m[4]}:null;};
 const groups=new Map();
 for(const item of CORPUS.filter(x=>x.provenance==='REFERENCIA_DOCUMENTAL')){
  const source=parsed(item);if(!source)continue;
  const key=[item.block,source.volume,source.number].join('-');
- if(!groups.has(key))groups.set(key,{id:'grupo-'+key,slug:'grupo/'+key,kind:'group',title:'Problema '+source.number+' · Volumen '+source.volume,block:item.block,volume:source.volume,number:source.number,pages:[],types:[],subject:item.subject,level:'Varios',provenance:'GRUPO_DOCUMENTAL',keywords:['problema',source.number,'volumen',source.volume]});
+ if(!groups.has(key))groups.set(key,{id:'grupo-'+key,slug:'grupo/'+key,kind:'group',title:'Problema '+source.number+' · '+item.subject,block:item.block,volume:source.volume,number:source.number,pages:[],types:[],subject:item.subject,level:'Varios',provenance:'GRUPO_DOCUMENTAL',keywords:['problema',source.number,'volumen',source.volume]});
  const group=groups.get(key);
  if(!group.pages.some(p=>p.page===source.page&&p.pdf===source.pdf))group.pages.push({page:source.page,pdf:source.pdf});
  group.types.push(item);
