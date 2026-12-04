@@ -86,7 +86,7 @@ const CURATED={
  'resistencias3|R1|Req,R2,R3':['R_eq = R₁ + R₂ + R₃','R₁ = R_eq − R₂ − R₃','Req - R2 - R3'],
  'resistencias3|R2|Req,R1,R3':['R_eq = R₁ + R₂ + R₃','R₂ = R_eq − R₁ − R₃','Req - R1 - R3'],
  'resistencias3|R3|Req,R1,R2':['R_eq = R₁ + R₂ + R₃','R₃ = R_eq − R₁ − R₂','Req - R1 - R2'],
- 'resistencias3|Req|R1,R2,R3|parallel':['1/R_eq = 1/R₁ + 1/R₂ + 1/R₃','R_eq = 1/(1/R₁ + 1/R₂ + 1/R₃)','1 / (1 / R1 + 1 / R2 + 1 / R3)'],
+ 'resistencias3|Req|R1,R2,R3|paralelo':['1/R_eq = 1/R₁ + 1/R₂ + 1/R₃','R_eq = 1/(1/R₁ + 1/R₂ + 1/R₃)','1 / (1 / R1 + 1 / R2 + 1 / R3)'],
  'resistencias3|Req|R1,R2,R3':['R_eq = R₁ + R₂ + R₃','R_eq = R₁ + R₂ + R₃','R1 + R2 + R3']
 };
 const subst=(expression,inputs)=>{
@@ -100,7 +100,7 @@ const resultHeader=(out,s)=>s.vars[out]?.[0]??out;
 export function buildTeachingStep({toolId,rule,knownBefore,value,schema}){
  const inputs=Object.fromEntries(rule.need.map(k=>[k,knownBefore[k]]));
  const out=rule.out,signature=toolId+'|'+out+'|'+rule.need.join(',');
- const curated=CURATED[signature],law=rule.edu?.law??curated?.[0]??null;
+ const curated=CURATED[signature+'|'+(schema.variantId??'')]??CURATED[signature],law=rule.edu?.law??curated?.[0]??null;
  const isolated=rule.edu?.isolated??curated?.[1]??null;
  const expression=rule.edu?.expr??curated?.[2]??null;
  const description=resultHeader(out,schema),units=schema.vars[out]?.[1]??'';
