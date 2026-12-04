@@ -49,7 +49,7 @@ test('bomba de calor: 8 °C 22 °C, 6000 MJ al día, COP y potencia sin redondeo
 test('índice ofrece 195 registros diferenciados, con grupos documentales separados',()=>{
  const index=renderBank('banco');
  assert.match(index,/195 modalidades\/fichas disponibles/);
- assert.match(index,/44 problemas documentales agrupados/);
+ assert.match(index,/44 grupos/);
  assert.match(index,/#banco\/grupo\/3-I-1/);
  const group=renderBank('banco/grupo/3-I-1');
  assert.match(group,/Apartados disponibles/);
