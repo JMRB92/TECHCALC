@@ -78,8 +78,8 @@ test('Z copias v1: rechazar campos desconocidos sin alterar ni borrar almacenami
 
 test('Z caché mantiene recursos de las nuevas fichas sin alterar claves privadas',()=>{
  const sw=readFileSync(new URL('../sw.js',import.meta.url),'utf8');
- assert.match(sw,/PREVIOUS_VERSION='techcalc-v115[a-z]{1,2}-2026(?:1130|1201|1203)'/);
- assert.match(sw,/VERSION='techcalc-v115[a-z]{1,2}-2026(?:1130|1201|1203)'/);
+ assert.match(sw,/PREVIOUS_VERSION='techcalc-v115[a-z]{1,2}-2026(?:1130|1201|1203|1204)'/);
+ assert.match(sw,/VERSION='techcalc-v115[a-z]{1,2}-2026(?:1130|1201|1203|1204)'/);
  assert.match(readFileSync(new URL('../js/storage.js',import.meta.url),'utf8'),/const PREFIX = 'techcalc\.v101\.'/);
  const assets=JSON.parse(sw.match(/const ASSETS=(\[[^;]+\]);/)[1]);
  for(const item of ['./js/print.js','./js/exercise-visuals.js','./js/exercise-visuals-d.js','./js/exercise-visuals-e.js','./js/exercise-visuals-f.js','./js/exercise-visuals-z.js'])assert.ok(assets.includes(item),item);
