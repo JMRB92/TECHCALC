@@ -74,7 +74,7 @@ try:
    page.goto(url+'#banco/tipo/libro-serie-r',wait_until='load')
    page.wait_for_selector('.bank-layout')
    assert 'Enunciado' in page.locator('.bank-problem').inner_text()
-   assert 'Procedencia' in page.locator('.bank-problem').inner_text()
+   assert 'Origen del ejercicio' in page.locator('.bank-problem').inner_text()
    page.locator('[data-action="bank-next"]').click()
    assert page.locator('.bank-step').count()==1
    page.locator('[data-action="bank-mode"][data-mode="practicar"]').click()
