@@ -6,6 +6,7 @@ on:
       - feature/calculadoras-multivariable
       - feature/resolucion-didactica
       - feature/banco-ejercicios-piloto
+      - feature/banco-corpus-192
       - main
     paths:
       - 'js/**'
