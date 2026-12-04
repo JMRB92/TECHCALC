@@ -22,7 +22,9 @@ try:
    page.goto(url+'#banco',wait_until='load')
    page.wait_for_selector('#bank-search')
    assert 'Banco de Ejercicios' in page.locator('#contenido-principal').inner_text()
-   assert page.locator('.bank-card').count()==1
+   assert page.locator('.bank-card').count()==24
+   assert '193 modalidades/fichas' in page.locator('#bank-results').inner_text()
+   assert page.locator('[data-action="bank-more"]').count()==1
    page.locator('#bank-search').fill('piston')
    assert page.locator('.bank-card').count()==1
    page.locator('#bank-search').fill('fluidos inexistentes')
@@ -50,6 +52,25 @@ try:
    page.locator('#bank-answer').fill('25')
    page.locator('#bank-answer-form button[type=submit]').click()
    assert 'Todavía no coincide' in page.locator('.bank-workspace').inner_text()
+   page.goto(url+'#banco',wait_until='load')
+   page.wait_for_selector('#bank-block')
+   page.locator('#bank-origin').select_option('documentales')
+   assert '153 modalidades/fichas' in page.locator('#bank-results').inner_text()
+   page.locator('#bank-search').fill('resistencia')
+   assert page.locator('.bank-card').count()>0
+   page.locator('#bank-block').select_option('3')
+   assert page.locator('.bank-card').count()>0
+   page.goto(url+'#banco/tipo/libro-serie-r',wait_until='load')
+   page.wait_for_selector('.bank-layout')
+   assert 'Enunciado' in page.locator('.bank-problem').inner_text()
+   assert 'Procedencia' in page.locator('.bank-problem').inner_text()
+   page.locator('[data-action="bank-next"]').click()
+   assert page.locator('.bank-step').count()==1
+   page.locator('[data-action="bank-mode"][data-mode="practicar"]').click()
+   assert page.locator('#bank-answer-form').is_visible()
+   page.locator('[data-action="bank-hint"]').click()
+   assert 'Pista 1' in page.locator('.bank-workspace').inner_text()
+   page.goto(url+'#banco/tc-08-014',wait_until='load')
    page.locator('[data-action="bank-load-calculator"]').click()
    page.wait_for_selector('[data-problem-field="Fadv"]')
    assert page.locator('[data-problem-field="Fadv"]').input_value()=='438.164'
