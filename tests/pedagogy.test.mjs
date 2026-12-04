@@ -5,6 +5,8 @@ import {renderResult} from '../js/calculators.js';
 import {buildPrintSheet} from '../js/print.js';
 import {TOOLS} from '../js/catalog.js';
 import {EXAMPLE_DATA} from '../js/problem-examples.js';
+import {newExercise} from '../js/exercises.js';
+import {renderExerciseLearning,getExerciseTeaching} from '../js/practice-pedagogy.js';
 const solve=(id,known,request=[])=>solveProblem(id,{...createProblemData(id),...known},request);
 test('Ohm: ley, despeje, números sustituidos y unidades',()=>{
  const r=solve('ohm3',{U:'12',R:'6'},['I']);
@@ -53,4 +55,19 @@ test('No muestra como ecuación demostrada la fórmula desconocida',()=>{
  assert.ok(r.teachingSteps.some(x=>x.output==='x1'));
  assert.ok(r.teachingSteps.some(x=>!x.hasSymbolicFormula));
  assert.match(r.teachingHtml,/pendiente de documentar/);
+});
+
+test('ejercicio generado: enseñar fórmula y sustitución del problema',()=>{
+ const ex=newExercise('ohm3',20261204);
+ const explanation=renderExerciseLearning(ex);
+ assert.match(explanation,/Resolución guiada del ejercicio/);
+ assert.match(explanation,/Fórmula/);
+ assert.match(explanation,/Sustitución/);
+ assert.ok(getExerciseTeaching(ex).hasLaw);
+});
+test('ejercicios sin fórmula: no crear expresiones inexistentes',()=>{
+ const ex={steps:['Compara las dos condiciones.','El caso correcto es B.']};
+ const html=renderExerciseLearning(ex);
+ assert.match(html,/Falta incorporar la fórmula general/);
+ assert.doesNotMatch(html,/F = /);
 });
