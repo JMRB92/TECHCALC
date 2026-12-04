@@ -43,7 +43,7 @@ test('biblioteca y ficha accesibles, con calculadora vinculada',()=>{
  assert.match(index,/bank-search/);
  assert.match(index,/Ver ficha y resolución/);
  const sheet=renderBank('banco/tc-08-014');
- for(const word of ['Enunciado','Datos conocidos','Incógnitas','Hipótesis','Aprender','Practicar','Examen','Abrir calculadora vinculada','Imprimir ficha','Pedir']) {
+ for(const word of ['Enunciado','Datos conocidos','Incógnitas','Condiciones del ejercicio','Aprender','Practicar','Examen','Abrir calculadora vinculada','Imprimir ficha','Pedir']) {
   if(word==='Pedir')continue;
   assert.ok(sheet.includes(word),word);
  }
