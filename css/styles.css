@@ -399,3 +399,17 @@ body[data-theme="oscuro"] #calculator-form .problem-variable.is-invalid>.field-r
  background:#461d27!important;color:#ffbec7!important;border-color:#ff7f8e!important;
 }
 body[data-theme="oscuro"] #calculator-form .problem-variable .problem-field-error{color:#ff929e}
+
+
+/* Desarrollo formativo de TECHCALC: cuatro fases por magnitud calculada. */
+.pedagogy{margin:22px 0;padding-top:6px;border-top:1px solid var(--border,#d8e0ec)}
+.pedagogy>h3{margin:12px 0 8px}
+.pedagogy-step{border:1px solid var(--border,#d8e0ec);border-radius:14px;background:var(--surface,#fff);padding:16px;margin:12px 0;break-inside:avoid}
+.pedagogy-step-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.pedagogy-number{display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;border-radius:100%;background:#204d9e;color:#fff;font-size:12px;font-weight:800}
+.pedagogy-detail{display:grid;grid-template-columns: minmax(115px, 33%) minmax(0,1fr);align-items:start;gap:10px;padding:9px 0;border-top:1px solid rgba(126,146,170,.15)}
+.pedagogy-detail>span{font-size:12px;font-weight:650;color:var(--muted,#5b6b85)}
+.pedagogy-detail>code{display:block;max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 12px;border-radius:8px;background:var(--surface2,#edf2f9);color:var(--text,#182945);font-size:13px;font-weight:600;line-height:1.55}
+.pedagogy-answer>code{background:#e8f6ee;color:#165d34;border:1px solid #a3d8b8}
+@media(max-width:620px){.pedagogy-step{padding:12px}.pedagogy-detail{display:block}.pedagogy-detail>span{display:block;margin:0 0 5px}}
+@media print{.pedagogy-step{border:1px solid #aaa;border-radius:6px;padding:10px;margin:10px 0}.pedagogy-detail{grid-template-columns:145px 1fr}.pedagogy-detail>code{font-size:11px;overflow:visible;background:#f8f8f8;color:#000}}

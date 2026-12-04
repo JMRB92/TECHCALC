@@ -1,5 +1,6 @@
 // Resolución por magnitudes conocidas: no sustituye los modelos avanzados originales.
 import {esc} from './view.js';
+import {multiplyExplanation,balanceExplanation,buildTeachingStep,renderTeaching} from './pedagogy.js';
 import {EXAMPLE_DATA} from './problem-examples.js';
 import {parseBoolean,evalAst,truthTable,canonical,parseIndices,minimizeBoolean} from './logic.js';
 import {compileNetwork,evaluateNetwork,tableNetwork} from './network.js';
@@ -12,14 +13,15 @@ const eq=(a,b,c, forward, inverseA, inverseB)=>[
   {out:a,need:[c,b],fn:([z,y])=>inverseA(z,y)},
   {out:b,need:[c,a],fn:([z,x])=>inverseB(z,x)},
 ];
-const mul=(a,b,c)=>eq(a,b,c,(x,y)=>x*y,(z,y)=>y===0?null:z/y,(z,x)=>x===0?null:z/x);
+const mul=(a,b,c)=>eq(a,b,c,(x,y)=>x*y,(z,y)=>y===0?null:z/y,(z,x)=>x===0?null:z/x).map((rule,i)=>({...rule,edu:multiplyExplanation(a,b,c)[i].edu}));
 // Relación general: producto(izquierda) = factor × producto(derecha).
 const balance=(left,right,factor=1)=>{
  const product=(values)=>values.reduce((p,v)=>p*v,1);
- return [...left.map(key=>({out:key,need:[...left.filter(k=>k!==key),...right],fn:(values)=>{
+ const education=balanceExplanation(left,right,factor);
+ return [...left.map(key=>({out:key,edu:education.find(e=>e.out===key)?.edu,need:[...left.filter(k=>k!==key),...right],fn:(values)=>{
   const leftOthers=product(values.slice(0,left.length-1));
   return leftOthers===0?null:factor*product(values.slice(left.length-1))/leftOthers;
- }})),...right.map(key=>({out:key,need:[...left,...right.filter(k=>k!==key)],fn:(values)=>{
+ }})),...right.map(key=>({out:key,edu:education.find(e=>e.out===key)?.edu,need:[...left,...right.filter(k=>k!==key)],fn:(values)=>{
   const others=product(values.slice(left.length));
   return others===0?null:product(values.slice(0,left.length))/(factor*others);
  }}))];
@@ -1390,7 +1392,7 @@ export function solveProblem(id,form,requests=[]){
  }
  if(Object.keys(known).length===0)throw Error('Introduce algún dato del enunciado.');
  verifyModelDomain(id,s,known);
- const original=new Set(Object.keys(known)),steps=[];
+ const original=new Set(Object.keys(known)),steps=[],teachingSteps=[];
  for(let pass=0;pass<15;pass++){
   let changed=false;
   for(const rule of s.rules){
@@ -1406,8 +1408,10 @@ export function solveProblem(id,form,requests=[]){
     if(s.nonnegative?.includes(rule.out)&&candidate<0)throw Error('Datos incompatibles: '+(s.vars[rule.out]?.[0]??rule.out)+' no puede ser negativa.');
     if(s.fractions?.includes(rule.out)&&(candidate<0||candidate>1))throw Error('Datos incompatibles: '+(s.vars[rule.out]?.[0]??rule.out)+' debe estar entre 0 y 1.');
     if(s.integers?.includes(rule.out)&&!near(candidate,Math.round(candidate)))throw Error('Datos incompatibles: '+(s.vars[rule.out]?.[0]??rule.out)+' debe ser un entero.');
+    const previous={...known};
     known[rule.out]=s.integers?.includes(rule.out)?Math.round(candidate):candidate;
     verifyModelDomain(id,s,known);
+    if(s.vars[rule.out])teachingSteps.push(buildTeachingStep({toolId:id,rule,knownBefore:previous,value:known[rule.out],schema:s,form}));
     if(s.vars[rule.out])steps.push('Con '+rule.need.map(k=>(s.vars[k]?.[0]??k)+' = '+printed(known[k])+' '+(s.vars[k]?.[1]??'')).join(' y ')+', se obtiene '+s.vars[rule.out][0]+' = '+printed(known[rule.out])+' '+s.vars[rule.out][1]+'.');
     changed=true;
    }
@@ -1419,5 +1423,5 @@ export function solveProblem(id,form,requests=[]){
  const targetInfo=requests.length?'<p class="info"><strong>Incógnitas solicitadas:</strong> '+esc(requests.map(k=>s.vars[k]?.[0]??k).join(', '))+'. '+esc(requests.filter(k=>missing.includes(k)).length?'Algunas no se pueden resolver con los datos aportados.':'Todas las incógnitas solicitadas con datos suficientes están resueltas.')+'</p>':'';
  const extra=targetInfo+'<h3>Magnitudes del problema</h3><div class="table-wrap"><table class="result-table"><thead><tr><th>Magnitud</th><th>Valor</th><th>Origen</th></tr></thead><tbody>'+keys.map(k=>'<tr><td>'+esc(s.vars[k][0])+'</td><td>'+ (Object.hasOwn(known,k)?esc(printed(known[k])+' '+s.vars[k][1]):'Sin determinar')+'</td><td>'+(original.has(k)?'Dato':Object.hasOwn(known,k)?'Calculado':'Faltan datos')+'</td></tr>').join('')+'</tbody></table></div>'+(missing.length?'<p class="info">No se pueden determinar con los datos aportados: '+esc(missing.map(k=>s.vars[k][0]).join(', '))+'. Introduce otra relación independiente o más datos.</p>':'');
  const main=requests.find(k=>found.includes(k))??found[0]??keys.find(k=>original.has(k));
- return {value:found.length?printed(known[main]):'Sin nuevas incógnitas',unit:found.length?s.vars[main][1]:'',formula:s.title,steps:steps.length?steps:['Con los datos introducidos no es posible deducir nuevas magnitudes.'],extra,warning:missing.length?'Resolución parcial: faltan relaciones o datos.':'',raw:found.length?known[main]:null};
+ return {value:found.length?printed(known[main]):'Sin nuevas incógnitas',unit:found.length?s.vars[main][1]:'',formula:s.title,steps:steps.length?steps:['Con los datos introducidos no es posible deducir nuevas magnitudes.'],teachingSteps,teachingHtml:renderTeaching(teachingSteps,s),extra,warning:missing.length?'Resolución parcial: faltan relaciones o datos.':'',raw:found.length?known[main]:null};
 }

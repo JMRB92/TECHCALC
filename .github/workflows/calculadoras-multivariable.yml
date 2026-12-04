@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - feature/calculadoras-multivariable
+      - feature/resolucion-didactica
       - main
     paths:
       - 'js/**'
