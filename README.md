@@ -1,3 +1,15 @@
+## Banco de Ejercicios AX — migración de 192 modalidades existentes
+
+La sección `#banco` incorpora a su índice las **192 modalidades de ejercicios ya programadas en TECHCALC**, además de la ficha didáctica piloto `TC-08-014`. Incluye búsqueda, filtros de bloque, procedencia y favoritos, paginación (24 fichas por tanda), enunciados, pasos originales disponibles, modos Aprender/Practicar/Examen, autocorrección mediante el motor preexistente e impresión sin mostrar respuestas antes de su revelación.
+
+- **153 modalidades con referencia documental**: se presentan como problemas reformulados o adaptados con fuente, no como 153 problemas originales independientes. Un problema de libro puede contener varios subapartados y varias modalidades del programa.
+- **39 modalidades generadas por TECHCALC**: ejercicios propios con variantes deterministas. No se atribuyen al libro.
+- **1 ficha piloto independiente**: `TC-08-014`, con siete pasos didácticos y comprobación específica.
+
+**Límite de alcance:** la migración reusa el contenido realmente accesible del código de TECHCALC (`js/repository-exercises*.js` y `js/exercises.js`). El ZIP fuente de 492 archivos `++EJERCICIOS-20261201T214819Z-1-001.zip` consta en la Biblioteca personal, pero el intento de materializar sus bytes en el entorno de trabajo fue rechazado por falta de una ruta de acceso autorizada. Por tanto **no se han extraído todos los problemas nuevos de los 492 archivos, ni revisado todas las 216 hojas escaneadas**. Los pasos se conservan según estén documentados; el banco no inventa fórmulas ni afirma certificaciones integrales pendientes. No se publican escaneos ni contenidos íntegros de terceros.
+
+Pruebas: `tests/bank-corpus-192.test.mjs`, `tests/bank-library.test.mjs`, `tests/browser_bank.py` y regresiones existentes de las 60 calculadoras, sus pruebas de UI y PWA. No se modifican las claves locales `techcalc.v101.*` ni los generadores de referencia.
+
 ## Banco de Ejercicios · piloto AW
 
 El menú **Banco de Ejercicios** (ruta `#banco`) presenta una primera ficha didáctica original, `TC-08-014`, con enunciado, datos, incógnitas, hipótesis, metadatos, siete pasos matemáticos y comprobación de la fuerza. Se puede acceder desde el inicio, el menú lateral, Practicar y la calculadora `cilindro8`. Ofrece tres modos: Aprender (pasos progresivos), Practicar (pistas y verificación de respuesta) y Examen (sin pistas). Incluye guardar ejercicio en el navegador, impresión con o sin desarrollo y transferencia de datos a la calculadora original.
