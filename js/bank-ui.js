@@ -70,7 +70,7 @@ export function bankAction(btn,render,notify,go,fillCalculator,print){
  const action=btn.dataset.action;
  if(!action.startsWith('bank-'))return false;
  if(action==='bank-mode'){state.mode=btn.dataset.mode;state.visibleSteps=0;state.hints=0;state.answer='';state.evaluation=null;render();}
- else if(action==='bank-next'){state.visibleSteps=Math.min(7,state.visibleSteps+1);render();document.getElementById('bank-steps')?.scrollIntoView({block:'nearest'});}
+ else if(action==='bank-next'){state.visibleSteps=Math.min(7,state.visibleSteps+1);render();if(typeof document!=='undefined')document.getElementById('bank-steps')?.scrollIntoView({block:'nearest'});}
  else if(action==='bank-all'){state.visibleSteps=7;render();}
  else if(action==='bank-reset'){state.visibleSteps=0;render();}
  else if(action==='bank-hint'){state.hints=Math.min(3,state.hints+1);render();}
