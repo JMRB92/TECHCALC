@@ -1,3 +1,11 @@
+## Banco de Ejercicios · piloto AW
+
+El menú **Banco de Ejercicios** (ruta `#banco`) presenta una primera ficha didáctica original, `TC-08-014`, con enunciado, datos, incógnitas, hipótesis, metadatos, siete pasos matemáticos y comprobación de la fuerza. Se puede acceder desde el inicio, el menú lateral, Practicar y la calculadora `cilindro8`. Ofrece tres modos: Aprender (pasos progresivos), Practicar (pistas y verificación de respuesta) y Examen (sin pistas). Incluye guardar ejercicio en el navegador, impresión con o sin desarrollo y transferencia de datos a la calculadora original.
+
+Los datos del piloto están en `js/bank-data.js` y la interfaz en `js/bank-ui.js`. Es una **demostración funcional de una ficha**, no la migración total de los 192 tipos existentes. No se han importado ni redistribuido documentos protegidos ni alterado las claves locales de datos previas. En el futuro los ejercicios se podrán trasladar a un repositorio independiente manteniendo identificadores estables.
+
+Pruebas: `tests/bank-library.test.mjs`, `tests/browser_bank.py` y regresión de las 60 calculadoras, sus pruebas de UI y PWA.
+
 ## Resolución didáctica AU: fórmulas, despejes y sustitución
 
 TECHCALC incorpora una presentación formativa para las 60 calculadoras multivariable. Cada magnitud calculada conserva los datos y la operación utilizados; el panel incluye: **ley general**, **despeje**, **datos con unidades** (conversión cuando proceda), **sustitución numérica**, **resultado**, y **supuestos del modelo**. La impresión y el PDF reproducen el desarrollo. Los ejercicios de práctica muestran sus pasos documentados con el mismo estilo en modo «Aprender», y la ficha imprimible respeta la regla de no mostrar soluciones antes de revelarlas.
