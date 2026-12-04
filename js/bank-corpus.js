@@ -52,7 +52,8 @@ export function renderCorpusDetail(id,state){
 }
 export function checkCorpusResponse(id,text){
  const ex=corpusExercise(id);if(!ex)return {valid:false,correct:false,message:'Modalidad no encontrada.'};
- const result=checkAnswer(ex,text,{reveal:false});
+ const normalized=ex.answerType==='number'?String(text).replace(',','.'):text;
+ const result=checkAnswer(ex,normalized,{reveal:false});
  return {valid:result.valid,correct:result.correct,message:result.reason};
 }
 export function corpusPrintHTML(id,reveal){
