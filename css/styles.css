@@ -454,3 +454,13 @@ body[data-theme="oscuro"] #calculator-form .problem-variable .problem-field-erro
 @media(max-width:980px){.bank-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.bank-controls{grid-template-columns:minmax(0,1fr)}.bank-topbar .btn{flex:1}.bank-mode-selector{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.bank-mode-selector .btn{padding:9px 5px;font-size:12px}}
 @media print{.bank-card,.bank-step{break-inside:avoid}.bank-formula{border:1px solid #ccc;color:#000}.bank-substitution{background:#f1f1f1;color:#000}}
+
+
+/* Banco documental: un problema de libro agrupa varios apartados */
+.bank-groups{border:1px solid var(--line,#dbe4ed);border-radius:12px;padding:12px 14px;margin:12px 0 18px;background:var(--surface2,#f4f7fb)}
+.bank-groups>summary{cursor:pointer;font-weight:700;line-height:1.55}
+.bank-group-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:9px;margin-top:14px}
+.bank-group-link{display:flex;flex-direction:column;gap:4px;padding:11px 12px;border:1px solid var(--line,#c9d5e0);border-radius:9px;background:var(--surface,#fff);text-decoration:none;color:var(--ink,#182b45)}
+.bank-group-link:hover,.bank-group-link:focus-visible{outline:2px solid #2872c7;outline-offset:1px}
+.bank-group-link span{font-size:12px;opacity:.8}
+.bank-group .bank-cards{margin-top:12px}
