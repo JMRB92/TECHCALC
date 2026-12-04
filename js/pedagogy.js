@@ -97,15 +97,17 @@ const subst=(expression,inputs)=>{
  return line.replace(/π/g,fmt(Math.PI)).replace(/√3/g,'√(3)').replace(/√2/g,'√(2)');
 };
 const resultHeader=(out,s)=>s.vars[out]?.[0]??out;
-export function buildTeachingStep({toolId,rule,knownBefore,value,schema}){
+export function buildTeachingStep({toolId,rule,knownBefore,value,schema,form={}}){
  const inputs=Object.fromEntries(rule.need.map(k=>[k,knownBefore[k]]));
  const out=rule.out,signature=toolId+'|'+out+'|'+rule.need.join(',');
  const curated=CURATED[signature+'|'+(schema.variantId??'')]??CURATED[signature],law=rule.edu?.law??curated?.[0]??null;
  const isolated=rule.edu?.isolated??curated?.[1]??null;
  const expression=rule.edu?.expr??curated?.[2]??null;
  const description=resultHeader(out,schema),units=schema.vars[out]?.[1]??'';
+ const conversions=rule.need.filter(k=>schema.vars[k]&&form[k+'Unit']&&form[k+'Unit']!==schema.vars[k][1]&&String(form[k]??'').trim()).map(k=>
+  k+': '+String(form[k])+' '+String(form[k+'Unit'])+' → '+fmtUnit(knownBefore[k],schema.vars[k][1]));
  return {
-  output:out,description,unit:units,inputs,
+  output:out,description,unit:units,inputs,conversions,
   law:law||'Relación del modelo «'+schema.title+'» (expresión simbólica todavía no documentada)',
   isolated:isolated||'La operación inversa no está expresada simbólicamente en esta modalidad.',
   substitution:expression?out+' = '+subst(expression,inputs):
@@ -123,10 +125,12 @@ export function renderTeaching(steps,schema){
  '<article class="pedagogy-step"><div class="pedagogy-step-head"><span class="pedagogy-number">'+(i+1)+'</span><strong>'+esc(e.description)+'</strong></div>'+
  '<div class="pedagogy-detail"><span>1 · Fórmula general</span><code>'+esc(e.law)+'</code></div>'+
  '<div class="pedagogy-detail"><span>2 · Despeje de la incógnita</span><code>'+esc(e.isolated)+'</code></div>'+
+ (e.conversions?.length?'<div class="pedagogy-detail"><span>Conversión de unidades</span><code>'+esc(e.conversions.join('; '))+'</code></div>':'')+
  '<div class="pedagogy-detail"><span>3 · Datos utilizados (unidades del modelo)</span><code>'+esc(Object.entries(e.inputs).map(([k,v])=>k+' = '+fmtUnit(v,schema.vars[k]?.[1]??'')).join('; '))+'</code></div>'+
  '<div class="pedagogy-detail"><span>4 · Sustitución numérica</span><code>'+esc(e.substitution)+'</code></div>'+
  '<div class="pedagogy-detail pedagogy-answer"><span>5 · Operación y resultado</span><code>'+esc(e.calculation)+'</code></div>'+
  (e.hasSymbolicFormula?'':'<p class="small subtle">Fórmula simbólica pendiente de documentar para esta operación: se ha aplicado el modelo programado sin inventar un despeje.</p>')+
  '</article>').join('')+
- '<p class="small subtle">Comprobación: las magnitudes deducidas han superado los límites y relaciones del solucionador. Esto no sustituye la comprobación de las hipótesis físicas del problema.</p></section>';
+ '<div class="callout notice"><strong>Hipótesis del modelo:</strong> '+esc(schema.note??'Comprueba las condiciones de aplicación de las ecuaciones.')+'</div>'+
+ '<p class="small subtle">Comprobación: las magnitudes deducidas han superado las restricciones del solucionador. La adecuación del modelo al enunciado debe verificarse por separado.</p></section>';
 }
