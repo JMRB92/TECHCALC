@@ -5,6 +5,7 @@ on:
       - fix/resolucion-paso-a-paso-visible
       - feature/calculadoras-multivariable
       - feature/resolucion-didactica
+      - feature/banco-ejercicios-piloto
       - main
     paths:
       - 'js/**'
@@ -52,5 +53,7 @@ jobs:
           sudo ln -sf "$CHROME_PATH" /usr/bin/chromium
       - name: Modo multivariable en 60 herramientas, móvil y escritorio
         run: python tests/browser_problem_solver.py
+      - name: 'Banco de Ejercicios: navegación, modos y enlace a calculadora'
+        run: python tests/browser_bank.py
       - name: Regresión integral del navegador y PWA sin conexión
         run: python tests/browser_integral_live.py
