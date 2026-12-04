@@ -1411,7 +1411,7 @@ export function solveProblem(id,form,requests=[]){
     const previous={...known};
     known[rule.out]=s.integers?.includes(rule.out)?Math.round(candidate):candidate;
     verifyModelDomain(id,s,known);
-    if(s.vars[rule.out])teachingSteps.push(buildTeachingStep({toolId:id,rule,knownBefore:previous,value:known[rule.out],schema:s}));
+    if(s.vars[rule.out])teachingSteps.push(buildTeachingStep({toolId:id,rule,knownBefore:previous,value:known[rule.out],schema:s,form}));
     if(s.vars[rule.out])steps.push('Con '+rule.need.map(k=>(s.vars[k]?.[0]??k)+' = '+printed(known[k])+' '+(s.vars[k]?.[1]??'')).join(' y ')+', se obtiene '+s.vars[rule.out][0]+' = '+printed(known[rule.out])+' '+s.vars[rule.out][1]+'.');
     changed=true;
    }
