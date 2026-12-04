@@ -64,7 +64,7 @@ export function renderBank(route){
  return renderBankDetail(route.startsWith('banco/')?route.slice(6):'');
 }
 export function bankInput(el){
- if(el.id==='bank-search'){state.query=el.value;state.limit=24;const target=document.getElementById('bank-results');if(target)target.innerHTML=bankCards();return true;}
+ if(el.id==='bank-search'){state.query=el.value;state.limit=24;const target=typeof document!=='undefined'?document.getElementById('bank-results'):null;if(target)target.innerHTML=bankCards();return true;}
  if(el.id==='bank-answer'){state.answer=el.value;state.evaluation=null;return true;}
  return false;
 }
