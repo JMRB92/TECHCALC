@@ -2,6 +2,7 @@ name: TECHCALC — calculadoras multivariable
 on:
   push:
     branches:
+      - fix/resolucion-paso-a-paso-visible
       - feature/calculadoras-multivariable
       - feature/resolucion-didactica
       - main

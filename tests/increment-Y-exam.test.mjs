@@ -60,6 +60,6 @@ test('Y aceptación funcional de ejercicios mejorados 04: niveles, procedencia, 
  assert.equal(books,153);assert.equal(own,39);
  const app=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
  assert.match(app,/data-mode="practicar"/);assert.match(app,/data-mode="aprender"/);
- assert.match(app,/Comprobar respuesta/);assert.match(app,/Mostrar explicación completa/);
+ assert.match(app,/Comprobar respuesta/);assert.match(app,/Ver resolución paso a paso/);
  assert.match(app,/Realizar un examen de práctica/);
 });

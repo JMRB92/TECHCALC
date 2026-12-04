@@ -413,3 +413,12 @@ body[data-theme="oscuro"] #calculator-form .problem-variable .problem-field-erro
 .pedagogy-answer>code{background:#e8f6ee;color:#165d34;border:1px solid #a3d8b8}
 @media(max-width:620px){.pedagogy-step{padding:12px}.pedagogy-detail{display:block}.pedagogy-detail>span{display:block;margin:0 0 5px}}
 @media print{.pedagogy-step{border:1px solid #aaa;border-radius:6px;padding:10px;margin:10px 0}.pedagogy-detail{grid-template-columns:145px 1fr}.pedagogy-detail>code{font-size:11px;overflow:visible;background:#f8f8f8;color:#000}}
+
+
+/* Acceso inmediato a la explicación del ejercicio, visible antes del resultado. */
+.solution-navigation{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0}
+.solution-navigation .btn{min-height:42px}
+.solution-details{scroll-margin-top:185px;outline:none;border-top:1px solid var(--border,#d8e0ec);margin-top:16px;padding-top:12px}
+.solution-details:focus-visible{outline:2px solid #2367c2;outline-offset:3px}
+.solution-details .pedagogy{border-top:0;margin-top:0;padding-top:0}
+@media(max-width:620px){.solution-navigation{display:grid;grid-template-columns:1fr}.solution-navigation .btn{width:100%;justify-content:center}.solution-details{scroll-margin-top:135px}}
