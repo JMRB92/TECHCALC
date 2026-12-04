@@ -21,7 +21,8 @@ export function buildPrintSheet(tool,form,result,block,fields=[],date=new Date()
   <section><h2>2. Ley o relación utilizada</h2><div class="formula">${esc(result.formula)}</div>
   <h2>3. Resultado obtenido</h2><div class="print-value">${esc(result.value)} ${esc(result.unit)}</div>
   ${result.warning?`<p class="print-warning"><strong>Condiciones y limitaciones:</strong> ${esc(result.warning)}</p>`:''}</section>
-  <section><h2>4. Resolución paso a paso</h2><ol>${(result.steps||[]).map(step=>`<li>${esc(step)}</li>`).join('')}</ol></section>
+  ${result.teachingHtml?`<section><h2>4. Desarrollo matemático: fórmula, despeje y sustitución</h2>${result.teachingHtml}</section>`:''}
+  <section><h2>${result.teachingHtml?'5. Resumen':'4. Resolución paso a paso'}</h2><ol>${(result.steps||[]).map(step=>`<li>${esc(step)}</li>`).join('')}</ol></section>
   ${result.extra?`<section><h2>5. Desarrollo complementario</h2>${result.extra}</section>`:''}
   <p class="print-muted">Fuente conceptual: ${esc(block.source)}. Modelo educativo sujeto a sus hipótesis; no sustituye una verificación profesional.</p>`;
 }
