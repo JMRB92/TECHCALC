@@ -22,6 +22,16 @@ try:
    page.goto(url+'#banco',wait_until='load')
    page.wait_for_selector('#bank-search')
    assert 'Banco de Ejercicios' in page.locator('#contenido-principal').inner_text()
+   assert page.locator('.bank-topic').count()==13
+   assert 'Electrónica digital básica' in page.locator('.bank-topic').first.inner_text()
+   assert 'Neumática e hidráulica' in page.locator('[data-action="bank-select-block"][data-block="8"]').inner_text()
+   assert 'Neumática e hidráulica' in page.locator('#bank-block').inner_text()
+   page.locator('[data-action="bank-select-block"][data-block="8"]').click()
+   assert page.locator('#bank-block').input_value()=='8'
+   assert page.locator('.bank-card').count()>=1
+   assert 'Neumática e hidráulica' in page.locator('.bank-card .bank-category').first.inner_text()
+   page.locator('[data-action="bank-clear"]').click()
+   assert page.locator('#bank-block').input_value()=='todos'
    assert page.locator('.bank-card').count()==24
    assert '195 modalidades/fichas' in page.locator('#bank-results').inner_text()
    assert page.locator('[data-action="bank-more"]').count()==1
@@ -76,6 +86,7 @@ try:
    page.goto(url+'#banco/grupo/3-I-1',wait_until='load')
    page.wait_for_selector('.bank-group')
    assert 'Apartados disponibles' in page.locator('.bank-group').inner_text()
+   assert 'Circuitos de corriente continua' in page.locator('.bank-group').inner_text()
    page.goto(url+'#banco/caso/TC-DOC-II-12-03',wait_until='load')
    page.wait_for_selector('.bank-layout')
    page.locator('[data-action="bank-next"]').click()
