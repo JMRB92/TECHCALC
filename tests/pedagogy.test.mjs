@@ -71,3 +71,12 @@ test('ejercicios sin fórmula: no crear expresiones inexistentes',()=>{
  assert.match(html,/Falta incorporar la fórmula general/);
  assert.doesNotMatch(html,/F = /);
 });
+
+test('unidades expresadas también en su conversión desde el enunciado',()=>{
+ const r=solve('gas8',{p1:'200',p1Unit:'kPa',V1:'10',T1:'300',p2:'4',T2:'300'},['V2']);
+ const stage=r.teachingSteps.find(x=>x.output==='V2');
+ assert.ok(stage);
+ assert.ok(stage.conversions?.some(x=>x.includes('kPa')&&x.includes('bar')));
+ assert.match(r.teachingHtml,/Conversión de unidades/);
+ assert.match(r.teachingHtml,/Hipótesis del modelo/);
+});
