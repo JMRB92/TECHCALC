@@ -3,7 +3,7 @@ import {esc,icon,pageHeader} from './view.js';
 import {CORPUS,corpusMeta,corpusExercise,renderCorpusDetail,checkCorpusResponse,corpusPrintHTML} from './bank-corpus.js';
 
 const FAV_KEY='techcalc.bank.v1.favorites';
-const initial=()=>({query:'',mode:'aprender',visibleSteps:0,hints:0,answer:'',evaluation:null,filter:'todos',block:'todos',origin:'todos',limit:24,currentCorpusType:null});
+const initial=()=>({query:'',mode:'aprender',visibleSteps:0,hints:0,answer:'',evaluation:null,filter:'todos',block:'todos',origin:'todos',limit:24,currentCorpusType:null,activeEntry:null});
 let state=initial();
 function favorites(){
  try{const a=JSON.parse(localStorage.getItem(FAV_KEY)||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'):[];}catch{return [];}
@@ -33,6 +33,7 @@ const formulas=(step,i)=>'<article class="pedagogy-step bank-step"><div class="p
 const diagram='<svg class="bank-diagram" viewBox="0 0 360 148" role="img" aria-label="Esquema de cilindro: aire presurizado empuja pistón y vástago hacia la derecha" xmlns="http://www.w3.org/2000/svg"><rect x="26" y="36" width="226" height="76" rx="8" fill="#dbe7f3" stroke="#60758b" stroke-width="2"/><rect x="30" y="39" width="128" height="70" rx="3" fill="#99ccee"/><rect x="164" y="39" width="84" height="70" fill="#edd9bc"/><rect x="158" y="38" width="15" height="72" rx="2" fill="#64748b"/><rect x="173" y="65" width="145" height="15" rx="3" fill="#94a3b8" stroke="#64748b"/><path d="M56 75h65l-10 -9m10 9l-10 9" stroke="#176ba0" stroke-width="3" fill="none"/><path d="M265 53h65l-10 -9m10 9l-10 9" stroke="#15803d" stroke-width="3" fill="none"/><text x="44" y="55" font-size="12" fill="#195d8d">p = 8 bar</text><text x="267" y="38" font-size="11" fill="#15803d">F avance</text><text x="27" y="22" font-size="12" fill="currentColor">Cilindro de doble efecto: avance</text><text x="156" y="132" font-size="11" fill="currentColor">Pistón</text></svg>';
 
 export function renderBankDetail(slug){
+ if(state.activeEntry!==slug){state.activeEntry=slug;state.mode='aprender';state.visibleSteps=0;state.hints=0;state.answer='';state.evaluation=null;}
  if(slug.startsWith('tipo/')){const type=slug.slice(5);state.currentCorpusType=corpusMeta(type)?type:null;return renderCorpusDetail(type,state);}
  state.currentCorpusType=null;
  const ex=BANK_EXERCISES.find(x=>x.slug===slug||x.id===slug);if(!ex)return renderBankIndex()+'<p class="callout error">No se ha encontrado esa ficha.</p>';
@@ -60,7 +61,7 @@ export function renderBankDetail(slug){
  '<div class="bank-related"><h3>Errores habituales</h3><ul>'+ex.commonErrors.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h3>Actividades de ampliación</h3><ol>'+ex.extensions.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><div class="form-actions"><a class="btn btn-outline" href="#herramienta/'+esc(ex.calculator)+'">Abrir calculadora vinculada</a><button type="button" class="btn btn-outline" data-action="bank-load-calculator">Enviar datos a la calculadora</button></div></div></section></div>';
 }
 export function renderBank(route){
- if(route==='banco'){state.currentCorpusType=null;return renderBankIndex();}
+ if(route==='banco'){state.currentCorpusType=null;state.activeEntry=null;return renderBankIndex();}
  return renderBankDetail(route.startsWith('banco/')?route.slice(6):'');
 }
 export function bankInput(el){
