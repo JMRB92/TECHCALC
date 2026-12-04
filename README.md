@@ -1,3 +1,11 @@
+## Banco de Ejercicios AZ · navegación simplificada por materias
+
+Las categorías de la biblioteca se obtienen directamente de los títulos oficiales de los 13 bloques en `js/catalog.js`. Los números no se muestran nunca solos: por ejemplo, **«Bloque 01 · Electrónica digital básica»**, **«Bloque 08 · Neumática e hidráulica»** y **«Bloque 13 · Circuitos y motores de corriente alterna»**.
+
+La pantalla `#banco` comienza ahora con una parrilla de 13 temas identificados por su nombre y el recuento de entradas, seguida de una búsqueda por conceptos y filtros claros («Tema», «Tipo de contenido», «Mi selección»). La lista presenta tarjetas compactas con el nombre de la materia, título del ejercicio, nivel, origen transparente y descripción. Los estados vacíos tienen una salida «Ver todos los ejercicios»; existe un acceso «Limpiar filtros». En cada ficha y problema agrupado se conserva también la denominación del bloque. En las áreas de búsqueda general, práctica y examen se emplea el mismo esquema académico para evitar confusión.
+
+La aplicación sigue manteniendo 195 entradas sin duplicar contenidos, 44 grupos documentales, los 60 calculadores, la solución y trazabilidad previas. Los nombres de materias se importan de una única fuente `js/bank-labels.js`; no se vuelven a introducir copias del currículo ni nombres distintos en otros módulos. Las preferencias de favoritos y el almacenamiento histórico permanecen en las mismas claves. El catálogo no afirma haber importado los documentos del ZIP privado inaccesible.
+
 ## Banco de Ejercicios AY — agrupación documental y dos problemas recuperados
 
 **Integrado:** 192 modalidades registradas (153 con referencia a dos volúmenes y 39 generadas), la ficha piloto del cilindro y **2 fichas documentales desarrolladas por separado**: `TC-DOC-II-07-02` (ruedas coaxiales y condiciones estrictas de giro) y `TC-DOC-II-12-03` (bomba de calor doméstica con COP real y balance energético). El índice tiene **195 entradas**, no 195 problemas independientes.
