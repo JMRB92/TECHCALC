@@ -57,9 +57,9 @@ try:
    assert page.locator('[data-problem-field="D"]').input_value()==""
    assert not page.locator('[data-problem-field="D"]').evaluate("(el)=>el.closest('.problem-variable').classList.contains('is-valid')")
    page.goto(url+"#herramienta/cilindro8",wait_until="load")
-   assert page.locator('[data-validation-version="au-20261204"]').count()==1,(width,"código AT no cargado")
-   assert page.evaluate("document.querySelector('script[type=module]').src.includes('au-20261204')"),(width,"JS sin versión")
-   assert page.evaluate("document.querySelector('link[rel=stylesheet]').href.includes('au-20261204')"),(width,"CSS sin versión")
+   assert page.locator('[data-validation-version="av-20261204"]').count()==1,(width,"código AT no cargado")
+   assert page.evaluate("document.querySelector('script[type=module]').src.includes('av-20261204')"),(width,"JS sin versión")
+   assert page.evaluate("document.querySelector('link[rel=stylesheet]').href.includes('av-20261204')"),(width,"CSS sin versión")
    fill(page,{"D":"56","d":"56","A":"56","Ar":"56"})
    for key in ("D","d","A","Ar"):
     field=page.locator('[data-problem-field="'+key+'"]')
@@ -81,6 +81,10 @@ try:
    page.locator("#calculator-form button[type=submit]").click()
    page.wait_for_selector("#result-panel .result-value",timeout=10000)
    assert "2" in page.locator("#result-panel .result-value").inner_text()
+   assert page.locator('[data-action="show-solution"]').is_visible()
+   page.locator('[data-action="show-solution"]').click()
+   assert page.locator('#solution-details').is_visible()
+   assert page.locator('#solution-details').evaluate('(el)=>document.activeElement===el')
    assert "Fórmula general" in page.locator("#result-panel").inner_text()
    assert "Despeje de la incógnita" in page.locator("#result-panel").inner_text()
    assert "Sustitución numérica" in page.locator("#result-panel").inner_text()
