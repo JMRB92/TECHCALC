@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CORPUS} from '../js/bank-corpus.js';
-import {DOCUMENT_GROUPS,EXTRA_CASES,extraById,checkExtraAnswer,renderVerifiedExtra,renderDocumentGroup,extraPrintHTML} from '../js/bank-originals.js';
+import {DOCUMENT_GROUPS,DOCUMENT_EXTRA_CASES,EXTRA_CASES,extraById,checkExtraAnswer,renderVerifiedExtra,renderDocumentGroup,extraPrintHTML} from '../js/bank-originals.js';
 import {renderBank} from '../js/bank-ui.js';
 test('los 153 subapartados documentales se agrupan en 44 problemas',()=>{
  assert.equal(CORPUS.filter(x=>x.provenance==='REFERENCIA_DOCUMENTAL').length,153);
@@ -11,8 +11,8 @@ test('los 153 subapartados documentales se agrupan en 44 problemas',()=>{
  assert.ok(DOCUMENT_GROUPS.every(g=>g.pages.length>=1&&g.types.length>=1));
 });
 test('dos problemas documentales omitidos tienen enunciado, referencia y solución explícita',()=>{
- assert.equal(EXTRA_CASES.length,2);
- for(const x of EXTRA_CASES){
+ assert.equal(DOCUMENT_EXTRA_CASES.length,2);
+ for(const x of DOCUMENT_EXTRA_CASES){
   assert.match(x.sourcePage,/Volumen II.*problema/);
   assert.ok(x.statement.length>150);
   assert.ok(x.hints.length>=3);
@@ -48,7 +48,7 @@ test('bomba de calor: 8 °C 22 °C, 6000 MJ al día, COP y potencia sin redondeo
 });
 test('índice ofrece 195 registros diferenciados, con grupos documentales separados',()=>{
  const index=renderBank('banco');
- assert.match(index,/195 modalidades\/fichas disponibles/);
+ assert.match(index,/433 modalidades\/fichas disponibles/);
  assert.match(index,/44 grupos/);
  assert.match(index,/#banco\/grupo\/3-I-1/);
  const group=renderBank('banco/grupo/3-I-1');
