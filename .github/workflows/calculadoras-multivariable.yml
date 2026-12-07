@@ -34,6 +34,9 @@ jobs:
           node --check js/app.js
           node --check js/problem-solver.js
           node --check js/math-expression-check.js
+          node --check js/pedagogy.js
+          node --check js/pedagogy-formulas-extended.js
+          node --check js/pedagogy-procedures.js
           node --check js/calculators.js
           node --check sw.js
       - name: Regresión completa Node
