@@ -182,11 +182,8 @@ export const EXTENDED_FORMULAS={
  // Ecuación cuadrática: rama menor/mayor, válida también con a<0.
  'raices4|x1|a,b,D':f('x = (−b±√D)/(2a)','x₁ = mín[ (−b−√D)/(2a), (−b+√D)/(2a) ]','min((-b-sqrt(D))/(2*a),(-b+sqrt(D))/(2*a))'),
  'raices4|x2|a,b,D':f('x = (−b±√D)/(2a)','x₂ = máx[ (−b−√D)/(2a), (−b+√D)/(2a) ]','max((-b-sqrt(D))/(2*a),(-b+sqrt(D))/(2*a))'),
-,
-
  // Tres casos que faltaban en los ejemplos oficiales de las 60 herramientas.
  'motorcc4|Ia|I,If|derivacion':f('I_línea = I_inducido + I_campo','I_inducido = I_línea − I_campo','I-If'),
  'motorcc4|E|U,brush,Ia,Ra|derivacion':f('U = E + U_escobillas + I_inducido·Ra','E = U − U_escobillas − I_inducido·Ra','U-brush-Ia*Ra'),
  'hierro5|pearl|C|libro':f('F_perlita = 100·mín[(C−0,02)/(0,77−0,02),(6,67−C)/(6,67−0,77)]','F_perlita = 100·mín[f_hipo(C),f_hiper(C)]','100*min((C-0.02)/(0.77-0.02),(6.67-C)/(6.67-0.77))')
-
 };
