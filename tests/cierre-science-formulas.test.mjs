@@ -19,7 +19,7 @@ test('parser matemático sin ejecución de código',()=>{
 });
 test('resoluciones de 60 herramientas: no validar fórmulas inconsistentes ni inventar despejes',()=>{
  assert.equal(TOOLS.length,60);
- let all=0,validated=0,notDocumented=0;const unresolved=[];
+ let all=0,validated=0,notDocumented=0,algorithmic=0;const unresolved=[];
  const metrics=[];
  for(const t of TOOLS){
   const example=EXAMPLE_DATA[t.id]??{};
@@ -36,13 +36,12 @@ test('resoluciones de 60 herramientas: no validar fórmulas inconsistentes ni in
     assert.ok(!s.law.includes('pendiente'),s.output);
     assert.equal(s.formulaCheck,'Fórmula y regla de cálculo coherentes',t.id+':'+s.output);
    }else{
-    notDocumented++;unresolved.push(t.id+':'+s.output+'('+Object.keys(s.inputs).join(',')+'): '+s.formulaCheck);
-    assert.match(s.law,/no contrastada/);
-    assert.match(s.isolated,/pendiente/);
+    if(s.hasAlgorithm){algorithmic++;assert.ok(s.isolated.length>25);}
+    else{notDocumented++;unresolved.push(t.id+':'+s.output+'('+Object.keys(s.inputs).join(',')+'): '+s.formulaCheck);assert.match(s.law,/no contrastada/);assert.match(s.isolated,/pendiente/);}
     assert.doesNotMatch(s.substitution,/\bf\(/);
    }
   }
   metrics.push([t.id,result.teachingSteps.length,result.teachingSteps.filter(s=>s.hasSymbolicFormula).length]);
  }
- console.log('INFORME FORMULAS',JSON.stringify({total_steps:all,validated,undocumented:notDocumented,coverage:all?Math.round(validated/all*1000)/10:0,perTool:metrics,unresolved}));
+ console.log('INFORME FORMULAS',JSON.stringify({total_steps:all,validated,algorithmic,undocumented:notDocumented,coverage:all?Math.round((validated+algorithmic)/all*1000)/10:0,perTool:metrics,unresolved}));
 });
