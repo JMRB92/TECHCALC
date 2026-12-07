@@ -2,6 +2,7 @@
 // las fórmulas explícitas se definen en los modelos o en el catálogo contrastado.
 // Si una relación no está documentada, indicarlo en vez de inventar una fórmula.
 import {esc} from './view.js';
+import {checkEducationalFormula} from './math-expression-check.js';
 const fmt=x=>typeof x==='number'?String(Number(x.toPrecision(10))):String(x);
 const fmtUnit=(x,unit)=>fmt(x)+(unit&&unit!=='adimensional'&&unit!=='entero'&&unit!=='texto'&&unit!=='bits'?' '+unit:'');
 const join=xs=>xs.join(' · ')||'1';
@@ -104,17 +105,20 @@ export function buildTeachingStep({toolId,rule,knownBefore,value,schema,form={}}
  const isolated=rule.edu?.isolated??curated?.[1]??null;
  const expression=rule.edu?.expr??curated?.[2]??null;
  const description=resultHeader(out,schema),units=schema.vars[out]?.[1]??'';
+ const formulaCheck=expression?checkEducationalFormula(expression,inputs,value):{verified:false,reason:'Expresión simbólica no documentada'};
+ const verifiedSymbolic=Boolean(law&&isolated&&expression&&formulaCheck.verified);
  const conversions=rule.need.filter(k=>schema.vars[k]&&form[k+'Unit']&&form[k+'Unit']!==schema.vars[k][1]&&String(form[k]??'').trim()).map(k=>
   k+': '+String(form[k])+' '+String(form[k+'Unit'])+' → '+fmtUnit(knownBefore[k],schema.vars[k][1]));
  return {
   output:out,description,unit:units,inputs,conversions,
-  law:law||'Relación del modelo «'+schema.title+'» (expresión simbólica todavía no documentada)',
-  isolated:isolated||'La operación inversa no está expresada simbólicamente en esta modalidad.',
-  substitution:expression?out+' = '+subst(expression,inputs):
-    out+' = f('+rule.need.map(k=>k+' = '+fmt(knownBefore[k])).join('; ')+')',
+  law:verifiedSymbolic?law:'Relación del modelo «'+schema.title+'» (fórmula simbólica aún no contrastada)',
+  isolated:verifiedSymbolic?isolated:'Despeje pendiente de verificar con el resultado del modelo.',
+  substitution:verifiedSymbolic?out+' = '+subst(expression,inputs):
+    'Se ha calculado '+out+' con '+rule.need.map(k=>k+' = '+fmt(knownBefore[k])).join('; ')+'.',
   calculation:out+' = '+fmtUnit(value,units),
   verified:typeof value==='number'&&Number.isFinite(value),
-  hasSymbolicFormula:Boolean(law&&isolated&&expression)
+  formulaCheck:formulaCheck.reason,
+  hasSymbolicFormula:verifiedSymbolic
  };
 }
 export function renderTeaching(steps,schema){
@@ -129,7 +133,7 @@ export function renderTeaching(steps,schema){
  '<div class="pedagogy-detail"><span>3 · Datos utilizados (unidades del modelo)</span><code>'+esc(Object.entries(e.inputs).map(([k,v])=>k+' = '+fmtUnit(v,schema.vars[k]?.[1]??'')).join('; '))+'</code></div>'+
  '<div class="pedagogy-detail"><span>4 · Sustitución numérica</span><code>'+esc(e.substitution)+'</code></div>'+
  '<div class="pedagogy-detail pedagogy-answer"><span>5 · Operación y resultado</span><code>'+esc(e.calculation)+'</code></div>'+
- (e.hasSymbolicFormula?'':'<p class="small subtle">Fórmula simbólica pendiente de documentar para esta operación: se ha aplicado el modelo programado sin inventar un despeje.</p>')+
+ (e.hasSymbolicFormula?'<p class="small subtle">Despeje cotejado numéricamente con la regla de cálculo.</p>':'<p class="small subtle">Fórmula no documentada o pendiente de contraste para este caso. Se muestra el resultado del modelo, pero no se presenta un despeje inventado.</p>')+
  '</article>').join('')+
  '<div class="callout notice"><strong>Hipótesis del modelo:</strong> '+esc(schema.note??'Comprueba las condiciones de aplicación de las ecuaciones.')+'</div>'+
  '<p class="small subtle">Comprobación: las magnitudes deducidas han superado las restricciones del solucionador. La adecuación del modelo al enunciado debe verificarse por separado.</p></section>';
