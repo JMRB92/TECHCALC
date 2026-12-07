@@ -50,11 +50,18 @@ test('Exportación a PDF incluye las fases de aprendizaje',()=>{
  assert.match(html,/Despeje de la incógnita/);
  assert.match(html,/12/);
 });
-test('No muestra como ecuación demostrada la fórmula desconocida',()=>{
+test('No inventa fórmulas simbólicas para una conversión discreta de bases',()=>{
+ const r=solve('bases',{number:'173',from:'10',to:'2'});
+ assert.ok(r.teachingSteps.some(x=>x.output==='converted'));
+ assert.ok(r.teachingSteps.every(x=>!x.hasSymbolicFormula));
+ assert.match(r.teachingHtml,/Fórmula no documentada o pendiente de contraste/);
+});
+test('Raíces cuadráticas: fórmula general, sustitución y ramas min/max verificadas',()=>{
  const r=solve('raices4',{a:'2',b:'-3',c:'1'});
- assert.ok(r.teachingSteps.some(x=>x.output==='x1'));
- assert.ok(r.teachingSteps.some(x=>!x.hasSymbolicFormula));
- assert.match(r.teachingHtml,/pendiente de contraste|pendiente de verificar|no documentada/);
+ const roots=r.teachingSteps.filter(x=>['x1','x2'].includes(x.output));
+ assert.equal(roots.length,2);
+ assert.ok(roots.every(x=>x.hasSymbolicFormula));
+ assert.ok(roots.every(x=>x.formulaCheck==='Fórmula y regla de cálculo coherentes'));
 });
 
 test('ejercicio generado: enseñar fórmula y sustitución del problema',()=>{
