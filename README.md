@@ -1,3 +1,14 @@
+## Versión BA — cierre científico verificado (7 diciembre 2026)
+
+**Estado:** cierre funcional y matemático de los ejemplos oficiales, pendiente de acreditar el corpus documental integral. [Ver informe de cierre](auditorias/CIERRE_INTENSIVO_BA_20261207.md).
+
+- **Sin perder datos**: 13 bloques, 60 calculadoras, 192 tipos de ejercicios y 195 entradas del Banco, favoritos e historial local.
+- **Resoluciones didácticas**: 99 pasos con fórmula y sustitución verificadas, 42 explicados como algoritmo, 0 pasos sin clasificación en la muestra oficial de 141 pasos de las 60 herramientas. Fuera de esa muestra quedan combinaciones que requieren evaluación propia.
+- **Despejes inversos**: 270 de 300 magnitudes recuperadas a partir de otros datos de un conjunto consistente, sin discrepancias; 30 indeterminadas con las relaciones disponibles.
+- **Calidad**: comprobación matemática independiente sin `eval`; la app nunca presenta como demostrada una expresión discordante. Pruebas de Node y Chromium para cálculos, biblioteca, interfaz y PWA.
+- **Corpus original**: 492 entradas inventariadas, pero sin lectura integral de los originales porque no hay acceso autorizado a los bytes del ZIP desde la Biblioteca. No se afirma que estén incorporados todos los ejercicios de las páginas escaneadas.
+- **PWA**: caché `techcalc-v115ba-20261207`, respetando el espacio de almacenamiento y el funcionamiento sin conexión.
+
 ## Banco de Ejercicios AZ · navegación simplificada por materias
 
 Las categorías de la biblioteca se obtienen directamente de los títulos oficiales de los 13 bloques en `js/catalog.js`. Los números no se muestran nunca solos: por ejemplo, **«Bloque 01 · Electrónica digital básica»**, **«Bloque 08 · Neumática e hidráulica»** y **«Bloque 13 · Circuitos y motores de corriente alterna»**.
