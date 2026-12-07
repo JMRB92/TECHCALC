@@ -2,6 +2,7 @@
 documentales y 2 problemas adicionales ya cotejados en la auditoría histórica.
 No incluye copias de PDF/DOC, ni afirma inventariar todas las páginas del ZIP. */
 import {CORPUS,corpusExercise} from './bank-corpus.js';
+import {EXPANDED_CASES} from './bank-expanded.js';
 import {esc} from './view.js';
 import {blockLabel,blockName} from './bank-labels.js';
 const parsed=meta=>{const m=String(meta.sourcePage??'').match(/^Volumen (I|II) · p\. (\d+) \(PDF, hoja (\d+)\) · problema (.+)$/);return m?{volume:m[1],page:Number(m[2]),pdf:Number(m[3]),number:m[4]}:null;};
@@ -15,7 +16,7 @@ for(const item of CORPUS.filter(x=>x.provenance==='REFERENCIA_DOCUMENTAL')){
  group.types.push(item);
 }
 export const DOCUMENT_GROUPS=[...groups.values()].map(g=>({...g,pages:g.pages.sort((a,b)=>a.page-b.page)})).sort((a,b)=>a.block-b.block||a.volume.localeCompare(b.volume)||Number(a.number)-Number(b.number));
-export const EXTRA_CASES=[
+export const DOCUMENT_EXTRA_CASES=[
  {id:'TC-DOC-II-07-02',slug:'caso/TC-DOC-II-07-02',kind:'verified-case',block:7,subject:'Máquinas y mecanismos',level:'Intermedio',title:'Poleas coaxiales: equilibrio y radios límite',provenance:'REFERENCIA_DOCUMENTAL',sourcePage:'Volumen II · p. 16 (PDF, hoja 9) · problema 2',
   sourceType:'ORIGINAL_REFORMULADO',keywords:['poleas','momento','torque','ruedas','equilibrio','radio'],
   statement:'Dos ruedas solidarias y coaxiales tienen radios de 0,10 m y 0,20 m. En la pequeña actúa una fuerza tangencial de 400 N y en la grande una fuerza tangencial opuesta de 300 N. Determina el sentido inicial del par resultante. Después, calcula el radio mínimo de la rueda grande para vencer una fuerza de 900 N sobre la pequeña; finalmente, determina el radio máximo de la pequeña para vencer 1200 N cuando el radio grande es de 0,20 m. Se supone ausencia de rozamientos y cargas aplicadas tangencialmente.',
@@ -47,6 +48,7 @@ export const EXTRA_CASES=[
   assumptions:['Temperaturas constantes de foco frío y caliente.','Aporte térmico uniforme durante 24 h.','COP real igual a una cuarta parte del reversible.','No se consideran consumos auxiliares adicionales.']
  }
 ];
+export const EXTRA_CASES=[...DOCUMENT_EXTRA_CASES,...EXPANDED_CASES];
 const extras=new Map(EXTRA_CASES.map(e=>[e.id,e]));
 export const extraById=id=>extras.get(id)??null;
 export function checkExtraAnswer(id,text){
@@ -61,7 +63,7 @@ export function renderVerifiedExtra(id,state){
  const ex=extraById(id);if(!ex)return '<p class="callout notice">Ficha no disponible.</p>';
  const n=state.mode==='aprender'?Math.min(state.visibleSteps,ex.steps.length):state.evaluation?.correct?ex.steps.length:0;
  return '<div class="form-actions bank-topbar"><a href="#banco" class="btn btn-outline">← Volver a la biblioteca</a><button type="button" class="btn btn-outline" data-action="bank-favorite" data-id="'+esc(ex.id)+'">☆ Guardar</button><button type="button" class="btn btn-outline" data-action="bank-print">Imprimir ficha</button></div><div class="bank-layout">'+
- '<section class="panel bank-problem"><div class="bank-tags"><span class="tag">'+esc(blockLabel(ex.block))+'</span><span class="tag">'+esc(ex.level)+'</span><span class="tag">Problema documental reformulado</span></div><h2>'+esc(ex.title)+'</h2><h3>1. Enunciado</h3><p>'+esc(ex.statement)+'</p><h3>2. Fuente y procedencia</h3><p>'+esc(ex.sourcePage)+'</p><div class="callout notice">Ficha redactada por TECHCALC a partir de datos contrastados del documento. No reproduce literalmente su texto ni sus diagramas.</div><h3>3. Condiciones del modelo</h3><ul>'+ex.assumptions.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>'+
+ '<section class="panel bank-problem"><div class="bank-tags"><span class="tag">'+esc(blockLabel(ex.block))+'</span><span class="tag">'+esc(ex.level)+'</span><span class="tag">Problema documental reformulado</span></div><h2>'+esc(ex.title)+'</h2><h3>1. Enunciado</h3><p>'+esc(ex.statement)+'</p><h3>2. Fuente y procedencia</h3><p>'+esc(ex.sourcePage)+'</p><div class="callout notice">'+(ex.provenance==='CREACION_PROPIA'?'Ejercicio propio con comprobación algebraica. No procede de los libros escaneados.':'Ficha reformulada a partir de un documento contrastado. No reproduce literalmente su texto ni sus diagramas.')+'</div><h3>3. Condiciones del modelo</h3><ul>'+ex.assumptions.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>'+
  '<section class="panel bank-workspace"><h2>4. Solución o práctica</h2><div class="bank-mode-selector">'+['aprender','practicar','examen'].map(mode=>'<button type="button" data-action="bank-mode" data-mode="'+mode+'" class="btn '+(state.mode===mode?'btn-primary':'btn-outline')+'">'+({aprender:'Aprender',practicar:'Practicar',examen:'Examen'}[mode])+'</button>').join('')+'</div>'+
  (state.mode==='aprender'?'<div class="bank-progress" role="status">Pasos '+n+' de '+ex.steps.length+'</div><div id="bank-steps">'+(n?ex.steps.slice(0,n).map(formatted).join(''):'<p class="callout notice">Muestra el primer paso para comenzar la explicación.</p>')+'</div><div class="form-actions"><button type="button" class="btn btn-primary" data-action="bank-next" '+(n===ex.steps.length?'disabled':'')+'>Mostrar siguiente paso</button><button type="button" class="btn btn-outline" data-action="bank-all">Ver toda la resolución</button><button type="button" class="btn btn-outline" data-action="bank-reset">Reiniciar</button></div>':
  '<p><strong>'+esc(ex.question)+'</strong></p><form id="bank-answer-form" novalidate><div class="field"><label for="bank-answer">Respuesta en '+esc(ex.unit)+'</label><input id="bank-answer" inputmode="decimal" value="'+esc(state.answer)+'" placeholder="Introduce el valor numérico"></div><button type="submit" class="btn btn-primary">Comprobar respuesta</button></form>'+
