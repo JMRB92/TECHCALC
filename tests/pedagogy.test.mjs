@@ -54,7 +54,8 @@ test('No inventa fórmulas simbólicas para una conversión discreta de bases',(
  const r=solve('bases',{number:'173',from:'10',to:'2'});
  assert.ok(r.teachingSteps.some(x=>x.output==='converted'));
  assert.ok(r.teachingSteps.every(x=>!x.hasSymbolicFormula));
- assert.match(r.teachingHtml,/Fórmula no documentada o pendiente de contraste/);
+ assert.match(r.teachingHtml,/Regla o algoritmo/);
+ assert.ok(r.teachingSteps.some(x=>x.hasAlgorithm));
 });
 test('Raíces cuadráticas: fórmula general, sustitución y ramas min/max verificadas',()=>{
  const r=solve('raices4',{a:'2',b:'-3',c:'1'});
