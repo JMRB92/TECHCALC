@@ -39,8 +39,8 @@ test('AA PWA versión AA y claves originales: 60 herramientas, 192 tipos',async(
  const {BLOCKS,TOOLS}=await import('../js/catalog.js');const {TYPES}=await import('../js/exercises.js');
  const sw=(await import('node:fs')).readFileSync(new URL('../sw.js',import.meta.url),'utf8');
  assert.match(sw,/techcalc-v115z-20261130/); // evidencia histórica de Z conservada
- assert.match(sw,/const PREVIOUS_VERSION='techcalc-v115ba-20261207'/); // AB parte de AA
- assert.match(sw,/const VERSION='techcalc-v115ba-20261207'/);
+ assert.match(sw,/const PREVIOUS_VERSION='techcalc-v115bb-20261208'/); // AB parte de AA
+ assert.match(sw,/const VERSION='techcalc-v115bb-20261208'/);
  assert.equal(BLOCKS.length,13);assert.equal(TOOLS.length,60);assert.equal(TYPES.length,192);
  assert.match((await import('node:fs')).readFileSync(new URL('../js/storage.js',import.meta.url),'utf8'),/techcalc\.v101\./);
 });
