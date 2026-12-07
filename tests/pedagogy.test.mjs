@@ -37,7 +37,7 @@ test('Ejemplos de las 60 calculadoras producen una explicación sin fórmula inv
   assert.ok(Array.isArray(result.teachingSteps),tool.id);
   for(const stage of result.teachingSteps){
    assert.ok(stage.law&&stage.isolated&&stage.substitution&&stage.calculation,tool.id+': desarrollo incompleto');
-   if(!stage.hasSymbolicFormula)assert.match(stage.law,/todavía no documentada/);
+   if(!stage.hasSymbolicFormula)assert.match(stage.law,/no contrastada/);
   }
   assert.ok(typeof result.teachingHtml==='string',tool.id);
  }
@@ -54,7 +54,7 @@ test('No muestra como ecuación demostrada la fórmula desconocida',()=>{
  const r=solve('raices4',{a:'2',b:'-3',c:'1'});
  assert.ok(r.teachingSteps.some(x=>x.output==='x1'));
  assert.ok(r.teachingSteps.some(x=>!x.hasSymbolicFormula));
- assert.match(r.teachingHtml,/pendiente de documentar/);
+ assert.match(r.teachingHtml,/pendiente de contraste|pendiente de verificar|no documentada/);
 });
 
 test('ejercicio generado: enseñar fórmula y sustitución del problema',()=>{
