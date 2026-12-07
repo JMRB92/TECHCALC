@@ -17,7 +17,16 @@ export function evaluateEducationalExpression(expression, known) {
       if(k==='+'||k==='-'){const v=power();return k==='-'?-v:v;}
       if(k==='('){const v=add();if(advance()!==')')throw Error('Missing close parenthesis');return v;}
       if(k==='PI')return Math.PI;
-      if(k==='sqrt'){if(advance()!=='(')throw Error('Missing sqrt argument');const v=add();if(advance()!==')'||v<0)throw Error('Invalid square root');return Math.sqrt(v);}
+      if(['sqrt','sin','cos','tan','atan','atan2','min','max','abs','log10','log','exp'].includes(k)){
+        if(advance()!=='(')throw Error('Falta el argumento de la función');
+        const args=[add()];
+        while(peek()===','){advance();args.push(add());}
+        if(advance()!==')')throw Error('Paréntesis de función sin cerrar');
+        const functions={sqrt:Math.sqrt,sin:Math.sin,cos:Math.cos,tan:Math.tan,atan:Math.atan,atan2:Math.atan2,min:Math.min,max:Math.max,abs:Math.abs,log10:Math.log10,log:Math.log,exp:Math.exp};
+        const arity=k==='atan2'?2:k==='min'||k==='max'?null:1;
+        if((arity!==null&&args.length!==arity)||(arity===null&&args.length<2))throw Error('Número incorrecto de argumentos');
+        const v=functions[k](...args);if(!finite(v))throw Error('Valor de función fuera del dominio');return v;
+      }
       if(k && /^(?:\d|\.)/.test(k)){const v=Number(k);if(!finite(v))throw Error('Invalid number');return v;}
       if(k && Object.hasOwn(known,k) && finite(known[k]))return known[k];
       throw Error('Unknown token');
