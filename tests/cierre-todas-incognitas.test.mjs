@@ -5,7 +5,7 @@ import {EXAMPLE_DATA} from '../js/problem-examples.js';
 import {createProblemData,solveProblem} from '../js/problem-solver.js';
 
 test('ensayo sistemático: quitar una variable conocida no invalida el resultado ni inventa despejes',()=>{
- const summary={attempted:0,roundTrip:0,underdetermined:0,uncomparable:0,invalidExamples:0,examplesByTool:{}};
+ const summary={attempted:0,roundTrip:0,underdetermined:0,uncomparable:0,invalidExamples:0,disagreements:[],examplesByTool:{}};
  for(const tool of TOOLS){
   const example=EXAMPLE_DATA[tool.id];
   if(!example)continue;
@@ -25,6 +25,11 @@ test('ensayo sistemático: quitar una variable conocida no invalida el resultado
    if(!Number.isFinite(calculated)||!Number.isFinite(expected)||result.teachingSteps?.findLast?.(x=>x.output===key)?.calculation===undefined){summary.uncomparable++;continue;}
    // Algunos ejemplos introducen datos independientes incompletos o variables con varias soluciones;
    // los controles de referencia específicos siguen siendo los árbitros numéricos de esos modelos.
+   const tolerance=1e-5*Math.max(1,Math.abs(expected),Math.abs(calculated));
+   if(Math.abs(calculated-expected)>tolerance){
+     summary.disagreements.push({tool:tool.id,key,given:expected,result:calculated,diff:calculated-expected});
+     continue;
+   }
    summary.roundTrip++;count++;
   }
   summary.examplesByTool[tool.id]={knownNumerical:keys.length,solved:count,underdetermined:partial};
