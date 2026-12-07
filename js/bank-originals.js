@@ -1,5 +1,6 @@
 /* Ampliación rigurosa del catálogo: 44 agrupaciones de las 153 modalidades
 documentales y 2 problemas adicionales ya cotejados en la auditoría histórica.
+Añade casos originales de práctica verificables; no los atribuye al corpus escaneado.
 No incluye copias de PDF/DOC, ni afirma inventariar todas las páginas del ZIP. */
 import {CORPUS,corpusExercise} from './bank-corpus.js';
 import {EXPANDED_CASES} from './bank-expanded.js';
@@ -84,5 +85,5 @@ export function extraPrintHTML(id,reveal){
  const e=extraById(id);if(!e)return '';
  return '<h1>'+esc(e.title)+'</h1><p>'+esc(e.sourcePage)+'</p><h2>Enunciado</h2><p>'+esc(e.statement)+'</p>'+
  (reveal?'<h2>Resolución paso a paso</h2>'+e.steps.map(formatted).join(''):'<p>Fórmula: _____________________</p><p>Despeje: ___________________</p><p>Resultado con unidades: __________________</p>')+
- '<p>Enunciado reformulado. Fuente referenciada; no se reproduce el documento original.</p>';
+ '<p>'+(e.provenance==='CREACION_PROPIA'?'Ejercicio propio de TECHCALC, no extraído del libro original.':'Enunciado documental reformulado; no se reproduce el texto original.')+'</p>';
 }
