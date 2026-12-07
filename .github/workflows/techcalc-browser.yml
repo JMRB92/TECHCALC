@@ -1,0 +1,32 @@
+name: TECHCALC — interfaz real Chromium
+on:
+  push:
+    branches: [ampliacion-biblioteca-libros-2026]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  navegador:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar Chromium y Playwright
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Servir TECHCALC y probar navegación
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/techcalc-http.log 2>&1 &
+          sleep 2
+          node tests/bank-browser-smoke.mjs
+      - name: Conservar capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: techcalc-visual-447
+          path: browser-*.png
+          if-no-files-found: ignore

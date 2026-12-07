@@ -25,7 +25,7 @@ test('la biblioteca tiene temas con nombre y búsqueda por el nombre académico'
  assert.match(html,/Neumática e hidráulica/);
  assert.match(html,/Circuitos y motores de corriente alterna/);
  assert.equal((html.match(/data-action="bank-select-block"/g)||[]).length,13);
- assert.match(html,/195 modalidades\/fichas disponibles/);
+ assert.match(html,/447 modalidades\/fichas disponibles/);
  assert.match(html,/Limpiar filtros|Todos los temas/);
  assert.ok(bankInput({id:'bank-search',value:'neumatica'}));
  assert.match(bankCards(),/Neumática e hidráulica/);
@@ -42,7 +42,7 @@ test('filtrar por bloque desde una tarjeta, mostrar nombre y limpiar filtros',()
  assert.equal(getBankState().query,'');
  assert.equal(getBankState().origin,'todos');
  assert.equal(getBankState().filter,'todos');
- assert.match(bankCards(),/195 modalidades\/fichas disponibles/);
+ assert.match(bankCards(),/447 modalidades\/fichas disponibles/);
 });
 test('fichas de modalidades, problemas y casos muestran su bloque por nombre',()=>{
  const doc=CORPUS.find(x=>x.provenance==='REFERENCIA_DOCUMENTAL');
