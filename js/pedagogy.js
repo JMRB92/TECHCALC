@@ -3,6 +3,7 @@
 // Si una relación no está documentada, indicarlo en vez de inventar una fórmula.
 import {esc} from './view.js';
 import {checkEducationalFormula} from './math-expression-check.js';
+import {EXTENDED_FORMULAS} from './pedagogy-formulas-extended.js';
 const fmt=x=>typeof x==='number'?String(Number(x.toPrecision(10))):String(x);
 const fmtUnit=(x,unit)=>fmt(x)+(unit&&unit!=='adimensional'&&unit!=='entero'&&unit!=='texto'&&unit!=='bits'?' '+unit:'');
 const join=xs=>xs.join(' · ')||'1';
@@ -101,7 +102,7 @@ const resultHeader=(out,s)=>s.vars[out]?.[0]??out;
 export function buildTeachingStep({toolId,rule,knownBefore,value,schema,form={}}){
  const inputs=Object.fromEntries(rule.need.map(k=>[k,knownBefore[k]]));
  const out=rule.out,signature=toolId+'|'+out+'|'+rule.need.join(',');
- const curated=CURATED[signature+'|'+(schema.variantId??'')]??CURATED[signature],law=rule.edu?.law??curated?.[0]??null;
+ const curated=EXTENDED_FORMULAS[signature+'|'+(schema.variantId??'')]??EXTENDED_FORMULAS[signature]??CURATED[signature+'|'+(schema.variantId??'')]??CURATED[signature],law=rule.edu?.law??curated?.[0]??null;
  const isolated=rule.edu?.isolated??curated?.[1]??null;
  const expression=rule.edu?.expr??curated?.[2]??null;
  const description=resultHeader(out,schema),units=schema.vars[out]?.[1]??'';
