@@ -57,9 +57,9 @@ try:
    assert page.locator('[data-problem-field="D"]').input_value()==""
    assert not page.locator('[data-problem-field="D"]').evaluate("(el)=>el.closest('.problem-variable').classList.contains('is-valid')")
    page.goto(url+"#herramienta/cilindro8",wait_until="load")
-   assert page.locator('[data-validation-version="av-20261204"]').count()==1,(width,"código AT no cargado")
-   assert page.evaluate("document.querySelector('script[type=module]').src.includes('az-20261204')"),(width,"JS sin versión")
-   assert page.evaluate("document.querySelector('link[rel=stylesheet]').href.includes('az-20261204')"),(width,"CSS sin versión")
+   assert page.locator('[data-validation-version="ba-20261207"]').count()==1,(width,"código AT no cargado")
+   assert page.evaluate("document.querySelector('script[type=module]').src.includes('ba-20261207')"),(width,"JS sin versión")
+   assert page.evaluate("document.querySelector('link[rel=stylesheet]').href.includes('ba-20261207')"),(width,"CSS sin versión")
    fill(page,{"D":"56","d":"56","A":"56","Ar":"56"})
    for key in ("D","d","A","Ar"):
     field=page.locator('[data-problem-field="'+key+'"]')
