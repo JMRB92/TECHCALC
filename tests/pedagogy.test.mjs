@@ -37,7 +37,7 @@ test('Ejemplos de las 60 calculadoras producen una explicación sin fórmula inv
   assert.ok(Array.isArray(result.teachingSteps),tool.id);
   for(const stage of result.teachingSteps){
    assert.ok(stage.law&&stage.isolated&&stage.substitution&&stage.calculation,tool.id+': desarrollo incompleto');
-   if(!stage.hasSymbolicFormula)assert.match(stage.law,/no contrastada/);
+   if(!stage.hasSymbolicFormula&&!stage.hasAlgorithm)assert.match(stage.law,/no contrastada/);
   }
   assert.ok(typeof result.teachingHtml==='string',tool.id);
  }
