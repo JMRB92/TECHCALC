@@ -55,8 +55,8 @@ export const EXPANDED_CASES=Object.freeze(F.flatMap((f,k)=>Array.from({length:ro
   provenance:'CREACION_PROPIA',sourceType:'GENERADO_COMPROBADO',
   sourcePage:'Ampliación TECHCALC 2026 · modelo propio · familia '+(k+1),
   keywords:[f.title,'modelo propio','resuelto','fórmula','procedimiento','ejercicio'],
-  statement:'En el contexto de '+f.title.toLowerCase()+', se conocen '+f.xName+' = '+fmt(x)+' '+f.xUnit+' y '+f.yName+' = '+fmt(y)+' '+f.yUnit+'. Determina la magnitud solicitada utilizando el modelo ideal indicado. Justifica el resultado y expresa su unidad.',
-  assumptions:['Modelo ideal especificado en la ficha; condiciones y magnitudes de la familia indicadas.','Se emplean las unidades declaradas y no se extrapola a dimensionamiento real sin más datos.'],
+  statement:'En el contexto de '+f.title.toLowerCase()+', se conocen '+f.xName+' = '+fmt(x)+' '+f.xUnit+' y '+f.yName+' = '+fmt(y)+' '+f.yUnit+'. Calcula '+f.title.toLowerCase()+' y expresa el resultado en '+f.unit+'. Aplica exactamente la fórmula de esta ficha, incluidas sus constantes e hipótesis; justifica el procedimiento.',
+  assumptions:['Modelo ideal especificado en la ficha. Las constantes, simplificaciones y condiciones adicionales quedan fijadas en la fórmula general.','Se emplean las unidades declaradas y no se extrapola a dimensionamiento real sin más datos.'],
   hints:['Identifica los dos valores y comprueba las unidades.','Escribe la relación física o matemática antes de sustituir.','Sustituye ambos valores sin redondear prematuramente.'],
   steps:[
    {title:'Identificar datos e incógnita',formula:f.xName+' = '+fmt(x)+' '+f.xUnit+'; '+f.yName+' = '+fmt(y)+' '+f.yUnit,description:'Se toman los valores suministrados en el enunciado y se comprueba su escala.'},
