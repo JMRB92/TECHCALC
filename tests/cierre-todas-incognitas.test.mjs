@@ -4,37 +4,38 @@ import {TOOLS} from '../js/catalog.js';
 import {EXAMPLE_DATA} from '../js/problem-examples.js';
 import {createProblemData,solveProblem} from '../js/problem-solver.js';
 
-test('ensayo sistemático: quitar una variable conocida no invalida el resultado ni inventa despejes',()=>{
- const summary={attempted:0,roundTrip:0,underdetermined:0,uncomparable:0,invalidExamples:0,disagreements:[],examplesByTool:{}};
+test('despejes inversos: reconstruir magnitudes del conjunto de referencia consistente',()=>{
+ const summary={attempted:0,roundTrip:0,underdetermined:0,invalidExamples:0,disagreements:[],examplesByTool:{}};
  for(const tool of TOOLS){
-  const example=EXAMPLE_DATA[tool.id];
-  if(!example)continue;
-  const keys=Object.keys(example).filter(k=>!k.startsWith('__')&&!k.endsWith('Unit')&&/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(String(example[k]).trim()));
-  let count=0,partial=0;
-  for(const key of keys){
-   const data={...createProblemData(tool.id),...example,[key]:''};
+  const example=EXAMPLE_DATA[tool.id]??{};
+  const form=createProblemData(tool.id);
+  let base;
+  try{base=solveProblem(tool.id,{...form,...example});}
+  catch(e){summary.invalidExamples++;summary.examplesByTool[tool.id]={sourceError:e.message};continue;}
+  const values=base.computedValues??{};
+  const variables=Object.keys(form).filter(k=>!k.startsWith('__')&&!k.endsWith('Unit')&&typeof values[k]==='number'&&Number.isFinite(values[k]));
+  let attempted=0,inferred=0,under=0;
+  for(const key of variables){
+   const data={...form,...example};
+   for(const k of variables)data[k]=String(values[k]);
+   data[key]='';
+   summary.attempted++;attempted++;
    let result;
-   summary.attempted++;
    try{result=solveProblem(tool.id,data,[key]);}
-   catch{summary.invalidExamples++;continue;}
-   const stage=result.teachingSteps?.find(x=>x.output===key);
-   if(!stage){summary.underdetermined++;partial++;continue;}
-   const calculated=Number(result.raw);
-   const expected=Number(example[key]);
-   // Resultado principal distinto de la magnitud estudiada: su traza queda en los pasos.
-   if(!Number.isFinite(calculated)||!Number.isFinite(expected)||result.teachingSteps?.findLast?.(x=>x.output===key)?.calculation===undefined){summary.uncomparable++;continue;}
-   // Algunos ejemplos introducen datos independientes incompletos o variables con varias soluciones;
-   // los controles de referencia específicos siguen siendo los árbitros numéricos de esos modelos.
-   const tolerance=1e-5*Math.max(1,Math.abs(expected),Math.abs(calculated));
-   if(Math.abs(calculated-expected)>tolerance){
-     summary.disagreements.push({tool:tool.id,key,given:expected,result:calculated,diff:calculated-expected});
-     continue;
+   catch(e){summary.underdetermined++;under++;continue;}
+   const observed=result.computedValues?.[key],expected=values[key];
+   if(typeof observed!=='number'||!Number.isFinite(observed)){summary.underdetermined++;under++;continue;}
+   const tolerance=1e-6*Math.max(1,Math.abs(expected),Math.abs(observed));
+   if(Math.abs(observed-expected)>tolerance){
+    summary.disagreements.push({tool:tool.id,key,given:expected,result:observed});
+    continue;
    }
-   summary.roundTrip++;count++;
+   summary.roundTrip++;inferred++;
   }
-  summary.examplesByTool[tool.id]={knownNumerical:keys.length,solved:count,underdetermined:partial};
+  summary.examplesByTool[tool.id]={knownNumerical:variables.length,attempted,inferred,underdetermined:under};
  }
  assert.equal(TOOLS.length,60);
- assert.ok(summary.attempted>=70,'No se han ejercitado suficientes incógnitas conocidas');
+ assert.ok(summary.attempted>=80,'No se han ensayado suficientes incógnitas');
+ assert.deepEqual(summary.disagreements,[],'Los despejes deben reconstruir datos de referencia consistentes');
  console.log('INFORME DESPEJES',JSON.stringify(summary));
 });
