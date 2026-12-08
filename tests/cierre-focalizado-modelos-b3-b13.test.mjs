@@ -93,7 +93,7 @@ test('Cobertura conservada, precaché entero y claves de almacenamiento intactas
  assert.equal(TOOLS.length,60); assert.equal(BLOCKS.length,13);
  const sw=readFileSync(new URL('../sw.js',import.meta.url),'utf8');
  assert.match(sw,/PREVIOUS_VERSION='techcalc-v115bb-20261208'/);
- assert.match(sw,/VERSION='techcalc-v115ba-20261207'/);
+ assert.match(sw,/VERSION='techcalc-v115bc-20261208'/);
  const paths=JSON.parse(sw.match(/const ASSETS=(\[[^;]+\]);/)[1]);
  for(const a of paths){if(a!=='./')assert.ok(existsSync(new URL('../'+a.slice(2),import.meta.url)),a);}
  assert.equal(paths.length,new Set(paths).size);
