@@ -27,7 +27,7 @@ Las categorías se superponen. Estos conteos no significan «problemas distintos
 
 ## Nuevas incorporaciones comprobadas desde el origen
 
-Se han verificado en sus páginas originales y resuelto **11 apartados**; se agrupan en **5 grupos de procedimientos didácticos principales**:
+Se han verificado en sus páginas originales y resuelto **15 apartados**; se agrupan en **6 grupos de procedimientos didácticos principales**:
 
 | Familia | Nuevos apartados | Fuente precisa |
 |---|---:|---|
@@ -35,23 +35,25 @@ Se han verificado en sus páginas originales y resuelto **11 apartados**; se agr
 | Arranque estrella–triángulo en motor CA | 2 | `Teoría problemas temario.com/problemas de motores de corriente alterna.PDF`, p. 4, problema 5 |
 | Cogeneración: excedente, volumen de combustible y balance económico | 3 | `examen galicia 99.PDF`, pp. 6–7, problema 4 |
 | Bomba de calor reversible: coste de calefacción | 1 | `Teoría problemas temario.com/problemas de maquinas termicas.PDF`, pp. 4–5, problema 5 |
+| Ciclo Diesel ideal: estados, calor, rendimiento y potencia | 4 | `Teoría problemas temario.com/problemas de maquinas termicas.PDF`, pp. 10–12, problema 10 |
 | Automatismo lógico de suministro por umbral de potencia | 1 | `Electrónica digital. Problemas resueltos II.pdf`, pp. 3–5, problema 3 |
 
-*Nota de clasificación:* las 11 fichas son apartados concretos de los ejercicios identificados, no 11 familias matemáticas completamente independientes.
+*Nota de clasificación:* las 15 fichas son apartados concretos de los ejercicios identificados, no 11 familias matemáticas completamente independientes.
 
 Se han descartado como **procedimiento ya presente** conversión de bases, Kirchhoff básico, par a partir de potencia, deslizamiento asíncrono genérico, Routh y dimensionamiento de barra. También hay variantes de circuitos trifásicos de estrella/triángulo que reproducen operaciones ya programadas: se deben cotejar los condicionantes antes de incorporarlas.
 
 ## Correcciones de las fuentes
 
 - Galicia 1999, problema de correa: el texto denomina «deslizamiento del 98 %» a un **factor de velocidad real del 98 %**; se usa pérdida del 2 %. En la solución de tensión se emplea además el radio de 61,25 mm de la polea conducida en un cálculo en el que debe comprobarse el radio de la polea motriz de 125 mm. La ficha recalcula el resultado sin copiar la cifra contradictoria.
+- Ciclo Diesel ideal, problema 10: la fuente imprime **T3≈808 K** porque usa de forma inconsistente Cp=1045 cuando declaró Cp=1,045 kJ/(kg·K). Al corregir el balance se obtiene T3≈1507,54 K y un rendimiento ideal ≈57,26 %, frente al 63 % de la solución impresa.
 - Galicia 1999, cogeneración: la resolución cambia por error `3096,8 L/día` a `30968,8 L/día` en la línea de coste; la fórmula independiente de la ficha usa `3096,774...`.
 - Máquinas de corriente alterna: el documento contiene un resultado de intensidad de línea que se conserva al pasar de 220 V a 380 V en un cálculo donde debería revisarse la dependencia con la tensión; no se ha importado como solución sin comprobar.
 
 ## Estado de integración
 
-Se añaden 11 casos documentales nuevos mediante `js/bank-second-audit.js` y el registro central `js/bank-originals.js`:
-- **487 fichas indexadas** = 476 anteriores + 11.
-- **56 casos documentales cotejados directamente** = 45 anteriores + 11.
+Se añaden 15 casos documentales nuevos mediante `js/bank-second-audit.js`, `js/bank-diesel-cases.js` y el registro central `js/bank-originals.js`:
+- **491 fichas indexadas** = 476 anteriores + 15.
+- **60 casos documentales cotejados directamente** = 45 anteriores + 15.
 - Los 238 casos propios generados mantienen su procedencia separada.
 - No se modifican las claves del almacenamiento local ni los datos históricos.
 - Actualización PWA BD para disponibilidad sin conexión.
