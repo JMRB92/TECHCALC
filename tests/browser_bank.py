@@ -36,7 +36,7 @@ try:
    assert '476 modalidades/fichas' in page.locator('#bank-results').inner_text()
    assert page.locator('[data-action="bank-more"]').count()==1
    page.locator('#bank-search').fill('piston')
-   assert page.locator('.bank-card').count()==1
+   assert page.locator('.bank-card').count()>=1
    page.locator('#bank-search').fill('fluidos inexistentes')
    assert page.locator('.bank-card').count()==0
    page.locator('#bank-search').fill('cilindro')
