@@ -9,10 +9,10 @@ async function check(context,label) {
  await page.goto(url+'#banco',{waitUntil:'networkidle',timeout:30000});
  await page.locator('#bank-origin').waitFor({timeout:15000});
  const original=await page.locator('.bank-result-count').innerText();
- assert.match(original,/447 modalidades\/fichas disponibles/,label+' total incorrecto: '+original);
+ assert.match(original,/476 modalidades\/fichas disponibles/,label+' total incorrecto: '+original);
  await page.locator('#bank-origin').selectOption('cotejados');
  const filtered=await page.locator('.bank-result-count').innerText();
- assert.match(filtered,/16 modalidades\/fichas disponibles/,label+' originales no filtrados: '+filtered);
+ assert.match(filtered,/45 modalidades\/fichas disponibles/,label+' originales no filtrados: '+filtered);
  const link=page.locator('a[href="#banco/caso/TC-LIB-II-103-09"]');
  await link.waitFor({timeout:10000});
  await link.click();
