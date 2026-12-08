@@ -5,6 +5,7 @@ No incluye copias de PDF/DOC, ni afirma inventariar todas las páginas del ZIP. 
 import {CORPUS,corpusExercise} from './bank-corpus.js';
 import {EXPANDED_CASES} from './bank-expanded.js';
 import {BOOK_CASES} from './bank-book-verified.js';
+import {AUDITED_CASES} from './bank-audit-new-models.js';
 import {esc} from './view.js';
 import {blockLabel,blockName} from './bank-labels.js';
 const parsed=meta=>{const m=String(meta.sourcePage??'').match(/^Volumen (I|II) · p\. (\d+) \(PDF, hoja (\d+)\) · problema (.+)$/);return m?{volume:m[1],page:Number(m[2]),pdf:Number(m[3]),number:m[4]}:null;};
@@ -50,7 +51,7 @@ export const DOCUMENT_EXTRA_CASES=[
   assumptions:['Temperaturas constantes de foco frío y caliente.','Aporte térmico uniforme durante 24 h.','COP real igual a una cuarta parte del reversible.','No se consideran consumos auxiliares adicionales.']
  }
 ];
-export const EXTRA_CASES=[...DOCUMENT_EXTRA_CASES,...BOOK_CASES,...EXPANDED_CASES];
+export const EXTRA_CASES=[...DOCUMENT_EXTRA_CASES,...BOOK_CASES,...AUDITED_CASES,...EXPANDED_CASES];
 const extras=new Map(EXTRA_CASES.map(e=>[e.id,e]));
 export const extraById=id=>extras.get(id)??null;
 export function checkExtraAnswer(id,text){
