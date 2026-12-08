@@ -22,11 +22,11 @@ test('14 problemas o apartados cotejados con libros, páginas reales y dos volú
   assert.match(extraPrintHTML(x.id,true),/Resolución paso a paso/);
   assert.match(renderVerifiedExtra(x.id,{mode:'aprender',visibleSteps:5,hints:0,answer:'',evaluation:null}),/Enunciado/);
  }
- assert.equal(EXTRA_CASES.length,294);
+ assert.equal(EXTRA_CASES.length,298);
 });
 test('447 fichas: 192 modalidades previas, 16 casos documentales, 238 prácticas y ficha piloto',()=>{
  const index=renderBank('banco');
- assert.match(index,/487 modalidades\/fichas disponibles/);
+ assert.match(index,/491 modalidades\/fichas disponibles/);
  const source=renderBank('banco/caso/TC-LIB-II-103-09');
  assert.match(source,/15,5487713|Circuito RC: intensidad eficaz/);
 });
@@ -36,9 +36,9 @@ test('origen documental cotejado filtra 40 fichas sin confundirlas con 153 modal
  bankAction({dataset:{action:'bank-clear'}},noop,noop,noop,noop,noop);
  assert.ok(bankChange({id:'bank-origin',value:'cotejados'},noop));
  const html=bankCards();
- assert.match(html,/56 modalidades\/fichas disponibles/);
+ assert.match(html,/60 modalidades\/fichas disponibles/);
  assert.match(html,/Cotejado con fuente/);
  assert.doesNotMatch(html,/TC-NUEVO-/);
  bankAction({dataset:{action:'bank-clear'}},noop,noop,noop,noop,noop);
- assert.match(bankCards(),/487 modalidades\/fichas disponibles/);
+ assert.match(bankCards(),/491 modalidades\/fichas disponibles/);
 });
