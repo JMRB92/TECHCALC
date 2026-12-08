@@ -27,7 +27,7 @@ Las categorías se superponen. Estos conteos no significan «problemas distintos
 
 ## Nuevas incorporaciones comprobadas desde el origen
 
-Se han verificado en sus páginas originales y resuelto **11 apartados**; se agrupan en **6 procedimientos didácticos principales**:
+Se han verificado en sus páginas originales y resuelto **11 apartados**; se agrupan en **5 grupos de procedimientos didácticos principales**:
 
 | Familia | Nuevos apartados | Fuente precisa |
 |---|---:|---|
