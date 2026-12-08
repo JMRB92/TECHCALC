@@ -23,13 +23,13 @@ test('20 casos documentales nuevos identificados sin duplicar códigos',()=>{
  }
 });
 test('476 fichas globales y clasificación documental transparente',()=>{
- assert.equal(CORPUS.length+1+EXTRA_CASES.length,487);
- assert.equal(EXTRA_CASES.filter(e=>e.provenance==='REFERENCIA_DOCUMENTAL').length,56);
+ assert.equal(CORPUS.length+1+EXTRA_CASES.length,491);
+ assert.equal(EXTRA_CASES.filter(e=>e.provenance==='REFERENCIA_DOCUMENTAL').length,60);
  const noop=()=>{};
  bankAction({dataset:{action:'bank-clear'}},noop,noop,noop,noop,noop);
- assert.match(renderBank('banco'),/487 modalidades\/fichas disponibles/);
+ assert.match(renderBank('banco'),/491 modalidades\/fichas disponibles/);
  bankChange({id:'bank-origin',value:'cotejados'},noop);
- assert.match(bankCards(),/56 modalidades\/fichas disponibles/);
+ assert.match(bankCards(),/60 modalidades\/fichas disponibles/);
  assert.doesNotMatch(bankCards(),/TC-NUEVO/);
  bankAction({dataset:{action:'bank-clear'}},noop,noop,noop,noop,noop);
 });
