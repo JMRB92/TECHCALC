@@ -10,7 +10,7 @@ test('la ampliación contiene 34 modelos y 238 casos resueltos diferentes',()=>{
  assert.equal(new Set(EXPANDED_CASES.map(e=>e.id)).size,238);
  assert.equal(new Set(EXPANDED_CASES.map(e=>e.slug)).size,238);
  assert.equal(new Set(EXPANDED_FAMILIES.map(e=>e.title)).size,34);
- assert.equal(CORPUS.length+1+EXTRA_CASES.length,487);
+ assert.equal(CORPUS.length+1+EXTRA_CASES.length,491);
 });
 test('todas las fichas muestran fórmula, sustitución, solución y comprobación',()=>{
  for(const ex of EXPANDED_CASES){
@@ -30,5 +30,5 @@ test('todas las fichas muestran fórmula, sustitución, solución y comprobació
 });
 test('el filtro documental no incluye casos propios',()=>{
  assert.equal(EXPANDED_CASES.filter(e=>e.provenance==='REFERENCIA_DOCUMENTAL').length,0);
- assert.equal(EXTRA_CASES.filter(e=>e.provenance==='REFERENCIA_DOCUMENTAL').length,56);
+ assert.equal(EXTRA_CASES.filter(e=>e.provenance==='REFERENCIA_DOCUMENTAL').length,60);
 });
