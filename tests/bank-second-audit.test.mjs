@@ -22,13 +22,13 @@ test('11 casos adicionales trazados a documentos concretos y físicamente compro
  }
 });
 test('487 fichas totales y 56 documentales cotejadas',()=>{
- assert.equal(CORPUS.length+1+EXTRA_CASES.length,491);
- assert.equal(EXTRA_CASES.filter(x=>x.provenance==='REFERENCIA_DOCUMENTAL').length,60);
+ assert.equal(CORPUS.length+1+EXTRA_CASES.length,505);
+ assert.equal(EXTRA_CASES.filter(x=>x.provenance==='REFERENCIA_DOCUMENTAL').length,74);
  const noop=()=>{};
  bankAction({dataset:{action:'bank-clear'}},noop,noop,noop,noop,noop);
- assert.match(renderBank('banco'),/491 modalidades\/fichas disponibles/);
+ assert.match(renderBank('banco'),/505 modalidades\/fichas disponibles/);
  bankChange({id:'bank-origin',value:'cotejados'},noop);
- assert.match(bankCards(),/60 modalidades\/fichas disponibles/);
+ assert.match(bankCards(),/74 modalidades\/fichas disponibles/);
  bankAction({dataset:{action:'bank-clear'}},noop,noop,noop,noop,noop);
 });
 test('se corrigen tres erratas de las fuentes de oposición antes de incorporar',()=>{

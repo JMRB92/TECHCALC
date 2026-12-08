@@ -1,3 +1,20 @@
+# TECHCALC — versión estable 2.0 (8 de diciembre de 2026)
+
+**Aplicación:** https://jmrb92.github.io/TECHCALC/
+
+**Estado de la aplicación:** funcionalmente estable, integrada y publicada. La versión 2.0 es una denominación de **estabilidad del software**, no una afirmación de exhaustividad del material académico aportado.
+
+- **13 bloques**, **60 herramientas** y **192 modalidades de ejercicios** en el generador, conservadas desde la versión anterior.
+- **505 entradas en el Banco de Ejercicios**, de las que **74 son fichas documentales desarrolladas/cotejadas**, **238 son prácticas propias parametrizadas**, **192 son modalidades del corpus con referencia** y **1 es la ficha piloto.** Las 505 entradas NO representan 505 modelos matemáticos diferentes.
+- **Nuevos modelos desde el último cierre:** 14 casos de sistemas trifásicos de cuatro grupos (triángulo desequilibrado, estrella con neutro, dos vatímetros y compensación de potencia).
+- Resoluciones con enunciado, datos, fórmula, sustitución numérica, resultado y comprobación. En los nuevos casos, comprobación independiente y identificación del PDF/hoja.
+- Funciona sin cuentas ni nube; mantiene claves de datos, preferencias e historial local y dispone de caché offline.
+- **Revisión documental aún pendiente:** hay hojas escaneadas y documentos anidados que no se han cotejado problema por problema. El inventario automatizado y los tests matemáticos no certifican la cobertura completa. [Informe técnico y límites](CIERRE_TECNICO_2_0_20261208.md).
+
+> Las secciones de versiones anteriores que siguen se conservan como **historial de desarrollo**; las cifras de fichas que aparecen en esos apartados son históricas, no los totales vigentes.
+
+---
+
 ## Versión BA — cierre científico verificado (7 diciembre 2026)
 
 **Estado:** cierre funcional y matemático de los ejemplos oficiales, pendiente de acreditar el corpus documental integral. [Ver informe de cierre](auditorias/CIERRE_INTENSIVO_BA_20261207.md).

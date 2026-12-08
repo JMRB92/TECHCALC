@@ -1,7 +1,7 @@
 name: TECHCALC — pruebas de funcionamiento
 on:
   push:
-    branches: [main, segunda-auditoria-modelos-20261208]
+    branches: [main, techcalc-cierre-academico-final-20261208]
   workflow_dispatch:
 permissions:
   contents: read
