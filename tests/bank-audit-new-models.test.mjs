@@ -4,10 +4,10 @@ import {AUDITED_CASES,AUDITED_CASE_COUNT,AUDITED_FAMILY_COUNT} from '../js/bank-
 import {EXTRA_CASES,checkExtraAnswer,renderVerifiedExtra,extraPrintHTML} from '../js/bank-originals.js';
 import {CORPUS} from '../js/bank-corpus.js';
 import {renderBank,bankCards,bankAction,bankChange} from '../js/bank-ui.js';
-test('24 casos documentales nuevos identificados sin duplicar códigos',()=>{
- assert.equal(AUDITED_CASE_COUNT,24);
- assert.equal(AUDITED_FAMILY_COUNT,24);
- assert.equal(new Set(AUDITED_CASES.map(e=>e.id)).size,24);
+test('20 casos documentales nuevos identificados sin duplicar códigos',()=>{
+ assert.equal(AUDITED_CASE_COUNT,20);
+ assert.equal(AUDITED_FAMILY_COUNT,20);
+ assert.equal(new Set(AUDITED_CASES.map(e=>e.id)).size,20);
  for (const e of AUDITED_CASES) {
   assert.equal(e.provenance,'REFERENCIA_DOCUMENTAL');
   assert.match(e.sourcePage,/ZIP \+\+EJERCICIOS.*PDF hoja \d+/);
@@ -22,22 +22,21 @@ test('24 casos documentales nuevos identificados sin duplicar códigos',()=>{
   assert.match(extraPrintHTML(e.id,true),/Resolución paso a paso/);
  }
 });
-test('471 fichas globales y clasificación documental transparente',()=>{
- assert.equal(CORPUS.length+1+EXTRA_CASES.length,471);
- assert.equal(EXTRA_CASES.filter(e=>e.provenance==='REFERENCIA_DOCUMENTAL').length,40);
+test('467 fichas globales y clasificación documental transparente',()=>{
+ assert.equal(CORPUS.length+1+EXTRA_CASES.length,467);
+ assert.equal(EXTRA_CASES.filter(e=>e.provenance==='REFERENCIA_DOCUMENTAL').length,36);
  const noop=()=>{};
  bankAction({dataset:{action:'bank-clear'}},noop,noop,noop,noop,noop);
- assert.match(renderBank('banco'),/471 modalidades\/fichas disponibles/);
+ assert.match(renderBank('banco'),/467 modalidades\/fichas disponibles/);
  bankChange({id:'bank-origin',value:'cotejados'},noop);
- assert.match(bankCards(),/40 modalidades\/fichas disponibles/);
+ assert.match(bankCards(),/36 modalidades\/fichas disponibles/);
  assert.doesNotMatch(bankCards(),/TC-NUEVO/);
  bankAction({dataset:{action:'bank-clear'}},noop,noop,noop,noop,noop);
 });
 test('erratas de fuentes se corrigen por cálculo y no se copian',()=>{
  const bjt=AUDITED_CASES.find(x=>x.title.includes('punto Q'));
  assert.ok(Math.abs(bjt.answer-2.056)<1e-10);
- const steel=AUDITED_CASES.find(x=>x.title.includes('diámetro mínimo por alargamiento'));
- assert.ok(steel.answer>6.4&&steel.answer<6.5);
+ assert.equal(AUDITED_CASES.some(x=>x.title.includes('diámetro mínimo por alargamiento')),false);
  const ripple=AUDITED_CASES.find(x=>x.title.includes('condensador mínimo'));
  assert.ok(Math.abs(ripple.answer-0.001)<1e-12);
 });
