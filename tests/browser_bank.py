@@ -33,7 +33,7 @@ try:
    page.locator('[data-action="bank-clear"]').click()
    assert page.locator('#bank-block').input_value()=='todos'
    assert page.locator('.bank-card').count()==24
-   assert '447 modalidades/fichas' in page.locator('#bank-results').inner_text()
+   assert '471 modalidades/fichas' in page.locator('#bank-results').inner_text()
    assert page.locator('[data-action="bank-more"]').count()==1
    page.locator('#bank-search').fill('piston')
    assert page.locator('.bank-card').count()==1
@@ -66,7 +66,7 @@ try:
    page.wait_for_selector('#bank-block')
    page.locator('#bank-search').fill('')
    page.locator('#bank-origin').select_option('documentales')
-   assert '169 modalidades/fichas' in page.locator('#bank-results').inner_text(),(width,page.locator('#bank-origin').input_value(),page.locator('#bank-results').inner_text()[:150])
+   assert '193 modalidades/fichas' in page.locator('#bank-results').inner_text(),(width,page.locator('#bank-origin').input_value(),page.locator('#bank-results').inner_text()[:150])
    page.locator('#bank-search').fill('resistencia')
    assert page.locator('.bank-card').count()>0
    page.locator('#bank-block').select_option('3')
