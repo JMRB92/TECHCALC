@@ -78,8 +78,8 @@ test('AC cartera 13/60/192 y precarga completa, claves locales intactas',()=>{
  const sw=readFileSync(new URL('../sw.js',import.meta.url),'utf8');const assets=JSON.parse(sw.match(/const ASSETS=(\[[^;]+\]);/)[1]);
  assert.ok(assets.includes('./js/contraste-ac.js'));assert.equal(new Set(assets).size,assets.length);
  for(const a of assets)if(a!=='./')assert.ok(existsSync(new URL('../'+a.slice(2),import.meta.url)),a);
- assert.match(sw,/const PREVIOUS_VERSION='techcalc-v115bc-20261208'/);
- assert.match(sw,/const VERSION='techcalc-v115bd-20261208'/);
+ assert.match(sw,/const PREVIOUS_VERSION='techcalc-v115be-20261208'/);
+ assert.match(sw,/const VERSION='techcalc-v115be-20261208'/);
  assert.match(readFileSync(new URL('../js/storage.js',import.meta.url),'utf8'),/techcalc\.v101\./);
  assert.equal(formulas.reduce((acc,[,f])=>acc+Object.keys(f).length,0),38);
 });
