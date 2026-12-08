@@ -12,7 +12,7 @@
 - 192 tipos de ejercicios en el generador y 505 fichas indexadas en la biblioteca.
 - Desglose: 192 referencias documentales de modalidades, 74 casos desarrollados cotejados directamente, 238 prácticas parametrizadas generadas y 1 ficha piloto. Las prácticas NO son modelos originales extraídos de libros.
 - La PWA usa versión `techcalc-v115be-20261208` con `techcalc-v115bd-20261208` anterior y precarga los módulos documentales nuevos.
-- Se conservan las 12 colecciones anteriores y el historial de fuentes, funciones y pruebas; no se ha modificado la política local de datos ni se ha incorporado Firebase.
+- Se conservan los módulos de ejercicios anteriores y el historial de fuentes, funciones y pruebas; no se ha modificado la política local de datos ni se ha incorporado Firebase.
 
 ## Cierre académico realizado en esta fase
 
