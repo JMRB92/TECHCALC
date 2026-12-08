@@ -68,6 +68,6 @@ test('Bloques y herramientas preservados y nueva fuente incluida en precaché',(
  assert.ok(assets.includes('./js/cotejo-mecanica-neumatica.js'));assert.ok(existsSync(new URL('../js/cotejo-mecanica-neumatica.js',import.meta.url)));
  assert.equal(new Set(assets).size,assets.length);
  for(const a of assets)if(a!=='./')assert.ok(existsSync(new URL('../'+a.slice(2),import.meta.url)),a);
- assert.match(s,/const PREVIOUS_VERSION='techcalc-v115bd-20261208'/);
+ assert.match(s,/const PREVIOUS_VERSION='techcalc-v115bc-20261208'/);
  assert.match(s,/const VERSION='techcalc-v115bd-20261208'/);
 });
