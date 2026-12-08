@@ -37,7 +37,7 @@ test('origen documental cotejado filtra 40 fichas sin confundirlas con 153 modal
  assert.ok(bankChange({id:'bank-origin',value:'cotejados'},noop));
  const html=bankCards();
  assert.match(html,/45 modalidades\/fichas disponibles/);
- assert.match(html,/Cotejado con libro/);
+ assert.match(html,/Cotejado con fuente/);
  assert.doesNotMatch(html,/TC-NUEVO-/);
  bankAction({dataset:{action:'bank-clear'}},noop,noop,noop,noop,noop);
  assert.match(bankCards(),/476 modalidades\/fichas disponibles/);
