@@ -155,6 +155,7 @@ add(24,9,'Tracción: diámetro mínimo por alargamiento límite',ens,1,
  'ΔL=FL/(EA), A=πd²/4 ⇒ d=√[4FL/(πEΔL)]','d=√[4·8500·40/(π·2,1·10⁶·0,005)]',Math.sqrt(4*8500*40/(Math.PI*2.1e6*.005)),'cm',
  x=>Math.abs((8500*40)/(2.1e6*(Math.PI*x*x/4))-.005)<1e-10,['Errata del documento: el enunciado indica 50 milésimas de milímetro (0,050 mm), pero la solución usa 0,5 mm; se prioriza el enunciado y se señala el conflicto.'],'ΔL=FL/(EA); ε=ΔL/L');
 
-export const AUDITED_CASES=Object.freeze(R);
+export const AUDIT_EXCLUDED_MODELS=Object.freeze({15:'Reacción en B: mismo equilibrio de la viga ya representado por la reacción A',19:'Caída de tensión monofásica existente en caida10',22:'Criterio Routh-Hurwitz existente en routh11 y libro-f-b11',24:'Dimensionamiento de barra existente en dimension9'});
+export const AUDITED_CASES=Object.freeze(R.filter(x=>!Object.hasOwn(AUDIT_EXCLUDED_MODELS,Number(x.id.slice(-3)))));
 export const AUDITED_CASE_COUNT=R.length;
 export const AUDITED_FAMILY_COUNT=new Set(R.map(x=>x.title)).size;
