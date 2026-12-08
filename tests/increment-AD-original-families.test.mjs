@@ -82,7 +82,7 @@ test('AD comprueba la raíz físicamente admisible del motor mixto',()=>{
 test('AD integración PWA y conservación del espacio de datos y rutas de impresión',()=>{
  const sw=readFileSync(new URL('../sw.js',import.meta.url),'utf8');const assets=JSON.parse(sw.match(/const ASSETS=(\[[^;]+\]);/)[1]);
  assert.equal(new Set(assets).size,assets.length);assert.ok(assets.includes('./js/cotejo-ad.js'));
- assert.match(sw,/PREVIOUS_VERSION='techcalc-v115be-20261208'/);assert.match(sw,/VERSION='techcalc-v115be-20261208'/);
+ assert.match(sw,/PREVIOUS_VERSION='techcalc-v115bd-20261208'/);assert.match(sw,/VERSION='techcalc-v115be-20261208'/);
  for(const file of assets)if(file!=='./')assert.ok(existsSync(new URL('../'+file.slice(2),import.meta.url)),file);
  assert.match(readFileSync(new URL('../js/storage.js',import.meta.url),'utf8'),/techcalc\.v101\./);
  assert.match(readFileSync(new URL('../js/app.js',import.meta.url),'utf8'),/renderScientificAD\(ex\.kind/);
