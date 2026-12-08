@@ -55,7 +55,7 @@ test('fichas impresas incluyen solución sólo al revelarla',()=>{
 });
 test('buscador, filtros y rutas conectan las 195 entradas',()=>{
  const index=renderBank('banco');
- assert.match(index,/476 modalidades\/fichas disponibles/);
+ assert.match(index,/491 modalidades\/fichas disponibles/);
  assert.match(index,/Mostrar más/);
  assert.match(index,/bank-block/);
  assert.match(index,/bank-origin/);

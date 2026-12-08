@@ -1,7 +1,7 @@
 name: TECHCALC — pruebas de funcionamiento
 on:
   push:
-    branches: [main, auditoria-corpus-integral-20261208]
+    branches: [main, segunda-auditoria-modelos-20261208]
   workflow_dispatch:
 permissions:
   contents: read

@@ -65,7 +65,7 @@ export function renderBankIndex(){
  '<details class="bank-groups"><summary>Ver problemas originales agrupados por documento (44 grupos)</summary><p class="small subtle">Los apartados de un mismo problema se presentan juntos para no confundirlos con ejercicios distintos.</p>'+
  '<div class="bank-group-grid">'+DOCUMENT_GROUPS.map(g=>'<a class="bank-group-link" href="#banco/'+esc(g.slug)+'"><strong>'+esc(blockName(g.block))+'</strong><span>Problema '+esc(g.number)+' · Volumen '+esc(g.volume)+' · '+g.types.length+' apartados</span></a>').join('')+'</div></details>'+
  '<div id="bank-results">'+bankCards()+'</div>'+
- '<p class="bank-disclaimer">Biblioteca ampliada: 192 modalidades, 45 casos documentales cotejados, 1 ficha piloto y 238 casos propios de práctica. Los casos generados no se presentan como problemas originales de los libros. La revisión documental completa sigue pendiente.</p></section>';
+ '<p class="bank-disclaimer">Biblioteca ampliada: 192 modalidades, 60 casos documentales cotejados, 1 ficha piloto y 238 casos propios de práctica. Los casos generados no se presentan como problemas originales de los libros. La revisión documental completa sigue pendiente.</p></section>';
 }
 
 const units=x=>x.value.toLocaleString('es-ES',{maximumFractionDigits:4})+(x.unit?' '+x.unit:'');

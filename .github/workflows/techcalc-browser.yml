@@ -1,7 +1,7 @@
 name: TECHCALC — interfaz real Chromium
 on:
   push:
-    branches: [auditoria-corpus-integral-20261208]
+    branches: [segunda-auditoria-modelos-20261208]
   workflow_dispatch:
 permissions:
   contents: read
