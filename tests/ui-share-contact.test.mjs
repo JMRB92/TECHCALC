@@ -27,8 +27,8 @@ test('contacto en ajustes y menú, dirección idéntica a la indicada',()=>{
  assert.match(app,/Enviar correo/);
 });
 test('caché renovada sin cambiar claves locales ni otros módulos',()=>{
- assert.match(sw,/const PREVIOUS_VERSION='techcalc-v115be-20261208'/);
- assert.match(sw,/const VERSION='techcalc-v115bf-20261209'/);
+ assert.match(sw,/const PREVIOUS_VERSION='techcalc-v115bf-20261209'/);
+ assert.match(sw,/const VERSION='techcalc-v115bg-20261209'/);
  assert.match(sw,/\.\/js\/view\.js/);
  assert.match(sw,/\.\/js\/app\.js/);
 });
