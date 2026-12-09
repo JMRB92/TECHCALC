@@ -44,7 +44,7 @@ test('PWA: precaché propio tiene preferencia a otras apps y no sirve contenido 
  assert.equal(r.body,'TECHCALC ./js/app.js');
  assert.ok(e.cacheData.has('otra-app'));
  assert.match(e.src,/PREVIOUS_VERSION='techcalc-v115be-20261208'/);
- assert.match(e.src,/VERSION='techcalc-v115bf-20261209'/);
+ assert.match(e.src,/VERSION='techcalc-v115bg-20261209'/);
 });
 test('PWA: peticiones fuera del ámbito TECHCALC no son interceptadas',async()=>{
  const e=emulate();await e.run('install');
