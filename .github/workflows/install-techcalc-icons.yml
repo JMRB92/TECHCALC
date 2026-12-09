@@ -1,0 +1,56 @@
+name: TECHCALC — instalar iconos oficiales desde ZIP original
+on:
+  push:
+    branches: [pwa-iconos-oficiales-20261209]
+    paths: ['.github/workflows/install-techcalc-icons.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  instalar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Obtener la rama de trabajo y el ZIP original subido por el propietario
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Extraer únicamente los cuatro PNG oficiales y verificar dimensiones y SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main --depth=1
+          git show origin/main:TECHCALC_iconos_oficiales_paquete_integracion.zip > /tmp/techcalc-iconos.zip
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from hashlib import sha256
+          from pathlib import Path
+          import struct
+          sha={
+            'icon-192.png': ('eead46f836deb271a1a7b512d67a82b2008a8485ad3f2e5e2633844e651dc3d9',192),
+            'icon-512.png': ('edae9df97bb461fe965df386c38d32709944b8b73af4237a5877cb55a55f56fa',512),
+            'icon-180.png': ('cdb0b9acf331e1a3d312fe3dbc49d4eb3e6c85702a473c84e24a57fddbe65bfd',180),
+            'icon-32.png': ('f33657fa5c7fef089fc2309b5654688ca6a3b030f42969237e5330ad5895f24a',32)
+          }
+          with ZipFile('/tmp/techcalc-iconos.zip') as archive:
+            for name,(expected,size) in sha.items():
+              raw=archive.read('TECHCALC/assets/'+name)
+              actual=sha256(raw).hexdigest()
+              assert actual==expected,(name,actual,expected)
+              assert raw[:8]==b'\\x89PNG\\r\\n\\x1a\\n',name
+              assert struct.unpack('>II',raw[16:24])==(size,size),name
+              target=Path('assets')/name
+              target.parent.mkdir(exist_ok=True)
+              target.write_bytes(raw)
+              print(name,size,'x',size,'SHA-256',actual)
+          PY
+      - name: Commit de PNG originales (sin recomprimir ni redibujar)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/icon-192.png assets/icon-512.png assets/icon-180.png assets/icon-32.png
+          git diff --cached --quiet && exit 0
+          git commit -m "assets: instalar cuatro iconos oficiales TECHCALC byte a byte"
+          git push origin HEAD:pwa-iconos-oficiales-20261209
