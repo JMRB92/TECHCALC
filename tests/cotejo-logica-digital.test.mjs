@@ -124,8 +124,8 @@ test('Integración: impresión, app, SW y persistencia sin cambios de claves',()
  const print=readFileSync(new URL('../js/print.js',import.meta.url),'utf8');
  const sw=readFileSync(new URL('../sw.js',import.meta.url),'utf8');
  assert.match(app,/renderDigitalCotejo\(ex,esc/);assert.match(print,/printDigitalCotejo\(ex,esc\)/);
- assert.match(sw,/PREVIOUS_VERSION='techcalc-v115bd-20261208'/);
- assert.match(sw,/VERSION='techcalc-v115be-20261208'/);
+ assert.match(sw,/PREVIOUS_VERSION='techcalc-v115bf-20261209'/);
+ assert.match(sw,/VERSION='techcalc-v115bf-20261209'/);
  const assets=JSON.parse(sw.match(/const ASSETS=(\[[^;]+\]);/)[1]);
  assert.equal(assets.filter(x=>x==='./js/cotejo-logica-digital.js').length,1);
  for(const file of assets)if(file!=='./')assert.ok(existsSync(new URL('../'+file.slice(2),import.meta.url)),file);
