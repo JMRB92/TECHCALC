@@ -1,7 +1,7 @@
 name: TECHCALC — pruebas de funcionamiento
 on:
   push:
-    branches: [main, ui-compartir-contacto-20261209]
+    branches: [main, pwa-iconos-oficiales-20261209]
   workflow_dispatch:
 permissions:
   contents: read
