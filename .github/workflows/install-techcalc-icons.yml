@@ -37,7 +37,7 @@ jobs:
               raw=archive.read('TECHCALC/assets/'+name)
               actual=sha256(raw).hexdigest()
               assert actual==expected,(name,actual,expected)
-              assert raw[:8]==b'\\x89PNG\\r\\n\\x1a\\n',name
+              assert raw[:8]==bytes.fromhex('89504e470d0a1a0a'),name
               assert struct.unpack('>II',raw[16:24])==(size,size),name
               target=Path('assets')/name
               target.parent.mkdir(exist_ok=True)
