@@ -1,7 +1,7 @@
 name: TECHCALC — pruebas de funcionamiento
 on:
   push:
-    branches: [main, techcalc-cierre-academico-final-20261208]
+    branches: [main, ui-compartir-contacto-20261209]
   workflow_dispatch:
 permissions:
   contents: read
