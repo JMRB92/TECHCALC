@@ -510,3 +510,13 @@ body[data-theme="oscuro"] #calculator-form .problem-variable .problem-field-erro
  .bank-card-actions .btn{font-size:12px;padding:8px}
 }
 @media(prefers-reduced-motion:reduce){.bank-topic{transition:none}.bank-topic:hover{transform:none}}
+
+/* TECHCALC 2.0: acciones compartir/contactar accesibles, incluso en teléfonos estrechos */
+.sidebar-footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.sidebar-footer a:hover,.sidebar-footer a:focus-visible{color:#fff}
+.top-actions [data-action="share"]{flex:0 0 auto}
+.top-actions [data-action="theme"]{flex:0 0 auto}
+@media(max-width:410px){
+ .top-actions .block-jump{display:none}
+ .top-title{max-width:170px}
+}
