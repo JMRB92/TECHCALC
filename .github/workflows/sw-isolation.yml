@@ -1,5 +1,7 @@
 name: TECHCALC service worker isolation
 on:
+  push:
+    branches: [fix/sw-cache-match-isolation-20261224]
   pull_request:
     paths:
       - "sw.js"
