@@ -1,0 +1,20 @@
+name: TECHCALC service worker isolation
+on:
+  pull_request:
+    paths:
+      - "sw.js"
+      - "js/storage.js"
+      - "tests/service-worker-isolation.test.mjs"
+      - ".github/workflows/sw-isolation.yml"
+permissions:
+  contents: read
+jobs:
+  service-worker-isolation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/service-worker-isolation.test.mjs
+      - run: node --check sw.js
